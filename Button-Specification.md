@@ -11,19 +11,19 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**Team Name**: CodeX
 
-**Developer Name**
+**Developer Name**: Diyan Dimitrov
 
-**Designer Name**
+**Designer Name**:
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Mirchev| Date: 
+- [ ] Radoslav Karaivanov | Date: 
 
 ## Revision History
 
@@ -33,17 +33,24 @@
 
 ## <a name='overview'>1. Overview</a>
 
+The `<igc-button>` is an element which provides functionality of a button by wrapping either a `<button>` or an `<a>` element.
+
+```html
+<igc-button type="raised">Click me</igc-button>
+```
+
 ### Objectives
-> **Define the high-level goals**
-> **End-to-end user experience [prototype](www.example.com)**
+- Click the button to perform an action.
+- Click the button to navigate to a URL.
+- Differentiation between states (enabled/disabled, focused, pressed)
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
-...
+1. The button component should support different types according to the material spec such as flat, outlined, raised, etc.
+2. The button component should have configurable background and text colors.
+3. The button component should have configurations specific for `<button>` and `<a>` elements.
+4. The button component should support a set of sizing options such as small, medium and large.
+5. The button component should have customizable content, prefix and suffix.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -51,15 +58,19 @@
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to specify a type of the button - flat, raised, outlined, icon, fab.
+ - Story 2: As a developer, I want to be able to disable the button.
+ - Story 3: As a developer, I want to specify the size of the button - small, medium, large.
+ - Story 4: As a developer, I want to set `<button>` specific properties like type (submit, reset, button).
+ - Story 5: As a developer, I want to set `<a>` specific properties like href, download, target.
+ - Story 5: As a developer, I want to specify background and text color of the button.
+ - Story 6: As a developer, I want to specify a text label or custom content of the button.
+ - Story 6: As a developer, I want to specify a prefix/suffix element of the button.
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to click a button which performs an action.
+ - Story 2: As an end-user, I want to click a button which navigates to a URL.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -85,11 +96,19 @@
 
 3.5. API
 
-### Options
+### Properties
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+|Name|Description|Type|Default value|
+|--|--|--|--|
+| type | The type of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
+| disabled | Determines whether the button is disabled. | `boolean` | `false` |
+| background | The background color of the button. | `string` | `undefined` |
+| color | The text color of the button. | `string` | `undefined` |
+| size | The size of the button. | `small \| medium \| large` | `large` |
+| href | The URL of the hyperlink. If set `<a>` element is rendered instead of `<button>`. | `string` | `undefined` |
+| download | Prompts the user to save the linked URL instead of navigating to it. Used only when `href` is set. | `string` | `undefined` |
+| target | Specifies where to open the linked URL. Used only when `href` is set. | `_blank \| _parent \| _self \| _top` | `undefined` |
+| buttonType | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` |
 
 ### Methods
 
@@ -101,6 +120,18 @@
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+### Slots
+|Name|Description|
+|--|--|
+| (default) | Renders the label of the button. |
+| prefix | Renders content before the default slot. |
+| suffix | Renders content after the default slot. |
+
+### CSS Parts
+|Name|Description|
+|--|--|
+| native | The native `<button>`/`<a>` element. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -120,4 +151,5 @@
 |  |  |
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
+- https://material.io/go/design-buttons
+- https://www.infragistics.com/products/ignite-ui-angular/angular/components/button
