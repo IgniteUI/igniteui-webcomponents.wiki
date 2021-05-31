@@ -62,7 +62,7 @@ The `<igc-button>` is an element which provides functionality of a button by wra
  - Story 2: As a developer, I want to be able to disable the button.
  - Story 3: As a developer, I want to specify the size of the button - small, medium, large.
  - Story 4: As a developer, I want to set `<button>` specific properties like type (submit, reset, button).
- - Story 5: As a developer, I want to set `<a>` specific properties like href, download, target.
+ - Story 5: As a developer, I want to set `<a>` specific properties like href, download, target, rel.
  - Story 5: As a developer, I want to specify background and text color of the button.
  - Story 6: As a developer, I want to specify a text label or custom content of the button.
  - Story 6: As a developer, I want to specify a prefix/suffix element of the button.
@@ -108,6 +108,7 @@ The `<igc-button>` is an element which provides functionality of a button by wra
 | href | The URL of the hyperlink. If set `<a>` element is rendered instead of `<button>`. | `string` | `undefined` |
 | download | Prompts the user to save the linked URL instead of navigating to it. Used only when `href` is set. | `string` | `undefined` |
 | target | Specifies where to open the linked URL. Used only when `href` is set. | `_blank \| _parent \| _self \| _top` | `undefined` |
+| rel | Specifies the relationship between the current document and the linked one. Used only when `href` is set. | `string` | `undefined` |
 | buttonType | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` |
 
 ### Methods
