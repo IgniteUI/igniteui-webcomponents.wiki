@@ -2,4 +2,4 @@
 
 ### Components' Specifications
 
-* [Button](../Button-Specification)
+* [Button](./Button-Specification)
