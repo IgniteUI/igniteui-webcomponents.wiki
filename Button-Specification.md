@@ -120,7 +120,8 @@ The `<igc-button>` is an element which provides functionality of a button by wra
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| igcFocus | Emitted when the button gets focus. |  |  |
+| igcBlur | Emitted when the button loses focus. |  |  |
 
 ### Slots
 |Name|Description|
