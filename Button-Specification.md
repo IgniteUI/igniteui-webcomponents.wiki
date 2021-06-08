@@ -47,10 +47,9 @@ The `<igc-button>` is an element which provides functionality of a button by wra
 ### Acceptance criteria 
 
 1. The button component should support different types according to the material spec such as flat, outlined, raised, etc.
-2. The button component should have configurable background and text colors.
-3. The button component should have configurations specific for `<button>` and `<a>` elements.
-4. The button component should support a set of sizing options such as small, medium and large.
-5. The button component should have customizable content, prefix and suffix.
+2. The button component should have configurations specific for `<button>` and `<a>` elements.
+3. The button component should support a set of sizing options such as small, medium and large.
+4. The button component should have customizable content, prefix and suffix.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -63,9 +62,8 @@ The `<igc-button>` is an element which provides functionality of a button by wra
  - Story 3: As a developer, I want to specify the size of the button - small, medium, large.
  - Story 4: As a developer, I want to set `<button>` specific properties like type (submit, reset, button).
  - Story 5: As a developer, I want to set `<a>` specific properties like href, download, target, rel.
- - Story 5: As a developer, I want to specify background and text color of the button.
  - Story 6: As a developer, I want to specify a text label or custom content of the button.
- - Story 6: As a developer, I want to specify a prefix/suffix element of the button.
+ - Story 7: As a developer, I want to specify a prefix/suffix element of the button.
 
 **End-user stories:**
 
@@ -102,8 +100,6 @@ The `<igc-button>` is an element which provides functionality of a button by wra
 |--|--|--|--|
 | type | The type of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
 | disabled | Determines whether the button is disabled. | `boolean` | `false` |
-| background | The background color of the button. | `string` | `undefined` |
-| color | The text color of the button. | `string` | `undefined` |
 | size | The size of the button. | `small \| medium \| large` | `large` |
 | href | The URL of the hyperlink. If set `<a>` element is rendered instead of `<button>`. | `string` | `undefined` |
 | download | Prompts the user to save the linked URL instead of navigating to it. Used only when `href` is set. | `string` | `undefined` |
