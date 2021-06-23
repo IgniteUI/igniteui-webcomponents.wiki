@@ -33,10 +33,12 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The `<igc-button>` is an element which provides functionality of a button by wrapping either a `<button>` or an `<a>` element.
+The `<igc-button>` and `<igc-link-button>` are elements which provide functionality of a button by wrapping `<button>` and `<a>` element respectively.
 
 ```html
 <igc-button type="raised">Click me</igc-button>
+
+<igc-link-button type="raised" href="https://www.infragistics.com">Click me</igc-link-button>
 ```
 
 ### Objectives
@@ -94,24 +96,33 @@ The `<igc-button>` is an element which provides functionality of a button by wra
 
 3.5. API
 
-### Properties
+### `IgcButtonComponent` Properties
 
 |Name|Description|Type|Default value|
 |--|--|--|--|
-| type | The type of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
+| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
 | disabled | Determines whether the button is disabled. | `boolean` | `false` |
 | size | The size of the button. | `small \| medium \| large` | `large` |
-| href | The URL of the hyperlink. If set `<a>` element is rendered instead of `<button>`. | `string` | `undefined` |
-| download | Prompts the user to save the linked URL instead of navigating to it. Used only when `href` is set. | `string` | `undefined` |
-| target | Specifies where to open the linked URL. Used only when `href` is set. | `_blank \| _parent \| _self \| _top` | `undefined` |
-| rel | Specifies the relationship between the current document and the linked one. Used only when `href` is set. | `string` | `undefined` |
-| buttonType | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` |
+| type | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` |
+
+### `IgcLinkButtonComponent` Properties
+
+|Name|Description|Type|Default value|
+|--|--|--|--|
+| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
+| disabled | Determines whether the button is disabled. | `boolean` | `false` |
+| size | The size of the button. | `small \| medium \| large` | `large` |
+| href | The URL of the hyperlink. | `string` | `undefined` |
+| download | Prompts the user to save the linked URL instead of navigating to it. | `string` | `undefined` |
+| target | Specifies where to open the linked URL. | `_blank \| _parent \| _self \| _top` | `undefined` |
+| rel | Specifies the relationship between the current document and the linked one. | `string` | `undefined` |
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| focus | Sets focus on the native element. |  | `options?: FocusOptions` |
+| blur | Removes focus from the native element. |  |  |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
