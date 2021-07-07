@@ -67,6 +67,9 @@ It is providing API for the most common use cases, leaving maximum flexibility i
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be shown a visual representation of me as a user via an image, initials, or icon.
+ - Story 2: As an end-user, I want to be shown an icon avatar if no image or initials are provided.
+ - Story 3: As an end-user, I want to be shown an initials avatar if both initials and icon are provided.
+ - Story 4: As an end-user, I want to be shown an image avatar if initials, icon, and image are provided.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -117,8 +120,10 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 **Automation**
 * Scenario 1: Should set the avatar size correctly.
 * Scenario 2: Should set the avatar shape correctly.
-* Scenario 3: Should fallback to initials when no image or wrong image source is provided.
-* Scenario 4: Should fallback to initials when no icon or wrong icon name is provided.
+* Scenario 3: Should display an icon avatar if no image or initials are provided.
+* Scenario 4: Should display an initials avatar if both initials and icon are provided.
+* Scenario 5: Should fallback to initials when no image or wrong image source is provided.
+* Scenario 6: Should display an image avatar if initials, image, and icon are provided.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
