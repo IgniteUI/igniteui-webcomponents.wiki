@@ -29,13 +29,14 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | Date  29 Jun 2021 | Update spec template                      |
+| 2       | Silvia Ivanova                     | Date  07 July 2021| Update specification                     |
 
 ## <a name='overview'>1. Overview</a>
 
 The `<igc-avatar>` component is used as a representation of a user identity typically in a user profile.
 
 ### Objectives
-It is providing API for the most common use cases, leaving maximum flexibility in developer's hands. It follows the mobile-first approach and should be suitable for hybrid applications. 
+It is providing API for the most common use cases, leaving maximum flexibility in the developer's hands. It follows the mobile-first approach and should be suitable for hybrid applications. 
 
 ### Acceptance criteria 
 
@@ -50,17 +51,17 @@ It is providing API for the most common use cases, leaving maximum flexibility i
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to be able to specify the type of the avatar - image, icon, initials.
+ - Story 1: As a developer, I want to be able to provide a way to display a certain image, initials, or icon as an avatar. 
  - Story 2: As a developer, I want to be able to specify the size of the avatar - small, medium, large.
  - Story 3: As a developer, I want to be able to specify the shape of the avatar - circle, rounded, square.
  - Story 4: As a developer, I want to be able to set avatar's initials, so that they can be used as a fallback when no image is provided.
  - Story 5: As a developer, I want to be able to set an alternative (alt) text, so that a description for the avatar image can be provided.
- - Story 6: As a developer, I want to be able to set aia attributes.
+ - Story 6: As a developer, I want to be able to set aria attributes, so that application accessibility can be provided. 
  - Story 7: As a developer, I want to be able to customize the avatar giving different combinations of colors for background and foreground elements.
 
 ```html
-<igx-avatar initials="ZK" width="100">
-</igx-avatar>
+<igc-avatar initials="ZK" shape="circle" size="medium">
+</igc-avatar>
 ```
 
 **End-user stories:**
@@ -71,35 +72,35 @@ It is providing API for the most common use cases, leaving maximum flexibility i
 
 3.1. End-User Experience 
 
-The avatar should always display image, initials or icon. It comes in a circle or square shape with 3 different sizes (*small*, *medium* or *large*).
+The avatar should always display an image, initials, or an icon. It comes in 3 different shapes (*circle*, *rounded*, *square*) with 3 different sizes (*small*, *medium* or *large*).
 
 3.2. Developer Experience 
 
 `initials`: Set the initials that should be shown by the avatar.
 
-`shape`: Change the type of the Avatar, by using shape the avatar will look like circle, square, or rounded.
+`shape`: Set the type of the avatar to either *circle*, *rounded*, *square*.
 
-`icon`: Set the icon of the avatar. Currently all icons from the material icon set are supported.
+`size`: Set the size of the avatar to either *small*, *medium*, or *large*.
 
-`src`: Set the image source of the avatar. 
+`src`: Set the image source of the avatar.
 
-`size`: Set the size of the avatar to either *small*, *medium* or *large*.
+`alt`: Set the avatar image description.
 
 3.5. API
 
 ### Options
 
-You should be able to configure the `igx-avatar` by passing an Options object to it.
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| `src` | Set the image source of the avatar | string |  |  |
-| `initials` | Set the initials of the avatar | string |  |  |
-| `icon` | Set the icon of the avatar | string |  |  |
-| `shape` | Set the shape of the avatar | string |  | *circle*, *square* or *rounded* |
-| `size` | Set the size of the avatar | string |  | *small*, *medium* or *large* |
+You should be able to configure the `igc-avatar` by passing an Options object to it.
+| Name | Description | Type | Default value |
+|--|--|--|--|
+| `initials` | Set the initials of the avatar | string |  |
+| `shape` | Set the shape of the avatar | circle, square, rounded | square |
+| `size` | Set the size of the avatar | small, medium, large | small |
+| `src` | Set the image source of the avatar | string |  |
+| `alt` | Set the description on the avatar image | string |  |
 
-slots
-parts
+### Slots
+### CSS Parts
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
