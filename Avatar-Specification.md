@@ -29,7 +29,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | Date  29 Jun 2021 | Update spec template                      |
-| 2       | Silvia Ivanova                     | Date  07 July 2021| Update specification                     |
+| 2       | Silvia Ivanova                     | Date  07 July 2021| Update specification                      |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -100,7 +100,18 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 | `alt` | Set the description on the avatar image | string |  |
 
 ### Slots
+|Name|Description|
+|--|--|
+| (default) | Renders the avatar. |
+| icon | Renders an icon inside the default slot. |
+
 ### CSS Parts
+|Name|Description|
+|--|--|
+| base | The base wrapper of the avatar. |
+| initials | The avatar's initials wrapper. |
+| image | The avatar's image wrapper. |
+| icon | The avatar's icon wrapper. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
