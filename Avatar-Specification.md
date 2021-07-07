@@ -55,16 +55,8 @@ It is providing API for the most common use cases, leaving maximum flexibility i
  - Story 3: As a developer, I want to be able to specify the shape of the avatar - circle, rounded, square.
  - Story 4: As a developer, I want to be able to set avatar's initials, so that they can be used as a fallback when no image is provided.
  - Story 5: As a developer, I want to be able to set an alternative (alt) text, so that a description for the avatar image can be provided.
- - Story 4: As a developer, I want to be able to customize the avatar giving different combinations of colors for background and foreground elements.
-
--shape
--icon
--initials (fallback for image) - V
--alt text - V
--size (medium, large, small) - V
-- change foreground and background
-- aria 
-*so that!
+ - Story 6: As a developer, I want to be able to set aia attributes.
+ - Story 7: As a developer, I want to be able to customize the avatar giving different combinations of colors for background and foreground elements.
 
 ```html
 <igx-avatar initials="ZK" width="100">
