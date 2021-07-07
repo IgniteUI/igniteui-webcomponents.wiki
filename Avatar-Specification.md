@@ -54,7 +54,7 @@ It is providing API for the most common use cases, leaving maximum flexibility i
  - Story 1: As a developer, I want to be able to provide a way to display a certain image, initials, or icon as an avatar. 
  - Story 2: As a developer, I want to be able to specify the size of the avatar - small, medium, large.
  - Story 3: As a developer, I want to be able to specify the shape of the avatar - circle, rounded, square.
- - Story 4: As a developer, I want to be able to set avatar's initials, so that they can be used as a fallback when no image is provided.
+ - Story 4: As a developer, I want to be able to set avatar's initials, so that they can be used as a fallback when no image or icon is provided.
  - Story 5: As a developer, I want to be able to set an alternative (alt) text, so that a description for the avatar image can be provided.
  - Story 6: As a developer, I want to be able to set aria attributes, so that application accessibility can be provided. 
  - Story 7: As a developer, I want to be able to customize the avatar giving different combinations of colors for background and foreground elements.
@@ -102,7 +102,6 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 ### Slots
 |Name|Description|
 |--|--|
-| (default) | Renders the avatar. |
 | icon | Renders an icon inside the default slot. |
 
 ### CSS Parts
@@ -116,13 +115,15 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+* Scenario 1: Should set the avatar size correctly.
+* Scenario 2: Should set the avatar shape correctly.
+* Scenario 3: Should fallback to initials when no image or wrong image source is provided.
+* Scenario 4: Should fallback to initials when no icon or wrong icon name is provided.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 * `Roles`: 
- * role="img". https://www.w3.org/TR/wai-aria/roles#img
+ * role="img". https://www.w3.org/TR/wai-aria-1.1/#img
 * `Attributes`: 
- * aria-label="avatar". https://www.w3.org/TR/wai-aria/states_and_properties#aria-label
+ * aria-label="avatar". https://www.w3.org/TR/wai-aria-1.1/#aria-label
  * aria-roledescription="roleDescription". https://www.w3.org/TR/wai-aria-1.1/#aria-roledescription
