@@ -22,7 +22,7 @@
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [x] Radoslav Karaivanov | Date: 08 July 2021
 
 ## Revision History
 
