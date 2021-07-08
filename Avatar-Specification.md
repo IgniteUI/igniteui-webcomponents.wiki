@@ -21,7 +21,7 @@
 - [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [x] Product Owner: Radoslav Mirchev | Date: 08 July 2021
 - [x] Radoslav Karaivanov | Date: 08 July 2021
 
 ## Revision History
