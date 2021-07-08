@@ -100,7 +100,7 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 | `shape` | Set the shape of the avatar | circle, square, rounded | square |
 | `size` | Set the size of the avatar | small, medium, large | small |
 | `src` | Set the image source of the avatar | string |  |
-| `alt` | Set the description on the avatar image | string |  |
+| `alt` | Set the description of the avatar image | string |  |
 
 ### Slots
 |Name|Description|
@@ -122,7 +122,7 @@ You should be able to configure the `igc-avatar` by passing an Options object to
 * Scenario 2: Should set the avatar shape correctly.
 * Scenario 3: Should display an icon avatar if no image or initials are provided.
 * Scenario 4: Should display an initials avatar if both initials and icon are provided.
-* Scenario 5: Should fallback to initials when no image or wrong image source is provided.
+* Scenario 5: Should fallback to initials avatar when no image or wrong image source is provided.
 * Scenario 6: Should display an image avatar if initials, image, and icon are provided.
 
 ## <a name='accessibility'>5. Accessibility</a>
