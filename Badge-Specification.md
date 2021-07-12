@@ -63,7 +63,7 @@ The badge component should be associated with other parent components in order t
 
 ```html
 <igc-avatar src="https://unsplash.it/60/60?image=55">
-    <igc-badge></igc-badge>
+    <igc-badge squared></igc-badge>
 </igx-avatar>
 ```
 - Story 5: As a developer, I want to set the badge fill, text, and outline colors.
