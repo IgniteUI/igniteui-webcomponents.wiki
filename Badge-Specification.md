@@ -83,6 +83,7 @@ The badge component should always display a small-shaped element with optional t
 * Different values as content.
 
 3.2 Developer Experience
+
 `variant`: Variant of the badge. Possible options **primary**, **info**, **success**, **warning**, **danger**. Will change the background color of the badge.
 
 `outlined`: Adds an outline border around the badge.
