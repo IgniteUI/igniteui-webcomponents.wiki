@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | 5 Jul 2021        | Update spec format                        |
+| 2       | Simeon Simeonoff                   | 12 Jul 2021       | Update spec                               |
 
 ## <a name='overview'>1. Overview</a>
 The badge is a small and rounded component with an indication showing that there is an update on a related item (such as avatar, navigation menu, list item, or anywhere else in an app where some active indication is required).
