@@ -141,16 +141,28 @@ The `<igc-button>` and `<igc-link-button>` are elements which provide functional
 |Name|Description|
 |--|--|
 | native | The native `<button>`/`<a>` element. |
+| prefix | The prefix container. |
+| suffix | The suffix container. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+* Should render `<igc-button>` with `<button>`/`<a>` element inside
+* Should render the content, prefix and suffix in the correct slots
+* Should apply correct CSS classes to the native element for all variants (flat, raised, outlined, icon, fab)
+* Should apply correct CSS classes to the native element for all sizes (small, medium, large)
+* Should apply correct CSS classes and attributes to the native element when the button is disabled
+* Should apply all `<button>` specific properties to the wrapped native element
+* Should apply all `<a>` specific properties to the wrapped native element
+* Should focus/blur the native element when focus/blur methods are called
+* Should emit igcFocus/igcBlur events
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+* `<igc-button>` and `<igc-link-button>` transfer the `aria-label` attribute to the wrapped native element
+* `<igc-link-button>` sets `role="button"` to the `<a>` element
+* `<igc-link-button>` sets `aria-disabled="true"` to the `<a>` element when the button is disabled
 
 > **RTL Support**
 
