@@ -11,14 +11,14 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**Team Name**: Design and Web Development (DnD)
 
-**Silvia Ivanova**
+**Developer**: Silvia Ivanova
 
-**Stefan Ivanov**
+**Designer**: Stefan Ivanov
 
 ### Requires approval from
-- [ ] Simeon Simeonov | Date: 
+- [x] Simeon Simeonov | Date: 08 July 2021
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 08 July 2021
