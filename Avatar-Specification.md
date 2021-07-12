@@ -91,9 +91,10 @@ The avatar should always display an image, initials, or an icon. It comes in 3 d
 
 3.5. API
 
-### Options
+### Properties
 
-You should be able to configure the `igc-avatar` by passing an Options object to it.
+You should be able to configure the `igc-avatar` by setting properties on it.
+
 | Name | Description | Type | Default value |
 |--|--|--|--|
 | `initials` | Set the initials of the avatar | string |  |
