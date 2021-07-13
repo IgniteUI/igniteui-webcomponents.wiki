@@ -127,4 +127,3 @@ You should be able to configure the `igc-badge` by setting properties on it.
  * role="img". https://www.w3.org/TR/wai-aria/roles#img
 * `Attributes`: 
  * aria-label="badge". https://www.w3.org/TR/wai-aria/states_and_properties#aria-label
- * aria-roledescription="roleDescription". https://www.w3.org/TR/wai-aria-1.1/#aria-roledescription
