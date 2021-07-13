@@ -103,13 +103,12 @@ You should be able to configure the `igc-badge` by setting properties on it.
 ### Slots
 |Name|Description|
 |--|--|
-| icon | Renders an icon inside the default slot. |
+| (default) | The default wrapper slot. |
 
 ### CSS Parts
 |Name|Description|
 |--|--|
 | base | The base wrapper of the badge. |
-| icon | The badge's icon wrapper. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -118,7 +117,6 @@ You should be able to configure the `igc-badge` by setting properties on it.
 * Scenario 2: Should set the badge shape correctly.
 * Scenario 2: Should set the badge outline correctly.
 * Scenario 4: Should display content placed between the opening and closing tags of the badge.
-* Scenario 5: Should display `igc-icon` in an internal slot to allow for easier styling.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
