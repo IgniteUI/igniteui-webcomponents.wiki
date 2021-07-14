@@ -95,13 +95,13 @@ The avatar should always display an image, initials, or an icon. It comes in 3 d
 
 You should be able to configure the `igc-avatar` by setting properties on it.
 
-| Name | Description | Type | Default value |
-|--|--|--|--|
-| `initials` | Set the initials of the avatar | string |  |
-| `shape` | Set the shape of the avatar | circle, square, rounded | square |
-| `size` | Set the size of the avatar | small, medium, large | small |
-| `src` | Set the image source of the avatar | string |  |
-| `alt` | Set the description of the avatar image | string |  |
+| Name | Description | Type | Default value | Reflected |
+|--|--|--|--|--|
+| `initials` | Set the initials of the avatar | string |  | `false` |
+| `shape` | Set the shape of the avatar | circle, square, rounded | square | `true` |
+| `size` | Set the size of the avatar | small, medium, large | small | `true` |
+| `src` | Set the image source of the avatar | string |  | `false` |
+| `alt` | Set the description of the avatar image | string |  | `false` |
 
 ### Slots
 |Name|Description|

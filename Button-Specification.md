@@ -98,24 +98,24 @@ The `<igc-button>` and `<igc-link-button>` are elements which provide functional
 
 ### `IgcButtonComponent` Properties
 
-|Name|Description|Type|Default value|
-|--|--|--|--|
-| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
-| disabled | Determines whether the button is disabled. | `boolean` | `false` |
-| size | The size of the button. | `small \| medium \| large` | `large` |
-| type | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` |
+|Name|Description|Type|Default value|Reflected|
+|--|--|--|--|--|
+| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` | `true` |
+| disabled | Determines whether the button is disabled. | `boolean` | `false` | `true` |
+| size | The size of the button. | `small \| medium \| large` | `large` | `true` |
+| type | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` | `false` |
 
 ### `IgcLinkButtonComponent` Properties
 
-|Name|Description|Type|Default value|
-|--|--|--|--|
-| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` |
-| disabled | Determines whether the button is disabled. | `boolean` | `false` |
-| size | The size of the button. | `small \| medium \| large` | `large` |
-| href | The URL of the hyperlink. | `string` | `undefined` |
-| download | Prompts the user to save the linked URL instead of navigating to it. | `string` | `undefined` |
-| target | Specifies where to open the linked URL. | `_blank \| _parent \| _self \| _top` | `undefined` |
-| rel | Specifies the relationship between the current document and the linked one. | `string` | `undefined` |
+|Name|Description|Type|Default value|Reflected|
+|--|--|--|--|--|
+| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` | `true` |
+| disabled | Determines whether the button is disabled. | `boolean` | `false` | `true` |
+| size | The size of the button. | `small \| medium \| large` | `large` | `true` |
+| href | The URL of the hyperlink. | `string` | `undefined` | `false` |
+| download | Prompts the user to save the linked URL instead of navigating to it. | `string` | `undefined` | `false` |
+| target | Specifies where to open the linked URL. | `_blank \| _parent \| _self \| _top` | `undefined` | `false` |
+| rel | Specifies the relationship between the current document and the linked one. | `string` | `undefined` | `false` |
 
 ### Methods
 
