@@ -94,11 +94,11 @@ The badge component should always display a small-shaped element with optional t
 
 You should be able to configure the `igc-badge` by setting properties on it.
 
-| Name | Description | Type | Default value |
-|--|--|--|--|
-| `shape` | Set the shape of the badge | square, rounded | rounded |
-| `variant` | Set the variant of the badge | primary, info, success, warning, danger | primary |
-| `outlined` | Specify if the badge should be outlined or not | Boolean | false |
+| Name | Description | Type | Default value | Reflected |
+|--|--|--|--|--|
+| `shape` | Set the shape of the badge | square, rounded | rounded | `true` |
+| `variant` | Set the variant of the badge | primary, info, success, warning, danger | primary | `true` |
+| `outlined` | Specify if the badge should be outlined or not | Boolean | false | `true` |
 
 ### Slots
 |Name|Description|
