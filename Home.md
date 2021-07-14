@@ -4,3 +4,4 @@
 * [Avatar](./Avatar-Specification)
 * [Badge](./Badge-Specification)
 * [Button](./Button-Specification)
+* [Navigation Bar](./NavBar-Specification)
