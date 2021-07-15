@@ -106,7 +106,7 @@ You should be able to configure the `igc-avatar` by setting properties on it.
 ### Slots
 |Name|Description|
 |--|--|
-| icon | Renders an icon inside the default slot. |
+| (default) | Renders an icon inside the default slot. |
 
 ### CSS Parts
 |Name|Description|
