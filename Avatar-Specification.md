@@ -81,7 +81,7 @@ The avatar should always display an image, initials, or an icon. It comes in 3 d
 
 `initials`: Set the initials that should be shown by the avatar.
 
-`shape`: Set the type of the avatar to either *circle*, *rounded*, *square*.
+`shape`: Set the type of the avatar to either *circle*, *rounded*, or *square*.
 
 `size`: Set the size of the avatar to either *small*, *medium*, or *large*.
 
@@ -111,7 +111,7 @@ You should be able to configure the `igc-avatar` by setting properties on it.
 ### CSS Parts
 |Name|Description|
 |--|--|
-| base | The base wrapper of the avatar. |
+| native | The base wrapper of the avatar. |
 | initials | The avatar's initials wrapper. |
 | image | The avatar's image wrapper. |
 | icon | The avatar's icon wrapper. |
