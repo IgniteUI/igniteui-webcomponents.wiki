@@ -42,6 +42,7 @@ Provide an API for the most common use cases when selecting an option from a set
 4. The radio button component should be interacted with via mouse and/or keyboard.
 5. The radio button component should be accessible.
 6. The radio button component should have an optional label.
+8. The radio button component should have configurable label position - `before` or `after`. 
 7. The radio button component should emit an event when it gains focus.
 8. The radio button component should emit an event when it loses focus.
 9. The radio button component should emit an event when its checked status changes.
@@ -50,26 +51,28 @@ Provide an API for the most common use cases when selecting an option from a set
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
 
- - Story 1: As a developer, I want to be able to `name` the radio button so that I can easily identify it in when used with other buttons of the same type.
- - Story 2: As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with a it.
- - Story 3: As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
- - Story 4: As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
- - Story 5: As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set set its validity at initialization.
- - Story 6: As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
- - Story 7: As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
- - Story 8: As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
- - Story 9: As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
- - Story 10: As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
- - Story 11: As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
- - Story 12: As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
+1. As a developer, I want to be able to `name` the radio button so that I can easily identify it in when used with other buttons of the same type.
+2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with a it.
+3. As a developer, I want to be able to place content between the opening and closing brackets of the radio button so that it can be used as a label.
+4. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
+5. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
+6. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
+7. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set set its validity at initialization.
+8. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
+9. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
+10. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
+11. As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
+12. As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
+13. As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
+14. As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
 
 **End-user stories**
 
- - Story 1: As an end-user, I want to be able to identify if a radio button is disabled or not.
- - Story 2: As an end-user, I want to be able to select a radio button in a group of other buttons via the arrow keys on my keyboard or my computer mouse.
- - Story 3: As an end-user, I want to be able to able to differentiate between selected and deselected radio buttons.
- - Story 4: As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
- - Story 5: As an end-user, I want to be able to identify if my selection is valid.
+1. As an end-user, I want to be able to identify if a radio button is disabled or not.
+2. As an end-user, I want to be able to select a radio button in a group of other buttons via the arrow keys on my keyboard or my computer mouse.
+3. As an end-user, I want to be able to able to differentiate between selected and deselected radio buttons.
+4. As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
+5. As an end-user, I want to be able to identify if my selection is valid.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -108,6 +111,7 @@ You should be able to configure the `igc-radio` by setting its properties:
 | `checked` | Sets the checked state of the radio button. | Boolean | `false` | `true` |
 | `disabled` | Sets the disabled state of the avatar. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
+| `label-position` | Sets the position of the label. | before, after | `after` | `true` |
 
 ##### 3.3.2 Events
 The `igc-radio` emits the following events:
