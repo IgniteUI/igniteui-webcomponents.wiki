@@ -144,9 +144,12 @@ The `igc-radio` exposes the following methods:
 | control | The radio button control. |
 | label | The radio button label. |
 
-## <a name='accessibility'>4. Test Scenarios</a>
+## <a name='test-scenarios'>4. Test Scenarios</a>
 
 ## <a name='accessibility'>5. Accessibility</a>
 
-* `Attributes`
- * aria-checked="checked" https://www.w3.org/TR/wai-aria/states_and_properties#aria-checked
+Aria attributes set on the input control:
+
+ * [aria-checked](https://www.w3.org/TR/wai-aria-1.1/#aria-checked)
+ * [aria-disabled](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled)
+ * [aria-labelledby](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)
