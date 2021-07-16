@@ -5,8 +5,6 @@
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
 
 ### Owned by
 **Team Name**: Design and Web Development (DnD)
@@ -49,7 +47,7 @@ Provide an API for the most common use cases when selecting an option from a set
 9. The radio button component should emit an event when its checked status changes.
 10. The radio button component should be able to report validation errors in the context of web forms.
 
-## <a name='overview'>2. User Stories</a>
+## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
 
  - Story 1: As a developer, I want to be able to `name` the radio button so that I can easily identify it in when used with other buttons of the same type.
@@ -73,7 +71,7 @@ Provide an API for the most common use cases when selecting an option from a set
  - Story 4: As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
  - Story 5: As an end-user, I want to be able to identify if my selection is valid.
 
-## <a name='overview'>3. Functionality</a>
+## <a name='functionality'>3. Functionality</a>
 
 #### 3.1. End-User Experience
 
