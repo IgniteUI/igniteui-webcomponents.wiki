@@ -53,26 +53,27 @@ Provide an API for the most common use cases when selecting an option from a set
 
 1. As a developer, I want to be able to `name` the radio button so that I can easily identify it in when used with other buttons of the same type.
 2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with a it.
-3. As a developer, I want to be able to place content between the opening and closing brackets of the radio button so that it can be used as a label.
-4. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
-5. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
-6. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
-7. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set set its validity at initialization.
-8. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
-9. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
-10. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
-11. As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
-12. As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
-13. As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
-14. As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
+3. As a developer, I want to be able to put text between the opening and closing brackets of the radio button so that it can be used as a label.
+4. As a developer, I want to be able to use the radio button in Web Forms as a regular input element of type radio.
+5. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
+6. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
+7. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
+8. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set set its validity at initialization.
+9. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
+10. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
+11. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
+12. As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
+13. As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
+14. As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
+15. As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
 
 **End-user stories**
 
 1. As an end-user, I want to be able to identify if a radio button is disabled or not.
-2. As an end-user, I want to be able to select a radio button in a group of other buttons via the arrow keys on my keyboard or my computer mouse.
+2. As an end-user, I want to be able to select a radio button in a group of other buttons via the arrow and tab keys on my keyboard or my computer mouse.
 3. As an end-user, I want to be able to able to differentiate between selected and deselected radio buttons.
 4. As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
-5. As an end-user, I want to be able to identify if my selection is valid.
+5. As an end-user, I want to be able to identify if my selection is invalid.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -82,20 +83,21 @@ The radio button component is small and circular in shape. When selected it is r
 
 #### 3.2. Developer Experience
 
-3.2.1 Standalone Usage (impractical):
+3.2.1 Standalone Usage:
 
 ```html
-<igc-radio value="banana" checked>Label</igc-radio>
+<igc-radio name="fruit" value="apple" checked>Apple</igc-radio>
+<igc-radio name="fruit" value="orange">Orange</igc-radio>
 ```
 
-3.2.2 Group Usage (intended):
+3.2.2 Group Usage:
 
 ```html
 <igc-radio-group>
-  <igc-radio value="apple" checked>Apple</igc-radio>
-  <igc-radio value="banana">Banana</igc-radio>
-  <igc-radio value="mango">Mango</igc-radio>
-  <igc-radio value="orange" disabled>Orange</igc-radio>
+  <igc-radio name="fruit" value="apple" checked>Apple</igc-radio>
+  <igc-radio name="fruit" value="banana">Banana</igc-radio>
+  <igc-radio name="fruit" value="mango">Mango</igc-radio>
+  <igc-radio name="fruit" value="orange" disabled>Orange</igc-radio>
 </igc-radio-group>
 ```
 
@@ -122,7 +124,7 @@ The `igc-radio` emits the following events:
 | `igc-blur` | Emitted when the radio button loses focus. | - |
 | `igc-change` | Emitted when the radio button changes its checked state | - |
 
-##### 3.3.3 Events
+##### 3.3.3 Methods
 The `igc-radio` exposes the following methods:
 
 | Name | Description | Arguments |
