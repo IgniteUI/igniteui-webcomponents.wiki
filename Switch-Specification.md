@@ -83,7 +83,7 @@ It is providing API for the most common use cases when it comes to a binary choi
 
 3.1. End-User Experience 
 
-The switch component should display a toggle changing the state of a single settings option. It comes with 3 different states (*checked*, *unchecked*, and *disabled*) and a corresponding label. 
+The switch component displays a toggle changing the state of a single settings option. When selected, the switch thumb (a small circle) moves from left to right and changes the color of the control as well as its own. It comes with an optional corresponding label that can be position either before or after the selection control. The user can click on both the circle and the label to change the state of the switch.
 
 3.2. Developer Experience 
 
@@ -128,8 +128,7 @@ The `igc-switch` exposes the following methods:
 | `focus` | Sets focus on the switch. | options: FocusOptions |
 | `blur` | Removes focus from the switch. | - |
 | `reportValidity ` | Checks for validity and shows the browser's validation message if the control is invalid. | - |
-| `setCustomValidity ` | Sets a custom validation message. If `message` is not empty, the field will be considered invalid. | message: string
- |
+| `setCustomValidity ` | Sets a custom validation message. If `message` is not empty, the field will be considered invalid. | message: string |
 
 ### Slots
 |Name|Description|
