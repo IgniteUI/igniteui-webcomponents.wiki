@@ -71,16 +71,13 @@ It is providing API for the most common use cases when it comes to a binary choi
  - Story 13: As a developer, I want to be able to set a custom validation message, so that the users can easily identify and fix form errors and/or warnings.
  - Story 14: As a developer, I want to be able to customize the appearance of the switch component, so that it better fits the design language of my application.
 
-```html
-<igc-switch checked="true" disabled="true" labelPosition="before">
-Checked Switch
-</igc-switch>
-```
-
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be shown a visual representation of certain state changes.
  - Story 2: As an end-user, I want to be able to identify if a switch is disabled or not.
+ - Story 3: As an end-user, I want to be able to identify if a switch is checked or not.
+ - Story 4: As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
+ - Story 5: As an end-user, I want to be able to identify if my selection is valid.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -90,37 +87,73 @@ The switch component should display a toggle changing the state of a single sett
 
 3.2. Developer Experience 
 
-`checked`: Determines the initial state of the switch to *checked="true"*.
+```html
+<igc-switch value="checked switch" checked="true" disabled="true" labelPosition="before">
+Checked Switch
+</igc-switch>
+```
 
-`disabled`: Determines whether the switch is *enabled* or *disabled*.
-
-3.5. API
+3.3. API
 
 ### Properties
 
-You should be able to configure the `igc-switch` by setting properties on it.
+You should be able to configure the `igc-switch` by setting its properties: 
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `checked` | Determines the initial state of the switch | boolean | false | `false` |
-| `disabled` | Determines the accessibility state of the switch | boolean | false | `false` |
+| `name` | Sets the name of the switch | string | - | `false` |
+| `value` | Sets the value of the switch | string | - | `false` |
+| `checked` | Sets the initial state of the switch | boolean | false | `true` |
+| `disabled` | Sets the accessibility state of the switch | boolean | false | `true` |
+| `invalid` | Sets the validity of the switch | boolean | false | `true` |
+| `label-position` | Sets the label postion of the switch | Before / After | after | `true` |
 
 ### Events
+
+The `igc-switch` should emit the following events:
+
+| Name | Description | Type |
+|--|--|--|
+| `igc-change` | Emitted when the switch changes its checked state | - |
+| `igc-focus` | Emitted when the switch gains focus | - |
+| `igc-blur` | Emitted when the switch loses focus | - |
+
+### Methods
+
+The `igc-switch` exposes the following methods:
+
+| Name | Description | Arguments |
+|--|--|--|
+| `click` | Simulates a click on the switch. | - |
+| `focus` | Sets focus on the switch. | options: FocusOptions |
+| `blur` | Removes focus from the switch. | - |
+| `reportValidity ` | Checks for validity and shows the browser's validation message if the control is invalid. | - |
+| `setCustomValidity ` | Sets a custom validation message. If `message` is not empty, the field will be considered invalid. | message: string
+ |
 
 ### Slots
 |Name|Description|
 |--|--|
-| (default) |  |
+| (default) | The switch label. |
 
 ### CSS Parts
 |Name|Description|
 |--|--|
 | base | The base wrapper of the switch. |
+| control | The switch control. |
+| thumb | The position indicator of the switch. |
+| label | The switch label. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1: 
+
+* Scenario 1: Should change the switch checked state correctly.
+* Scenario 2: Should change the switch disabled state correctly.
+* Scenario 3: Should position the switch label correctly.
+* Scenario 4: Should set the switch validity correctly.
+* Scenario 5: Should emit event when the switch checked state changes.
+* Scenario 6: Should emit events when the switch gains or loses focus.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
@@ -128,4 +161,5 @@ You should be able to configure the `igc-switch` by setting properties on it.
  * role="checkbox". https://www.w3.org/TR/wai-aria-1.1/#checkbox
 * `Attributes`: 
  * aria-checked="checked". https://www.w3.org/TR/wai-aria-1.1/#aria-checked
+ * aria-disabled="disabled". https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
  * aria-labelledby="labelId". https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby
