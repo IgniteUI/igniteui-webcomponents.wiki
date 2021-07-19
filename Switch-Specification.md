@@ -41,17 +41,35 @@ It is providing API for the most common use cases when it comes to a binary choi
 
 1. The switch component should have a toggle visual representation.
 2. The switch component should have a clickable button.
-3. The switch component should have the ability to add a corresponding label (before or after).
+3. The switch component should be identifiable via a property, like name.
+4. The switch component should represent a unit of information, like value.
+5. The switch component should provide a way to be disabled.
+6. The switch component should have the ability to add a corresponding label (before or after).
+7. The switch component should be interacted via mouse and/or keyboard.
+8. The switch component should be accessible.
+9. The switch component should emit an event when it gains focus.
+10. The switch component should emit an event when it loses focus.
+11. The switch component should emit an event when its checked status changes.
+12. The switch component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 **Developer stories:**
 
  - Story 1: As a developer, I want to be able to provide a way to display a binary choice - true or false.
- - Story 2: As a developer, I want to be able to specify the default state of the switch - checked or unchecked. 
- - Story 3: As a developer, I want to be able to disable the switch.
- - Story 4: As a developer, I want to be able to add a corresponding label - before or after the switch.
- - Story 5: As a developer, I want to be able to customize the switch size and colors.
+ - Story 2: As a developer, I want to be able to name the switch, so that I can easily identify it when used with other selection controls of the same type.
+ - Story 3: As a developer, I want to be able to set the value of the switch, so that I can associate a piece of information with it.
+ - Story 4: As a developer, I want to be able to specify the default state of the switch - checked or unchecked. 
+ - Story 5: As a developer, I want to be able to disable the switch, so that the user cannot change its state.
+ - Story 6: As a developer, I want to be able to place content between the opening and closing brackets of the switch component, so that it can be used as a corresponding label.
+ - Story 7: As a developer, I want to be able to position the label of the switch either before or after the control, so that it better suits the design.
+ - Story 8: As a developer, I want to be able to programmatically click the switch, so that I can interact with it via means other than a computer mouse.
+ - Story 9: As a developer, I want to be able to programmatically focus the switch, so that I can manually trigger the focus event.
+ - Story 10: As a developer, I want to be able to programmatically blur the switch, so that I can manually trigger the blur event.
+ - Story 11: As a developer, I want to be able to listen to blur, focus, and change events, so that I can better manage the state of the switch component.
+ - Story 12: As a developer, I want to be able to check the validity of the switch, so that I can handle form errors and/or warnings.
+ - Story 13: As a developer, I want to be able to set a custom validation message, so that the users can easily identify and fix form errors and/or warnings.
+ - Story 14: As a developer, I want to be able to customize the appearance of the switch component, so that it better fits the design language of my application.
 
 ```html
 <igc-switch checked="true" disabled="true" labelPosition="before">
@@ -62,6 +80,7 @@ Checked Switch
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be shown a visual representation of certain state changes.
+ - Story 2: As an end-user, I want to be able to identify if a switch is disabled or not.
 
 ## <a name='functionality'>3. Functionality</a>
 
