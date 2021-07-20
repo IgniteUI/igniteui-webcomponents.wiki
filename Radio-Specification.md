@@ -42,11 +42,11 @@ Provide an API for the most common use cases when selecting an option from a set
 4. The radio button component should be interacted with via mouse and/or keyboard.
 5. The radio button component should be accessible.
 6. The radio button component should have an optional label.
-8. The radio button component should have configurable label position - `before` or `after`. 
-7. The radio button component should emit an event when it gains focus.
-8. The radio button component should emit an event when it loses focus.
-9. The radio button component should emit an event when its checked status changes.
-10. The radio button component should be able to report validation errors in the context of web forms.
+7. The radio button component should have configurable label position - `before` or `after`. 
+8. The radio button component should emit an event when it gains focus.
+9. The radio button component should emit an event when it loses focus.
+10. The radio button component should emit an event when its checked status changes.
+11. The radio button component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
