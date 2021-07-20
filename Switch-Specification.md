@@ -7,8 +7,6 @@
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
 
 ### Owned by
 **Team Name**: Design and Web Development (DnD)
