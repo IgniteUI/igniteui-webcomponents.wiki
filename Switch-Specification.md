@@ -42,13 +42,14 @@ It is providing API for the most common use cases when it comes to a binary choi
 3. The switch component should be identifiable via a property, like name.
 4. The switch component should represent a unit of information, like value.
 5. The switch component should provide a way to be disabled.
-6. The switch component should have the ability to add a corresponding label (before or after).
-7. The switch component should be interacted via mouse and/or keyboard.
-8. The switch component should be accessible.
-9. The switch component should emit an event when it gains focus.
-10. The switch component should emit an event when it loses focus.
-11. The switch component should emit an event when its checked status changes.
-12. The switch component should be able to report validation errors in the context of web forms.
+6. The switch component should provide a way to be a required field.
+7. The switch component should have the ability to add a corresponding label (before or after).
+8. The switch component should be interacted via mouse and/or keyboard.
+9. The switch component should be accessible.
+10. The switch component should emit an event when it gains focus.
+11. The switch component should emit an event when it loses focus.
+12. The switch component should emit an event when its checked status changes.
+13. The switch component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -103,6 +104,7 @@ You should be able to configure the `igc-switch` by setting its properties:
 | `value` | Sets the value of the switch | string | - | `false` |
 | `checked` | Sets the initial state of the switch | boolean | false | `true` |
 | `disabled` | Sets the accessibility state of the switch | boolean | false | `true` |
+| `required` | Makes the switch a required field | boolean | false | `true` |
 | `invalid` | Sets the validity of the switch | boolean | false | `true` |
 | `label-position` | Sets the label postion of the switch | Before / After | after | `true` |
 
@@ -147,10 +149,11 @@ The `igc-switch` exposes the following methods:
 
 * Scenario 1: Should change the switch checked state correctly.
 * Scenario 2: Should change the switch disabled state correctly.
-* Scenario 3: Should position the switch label correctly.
-* Scenario 4: Should set the switch validity correctly.
-* Scenario 5: Should emit event when the switch checked state changes.
-* Scenario 6: Should emit events when the switch gains or loses focus.
+* Scenario 3: Should set the switch required option correctly.
+* Scenario 4: Should position the switch label correctly.
+* Scenario 5: Should set the switch validity correctly.
+* Scenario 6: Should emit event when the switch checked state changes.
+* Scenario 7: Should emit events when the switch gains or loses focus.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
