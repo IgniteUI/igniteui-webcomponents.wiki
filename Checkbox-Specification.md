@@ -42,14 +42,15 @@ It is providing API for the most common use cases when it comes to a binary choi
 3. The checkbox component should be identifiable via a property, like name.
 4. The checkbox component should represent a unit of information, like value.
 5. The checkbox component should provide a way to be disabled.
-6. The checkbox component should have an indeterminate state.
-7. The checkbox component should have the ability to add a corresponding label (before or after).
-8. The checkbox component should be interacted via mouse and/or keyboard.
-9. The checkbox component should be accessible.
-10. The checkbox component should emit an event when it gains focus.
-11. The checkbox component should emit an event when it loses focus.
-12. The checkbox component should emit an event when its checked status changes.
-13. The checkbox component should be able to report validation errors in the context of web forms.
+6. The checkbox component should provide a way to be a required field.
+7. The checkbox component should have an indeterminate state.
+8. The checkbox component should have the ability to add a corresponding label (before or after).
+9. The checkbox component should be interacted via mouse and/or keyboard.
+10. The checkbox component should be accessible.
+11. The checkbox component should emit an event when it gains focus.
+12. The checkbox component should emit an event when it loses focus.
+13. The checkbox component should emit an event when its checked status changes.
+14. The checkbox component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -150,11 +151,12 @@ The `igc-checkbox` exposes the following methods:
 
 * Scenario 1: Should set the checkbox checked state correctly.
 * Scenario 2: Should set the checkbox disabled state correctly.
-* Scenario 3: Should change the checkbox icon correctly.
-* Scenario 4: Should position the checkbox label correctly.
-* Scenario 5: Should set the checkbox validity correctly.
-* Scenario 6: Should emit event when the checkbox checked state changes.
-* Scenario 7: Should emit events when the checkbox gains or loses focus.
+* Scenario 3: Should set the checkbox required option correctly.
+* Scenario 4: Should change the checkbox icon correctly.
+* Scenario 5: Should position the checkbox label correctly.
+* Scenario 6: Should set the checkbox validity correctly.
+* Scenario 7: Should emit event when the checkbox checked state changes.
+* Scenario 8: Should emit events when the checkbox gains or loses focus.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
