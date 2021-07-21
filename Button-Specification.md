@@ -140,7 +140,7 @@ The `<igc-button>` and `<igc-link-button>` are elements which provide functional
 ### CSS Parts
 |Name|Description|
 |--|--|
-| native | The native `<button>`/`<a>` element. |
+| base | The native `<button>`/`<a>` element. |
 | prefix | The prefix container. |
 | suffix | The suffix container. |
 
