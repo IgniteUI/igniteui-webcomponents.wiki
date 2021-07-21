@@ -108,7 +108,7 @@ You should be able to configure the `igc-badge` by setting properties on it.
 ### CSS Parts
 |Name|Description|
 |--|--|
-| native | The base wrapper of the badge. |
+| base | The base wrapper of the badge. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
