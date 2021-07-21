@@ -15,6 +15,7 @@
 
 ### Requires approval from
 - [ ] Diyan Dimitrov | Date: 
+- [x] Stefan Ivanov | Date: 21 Jul 2021
 
 ### Signed off by
 - [ ] Product Owner: Radoslav Mirchev | Date: 
