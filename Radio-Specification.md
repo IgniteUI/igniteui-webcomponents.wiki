@@ -112,7 +112,7 @@ You should be able to configure the `igc-radio` by setting its properties:
 | `name` | Sets the name of the radio button. | string | - | `false` |
 | `value` | Sets the value of the radio button. | string | - | `false` |
 | `checked` | Sets the checked state of the radio button. | Boolean | `false` | `true` |
-| `disabled` | Sets the disabled state of the avatar. | Boolean | `false` | `true` |
+| `disabled` | Sets the disabled state of the radio button. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
 | `label-position` | Sets the position of the label. | before, after | `after` | `true` |
 
