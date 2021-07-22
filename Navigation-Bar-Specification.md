@@ -35,7 +35,10 @@
 The `<igc-navbar>` is used to facilitate the navigation through a series of hierarchical screens within an app. It is placed above the content in a header/toolbar.
 
 ```html
-<igc-navbar title="currentView">
+<igc-navbar>
+    <button slot="start">Back</button>
+    <span>Title</span>
+    <button slot="end">Favorites</button>
 </igc-navbar>
 ```
 
