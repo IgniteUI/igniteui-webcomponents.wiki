@@ -110,7 +110,7 @@ You should be able to configure the `igc-checkbox` by setting its properties:
 | `invalid` | Sets the validity of the checkbox | boolean | false | `true` |
 | `labelPosition` | Sets the label postion of the checkbox | Before / After | after | `true` |
 | `ariaLabel` | Sets the aria-label of the native input. | string | - | `false` |
-| `ariaLabelledby ` | Sets the aria-labelledby of the native input.	 | string | - | `false` |
+| `ariaLabelledby ` | Sets the aria-labelledby of the native input. | string | - | `false` |
 
 ### Events
 
