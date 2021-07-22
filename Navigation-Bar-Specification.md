@@ -1,3 +1,5 @@
+# Navigation Bar Specification 
+
 ### Contents
 
 1. [Overview](#overview)
@@ -43,27 +45,24 @@ The `<igc-navbar>` is used to facilitate the navigation through a series of hier
 
 ### Acceptance criteria 
 
-1. The navigation bar component should have a left aligned Back button.
-2. The navigation bar component should allow adding quick action buttons.
+1. The navigation bar component should have a left aligned action icon.
+2. The navigation bar component should allow adding quick action icons.
 3. The navigation bar component should have customizable title.
-...
 
 ## <a name='user-stories'>2. User Stories</a>
-
-> **Elaborate more on the multi-facetted use cases**
 **Developer stories:**
 
- - Story 1: As a developer, I want to add a Back button to the navigation bar, which shows the previous page in the history stack. The Back Button should be left aligned by default.
- - Story 2: As a developer, I want to add right-aligned quick action icons to the navigation bar.
+ - Story 1: As a developer, I want to add a left aligned action icon to the navigation bar.
+ - Story 2: As a developer, I want to add right.aligned quick action icons to the navigation bar.
  - Story 3: As a developer, I want to specify a title and be able to show custom content as a title.
- - Story 4: As a developer, I want to hide/show the navigation bar when the main content is scrolled.
+ - Story 4: As a developer, I want to position the title and the action icons and define their size, so that they better suits the design.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to navigate back to my previous page using a Back button.
  - Story 2: As an end-user, I want to know the status of the system.
  - Story 3: As an end-user, I want to apply actions on the content of the view.
- - Story 4: As an end-user, I want the navigation bar to be shown/hidden while I scroll the main content.
+ - Story 4: As an end-user, I want the navigation bar to be hidden when I scroll down the main content.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -87,33 +86,20 @@ The `<igc-navbar>` is used to facilitate the navigation through a series of hier
 
 3.5. API
 
-### `IgcNavbarComponent` Properties
-
-|Name|Description|Type|Default value|Reflected|
-|--|--|--|--|--|
-| id | Sets the value of the id attribute. If not provided it will be automatically generated. | `string` | `igc-navbar-${NEXT_ID++}` | `false` |
-| isActionButtonVisible | Specify whether the default action button should be visible. | `boolean` | `true` | `true` |
-| actionButtonIcon | Sets the default icon. | `string` | `undefined` | `true` |
-| title | Sets the title of the navigation bar. | `string` | `undefined` | `true` |
-| titleId | Sets the titleId of the navigation bar. | `string` | `igc-navbar-title-${NEXT_ID++}` | `true` |
-
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| onAction | The event that will be thrown when the action of the default icon is executed. (Provides a reference to the IgcNavbar component as an argument) |  |  |
-
 ### Slots
 |Name|Description|
 |--|--|
 | (default) | Renders the title of the navigation bar. |
-| prefix | Renders the left aligned action button. |
-| suffix | Renders the right aligned action buttons. |
+| start | Renders the left aligned icon. |
+| end | Renders the right aligned action icons. |
 
 
 ### CSS Parts
 |Name|Description|
 |--|--|
-| base | The base wrapper of the navigation bar. |
+| start | The left aligned icon. |
+| middle | The title. |
+| end | The right aligned action icons. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
