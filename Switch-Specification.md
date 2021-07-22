@@ -34,23 +34,22 @@
 The `<igc-switch>` component is used to provide a capability for making a binary choice of a single settings option.
 
 ### Objectives
-It is providing API for the most common use cases when it comes to a binary choice for a certain condition. Switch takes on common visual properties of the radio button.
+It is providing API for the most common use cases when it comes to a binary choice for a certain condition. The `<igc-switch>` component should also provide ways to set and get its validity when used in the context of Forms.
 
 ### Acceptance criteria 
 
 1. The switch component should have a toggle visual representation.
-2. The switch component should have a clickable button.
-3. The switch component should be identifiable via a property, like name.
-4. The switch component should represent a unit of information, like value.
-5. The switch component should provide a way to be disabled.
-6. The switch component should provide a way to be a required field.
-7. The switch component should have the ability to add a corresponding label (before or after).
-8. The switch component should be interacted via mouse and/or keyboard.
-9. The switch component should be accessible.
-10. The switch component should emit an event when it gains focus.
-11. The switch component should emit an event when it loses focus.
-12. The switch component should emit an event when its checked status changes.
-13. The switch component should be able to report validation errors in the context of web forms.
+2. The switch component should be identifiable via a property, like name.
+3. The switch component should represent a unit of information, like value.
+4. The switch component should provide a way to be disabled.
+5. The switch component should provide a way to be a required field.
+6. The switch component should have the ability to add a corresponding label (before or after).
+7. The switch component should be interacted via mouse and/or keyboard.
+8. The switch component should be accessible.
+9. The switch component should emit an event when it gains focus.
+10. The switch component should emit an event when it loses focus.
+11. The switch component should emit an event when its checked status changes.
+12. The switch component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -83,12 +82,12 @@ It is providing API for the most common use cases when it comes to a binary choi
 
 3.1. End-User Experience 
 
-The switch component displays a toggle changing the state of a single settings option. When selected, the switch thumb (a small circle) moves from left to right and changes the color of the control as well as its own. It comes with an optional corresponding label that can be position either before or after the selection control. The user can click on both the circle and the label to change the state of the switch.
+The switch component displays a toggle changing the state of a single settings option. When selected, the switch thumb (a small circle) moves from left to right and changes the color of the component. It comes with an optional corresponding label that can be position either before or after the selection control. The user can click on both the circle and the label to change the state of the switch.
 
 3.2. Developer Experience 
 
 ```html
-<igc-switch value="checked switch" checked="true" disabled="true" labelPosition="before">
+<igc-switch value="checked switch" checked disabled label-position="before">
 Checked Switch
 </igc-switch>
 ```
@@ -107,7 +106,9 @@ You should be able to configure the `igc-switch` by setting its properties:
 | `disabled` | Sets the accessibility state of the switch | boolean | false | `true` |
 | `required` | Makes the switch a required field | boolean | false | `true` |
 | `invalid` | Sets the validity of the switch | boolean | false | `true` |
-| `label-position` | Sets the label postion of the switch | Before / After | after | `true` |
+| `labelPosition` | Sets the label postion of the switch | Before / After | after | `true` |
+| `ariaLabel` | Sets the aria-label of the native input. | string | - | `false` |
+| `ariaLabelledby ` | Sets the aria-labelledby of the native input. | string | - | `false` |
 
 ### Events
 
@@ -115,9 +116,9 @@ The `igc-switch` should emit the following events:
 
 | Name | Description | Type |
 |--|--|--|
-| `igc-change` | Emitted when the switch changes its checked state | - |
-| `igc-focus` | Emitted when the switch gains focus | - |
-| `igc-blur` | Emitted when the switch loses focus | - |
+| `igcChange` | Emitted when the switch changes its checked state | - |
+| `igcFocus` | Emitted when the switch gains focus | - |
+| `igcBlur` | Emitted when the switch loses focus | - |
 
 ### Methods
 
@@ -158,9 +159,6 @@ The `igc-switch` exposes the following methods:
 
 ## <a name='accessibility'>5. Accessibility</a>
 
-* `Roles`: 
- * role="checkbox". https://www.w3.org/TR/wai-aria-1.1/#checkbox
-* `Attributes`: 
- * aria-checked="checked". https://www.w3.org/TR/wai-aria-1.1/#aria-checked
- * aria-disabled="disabled". https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
- * aria-labelledby="labelId". https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby
+
+* [aria-label](https://www.w3.org/TR/wai-aria-1.1/#aria-label)
+* [aria-labelledby](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)
