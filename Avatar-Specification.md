@@ -111,7 +111,7 @@ You should be able to configure the `igc-avatar` by setting properties on it.
 ### CSS Parts
 |Name|Description|
 |--|--|
-| native | The base wrapper of the avatar. |
+| base | The base wrapper of the avatar. |
 | initials | The avatar's initials wrapper. |
 | image | The avatar's image wrapper. |
 | icon | The avatar's icon wrapper. |

@@ -15,6 +15,7 @@
 
 ### Requires approval from
 - [ ] Diyan Dimitrov | Date: 
+- [x] Stefan Ivanov | Date: 21 Jul 2021
 
 ### Signed off by
 - [ ] Product Owner: Radoslav Mirchev | Date: 
@@ -42,23 +43,23 @@ Provide an API for the most common use cases when selecting an option from a set
 4. The radio button component should be interacted with via mouse and/or keyboard.
 5. The radio button component should be accessible.
 6. The radio button component should have an optional label.
-8. The radio button component should have configurable label position - `before` or `after`. 
-7. The radio button component should emit an event when it gains focus.
-8. The radio button component should emit an event when it loses focus.
-9. The radio button component should emit an event when its checked status changes.
-10. The radio button component should be able to report validation errors in the context of web forms.
+7. The radio button component should have configurable label position - `before` or `after`. 
+8. The radio button component should emit an event when it gains focus.
+9. The radio button component should emit an event when it loses focus.
+10. The radio button component should emit an event when its checked status changes.
+11. The radio button component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
 
-1. As a developer, I want to be able to `name` the radio button so that I can easily identify it in when used with other buttons of the same type.
-2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with a it.
+1. As a developer, I want to be able to `name` the radio button so that I can easily identify it when used with other buttons of the same type.
+2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with it.
 3. As a developer, I want to be able to put text between the opening and closing brackets of the radio button so that it can be used as a label.
 4. As a developer, I want to be able to use the radio button in Web Forms as a regular input element of type radio.
 5. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
 6. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
 7. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
-8. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set set its validity at initialization.
+8. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set its validity at initialization.
 9. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
 10. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
 11. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
@@ -79,7 +80,7 @@ Provide an API for the most common use cases when selecting an option from a set
 
 #### 3.1. End-User Experience
 
-The radio button component is small and circular in shape. When selected it is represented by a concentric circle with two rings where the inner ring is filled. A deselected radio button is represented by a single outlined circle. The radio button can have an optional label that makes it easy do identify when used in a radio group. The user can click on either the circle or the label to select the radio button. Navigating between radio buttons in a group using the arrow keys on a keyboard also changes the currently selected radio button.
+The radio button component is small and circular in shape. When selected it is represented by a concentric circle with two rings where the inner ring is filled. A deselected radio button is represented by a single outlined circle. The radio button can have an optional label that makes it easy to identify when used in a radio group. The user can click on either the circle or the label to select the radio button. Navigating between radio buttons in a group using the arrow keys on a keyboard also changes the currently selected radio button.
 
 #### 3.2. Developer Experience
 
@@ -111,7 +112,7 @@ You should be able to configure the `igc-radio` by setting its properties:
 | `name` | Sets the name of the radio button. | string | - | `false` |
 | `value` | Sets the value of the radio button. | string | - | `false` |
 | `checked` | Sets the checked state of the radio button. | Boolean | `false` | `true` |
-| `disabled` | Sets the disabled state of the avatar. | Boolean | `false` | `true` |
+| `disabled` | Sets the disabled state of the radio button. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
 | `label-position` | Sets the position of the label. | before, after | `after` | `true` |
 
@@ -133,7 +134,7 @@ The `igc-radio` exposes the following methods:
 | `focus` | Sets the radio on focus. | options: FocusOptions |
 | `blur` | Removes the focus from the radio | - |
 | `reportValidity` | Checks for validity and shows a validation message if the component is invalid.| - |
-| `setCustomValidity` | Sets a custom validation message. If message is not empty, the field will be considered invalid. | message: string |
+| `setCustomValidity` | Sets a custom validation message. If the message is not empty, the field will be considered invalid. | message: string |
 
 ##### 3.3.4 Slots
 
