@@ -34,7 +34,7 @@ The `igc-radio` component renders a single radio button. Radio buttons aren't us
 
 ### Objectives
 
-Provide an API for the most common use cases when selecting an option from a set of available options. The `igc-radio` button should also provide ways to set and get its validity when used in the context of Web Forms.
+Provide an API for the most common use cases when selecting an option from a set of available options. The `igc-radio` button should also provide ways to set and get its validity when used in the context of Forms.
 
 ### Acceptance criteria
 1. The radio button component should be identifiable via a property, like name.
@@ -57,7 +57,7 @@ Provide an API for the most common use cases when selecting an option from a set
 1. As a developer, I want to be able to `name` the radio button so that I can easily identify it when used with other buttons of the same type.
 2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with it.
 3. As a developer, I want to be able to put text between the opening and closing brackets of the radio button so that it can be used as a label.
-4. As a developer, I want to be able to use the radio button in Web Forms as a regular input element of type radio.
+4. As a developer, I want to be able to use the radio button in Forms as a regular input element of type radio.
 5. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
 6. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
 7. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
@@ -121,18 +121,18 @@ You should be able to configure the `igc-radio` by setting its properties:
 | `disabled` | Sets the disabled state of the radio button. | Boolean | `false` | `true` |
 | `required` | Sets the required state of the radio button. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
-| `label-position` | Sets the position of the label. | before, after | `after` | `true` |
-| `aria-label` | Sets the aria-label of the native input. | string | - | `false` |
-| `aria-labelledby` | Sets the aria-labelledby of the native input. | string | - | `false` |
+| `labelPosition` | Sets the position of the label. | before, after | `after` | `true` |
+| `ariaLabel` | Sets the aria-label of the native input. | string | - | `false` |
+| `ariaLabelledby` | Sets the aria-labelledby of the native input. | string | - | `false` |
 
 ##### 3.3.2 Events
 The `igc-radio` emits the following events:
 
 | Name | Description | Type |
 |--|--|--|
-| `igc-focus` | Emitted when the radio button gains focus. | - |
-| `igc-blur` | Emitted when the radio button loses focus. | - |
-| `igc-change` | Emitted when the radio button changes its checked state | - |
+| `igcFocus` | Emitted when the radio button gains focus. | - |
+| `igcBlur` | Emitted when the radio button loses focus. | - |
+| `igcChange` | Emitted when the radio button changes its checked state | - |
 
 ##### 3.3.3 Methods
 The `igc-radio` exposes the following methods:
@@ -165,6 +165,5 @@ TBD
 
 Aria attributes set on the input control:
 
- * [aria-checked](https://www.w3.org/TR/wai-aria-1.1/#aria-checked)
- * [aria-disabled](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled)
+ * [aria-label](https://www.w3.org/TR/wai-aria-1.1/#aria-label)
  * [aria-labelledby](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)
