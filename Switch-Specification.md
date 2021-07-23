@@ -21,7 +21,7 @@
 
 ### Signed off by
 - [ ] Product Owner: Radoslav Mirchev | Date: 
-- [ ] Radoslav Karaivanov | Date: 
+- [x] Radoslav Karaivanov | Date: July 23, 2021
 
 ## Revision History
 
