@@ -34,20 +34,22 @@ The `igc-radio` component renders a single radio button. Radio buttons aren't us
 
 ### Objectives
 
-Provide an API for the most common use cases when selecting an option from a set of available options. The `igc-radio` button should also provide ways to set and get its validity when used in the context of Web Forms.
+Provide an API for the most common use cases when selecting an option from a set of available options. The `igc-radio` button should also provide ways to set and get its validity when used in the context of Forms.
 
 ### Acceptance criteria
 1. The radio button component should be identifiable via a property, like name.
 2. The radio button component should represent a unit of information, like value.
 3. The radio button component should provide a way to be disabled.
-4. The radio button component should be interacted with via mouse and/or keyboard.
-5. The radio button component should be accessible.
-6. The radio button component should have an optional label.
-7. The radio button component should have configurable label position - `before` or `after`. 
-8. The radio button component should emit an event when it gains focus.
-9. The radio button component should emit an event when it loses focus.
-10. The radio button component should emit an event when its checked status changes.
-11. The radio button component should be able to report validation errors in the context of web forms.
+4. The radio button component should provide a wat to be marked as required.
+5. The radio button component should be interacted with via mouse and/or keyboard.
+6. The radio button component should be accessible.
+7. The radio button component should have an optional label.
+8. The radio button component should provide accessibility hooks to specify a label.
+9. The radio button component should have configurable label position - `before` or `after`. 
+10. The radio button component should emit an event when it gains focus.
+11. The radio button component should emit an event when it loses focus.
+12. The radio button component should emit an event when its checked status changes.
+13. The radio button component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
@@ -55,18 +57,21 @@ Provide an API for the most common use cases when selecting an option from a set
 1. As a developer, I want to be able to `name` the radio button so that I can easily identify it when used with other buttons of the same type.
 2. As a developer, I want to be able to set the `value` of the radio button so that I can associate a piece of information with it.
 3. As a developer, I want to be able to put text between the opening and closing brackets of the radio button so that it can be used as a label.
-4. As a developer, I want to be able to use the radio button in Web Forms as a regular input element of type radio.
+4. As a developer, I want to be able to use the radio button in Forms as a regular input element of type radio.
 5. As a developer, I want to be able to position the label of the radio button either before or after the radio control so that it better suits my design.
 6. As a developer, I want to be able to `disable` the radio button so that the user is not able to select that button.
 7. As a developer, I want to be able to change the `checked` state of the radio button declaratively so that the button is selected at initialization.
-8. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set its validity at initialization.
-9. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
-10. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
-11. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
-12. As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
-13. As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
-14. As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
-15. As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
+8. As a developer, I want to be able to change the `required` state of the radio button declaratively so that I can provide a validation error if no option is selected.
+9. As a developer, I want to be able to change the `invalid` state of the radio button declaratively so that I set its validity at initialization.
+10. As a developer, I want to be able to programmatically click the radio button so that I can interact with it via means other than a computer mouse.
+11. As a developer, I want to be able to programmatically focus the radio button so that I can manually trigger focus.
+12. As a developer, I want to be able to programmatically blur the radio button so that I can manually trigger blur.
+13. As a developer, I want to be able to listen to `blur`, `focus`, and `change` events so that I can better manage the state of the radio button.
+14. As a developer, I want to be able to check the validity of the radio button so that I can handle form errors and/or warnings.
+15. As a developer, I want to be able to set a custom validation message so that the users of the radio button can easily identify and fix form errors and/or warnings.
+16. As a developer, I want to be able to customize the appearance of the radio button so that it better fits the design language of my application.
+17. As a developer, I want to be able to set aria-label in case I don't want to show a visual text label for a radio button.
+18. As a developer, I want to be able to set aria-labelledby in case I want to use another text element in the document as label.
 
 **End-user stories**
 
@@ -75,6 +80,7 @@ Provide an API for the most common use cases when selecting an option from a set
 3. As an end-user, I want to be able to able to differentiate between selected and deselected radio buttons.
 4. As an end-user, I want to be able to identify the option I am selecting via label or some other visual aid.
 5. As an end-user, I want to be able to identify if my selection is invalid.
+6. As an end-user, I want to be able to identify the label of the radio button regardless of whether it's visible or not.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -113,17 +119,20 @@ You should be able to configure the `igc-radio` by setting its properties:
 | `value` | Sets the value of the radio button. | string | - | `false` |
 | `checked` | Sets the checked state of the radio button. | Boolean | `false` | `true` |
 | `disabled` | Sets the disabled state of the radio button. | Boolean | `false` | `true` |
+| `required` | Sets the required state of the radio button. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
-| `label-position` | Sets the position of the label. | before, after | `after` | `true` |
+| `labelPosition` | Sets the position of the label. | before, after | `after` | `true` |
+| `ariaLabel` | Sets the aria-label of the native input. | string | - | `false` |
+| `ariaLabelledby` | Sets the aria-labelledby of the native input. | string | - | `false` |
 
 ##### 3.3.2 Events
 The `igc-radio` emits the following events:
 
 | Name | Description | Type |
 |--|--|--|
-| `igc-focus` | Emitted when the radio button gains focus. | - |
-| `igc-blur` | Emitted when the radio button loses focus. | - |
-| `igc-change` | Emitted when the radio button changes its checked state | - |
+| `igcFocus` | Emitted when the radio button gains focus. | - |
+| `igcBlur` | Emitted when the radio button loses focus. | - |
+| `igcChange` | Emitted when the radio button changes its checked state | - |
 
 ##### 3.3.3 Methods
 The `igc-radio` exposes the following methods:
@@ -150,11 +159,11 @@ The `igc-radio` exposes the following methods:
 | label | The radio button label. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
+TBD
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 Aria attributes set on the input control:
 
- * [aria-checked](https://www.w3.org/TR/wai-aria-1.1/#aria-checked)
- * [aria-disabled](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled)
+ * [aria-label](https://www.w3.org/TR/wai-aria-1.1/#aria-label)
  * [aria-labelledby](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)

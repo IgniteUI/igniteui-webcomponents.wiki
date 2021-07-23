@@ -34,24 +34,23 @@
 The `<igc-checkbox>` component is used to provide a capability for making a binary choice for a certain condition. It follows the native browser checkbox element and behaves in the same way.
 
 ### Objectives
-It is providing API for the most common use cases when it comes to making a binary choice for a certain condition. Checkbox takes on common visual properties of the radio button.
+It is providing API for the most common use cases when it comes to making a binary choice for a certain condition. The `<igc-checkbox>` should also provide ways to set and get its validity when used in the context of Forms.
 
 ### Acceptance criteria 
 
 1. The checkbox component should have a toggle visual representation.
-2. The checkbox component should have a clickable box.
-3. The checkbox component should be identifiable via a property, like name.
-4. The checkbox component should represent a unit of information, like value.
-5. The checkbox component should provide a way to be disabled.
-6. The checkbox component should provide a way to be a required field.
-7. The checkbox component should have an indeterminate state.
-8. The checkbox component should have the ability to add a corresponding label (before or after).
-9. The checkbox component should be interacted via mouse and/or keyboard.
-10. The checkbox component should be accessible.
-11. The checkbox component should emit an event when it gains focus.
-12. The checkbox component should emit an event when it loses focus.
-13. The checkbox component should emit an event when its checked status changes.
-14. The checkbox component should be able to report validation errors in the context of web forms.
+2. The checkbox component should be identifiable via a property, like name.
+3. The checkbox component should represent a unit of information, like value.
+4. The checkbox component should provide a way to be disabled.
+5. The checkbox component should provide a way to be marked as a required field.
+6. The checkbox component should have an indeterminate state.
+7. The checkbox component should have the ability to add a corresponding label (before or after).
+8. The checkbox component should be interacted via mouse and/or keyboard.
+9. The checkbox component should be accessible.
+10. The checkbox component should emit an event when it gains focus.
+11. The checkbox component should emit an event when it loses focus.
+12. The checkbox component should emit an event when its checked status changes.
+13. The checkbox component should be able to report validation errors in the context of web forms.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -89,7 +88,7 @@ The checkbox component represents a small square box that changes its appearance
 3.2. Developer Experience 
 
 ```html
-<igc-checkbox value="indeterminate checkbox" indeterminate disabled="true" labelPosition="before">
+<igc-checkbox value="indeterminate checkbox" indeterminate disabled label-position="before">
 Indeterminate checkbox
 </igc-checkbox>
 ```
@@ -109,7 +108,9 @@ You should be able to configure the `igc-checkbox` by setting its properties:
 | `disabled` | Sets the accessibility state of the checkbox | boolean | false | `true` |
 | `required` | Makes the checkbox a required field | boolean | false | `true` |
 | `invalid` | Sets the validity of the checkbox | boolean | false | `true` |
-| `label-position` | Sets the label postion of the checkbox | Before / After | after | `true` |
+| `labelPosition` | Sets the label postion of the checkbox | Before / After | after | `true` |
+| `ariaLabel` | Sets the aria-label of the native input. | string | - | `false` |
+| `ariaLabelledby ` | Sets the aria-labelledby of the native input. | string | - | `false` |
 
 ### Events
 
@@ -117,9 +118,9 @@ The `igc-checkbox` should emit the following events:
 
 | Name | Description | Type |
 |--|--|--|
-| `igc-change` | Emitted when the checkbox changes its checked state | - |
-| `igc-focus` | Emitted when the checkbox gains focus | - |
-| `igc-blur` | Emitted when the checkbox loses focus | - |
+| `igcChange` | Emitted when the checkbox changes its checked state | - |
+| `igcFocus` | Emitted when the checkbox gains focus | - |
+| `igcBlur` | Emitted when the checkbox loses focus | - |
 
 ### Methods
 
@@ -144,7 +145,7 @@ The `igc-checkbox` exposes the following methods:
 | base | The base wrapper of the checkbox. |
 | control | The checkbox control. |
 | label | The checkbox label. |
-| icon | The checkbox icon. |
+| indicator | The checkbox icon. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -153,7 +154,7 @@ The `igc-checkbox` exposes the following methods:
 * Scenario 1: Should set the checkbox checked state correctly.
 * Scenario 2: Should set the checkbox disabled state correctly.
 * Scenario 3: Should set the checkbox required option correctly.
-* Scenario 4: Should change the checkbox icon correctly.
+* Scenario 4: Should change the checkbox indicator correctly.
 * Scenario 5: Should position the checkbox label correctly.
 * Scenario 6: Should set the checkbox validity correctly.
 * Scenario 7: Should emit event when the checkbox checked state changes.
@@ -161,9 +162,5 @@ The `igc-checkbox` exposes the following methods:
 
 ## <a name='accessibility'>5. Accessibility</a>
 
-* `Roles`: 
- * role="checkbox". https://www.w3.org/TR/wai-aria-1.1/#checkbox
-* `Attributes`: 
- * aria-checked="checked". https://www.w3.org/TR/wai-aria-1.1/#aria-checked
- * aria-disabled="disabled". https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
- * aria-labelledby="labelId". https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby
+* [aria-label](https://www.w3.org/TR/wai-aria-1.1/#aria-label)
+* [aria-labelledby](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)
