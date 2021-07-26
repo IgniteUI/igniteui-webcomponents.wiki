@@ -33,17 +33,17 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The `<igc-icon>` component allows visualizing sets of pre-registered SVG icons.
+The `<igc-icon>` component allows visualizing collections of pre-registered SVG icons.
 
 ### Objectives
 The icons component displays SVG icon. The SVG icons should be pre-registered.
 
 ### Acceptance criteria 
 
-1. The button component should accept icon name and icon set configuration.
-2. The SVG icons should be registered with name, set and url or an SVG text.
+1. The button component should accept icon name and icon collection configuration.
+2. The SVG icons should be registered with name, collection and url or an SVG text.
 3. The icon component should support small, medium and larges sizes.
-4. The icon component should be configured whether to flip the icon when the direction is right to left.
+4. The icon component should be configured whether to mirror the icon. This is useful for scenarios where the developer wants to mirror the icon when the direction is right to left. However we do not auto-detect the direction so if mirrored is set to true the icon will be mirrored no matter what is the direction.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -52,10 +52,10 @@ The icons component displays SVG icon. The SVG icons should be pre-registered.
 **Developer stories:**
 
  - Story 1: As a developer, I want to specify a name of the icon.
- - Story 2: As a developer, I want to specify a set of icons.
- - Story 3: As a developer, I want to be able to register an icon with name, set and url or SVG text.
+ - Story 2: As a developer, I want to specify a collection of icons.
+ - Story 3: As a developer, I want to be able to register an icon with name, collection and url or SVG text.
  - Story 4: As a developer, I want to be able to specify a size for the icon (small, medium, large).
- - Story 5: As a developer, I want to be specify whether the icon should be flipped when the `direction` is `rtl`.
+ - Story 5: As a developer, I want to be specify whether the icon should be mirrored.
 
 **End-user stories:**
 
@@ -91,7 +91,7 @@ registerIcon(
 
 ```html
 <igc-icon name="bug"></igc-icon>
-<igc-icon name="search" set="material"></igc-icon>
+<igc-icon name="search" collection="material"></igc-icon>
 ```
 
 3.3. Globalization/Localization 
@@ -111,16 +111,16 @@ registerIcon(
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `name` | The name of the icon. | `string` | `undefined` | `false` |
-| `set` | The set of icons. | `string` | `default` | `false` |
-| `size` | The size of the icon. | `small \| medium \| large \| extralarge` | `medium` | `true` |
-| `flipRtl` | Indicates whether to flip the icon when direction is rtl. | `boolean` | `false` | `true` |
+| `collection` | The collection of icons. | `string` | `default` | `false` |
+| `size` | The size of the icon. | `small \| medium \| large` | `medium` | `true` |
+| `mirrored` | Indicates whether to mirror the icon. | `boolean` | `false` | `true` |
 
 ### Global Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `registerIcon` | Registers an icon with url. | `Promise<void>` | `name: string, url: string, set = 'default'` |
-| `registerIconFromText` | Registers an icon with SVG text. | `void` | `name: string, iconText: string, set = 'default'` |
+| `registerIcon` | Registers an icon with url. | `Promise<void>` | `name: string, url: string, collection = 'default'` |
+| `registerIconFromText` | Registers an icon with SVG text. | `void` | `name: string, iconText: string, collection = 'default'` |
 
 ### Events
 _None_
@@ -136,12 +136,12 @@ _None_
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Should render icon with a name and default set.
-* Should render icons with the same name from different sets.
+* Should render icon with a name and default collection.
+* Should render icons with the same name from different collections.
 * Should update icon component after an icon is registered.
 * Should throw descriptive error when icon can't be registered.
 * Should have applied CSS classes for all sizes.
-* Should flip the icon when direction is rtl and flipRtl is set to true.
+* Should mirror the icon when mirrored is set to true.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
