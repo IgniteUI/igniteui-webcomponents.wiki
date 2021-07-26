@@ -100,6 +100,7 @@ The `<igc-navbar>` is used to facilitate the navigation through a series of hier
 ### CSS Parts
 |Name|Description|
 |--|--|
+| base | The base wrapper of the navigation bar. |
 | start | The left aligned icon. |
 | middle | The title. |
 | end | The right aligned action icons. |
