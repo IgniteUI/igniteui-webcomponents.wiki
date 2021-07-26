@@ -153,6 +153,8 @@ _None_
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
-|  |  |
-
+| No support for icon fonts | The <igc-icon> component works only with SVG icons |
+| No built-in icons | Only icons that are necessary for our controls will be pre-registered |
+| No `src` property on the icon component | The icon should be registered using the API |
+| No `slot` support | The only way to provide an icon is setting its `name` property |
 ## <a name='references'>7. References</a>
