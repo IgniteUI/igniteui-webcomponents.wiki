@@ -67,8 +67,7 @@ The radio group is only metarepresentational in that it doesn't provide any visu
 
 ```html
 <igc-radio-group alignment="vertical" label-position="before" disabled>
-  <igc-radio name="fruit" value="apple" checked>Apple</igc-radio>
-  <igc-radio name="fruit" value="orange">Orange</igc-radio>
+...
 </igc-radio-group>
 ```
 
