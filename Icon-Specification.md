@@ -112,7 +112,7 @@ registerIcon(
 |--|--|--|--|--|
 | `name` | The name of the icon. | `string` | `undefined` | `false` |
 | `set` | The set of icons. | `string` | `default` | `false` |
-| `size` | The size of the icon. | `small \| medium \| large` | `large` | `true` |
+| `size` | The size of the icon. | `small \| medium \| large \| extralarge` | `medium` | `true` |
 | `flipRtl` | Indicates whether to flip the icon when direction is rtl. | `boolean` | `false` | `true` |
 
 ### Global Methods
