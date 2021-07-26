@@ -4,4 +4,8 @@
 * [Avatar](./Avatar-Specification)
 * [Badge](./Badge-Specification)
 * [Button](./Button-Specification)
+* [Checkbox](./Checkbox-Specification)
+* [Icon](./Icon-Specification)
 * [Navigation Bar](./Navigation-Bar-Specification)
+* [Radio](./Radio-Specification)
+* [Switch](./Switch-Specification)
