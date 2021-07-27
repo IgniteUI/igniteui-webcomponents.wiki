@@ -80,7 +80,7 @@ You should be able to configure the `igc-radio` by setting its properties:
 |--|--|--|--|--|
 | `labelPosition` | Sets the label position for all radio buttons. | before, after | `after` | true |
 | `disabled` | Sets all radio buttons as disabled. | Boolean | `false` | true |
-| `alignment` | Sets the alignment for all radio buttons within the group. | string | vertical, horizontal | `vertical` |
+| `alignment` | Sets the alignment for all radio buttons within the group. | vertical, horizontal | `vertical` | true |
 
 ##### 3.3.4 Slots
 
