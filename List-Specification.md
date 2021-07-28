@@ -36,16 +36,17 @@ The `<igc-list>` should represent vertical container for contextual similar item
 
 ```html
 <igc-list>
+    <igc-list-header-item>Header</igc-list-header-item>
     <igc-list-item>
        <igc-icon slot="start" name="face"></igc-icon>
        <span>Title</span>
-       <span slot="subTitle">Sub title</span>
+       <span slot="secondary">Sub title</span>
        <igc-icon slot="end" name="more_horiz"></igc-icon>
     </igc-list-item>
     <igc-list-item>
        <igc-icon slot="start" name="face"></igc-icon>
        <span>Title</span>
-       <span slot="subTitle">Sub title</span>
+       <span slot="secondary">Sub title</span>
        <igc-icon slot="end" name="more_horiz"></igc-icon>
     </igc-list-item>
 </igc-list>
@@ -60,7 +61,6 @@ Provides means for the developers to implement a simple common case, yet customi
 2. The developer can define list items as headers, so they label other items below them.
 3. The end-users can view a list.
 4. The end-users can vertically scroll the list items.
-5. The end-users can interact the list items by swiping them left or right.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories:**
@@ -73,18 +73,13 @@ Provides means for the developers to implement a simple common case, yet customi
  - Story 6: As a developer, I want to be able to implement custom logic and behavior to be executed when clicking a list item.
  - Story 7: As a developer, I want to be able to set an active item..
  - Story 8: As a developer, I want to be able to focus list items.
- - Story 9: As a developer, I want to be able to change focused items via keyboard keys: Enter, Space, Home, End, Arrow keys.
- - Story 10: As a developer, I want to be able to remove focus from an item via the Escape key.
- - Story 11: As a developer, I want to be able to control whether keyboard navigation would continue when reaching the start/end of the list.
- - Story 12: As a developer, I want to be able to specify a display density for the layout of the list and its items.
+ - Story 9: As a developer, I want to be able to specify a display density for the layout of the list and its items.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to have a list of information, so that I can quickly review rows of data.
  - Story 2: As an end-user, I want to be able to vertically scroll the list, so that I can review all of the available list items.
- - Story 3: As an end-user, I want to be able to use on-swipe/pan gestures.
- - Story 4: As an end-user, I want to be able to click any item, so that a certain behavior gets triggered.
- - Story 5: As an end-user, I want to be able to navigate through list items via the keyboard.
+ - Story 3: As an end-user, I want to be able to click any item, so that a certain behavior gets triggered.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -111,29 +106,15 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 
 ## igc-list
 
-### Properties
-
-|Name|Description|
-|--|--|
-| allowLeftPanning| Determines whether the left panning of an item is allowed |
-| allowRightPanning| Determines whether the right panning of an item is allowed |
-| isLoading | ??? |
-
-### Methods
-
-|Name|Description|
-|--|--|
-| focus | Sets focus on the native element. |
-| blur | Removes focus from the native element. |
+> NOTE: This is not final version of the events, the following events need additional clarification.
 
 ### Events
 
 |Name|Description|
 |--|--|
-| igcPanStateChange | Triggered when pan gesture is executed on list item |
+| igcPanStateChange| Triggered when pan gesture is executed on list item |
 | igcLeftPan | Triggered when left pan gesture is executed on list item |
 | igcRightPan | Triggered when right pan gesture is executed on list item |
-| igcItemClicked | Triggered when a list item has been clicked |
 | igcStartPan | Triggered when start a pan gesture on list item |
 | igcEndPan | Triggered when a pan gesture execution on list item has ended |
 | igcResetPan | Triggered when the pan end threshold not reached |
@@ -143,23 +124,22 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 |--|--|
 | (default) | Renders the list items. |
 
-## igc-list-item
+## igc-list-header-item
 
-### Properties
-
+### Slots
 |Name|Description|
 |--|--|
-| hidden | Determines whether the item should be displayed |
-| isHeader | Determines whether the item should be displayed as a header, default value is false |
+| (default) | Renders the list item header content. |
+
+## igc-list-item
 
 ### Slots
 |Name|Description|
 |--|--|
 | (default) | Renders the title and sub-title. |
-| subTitle | Secondary text displayed below title. |
+| secondary | Secondary text displayed below title. |
 | start | Renders the left aligned icon. |
 | end | Renders the right aligned action icons. |
-
 
 ### CSS Parts
 |Name|Description|
@@ -167,7 +147,7 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 | base | The base wrapper of the list. |
 | start | The left aligned thumbnail. |
 | middle | Title content. |
-| subTitle | Sub title content. |
+| secondary| Secondary content. |
 | end | The right aligned action icons. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
@@ -177,22 +157,12 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
    - with content items only;
    - with items and header;
    - with multiple headers.
- * Test defining an empty list and verify the default empty template is used.
  * Verify the specified list width is honored.
- * Verify allowRightPanning properly controls whether panning items right is allowed.
- * Verify allowLeftPanning properly controls whether panning items left is allowed.
  * Verify custom empty template would be shown when specified instead of the default one.
- * Verify IgcList's igcItemClicked event is emitted on clicking a list item.
- * Verify igcItemClicked event is emitted with the correct direction when swiping items.
  * Verify items' roles are properly set.
  * Verify items can be hidden.
- * Test panning events.
  * Verify list items get activated on click and on key press.
  * Verify list items get focused on click and on key press.
- * Verify Escape key clears the focus from the focused item.
- * Verify Arrow keys navigate successfully through list items.
- * Verify Space and Enter keys activate & focus the first list item if there's no active item already.
- * Verify Home and End keys navigate to the first and last list item respectively.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
