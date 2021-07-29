@@ -88,11 +88,6 @@ You should be able to configure the `igc-radio` by setting its properties:
 |--|--|
 | (default) | The default slot. |
 
-##### 3.3.5 CSS Parts
-|Name|Description|
-|--|--|
-| base | The base wrapper containing all `igc-radio` buttons. |
-
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 TBD
 
