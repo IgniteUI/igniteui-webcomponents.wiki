@@ -11,15 +11,15 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**: CodeX
+**CodeX**
 
-**Developer Name**: Maria Tsvyatkova
+**Maria Tsvyatkova**
 
-**Designer Name**
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
