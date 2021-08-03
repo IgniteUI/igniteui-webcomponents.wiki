@@ -72,6 +72,7 @@ The navbar should provide a templatable, toolbar-looking area at the top of your
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
 3.2. Developer Experience 
 
 The <`igc-navbar`> can be defined like this:
