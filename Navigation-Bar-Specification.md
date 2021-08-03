@@ -32,40 +32,36 @@
 | 1       | Names of Developers and Designers  | Date              |                                           |
 
 ## <a name='overview'>1. Overview</a>
-The `<igc-navbar>` is used to facilitate the navigation through a series of hierarchical screens within an app. It is placed above the content in a header/toolbar.
-
-```html
-<igc-navbar>
-    <button slot="start">Back</button>
-    <span>Title</span>
-    <button slot="end">Favorites</button>
-</igc-navbar>
-```
+The `<igc-navbar>` is used to facilitate navigation through a series of hierarchical screens within an app. It is placed above the content in a header/toolbar.
 
 ### Objectives
+The navbar should provide a templatable, toolbar-looking area at the top of your application screen to serve as an area for high-level app navigation. It should support:
 - Display information about the current position within an app.
 - Provide links to quick actions.
 
 ### Acceptance criteria 
 
-1. The navigation bar component should have a left aligned action icon.
+1. The navigation bar component should have a left-aligned action icon.
 2. The navigation bar component should allow adding quick action icons.
-3. The navigation bar component should have customizable title.
+3. The navigation bar component should have a customizable title.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories:**
 
- - Story 1: As a developer, I want to add a left aligned action icon to the navigation bar.
- - Story 2: As a developer, I want to add right.aligned quick action icons to the navigation bar.
+ - Story 1: As a developer, I want to add a left-aligned action icon to the navigation bar.
+ - Story 2: As a developer, I want to add right-aligned quick action icons to the navigation bar.
  - Story 3: As a developer, I want to specify a title and be able to show custom content as a title.
- - Story 4: As a developer, I want to position the title and the action icons and define their size, so that they better suits the design.
+ - Story 4: As a developer, I want to position the title and the action icons and define their size, so that they better suit the design.
+ - Story 5: templatable areas???
+ - Story 6: decide to enable hiding on scroll???
+
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to navigate back to my previous page using a Back button.
- - Story 2: As an end-user, I want to know the status of the system.
- - Story 3: As an end-user, I want to apply actions on the content of the view.
- - Story 4: As an end-user, I want the navigation bar to be hidden when I scroll down the main content.
+ - Story 1: As an end-user, I want to have a back button so that I am able to navigate back to my previous page.
+ - Story 2: As an end-user, I want to have a title so that I know the current status/screen of the app.
+ - Story 3: As an end-user, I want to have action buttons so that I can apply actions to the content of the view.
+ - Story 4: As an end-user, I want the navigation bar to be hidden when I scroll down the main content so that I can have more space for app content.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -77,6 +73,15 @@ The `<igc-navbar>` is used to facilitate the navigation through a series of hier
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 3.2. Developer Experience 
+
+The <`igc-navbar`> can be defined like this:
+```html
+<igc-navbar>
+    <button slot="start">Back</button>
+    <span>Title</span>
+    <button slot="end">Favorites</button>
+</igc-navbar>
+```
 
 3.3. Globalization/Localization 
 
