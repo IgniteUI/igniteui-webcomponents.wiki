@@ -39,7 +39,7 @@ The `<igc-list>` should represent vertical container for contextual similar item
     <igc-list-header-item>Header</igc-list-header-item>
     <igc-list-item>
        <igc-icon slot="start" name="face"></igc-icon>
-       <span>Title</span>
+       <span slot="title">Title</span>
        <span slot="secondary">Sub title</span>
        <igc-icon slot="end" name="more_horiz"></igc-icon>
     </igc-list-item>
