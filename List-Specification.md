@@ -106,19 +106,6 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 
 ## igc-list
 
-> NOTE: This is not final version of the events, the following events need additional clarification.
-
-### Events
-
-|Name|Description|
-|--|--|
-| igcPanStateChange| Triggered when pan gesture is executed on list item |
-| igcLeftPan | Triggered when left pan gesture is executed on list item |
-| igcRightPan | Triggered when right pan gesture is executed on list item |
-| igcStartPan | Triggered when start a pan gesture on list item |
-| igcEndPan | Triggered when a pan gesture execution on list item has ended |
-| igcResetPan | Triggered when the pan end threshold not reached |
-
 ### Slots
 |Name|Description|
 |--|--|
