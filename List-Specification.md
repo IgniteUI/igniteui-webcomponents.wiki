@@ -123,18 +123,17 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 ### Slots
 |Name|Description|
 |--|--|
-| (default) | Renders the title and sub-title. |
+| (default) | Renders custom content |
+| title | Renders the title |
 | secondary | Secondary text displayed below title. |
-| start | Renders the left aligned icon. |
+| start | Renders the left aligned thumbnail. |
 | end | Renders the right aligned action icons. |
 
 ### CSS Parts
 |Name|Description|
 |--|--|
-| base | The base wrapper of the list. |
 | start | The left aligned thumbnail. |
-| middle | Title content. |
-| secondary| Secondary content. |
+| content| Title and secondary list content. |
 | end | The right aligned action icons. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
