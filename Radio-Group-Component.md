@@ -38,17 +38,13 @@ The radio group sets common properties on contained radio buttons. The radio gro
 
 ### Acceptance criteria
 1. The radio group component should be able to work with elements of type `igc-radio`.
-2. The radio group component should set the disabled property for all children elements.
-3. The radio group component should set the alignment for all contained radio buttons - `horizontal` or `vertical`.
-4. The radio group component should set the label position for all contained radio buttons - `before` or `after`
-5. The radio group component should define input navigation and focus for all contained radio buttons.
+2. The radio group component should set the alignment for all contained radio buttons - `horizontal` or `vertical`.
+3. The radio group component should define input navigation and focus for all contained radio buttons.
 
 ## <a name='user-stories'>2. User Stories</a>
 **Developer stories**
 
-1. As a developer, I want to be able to set a group as `disabled` so that I can quickly disable all buttons in the group.
-2. As a developer, I want to be able to set the alignment for all radio buttons so that I can quickly change the direction of the group.
-3. As a developer, I want to be able to set the label position for all radio buttons so that I can quickly change the appearance of the labels in the radio group.
+1. As a developer, I want to be able to set the alignment for all radio buttons so that I can quickly change the direction of the group.
 
 **End-user stories**
 
@@ -66,7 +62,7 @@ The radio group is only metarepresentational in that it doesn't provide any visu
 3.2.1 Standalone Usage:
 
 ```html
-<igc-radio-group alignment="vertical" label-position="before" disabled>
+<igc-radio-group alignment="horizontal">
 ...
 </igc-radio-group>
 ```
@@ -78,8 +74,6 @@ You should be able to configure the `igc-radio` by setting its properties:
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `labelPosition` | Sets the label position for all radio buttons. | before, after | `after` | true |
-| `disabled` | Sets all radio buttons as disabled. | Boolean | `false` | true |
 | `alignment` | Sets the alignment for all radio buttons within the group. | vertical, horizontal | `vertical` | true |
 
 ##### 3.3.4 Slots

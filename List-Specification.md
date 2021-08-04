@@ -39,13 +39,13 @@ The `<igc-list>` should represent vertical container for contextual similar item
     <igc-list-header-item>Header</igc-list-header-item>
     <igc-list-item>
        <igc-icon slot="start" name="face"></igc-icon>
-       <span>Title</span>
+       <span slot="title">Title</span>
        <span slot="secondary">Sub title</span>
        <igc-icon slot="end" name="more_horiz"></igc-icon>
     </igc-list-item>
     <igc-list-item>
        <igc-icon slot="start" name="face"></igc-icon>
-       <span>Title</span>
+       <span slot="title">Title</span>
        <span slot="secondary">Sub title</span>
        <igc-icon slot="end" name="more_horiz"></igc-icon>
     </igc-list-item>
@@ -106,19 +106,6 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 
 ## igc-list
 
-> NOTE: This is not final version of the events, the following events need additional clarification.
-
-### Events
-
-|Name|Description|
-|--|--|
-| igcPanStateChange| Triggered when pan gesture is executed on list item |
-| igcLeftPan | Triggered when left pan gesture is executed on list item |
-| igcRightPan | Triggered when right pan gesture is executed on list item |
-| igcStartPan | Triggered when start a pan gesture on list item |
-| igcEndPan | Triggered when a pan gesture execution on list item has ended |
-| igcResetPan | Triggered when the pan end threshold not reached |
-
 ### Slots
 |Name|Description|
 |--|--|
@@ -136,18 +123,17 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 ### Slots
 |Name|Description|
 |--|--|
-| (default) | Renders the title and sub-title. |
+| (default) | Renders custom content |
+| title | Renders the title |
 | secondary | Secondary text displayed below title. |
-| start | Renders the left aligned icon. |
+| start | Renders the left aligned thumbnail. |
 | end | Renders the right aligned action icons. |
 
 ### CSS Parts
 |Name|Description|
 |--|--|
-| base | The base wrapper of the list. |
 | start | The left aligned thumbnail. |
-| middle | Title content. |
-| secondary| Secondary content. |
+| content| Title and secondary list content. |
 | end | The right aligned action icons. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
