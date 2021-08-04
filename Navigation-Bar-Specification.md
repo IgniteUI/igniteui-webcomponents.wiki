@@ -113,8 +113,8 @@ The <`igc-navbar`> can be defined like this:
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+* Should display content placed between `<igc-navbar>` and `</igc-navbar>` tags.
+* Should render start, base and end slots correctly.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
