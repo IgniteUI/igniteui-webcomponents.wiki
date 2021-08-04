@@ -129,9 +129,7 @@ _None_
 _None_
 
 ### CSS Parts
-|Name|Description|
-|--|--|
-| base | The base container element. |
+_None_
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 

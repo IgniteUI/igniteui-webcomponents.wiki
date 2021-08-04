@@ -52,8 +52,7 @@ The navbar should provide a templatable, toolbar-looking area at the top of your
  - Story 2: As a developer, I want to add right-aligned quick action icons to the navigation bar.
  - Story 3: As a developer, I want to specify a title and be able to show custom content as a title.
  - Story 4: As a developer, I want to position the title and the action icons and define their size, so that they better suit the design.
- - Story 5: templatable areas???
- - Story 6: decide to enable hiding on scroll???
+ - Story 5: As a developer, I want to have start, middle and end templatable areas, so that the content of the component is fully customizable.
 
 
 **End-user stories:**
@@ -72,6 +71,7 @@ The navbar should provide a templatable, toolbar-looking area at the top of your
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
 3.2. Developer Experience 
 
 The <`igc-navbar`> can be defined like this:
@@ -119,7 +119,11 @@ The <`igc-navbar`> can be defined like this:
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
-> **RTL Support**
+
+The navigation bar is fully customizable component which can have different roles (header, banner, toolbar or other) and because of that no ARIA roles, attributes, keyboard shortcuts are set by default.
+
+The developer could specify the role and area-label or area-labelledby attributes to a value that corresponds to the desired behavior and the implementation at hand.
+
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
