@@ -115,6 +115,7 @@ The <`igc-navbar`> can be defined like this:
 **Automation**
 * Should display content placed between `<igc-navbar>` and `</igc-navbar>` tags.
 * Should render start, base and end slots correctly.
+* Should display elements defined in the slots.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
