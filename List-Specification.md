@@ -133,18 +133,7 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 
 3.2. Developer Experience 
 
-3.3. Globalization/Localization 
-
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
-
-
-3.4. Keyboard Navigation
-
-|Keys|Description|
-|----|-----------|
-|    |           |
-
-3.5. API
+3.3. API
 
 ## igc-list
 
