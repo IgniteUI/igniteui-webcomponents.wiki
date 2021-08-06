@@ -68,8 +68,49 @@ Provides means for the developers to implement a simple common case, yet customi
  - Story 1: As a developer, I want to add a list, so that I can create rows of similar list-items.
  - Story 2: As a developer, I want to have a vertically scrollable list, so that I can add as many list-items as I need.
  - Story 3: As a developer, I want to be able provide data items to the list.
+```html
+<igc-list>
+    ${users.map((user) => {
+          return html`
+               <igc-list-item>
+                    <h2 slot="title">${user.name}</h2>
+                    <span slot="secondary">${user.position}</span>
+               </igc-list-item>
+          `;
+     })}
+</igc-list>
+```
  - Story 4: As a developer, I want to be able display group headers by adding a special header item into the list.
+```html
+<igc-list>
+    <igc-list-header-item>
+        <h1>Mildly Sweet</h1>
+    </igc-list-header-item>
+    <igc-list-item>
+        <h3 slot="title">Red Delicious</h3>
+     </igc-list-item>
+     <igc-list-item>
+        <h3 slot="title">Ambrosia</h3>
+     </igc-list-item>
+
+     <igc-list-header-item>
+        <h1>Sweet</h1>
+     </igc-list-header-item>
+     <igc-list-item>
+        <h3 slot="title">Golden Delicious</h3>
+     </igc-list-item>
+     <igc-list-item>
+        <h3 slot="title">Cosmic Crisp</h3>
+     </igc-list-item>
+</igc-list>
+```
+
  - Story 5: As a developer, I want to be able to provide a custom template when the list is empty.
+```html
+<igc-list>
+   <p>My custom empty list template</p>
+</igc-list>
+```
  - Story 6: As a developer, I want to be able to implement custom logic and behavior to be executed when clicking a list item.
  - Story 7: As a developer, I want to be able to set an active item..
  - Story 8: As a developer, I want to be able to focus list items.
