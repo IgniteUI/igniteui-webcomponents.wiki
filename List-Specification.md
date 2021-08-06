@@ -89,6 +89,7 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
 3.2. Developer Experience 
 
 3.3. Globalization/Localization 
