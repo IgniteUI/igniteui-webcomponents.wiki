@@ -166,10 +166,10 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
    - with content items only;
    - with items and header;
    - with multiple headers.
- * Verify the specified list width is honored.
+ * Verify list item slots are rendered successfully.
+ * Verify the elements defined in the slots are displayed.
  * Verify custom empty template would be shown.
  * Verify items' roles are properly set.
- * Verify items can be hidden.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
