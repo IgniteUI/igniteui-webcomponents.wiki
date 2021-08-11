@@ -8,4 +8,5 @@
 * [Icon](./Icon-Specification)
 * [Navigation Bar](./Navigation-Bar-Specification)
 * [Radio](./Radio-Specification)
+* [Ripple](./Ripple-Specification)
 * [Switch](./Switch-Specification)
