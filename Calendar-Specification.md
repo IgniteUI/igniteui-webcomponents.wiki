@@ -168,37 +168,36 @@ Only the Calendar body is navigable with the arrow keys, as well as the Month an
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `weekStart` | Sets which day the week will start. | `number \| WEEKDAYS` | `0 (SUNDAY)` | `false` |
+| `weekStart` | Sets which day the week will start. | `sunday \| monday \| tuesday \| wednesday \| thursday \| friday \| saturday` | `sunday` | `false` |
 | `locale` | Sets the locale used for formatting and displaying the dates in the calendar. | `string` | `en` | `false` |
 | `selection` | Sets the type of selection in the calendar. | `single \| multi \| range` | `single` | `false` |
 | `viewDate` | Sets the year/month that will be presented in the default view when the calendar renders. By default it is the first day in the current year/month. | `Date` | | `false` |
 | `value` | Gets/sets the current value of the calendar widget. When selection is set to `single`, it accepts a single `Date` object. Otherwise it is an array of `Date` objects. | `Date \| Date[]` | `undefined` | `false` |
-| `formatOptions` | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions.| `ICalendarFormattingOptions` | `{ day: 'numeric', month: 'short', weekday: 'short', year: 'numeric' }` | `false` |
-| `?formatViews (formatDateParts)`| Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
+| `formatOptions` | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions.| `Intl.DateTimeFormatOptions` | `{ day: 'numeric', month: 'short', weekday: 'short', year: 'numeric' }` | `false` |
+| _`formatViews (remove)`_ | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
 | `hasHeader` | Gets/sets whether the calendar has header. | `boolean` | `true` | `false` |
-| `?headerAlignment` | Controls the alignment of the header. | `vertical \| horizontal` | `horizontal` | `?true` |
-| `monthsNumber(?monthsViewNumber/monthViewsNumber)` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
+| `?headerAlignment (headerPosition)` | Controls the alignment of the header. | `vertical \| horizontal ( top, bottom, start, end)` | `horizontal` | `false` |
+| `visibleMonths(Count)` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
 | `hideOutsideDays (leading/trailing)` | Controls the visibility of the dates that do not belong to the current month. | `boolean` | `false` | `false` |
-| `?activeView` | Sets the active view | `days \| months \| years` | `days` | `false` |
-| `?showWeekNumber` | Show/hide the week numbers in the days-view display | `boolean` | `false` | `false` |
+| `activeView` | Sets the active view | `days \| months \| years` | `days` | `false` |
+| `showWeekNumbers` | Show/hide the week numbers in the days-view display | `boolean` | `false` | `false` |
 | `disabledDates` | Gets/sets the disabled dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
 | `specialDates` | Gets/sets the special dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
 | `?resourceStrings` | | | | |
-| `?activeDate` |
 
 ### Methods
-
-|Name|Description|Return type|Parameters|
+_None_
+<!-- |Name|Description|Return type|Parameters|
 |--|--|--|--|
 | `selectDate` | Selects day(s) based on the selection type. | `void` | `value: Date \| Date[]` |
-| `deselectDate` | Deselects day(s) based on the selection type. | `void` | `value?: Date \| Date[]` |
+| `deselectDate` | Deselects day(s) based on the selection type. | `void` | `value?: Date \| Date[]` | -->
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | `igcChange` | Emitted when calendar changes its `value`. | `false` |  |
-| `igcViewDateChange` | Emitted when `viewDate` changes. | `false` |  |
-| `igcActiveViewChange` | Emitted when `activeView` changes. | `false` |  |
+<!-- | `igcViewDateChange` | Emitted when `viewDate` changes. | `false` |  |
+| `igcActiveViewChange` | Emitted when `activeView` changes. | `false` |  | -->
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
