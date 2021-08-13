@@ -10,4 +10,4 @@
 * [Radio](./Radio-Specification)
 * [Ripple](./Ripple-Specification)
 * [Switch](./Switch-Specification)
-* [Card](./Card)
+* [Card](./Card-Specification)
