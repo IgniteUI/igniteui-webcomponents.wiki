@@ -30,14 +30,6 @@ As an end user, I want to have cards in my application, so that I could be prese
 ## Functionality
 Cards may contain a photo, text, and a link about a single subject. They may display content containing elements of varying size, such as photos with captions of variable length
 
-![Kangaroo Valley Safari](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/card/wiki-images/1.png)
-
-A card example:
-
-### End User Experience 
-![New York City]( https://www.infragistics.com/angular-demos/layouts/card-sample-0)
-![Here]( https://www.infragistics.com/angular-demos/layouts/card-sample-0)
-
 ### Developer Experience
 
 ```html
@@ -62,16 +54,18 @@ A card example:
 
 ### User Interface 
 The end user interface consists of:
- 1.	Header
+ 1.	Header (slots: thumbnail, title, subtitle and default)
  2.	Media 
  3.	Content
- 4.	Actions
+ 4.	Actions (slots: buttons, default and icons)
 
 The card layout:
- *	As a collection, comprises multiple data types, such as images, movies, and text
+ *	Comprises multiple data types, such as images, movies, text
  *	Supports content of highly variable length, such as comments
  *	Contains interactive content, such as +1 buttons or comments
 
 ## ARIA support
 * `Roles`: 
- * role="group". https://www.w3.org/TR/wai-aria-1.1/#group
+ * card -> role="group". https://www.w3.org/TR/wai-aria-1.1/#group
+ * card header -> role="header" 
+ * card media -> role="img" 
