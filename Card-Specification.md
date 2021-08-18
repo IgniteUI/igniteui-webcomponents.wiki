@@ -1,13 +1,13 @@
 ## Overview
 `igc-card` is a container/block which displays a grouped information in a concise and visually aesthetic way.
 ## Objectives
-Provide means for the citizen developers to implement a simple common case, yet customizable cards with minimal efforts. Cards display content composed of different elements whose size or supported actions vary.
+Provide means for the developers to implement a simple common case, yet customizable cards with minimal efforts. Cards display content composed of different elements whose size or supported actions vary.
 
 ## User Stories 
 ### Developer
-1. As a citizen developer, I want to add a card component to my application, so that I can present more details in a wrapper container consisting of header, content, media and footer.
-2. As a citizen developer, I want to be able to add one, two or three lines of text in a card.
-3. As a citizen developer, I want to able to other add elements to the cards like:
+1. As a developer, I want to add a card component to my application, so that I can present more details in a wrapper container consisting of header, content, media and footer.
+2. As a developer, I want to be able to add one, two or three lines of text in a card.
+3. As a developer, I want to able to other add elements to the cards like:
 	* Toggle
 	* Checkbox
 	* Inputs
@@ -16,15 +16,15 @@ Provide means for the citizen developers to implement a simple common case, yet 
 	* Badge
 	* Media
 	* Buttons
-4. As a citizen developer, I want to be able to add left and right align any additional element I add, so that I can order them easily.
-5. As a citizen developer, I want to be able to add different containers in my card, so that I can easily control the order and orientation of card items.
+4. As a developer, I want to be able to add left and right align any additional element I add, so that I can order them easily.
+5. As a developer, I want to be able to add different containers in my card, so that I can easily control the order and orientation of card items.
 ### End user
 As an end user, I want to have cards in my application, so that I could be presented with more details for a topic in a grouped, concise and visually aesthetic way.
 
 ## Acceptance criteria 
 1.	The developer can create cards consisting of header, content, media and actions footer, and can 	order these components/items randomly
-2.	The citizen developer can add one, two or three lines of text.
-3.	The citizen developer can control the orientation and order of the card items
+2.	The developer can add one, two or three lines of text.
+3.	The developer can control the orientation and order of the card items
 4.	The card component has all ARIA tags that apply. 
 
 ## Functionality
