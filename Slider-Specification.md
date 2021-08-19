@@ -156,8 +156,8 @@ The slider component indicates the current state of the settings they control. T
 
 |Name|Description|Type|
 |--|--|--|
-| `oldValue` | The previous value of the slider. | `number` \| `IRangeSliderValue` |
-| `value` | The current value of the slider. | `number` \| `IRangeSliderValue` |
+| `oldValue` | The previous value of the slider. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) |
+| `value` | The current value of the slider. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) |
 
 #### IRangeSliderValue
 
@@ -170,7 +170,7 @@ The slider component indicates the current state of the settings they control. T
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `value` | The current slider value. | `number` \| `IRangeSliderValue` | `0` | `false` |
+| `value` | The current slider value. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) | `0` | `false` |
 | `minValue` | The minimum value of the slider. | `number` | `0` | `false` |
 | `maxValue` | The maximum value of the slider. | `number` | `100` | `false` |
 | `lowerBound` | The lower boundary of the slider value. If not set is the same as min value. | `number` | `0` | `false` |
