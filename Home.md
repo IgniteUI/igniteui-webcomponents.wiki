@@ -9,4 +9,5 @@
 * [Navigation Bar](./Navigation-Bar-Specification)
 * [Radio](./Radio-Specification)
 * [Ripple](./Ripple-Specification)
+* [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
