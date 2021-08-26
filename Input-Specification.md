@@ -79,7 +79,7 @@ You should be able to configure the `igc-input` by setting its properties:
 | `autofocus` | Automatically focuses the input on page load. | Boolean | `false` | `false` |
 | `label` | Sets the label of the input field. | string | `-` | false |
 | `placeholder` | Sets the placeholder of the input field. | string | `-` | false |
-| `outlined` | Sets material-themed inputs to outlined style mode. | Boolean| `false` | true |
+| `outlined` | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode. | Boolean| `false` | true |
 
 ##### 3.1.2 Events
 The `igc-input` emits the following events:
