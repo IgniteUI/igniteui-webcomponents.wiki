@@ -117,9 +117,8 @@ The `igc-input` exposes the following methods:
 |--|--|
 | input | The native input. |
 | label | The native label. |
-| start | The input field start part, containing the prefix. |
-| notch | The input field middle part, containing the input and/or label. |
-| end |  The input field end part, containing the suffix. |
+| prefix | The prefix container. |
+| suffix |  The suffix container. |
 
 ## <a name='aria-support'>4. Accessibility & ARIA Support</a>
 The encapsulated native input is the de facto focusable and interactive element. The input can be labeled using the `label` attribute, which utilizes the native `<label>` element to provide a semantically correct label that is fully accessible. 
