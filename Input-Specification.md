@@ -29,6 +29,7 @@ Developer:
 * As a developer, I want to be able to set the input as **valid** so that I can deterministically mark a field as valid.
 * As a developer, I want to be able to set the input as **invalid** so that I can deterministically mark a field as invalid.
 * As a developer, I want to be able to set the **autocomplete** attribute so that the field can suggest previously entered values like emails, phone numbers, passwords, etc.
+* As a developer, I want to be able to set the **step** attribute so that numeric fields can be incremented by a specified amount.
 * As a developer, I want to be able to set the **autofocus** attribute so that the field can become focused on initial page load.
 * As a developer, I want to add a **label** so that the user would know what to enter and easily differentate between several inputs placed on the same page. 
 * As a developer, I want to add a **placeholder** so that the user has an example of the expected input value. A placeholder can be used without or with a label.
@@ -73,6 +74,7 @@ You should be able to configure the `igc-input` by setting its properties:
 | `maxlength` | The maximum length of the input value. | number | `false` | - |
 | `min` | The minimum value of the input. | string / number | `false` | - |
 | `max` | The maximum value of the input. | string / number | `false` | - |
+| `step` | Increments the input by the specified value. | number | `false` | - |
 | `autocomplete` | The autocomplete attribute of the input. | string | `false` | - |
 | `autofocus` | Automatically focuses the input on page load. | Boolean | `false` | `false` |
 | `label` | Sets the label of the input field. | string | `false` | - |
