@@ -189,6 +189,14 @@ The slider component indicates the current state of the settings they control. T
 | `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `top` \| `bottom` | `bottom` | `false` |
 | `tickLabelOrientation` | Changes the orientation of the tick labels. | `horizontal` \| `toptobottom` \| `bottomtotop` | `horizontal` | `false` |
 
+### Events
+
+The `igc-slider` should emit the following event:
+
+| Name | Description | Cancelable | Parameters |
+|--|--|--|--|
+| `igcChange` | Emitted when the slider value is changed. | `false` | [`ISliderValueChangeEventArgs`](#islidervaluechangeeventargs)|
+
 ### CSS Parts
 |Name|Description|
 |--|--|
@@ -196,7 +204,10 @@ The slider component indicates the current state of the settings they control. T
 | fill | Part of the track which is highlighted based on the slider value. |
 | step | The visual representation of the step that is used to increment/decrement the value. |
 | tick | The divider of the slider track. |
+| tick-label | The label for the tick. |
+| tick-group | The group of primary/secondary ticks. |
 | thumb | The thumb that can be moved to change the value of the slider. |
+| thumb-label | The label displayed above the thumb. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
