@@ -110,6 +110,7 @@ The `igc-input` exposes the following methods:
 |--|--|
 | prefix | The prefix slot. |
 | suffix | The suffix slot. |
+| helper-text | The helper-text slot. |
 
 ##### 3.1.5 CSS Parts
 |Name|Description|
