@@ -67,7 +67,6 @@ You should be able to configure the `igc-input` by setting its properties:
 | `disabled` | Sets the disabled state of the input field. | Boolean | `false` | `true` |
 | `readonly` | Sets the input field as read-only. | Boolean | `false` | `true` |
 | `required` | Sets the required state of the input field. | Boolean | `false` | `true` |
-| `valid` | Sets the validity of the input. | Boolean | `false` | `true` |
 | `invalid` | Sets the validity of the input. | Boolean | `false` | `true` |
 | `pattern` | Pattern to validate the input against. | string | `-` | false |
 | `minlength` | The minimum length of the input value. | number | `-` | false |
