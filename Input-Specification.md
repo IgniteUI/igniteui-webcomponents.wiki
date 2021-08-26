@@ -62,23 +62,22 @@ You should be able to configure the `igc-input` by setting its properties:
 |--|--|--|--|--|
 | `name` | Sets the name of the input field. | string | - | `false` |
 | `value` | Sets the value of the input field. | string | - | `false` |
-| `type` | Sets the checked state of the type of the input field. | 'email', 'number', 'password', 'search', 'tel', 'text', 'url' | `false` | `text` |
+| `type` | Sets the checked state of the type of the input field. | 'email', 'number', 'password', 'search', 'tel', 'text', 'url' | `text` | `false` |
 | `disabled` | Sets the disabled state of the input field. | Boolean | `false` | `true` |
 | `readonly` | Sets the input field as read-only. | Boolean | `false` | `true` |
 | `required` | Sets the required state of the input field. | Boolean | `false` | `true` |
-| `valid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
-| `invalid` | Sets the validity of the radio button. | Boolean | `false` | `true` |
-| `pattern` | Pattern to validate the input against. | string | `false` | - |
-| `readonly` | Sets the the input field to read-only mode. | Boolean | `true` | `false` |
-| `minlength` | The minimum length of the input value. | number | `false` | - |
-| `maxlength` | The maximum length of the input value. | number | `false` | - |
-| `min` | The minimum value of the input. | string / number | `false` | - |
-| `max` | The maximum value of the input. | string / number | `false` | - |
-| `step` | Increments the input by the specified value. | number | `false` | - |
-| `autocomplete` | The autocomplete attribute of the input. | string | `false` | - |
+| `valid` | Sets the validity of the input. | Boolean | `false` | `true` |
+| `invalid` | Sets the validity of the input. | Boolean | `false` | `true` |
+| `pattern` | Pattern to validate the input against. | string | `-` | false |
+| `minlength` | The minimum length of the input value. | number | `-` | false |
+| `maxlength` | The maximum length of the input value. | number | `-` | false |
+| `min` | The minimum value of the input. | string / number | `-` | false |
+| `max` | The maximum value of the input. | string / number | `-` | false |
+| `step` | Increments the input by the specified value. | number | `-` | false |
+| `autocomplete` | The autocomplete attribute of the input. | string | `-` | false |
 | `autofocus` | Automatically focuses the input on page load. | Boolean | `false` | `false` |
-| `label` | Sets the label of the input field. | string | `false` | - |
-| `placeholder` | Sets the placeholder of the input field. | string | `false` | - |
+| `label` | Sets the label of the input field. | string | `-` | false |
+| `placeholder` | Sets the placeholder of the input field. | string | `-` | false |
 
 ##### 3.1.2 Events
 The `igc-input` emits the following events:
