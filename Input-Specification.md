@@ -101,6 +101,8 @@ The `igc-input` exposes the following methods:
 | `select` | Select all text in the input. | message: string |
 | `setRangeText` | Replaces the selected range of text with a new value. | message: string |
 | `setSelectionRange` | Sets the start and end position of the text selection. | message: string |
+| `stepUp` | Increments the value of a numeric input by one or by the specified number of units. | `-` |
+| `stepDown` | Decrements the value of a numeric input by one or by the specified number of units. | `-` |
 
 ##### 3.1.4 Slots
 
