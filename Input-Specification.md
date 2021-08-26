@@ -94,13 +94,13 @@ The `igc-input` exposes the following methods:
 
 | Name | Description | Arguments |
 |--|--|--|
-| `focus` | Sets the radio on focus. | options: FocusOptions |
-| `blur` | Removes the focus from the radio | - |
+| `focus` | Sets the input on focus. | options: FocusOptions |
+| `blur` | Removes the focus from the input| - |
 | `reportValidity` | Checks for validity and shows a validation message if the component is invalid.| - |
 | `setCustomValidity` | Sets a custom validation message. If the message is not empty, the field will be considered invalid. | message: string |
-| `select` | Select all text in the input. | message: string |
-| `setRangeText` | Replaces the selected range of text with a new value. | message: string |
-| `setSelectionRange` | Sets the start and end position of the text selection. | message: string |
+| `select` | Select all text in the input. | `-` |
+| `setRangeText` | Replaces the selected range of text with a new value. | `-` |
+| `setSelectionRange` | Sets the start and end position of the text selection. | `selectionStart: number, selectionEnd: number, [selectionDirection]` |
 | `stepUp` | Increments the value of a numeric input by one or by the specified number of units. | `-` |
 | `stepDown` | Decrements the value of a numeric input by one or by the specified number of units. | `-` |
 
