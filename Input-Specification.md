@@ -26,7 +26,6 @@ Developer:
 * As a developer, I want to be able to set the input as **disabled** so that the input field value couldn't be modified or interacted with.
 * As a developer, I want to be able to set the input as **readonly** so that the input field value couldn't be modified but can still be focusable and/or interacted with.
 * As a developer, I want to be able to provide a **pattern** so that the input field value can be validated against specific criteria.
-* As a developer, I want to be able to set the input as **valid** so that I can deterministically mark a field as valid.
 * As a developer, I want to be able to set the input as **invalid** so that I can deterministically mark a field as invalid.
 * As a developer, I want to be able to set the **autocomplete** attribute so that the field can suggest previously entered values like emails, phone numbers, passwords, etc.
 * As a developer, I want to be able to set the **step** attribute so that numeric fields can be incremented by a specified amount.
