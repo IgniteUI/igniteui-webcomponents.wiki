@@ -109,6 +109,8 @@ The `igc-input` exposes the following methods:
 | start | The input field button start part, containing the prefix. |
 | middle | The input field middle part. |
 | end |  The input field button end part, containing the prefix. |
+| input |  The native input. |
+| label |  The native label. |
 
 ## <a name='references'>4. References</a>
 
