@@ -17,7 +17,7 @@ The `igc-input` component provides an interactive way to accept data from the us
 Developer:
 * As a developer, I want to add an input of different HTML input **types**(date, datetime-local, email, month, number, password, search, tel, text, time, url, week) so that the user can enter different types of information in the app.
 * As a developer, I want to be able to provide a **name** so that the input field is identifiable in the context of a web form.
-* As a developer, I want to be able to set a **value** so that the input field can be programatically initialized or updated.
+* As a developer, I want to be able to set a **value** so that the input field can be programmatically initialized or updated.
 * As a developer, I want to be able to set **min** so that I can restrict the minimum value of the input.
 * As a developer, I want to be able to set **max** so that I can restrict the maximum value of the input.
 * As a developer, I want to be able to set **minlength** so that I can restrict the minimum length of the input value.
@@ -31,14 +31,15 @@ Developer:
 * As a developer, I want to be able to set the **autocomplete** attribute so that the field can suggest previously entered values like emails, phone numbers, passwords, etc.
 * As a developer, I want to be able to set the **step** attribute so that numeric fields can be incremented by a specified amount.
 * As a developer, I want to be able to set the **autofocus** attribute so that the field can become focused on initial page load.
-* As a developer, I want to add a **label** so that the user would know what to enter and easily differentate between several inputs placed on the same page. 
+* As a developer, I want to add a **label** so that the user would know what to enter and easily differentiate between several inputs placed on the same page. 
 * As a developer, I want to add a **placeholder** so that the user has an example of the expected input value. A placeholder can be used without or with a label.
 * As a developer, I want to add a **prefix and/or suffix** content so that I can make compound, padded input fields comprised of icons and text.
 * As a developer, I want to add a **helper text** (left or/and right aligned) so that the user would have more details and updates (hints/errors) about this field.
 * As a developer, I want to have **states** and corresponding design styles (enabled: idle & empty, hover, press, focus, idle & filled, error, disabled, read-only, valid/invalid, empty/filled) applied to all input parts (label, placeholder, helper text, prefix, suffix, etc.) so that the user would know the state of the input and act accordingly.
 * As a developer, I want to be able to make the prefix and suffix **actionable** so that the user can further interact with them.
-* As a developer, I want to be able to programatically select all or some characters of the input value so that I can extract the exact information I need based on the constraints I have.
- 
+* As a developer, I want to be able to programmatically select all or some characters of the input value so that I can extract the exact information I need based on the constraints I have.
+* As a developer, I want to be able to alter between `filled` and `outlined` styles for material-styled inputs so that I can have differently styled material inputs.
+
 End user:
 * As an end user, I want to enter characters in a field so that I can provide data to a web form or other parts of an application.
 * As an end user, I want to have a visual indicator, such as **outline** so that I will know which input field is currently on focus.
@@ -78,6 +79,7 @@ You should be able to configure the `igc-input` by setting its properties:
 | `autofocus` | Automatically focuses the input on page load. | Boolean | `false` | `false` |
 | `label` | Sets the label of the input field. | string | `-` | false |
 | `placeholder` | Sets the placeholder of the input field. | string | `-` | false |
+| `outlined` | Sets material-themed inputs to outlined style mode. | Boolean| `false` | true |
 
 ##### 3.1.2 Events
 The `igc-input` emits the following events:
