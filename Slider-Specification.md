@@ -60,7 +60,7 @@ The slider component indicates the current state of the settings they control. T
  - Story 4: As a developer, I want to change the type of the slider, so that I can set the value selection to single or range.
  - Story 5: As a developer, I want to know the previous and the current values per every slide, so that I can track the changes.
  - Story 6: As a developer, I want to manipulate the slider values using two way data binding, so that I can update the values dynamically.
- - Story 7: As a developer, I want to set minimum and maximum values, so that I can decide what values are displayed at the start and at the end of the track.
+ - Story 7: As a developer, I want to set minimum and maximum values, so that I can decide what values are displayed at the start and at the end of the track. Start and end value can be e.g. 0 and 100 and thumb default position 0 which is left end or -50 and +50 and thumb default position 0 which is middle.
  - Story 8: As a developer, I want to set boundaries, so that I can limit the sliding range in a given number sequence.
  - Story 9: As a developer, I want to modify the visibility duration of the thumb label which shows the current slider value, so that I can specify how many milliseconds it will be visible.
  - Story 10: As a developer, I want to enable tick marks and set different tick intervals, so that I can easily determine slider scale and track the thumb positioning.
