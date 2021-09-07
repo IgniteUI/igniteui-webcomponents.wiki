@@ -65,9 +65,9 @@ You should be able to configure the `igc-toggle` by setting its properties:
 #### 3.1.2 Methods
 | Name | Description | Parameters |
 |--|--|--|
-| `open`| Opens the toggle. | |
-| `close` | Closes the toggle. | |
-| `toggle` | Toggles between opened and closed. | |
+| `open`| Opens the toggle. | - |
+| `close` | Closes the toggle. | - |
+| `toggle` | Toggles between opened and closed. | - |
 
 #### 3.1.3 Events
 
