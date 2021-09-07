@@ -52,11 +52,38 @@ The `<igc-toggle>` component displays some content on top of another. It can be 
 
 3.1. API
 
-3.1.1 Properties
+#### 3.1.1 Properties
 You should be able to configure the `igc-toggle` by setting its properties:
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `placement` | Sets the position of the toggle. | Placement | `bottom-start` | `false` |
-| `modal` | Whether the toggle is no modal state. | boolean | `false` | `true` |
+| `placement` | Sets the position of the toggle. | `Placement` | `bottom-start` | `false` |
+| `modal` | Whether the toggle is no modal state. | `boolean` | `false` | `true` |
 | `flip` | Whether to adjust toggle's position based on the available space. | `boolean` | `true` | `false`|
+| `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | `boolean` | `true` | `false` |
+
+#### 3.1.2 Methods
+| Name | Description | Parameters |
+|--|--|--|
+| `open`| Opens the toggle. | |
+| `close` | Closes the toggle. | |
+| `toggle` | Toggles between opened and closed. | |
+
+#### 3.1.3 Events
+
+| Name | Description | Cancelable | Arguments |
+|--|--|--|--|
+| `igcOpening`| Emitted just before opening the toggle. | `true` ||
+| `igcOpened` | Emitted after opening the toggle. | `false` | |
+| `igcClosing` | Emitted just before closing the toggle. | `true` | |
+| `igcClosed` | Emitted after closing the toggle. | `false` | |
+
+#### 3.1.4 Slots
+
+| Name | Description |
+|--|--|
+| `default`| Toggle's content|
+
+## <a name='aria-support'>4. Accessibility & ARIA Support</a>
+
+## <a name='references'>5. References</a>
