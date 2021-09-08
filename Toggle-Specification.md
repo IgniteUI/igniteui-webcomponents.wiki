@@ -62,7 +62,7 @@ You should be able to configure the `igc-toggle` by setting its properties:
 | `collapsed` | Sets toggle's visibility. | Boolean | `true` | `false` |
 | `placement` | Sets the position of the toggle. | Placement | `bottom-start` | `false` |
 | ` scrollStrategy` | Determines the behavior of the toggle while scrolling the container. |  | `absolute` | `false` |
-| `modal` | Whether the toggle is no modal state. | Boolean | `false` | `true` |
+| `modal` | Whether the toggle is in modal state. | Boolean | `false` | `true` |
 | `flip` | Whether to adjust toggle's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | Boolean | `true` | `false` |
 
