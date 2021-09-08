@@ -7,6 +7,7 @@
 3. [Functionality](#functionality)
 4. [Accessibility & ARIA Support](#aria-support)
 5. [References](#references)
+6. [Dependencies](#dependencies)
 
 ### Owned by
 **Team Name**: CodeX
@@ -42,6 +43,7 @@ The `<igc-toggle>` component displays some content on top of another. It can be 
  - As a developer, I want to be able to control whether the toggle component is modal or not.
  - As a developer, I want to control whether the toggle component's position should be automatically addjusted according to the available space.
  - As a developer, I want to control the opening and closing of the component via events.
+ - As a developer, I want to control what happens with the open toggle during scrolling.
 
 **End-user stories:**
 
@@ -57,23 +59,25 @@ You should be able to configure the `igc-toggle` by setting its properties:
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `placement` | Sets the position of the toggle. | `Placement` | `bottom-start` | `false` |
-| `modal` | Whether the toggle is no modal state. | `boolean` | `false` | `true` |
-| `flip` | Whether to adjust toggle's position based on the available space. | `boolean` | `true` | `false`|
-| `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | `boolean` | `true` | `false` |
+| `collapsed` | Sets toggle's visibility. | Boolean | `true` | `false` |
+| `placement` | Sets the position of the toggle. | Placement | `bottom-start` | `false` |
+| ` scrollStrategy` | Determines the behavior of the toggle while scrolling the container. |  | `absolute` | `false` |
+| `modal` | Whether the toggle is no modal state. | Boolean | `false` | `true` |
+| `flip` | Whether to adjust toggle's position based on the available space. | Boolean | `true` | `false`|
+| `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | Boolean | `true` | `false` |
 
 #### 3.1.2 Methods
 | Name | Description | Parameters |
 |--|--|--|
-| `open`| Opens the toggle. | - |
-| `close` | Closes the toggle. | - |
-| `toggle` | Toggles between opened and closed. | - |
+| `show`| Shows the toggle. | - |
+| `hide` | Hides the toggle. | - |
+| `toggle` | Toggles between open and collapsed. | - |
 
 #### 3.1.3 Events
 
 | Name | Description | Cancelable | Arguments |
 |--|--|--|--|
-| `igcOpening`| Emitted just before opening the toggle. | `true` ||
+| `igcOpening`| Emitted just before opening the toggle. | `true` | |
 | `igcOpened` | Emitted after opening the toggle. | `false` | |
 | `igcClosing` | Emitted just before closing the toggle. | `true` | |
 | `igcClosed` | Emitted after closing the toggle. | `false` | |
@@ -82,8 +86,11 @@ You should be able to configure the `igc-toggle` by setting its properties:
 
 | Name | Description |
 |--|--|
-| `default`| Toggle's content|
+| `(default)`| Renders the toggle's content |
 
 ## <a name='aria-support'>4. Accessibility & ARIA Support</a>
 
 ## <a name='references'>5. References</a>
+
+## <a name='dependencies'>6. Dependencies</a>
+The `igc-toggle` component depends on [Popper](https://popperjs.bootcss.com/docs/v2/) and utilizes its positioning capabilities.
