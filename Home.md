@@ -13,3 +13,6 @@
 * [Ripple](./Ripple-Specification)
 * [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
+
+### Documentation and Tooling
+* [VSCode custom data](./VSCode-custom-data-format-setup)
