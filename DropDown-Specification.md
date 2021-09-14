@@ -5,9 +5,11 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [Accessibility & ARIA Support](#aria-support)
-5. [References](#references)
-6. [Dependencies](#dependencies)
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [Test scenarios](#tests)
+7. [References](#references)
+8. [Dependencies](#dependencies)
 
 ### Owned by
 **Team Name**: CodeX
@@ -29,14 +31,6 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Galina Edinakova                   | 13-Sep-2021       |                                           
-
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test scenarios](#tests)
-7. [References](#references)
 
 ## <a name='overview'>1. Overview</a>
 
@@ -151,7 +145,7 @@ Pressing the Esc key closes the dropdown without changing the selection.
 Pressing the Home key scrolls the list and sets the focus to the first selectable item (not disabled or header).
 Pressing the End key scrolls the list and sets the focus to the last selectable item.
 
-4.5. API
+3.4. API
 ### Properties
 
  `IgcDropDownComponent`
@@ -215,14 +209,20 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 
 **Note**: igc-dropdown API `select` method will trigger the `igcSelection` event
 
-## <a name='aria-support'>5. ARIA Support</a>
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)`| Renders the dropdown's content |
+
+## <a name='aria-support'>4. ARIA Support</a>
 
 We provide the `aria-selected` property which lets the screen readers know if an item is selected or not.
 
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
 * the only mode of selection will be single
 * moving the focus up and down via the keyboard will not change selection.
@@ -231,7 +231,7 @@ The following components gets the corresponding aria attributes
 * We will provide default value for `min-width` with CSS and will allow the users to set actual `width` property. There will not be a default `max-width` set, as it may differ per app-scenario.
 * (?)The `igc-drop-down-item-group` tag should be used only to group `igc-drop-down-item`s. All other content will be disregarded by the `IgcDropDownGroupComponent`.
 
-# <a name='tests'>7. Test Scenarios
+# <a name='tests'>6. Test Scenarios</a>
 ## Automated
 * The dropdown shows all items properly
 * The dropdown is properly positioned according to the placement setting
@@ -260,52 +260,8 @@ The following components gets the corresponding aria attributes
 * The user may have more than one dropdown controls on the same page.
 * The dropdown content should not "flicker" when opening
 
-## <a name='references'>8. References</a>
-[igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
+## <a name='references'>7. References</a>
 https://material-components-web.appspot.com/select.html https://material.angular.io/components/select/overview https://material.angular.io/components/menu/overview https://material.io/guidelines/components/menus.html#menus-simple-menus
-## <a name='overview'>1. Overview</a>
 
-The `<igc-dropdown>` component extends the `<igc-toggle>` component and displays a list of selectable drop-down items.
-
-## <a name='user-stories'>2. User Stories</a>
-
-**Developer stories:**
-
- - As a developer, I want to specify the dropdown's position relative to a target(anchor) element.
- - As a developer, I want to be able to display selectable drop-down items.
- - As a developer, I want to control whether the dropdown component's position should be automatically addjusted according to the available space.
- - As a developer, I want to control the opening and closing of the component via events.
- - As a developer, I want to control what happens with the open dropdown during scrolling.
-
-**End-user stories:**
-
- - As an end-user, I want to be able to open and close the dropdown on performing an action like clicking a button.
- - As an end-user, I want to be able to select a single item from the drop-down list.
- - As an end-user, I want to close(or keep) the dropdown when clicking outside of it.
-
-## <a name='functionality'>3. Functionality</a>
-
-3.1. API
-
-#### 3.1.1 Properties
-You should be able to configure the `igc-dropdown` by setting its properties:
-
-
-#### 3.1.3 Events
-
-| Name | Description | Cancelable | Arguments |
-|--|--|--|--|
-| `igcOpening`| Emitted just before opening the toggle. | `true` | |
-| `igcOpened` | Emitted after opening the toggle. | `false` | |
-| `igcClosing` | Emitted just before closing the toggle. | `true` | |
-| `igcClosed` | Emitted after closing the toggle. | `false` | |
-| `igcSelectionChange` | Emitter on selecting an item. | `false` | |
-
-#### 3.1.4 Slots
-
-| Name | Description |
-|--|--|
-| `(default)`| Renders the dropdown's content |
-
-## <a name='dependencies'>6. Dependencies</a>
+## <a name='dependencies'>8. Dependencies</a>
 The `igc-dropdown` component depends on [Popper](https://popperjs.bootcss.com/docs/v2/) and utilizes its positioning capabilities.
