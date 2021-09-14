@@ -37,3 +37,32 @@ reflected in the generated story file.
     @property()
     label!: string;
     ```
+
+
+## Useful commands
+```shell
+npm run build:docs:json
+```
+Builds the JSON metadata for each documented component in the source directory. Runs automatically when you start the Storybook preview or you build the package.
+<hr />
+
+```shell
+npm run build:docs:md
+```
+Builds the markdown metadata for each documented component in the source directory.
+
+**Hint:** Very useful for writing the API part of a specification of a component.
+Create a proof of concept, document it and run this command.
+<hr />
+
+```shell
+npm run build:docs:schema
+```
+Generates the [Custom Element Manifest](https://github.com/webcomponents/custom-elements-manifest) for the package.
+<hr />
+
+```shell
+build:docs:vscode-schema
+```
+Generates the VSCode custom data manifest. More info [here](https://github.com/microsoft/vscode-custom-data).
+For how to test and use it [here](./VSCode-custom-data-format-setup).
