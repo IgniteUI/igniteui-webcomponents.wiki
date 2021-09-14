@@ -74,11 +74,11 @@ The `igc-dropdown` should appear above all other in-app UI elements.
  
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. End User Experience
+### 3.1. End User Experience
 
 Users are able to select an item from a predefined list of items which is displayed in the application UI.
 
-3.2. Developer Experience
+### 3.2. Developer Experience
 
 Developers are able to select items programatically like:
 
@@ -94,7 +94,7 @@ Developers can also subscribe to an event emitted before the item selection is c
 
 The ***igc-drop-down-item-group*** component can be used inside of the ***igc-drop-down*** to group ***igc-drop-down-items***. The example below illustrates how to display hierarchical data in drop down groups:
 ```typescript
-    // in example.component.ts
+    // in example.ts
     export class MyExampleComponent {
         ...
         foods: any[] =  [{
@@ -124,7 +124,8 @@ The ***igc-drop-down-item-group*** component can be used inside of the ***igc-dr
 ```
 ```html
     <!-- example.ts -->
-    <igc-drop-down>
+   render() {
+    return html`<igc-drop-down>
       ${foods.map((item) => {
         return html`
         <igc-dropdown-item-group>
@@ -134,10 +135,11 @@ The ***igc-drop-down-item-group*** component can be used inside of the ***igc-dr
             <igc-drop-down-item>${food.name}<igc-drop-down-item>`
         </igc-dropdown-item-group>`
       })}
-    </igc-drop-down>
+    </igc-drop-down>`;
+  }
 ```
 
-3.3. Keyboard Navigation
+### 3.3. Keyboard Navigation
 
 The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
 
@@ -145,8 +147,8 @@ Pressing the Esc key closes the dropdown without changing the selection.
 Pressing the Home key scrolls the list and sets the focus to the first selectable item (not disabled or header).
 Pressing the End key scrolls the list and sets the focus to the last selectable item.
 
-3.4. API
-### Properties
+### 3.4. API
+#### Properties
 
  `IgcDropDownComponent`
 | Name | Description | Type | Default value | Reflected |
@@ -184,7 +186,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 |----------|---------------------------------------------------------------------------------------------------------|-------- |---------|--------|
 | disabled | Sets/gets if the given item group is disabled. When true, disables all drop down items inside the group.| Boolean | `false` | `true` |
 
-### Methods
+#### Methods
 
 `IgcDropDownComponent`
 
@@ -195,7 +197,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | hide   | Hides the dropdown      | none                            |
 | select | Select an item by index | new selected item or item index |
  
-### Events
+#### Events
 
 `IgcDropDownComponent`
 
@@ -209,7 +211,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 
 **Note**: igc-dropdown API `select` method will trigger the `igcSelection` event
 
-### Slots
+#### Slots
 
 | Name | Description |
 |--|--|
