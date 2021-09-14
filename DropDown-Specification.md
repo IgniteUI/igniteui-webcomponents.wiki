@@ -233,8 +233,8 @@ The following components gets the corresponding aria attributes
 * We will provide default value for `min-width` with CSS and will allow the users to set actual `width` property. There will not be a default `max-width` set, as it may differ per app-scenario.
 * (?)The `igc-drop-down-item-group` tag should be used only to group `igc-drop-down-item`s. All other content will be disregarded by the `IgcDropDownGroupComponent`.
 
-# <a name='tests'>6. Test Scenarios</a>
-## Automated
+## <a name='tests'>6. Test Scenarios</a>
+### Automated
 * The dropdown shows all items properly
 * The dropdown is properly positioned according to the placement setting
 * The user should be able to select an item by SPACE/ENTER keys and by click
@@ -256,7 +256,7 @@ The following components gets the corresponding aria attributes
 * Drop down groups do render all items in them correctly
 * All drop down items in a disabled drop down group are also disabled
 
-## Manual
+### Manual
 * The dropdown shows/hides in a timely manner with a big number of items
 * Focus is changed in a timely manner when navigating via keyboard
 * The user may have more than one dropdown controls on the same page.
