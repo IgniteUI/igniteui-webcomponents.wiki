@@ -31,17 +31,13 @@ It provides API for the most common use cases when it comes to performing app na
 |--|--|--|--|
 | `open` | State of the drawer. | boolean | `false` |
 | `position` | Sets the position of the drawer. | start, end, top, bottom| `start` |
-| `pin` | Pinned state of the drawer. | boolean | `false` |
-| `mini` | Sets the mini navigation drawer. | boolean | `false` |
-| `width` | Sets the width of the drawer in its open state. | string | defaultValue? |
-| `miniWidth ` | Sets the width of the mini drawer in its open state. | string | defaultValue? |
-| `pinThreshold` | The minimum width required for automatic pin to be toggled. Can be set to falsy value to ignore. | number | `1024` |
+| `pinned` | Pinned state of the drawer. | boolean | `false` |
 
 ### Methods
 | Name | Description | 
 |--|--|
-| open | Opens the navigation drawer. Has no effect if already opened.  |
-| close | Closes the navigation drawer. Has no effect if already closed. |
+| show| Opens the navigation drawer. Has no effect if already opened.  |
+| hide | Closes the navigation drawer. Has no effect if already closed. |
 | toggle | Toggles the open state of the navigation drawer |
 
 
@@ -52,6 +48,19 @@ It provides API for the most common use cases when it comes to performing app na
 | igcOpened | Fired when the drawer is opened. |
 | igcClosing | Fired when the drawer is about to close. |
 | igcClosed | Fired when the drawer is closed. |
+
+### Slots
+|Name|Description|
+|--|--|
+| (default) | The default slot for the drawer. |
+| mini | The slot for the mini variant of the drawer |
+
+### CSS Parts
+|Name|Description|
+|--|--|
+| base | The base wrapper of the navigation drawer. |
+| main | The main container. |
+| mini | The mini container. |
 
 
 
