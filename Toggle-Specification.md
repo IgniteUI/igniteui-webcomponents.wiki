@@ -66,6 +66,7 @@ You should be able to configure the `igc-toggle` by setting its properties:
 | `modal` | Whether the toggle is in modal state. | Boolean | `false` | `true` |
 | `flip` | Whether to adjust toggle's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | Boolean | `true` | `false` |
+| `target` | The target element to position the popper. | `HTMLElement \| VirtualElement` | | `false` |
 
 #### 3.1.2 Methods
 | Name | Description | Parameters |
