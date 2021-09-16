@@ -32,7 +32,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The `<igc-toggle>` component displays some content on top of another. It can be positioned relative to a specified target element or a certain bounding rectangle.
+The `<igc-toggle>` component displays some content on top of another. It can be positioned relative to a specified target DOM element or a virtual area defined by its coordinates.
 
 ## <a name='user-stories'>2. User Stories</a>
 
