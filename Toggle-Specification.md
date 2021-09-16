@@ -39,16 +39,17 @@ The `<igc-toggle>` component displays some content on top of another. It can be 
 **Developer stories:**
 
  - As a developer, I want to specify the toggle's position relative to a target(anchor) element.
- - As a developer, I want to display the toggle relative to a certain bounding rectangle without having an actual target element.
+ - As a developer, I want to display the toggle relative to a certain virtual rectangular area without having an actual target DOM element.
  - As a developer, I want to be able to control whether the toggle component is modal or not.
  - As a developer, I want to control whether the toggle component's position should be automatically addjusted according to the available space.
  - As a developer, I want to control the opening and closing of the component via events.
  - As a developer, I want to control what happens with the open toggle during scrolling.
+ - As a developer, I want to have API to show and hide the toggle.
 
 **End-user stories:**
 
- - As an end-user, I want to be able to open and close the toggle on performing an action like clicking a button.
- - As an end-user, I want to close(or keep) the toggle when clicking outside of it.
+ - As an end-user, I want to be able to show and hide the toggle on performing an action like clicking a button.
+ - As an end-user, I want to hide(or keep) the toggle when clicking outside of it.
 
 ## <a name='functionality'>3. Functionality</a>
 
