@@ -73,6 +73,7 @@ You should be able to configure the `igc-toggle` by setting its properties:
 | `show`| Shows the toggle. | - |
 | `hide` | Hides the toggle. | - |
 | `toggle` | Toggles between open and collapsed. | - |
+| `setOffset` | Offsets the toggle along the corresponding axis by the provided amount | deltaX: number, deltaY: number | 
 
 #### 3.1.3 Events
 
