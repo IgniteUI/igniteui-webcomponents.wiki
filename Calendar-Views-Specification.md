@@ -47,19 +47,13 @@ Calendar views should provide means for instantiating each available view of the
 ```html
 <igc-years-view></igc-years-view>
 ```
- - Story 2: As a developer, I want to be able to bind `igc-years-view` to a date object from the model.
- - Story 3: As a developer, I want to be able to use `igc-years-view` as a form control.
- - Story 4: As a developer, I want to be able to apply formatting on the `igc-years-view` component.
- - Story 5: As a developer, I want to be able to control the locale for the `igc-years-view` component.
- - Story 6: As a developer, I want to be able to implement custom logic when an year is selected.
- - Story 7: As a developer, I want to be notified when an year is selected.
+ - Story 2: As a developer, I want to specify the number of visible years.
+ - Story 3: As a developer, I want to be notified when an year is selected.
 
 **End-user stories:**
 
  - Story 1: As an end user, I want to be able to pick an year via mouse click.
  - Story 2: As an end user, I want to be able to navigate to next/previous years and pick an year with the keyboard.
- - Story 3: As an end user, I want to be able to scroll through the years with the mouse wheel.
- - Story 4: As an end user, I want to have the years displayed in different formatting and locale.
 
 ### <a name='functionality'>Functionality</a>
 
@@ -72,8 +66,7 @@ Calendar views should provide means for instantiating each available view of the
 Instantiate the years view as a separate component.
 
 ```html
-<igc-years-view locale="fr"
-                yearFormat="2-digit">
+<igc-years-view years-per-page="18">
 </igc-years-view>
 ```
 
@@ -84,9 +77,7 @@ Instantiate the years view as a separate component.
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `value` | Gets/sets the selected date. Default is the current date. | `Date` | `new Date()` | `false` |
-| `yearFormat` | Gets/sets the year format option of the years view.| `numeric \| 2-digit` | `numeric` | `false` |
-| `formatView` | Gets/sets whether the view should be rendered according to the locale and yearFormat | `boolean` | `false` | `false` |
-| `locale` | Gets/sets the `locale` of the years view. | `string` | `en` | `false` |
+| `yearsPerPage` | Gets/sets the number of visible years.| `numeric \| 2-digit` | `numeric` | `false` |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
@@ -103,12 +94,9 @@ Instantiate the years view as a separate component.
 ```html
 <igc-months-view></igc-months-view>
 ```
- - Story 2: As a developer, I want to be able to bind `igc-months-view` to a date object.
- - Story 3: As a developer, I want to be able to implement `igc-months-view` as a form control.
- - Story 4: As a developer, I want to be able to apply formatting on the `igc-months-view` component.
- - Story 5: As a developer, I want to be able to control the locale for the `igc-months-view` component.
- - Story 6: As a developer, I want to be able to implement custom logic when a month is selected.
- - Story 7: As a developer, I want to be notified when an year is selected.
+ - Story 2: As a developer, I want to be able to apply formatting on the `igc-months-view` component.
+ - Story 3: As a developer, I want to be able to control the locale for the `igc-months-view` component.
+ - Story 4: As a developer, I want to be notified when an year is selected.
  
 **End-user stories:**
 
@@ -128,7 +116,7 @@ Instantiate the months view as a separate component.
 
 ```html
 <igc-months-view locale="fr"
-                 monthFormat="2-digit">
+                 month-format="2-digit">
 </igc-months-view>
 ```
 
@@ -140,7 +128,6 @@ Instantiate the months view as a separate component.
 |--|--|--|--|--|
 | `value` | Gets/sets the selected date. Default is the current date. | `Date` | `new Date()` | `false` |
 | `monthFormat` | Gets/sets the month format option of the months view. | `numeric \| 2-digit \| long \| short \| narrow` | `short` | `false` |
-| `formatView` | Gets/sets whether the view should be rendered according to the locale and monthFormat | `boolean` | `true` | `false` |
 | `locale` | Gets/sets the `locale` of the months view. | `string` | `en` | `false` |
 
 #### Events
@@ -157,8 +144,6 @@ Instantiate the months view as a separate component.
 ```html
 <igc-days-view></igc-days-view>
 ```
- - Story 2: As a developer, I want to be able to bind `igc-days-view` to a date object.
- - Story 3: As a developer, I want to be able to use `igc-days-view` as a form control.
  - Story 4: As a developer, I want to be able to apply formatting on the `igc-days-view` component.
  - Story 5: As a developer, I want to be able to control the locale for the `igc-days-view` component.
  - Story 6: As a developer, I want to be able to implement custom logic when a day is selected.
@@ -195,29 +180,20 @@ Instantiate the days view as a separate component.
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `weekStart` | Sets which day the week will start. | `number \| WEEKDAYS` | `0 (SUNDAY)` | `false` |
+| `weekStart` | Sets which day the week will start. | `sunday \| monday \| tuesday \| wednesday \| thursday \| friday \| saturday` | `sunday` | `false` |
 | `locale` | Sets the locale used for formatting and displaying the dates. | `string` | `en` | `false` |
 | `selection` | Sets the type of selection. | `single \| multi \| range` | `single` | `false` |
 | `viewDate` | Sets the year/month that will be presented in the default. By default it is the first day in the current year/month. | `Date` | | `false` |
 | `value` | Gets/sets the current value. When selection is set to `single`, it accepts a single `Date` object. Otherwise it is an array of `Date` objects. | `Date \| Date[]` | `undefined` | `false` |
-| `formatOptions` | Controls whether the date components should be formatted according to the provided locale and formatOptions.| `ICalendarFormattingOptions` | `{ day: 'numeric', month: 'short', weekday: 'short', year: 'numeric' }` | `false` |
-| `?formatViews`| Controls whether the date components should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
+| `weekDayFormat` | Controls the week day format. | `long \| short \| narrow` | `narrow` | `false` |
 | `hideOutsideDays` | Controls the visibility of the dates that do not belong to the current month. | `boolean` | `false` | `false` |
-| `?showWeekNumbers` | Show/hide the week numbers in the days-view display | `boolean` | `false` | `false` |
+| `showWeekNumbers` | Show/hide the week numbers. | `boolean` | `false` | `false` |
 | `disabledDates` | Gets/sets the disabled dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
 | `specialDates` | Gets/sets the special dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
-| `?resourceStrings` | | | | |
-
-#### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-| `selectDate` | Selects day(s) based on the selection type. | `void` | `value: Date \| Date[]` |
-| `deselectDate` | Deselects day(s) based on the selection type. | `void` | `value?: Date \| Date[]` |
 
 #### Events
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | `igcChange` | Emitted when the `value` changes. | `false` |  |
-| `igcViewDateChange` | Emitted when `viewDate` changes. | `false` |  |
+| `igcOutsideDaySelected` | Emitted when a date from previous/next month is selected. | `false` |  |

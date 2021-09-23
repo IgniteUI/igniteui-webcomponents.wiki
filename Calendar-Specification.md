@@ -65,16 +65,20 @@ Provide `igc-calendar` component that supports the following features:
  - Story 1: As a developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
  - Story 2: As a developer, I want to implement multiple date selection capability.
  - Story 3: As a developer, I want to implement a range date selection capability.
- - Story 4: As a developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
+ - Story 4: As a developer, I want to implement a localization and formatting capability.
  - Story 5: As a developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
  - Story 6: As a developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
- - Story 7: As a developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
- - Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
- - Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed ???
- - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
+ - Story 7: As a developer, I want to be able to change the current view date and selected dates programmatically.
+ - Story 8: As a developer, I want to configure the number of months visible in days views, so that I give users the ability to select multiple or range dates in a single screen/operation.
+ - Story 9: As a developer, I want to specify vertical or horizontal orientation of multiple months displayed in days view.
+ - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month. The non-current month days will always be hidden if there is more than 1 month displayed in days view.
  - Story 11: As a developer, I want to be able to show/hide week numbers via boolean property type.
- - Story 12: As a developer, I want the calendar to have templating capabilities ???
-
+ - Story 12: As a developer, I want to specify whether the calendar has a header which shows the current selected date/dates. The header is displayed only for single and multiple selection modes.
+ - Story 13: As a developer, I want to be able to change the title of the header.
+ - Story 14: As a developer, I want to specify vertical or horizontal orientation of the calendar header.
+ 
+ - Story 13: As a developer, I want to specify the first day of week.
+ 
 **End-user stories:**
 
  - Story 1: As an end-user, I want the calendar to be responsive, so that I can get calendar layout on:
@@ -119,27 +123,23 @@ We follow the `Active element navigation` methodology. This pattern reduces the 
 - Month selection button
 - Year selection button
 - Next month button
-- Selected date/Current date/First date of the month view (not disabled)
+- Active date (the current date or the last date that was navigated using the keyboard)
 
 > Note: Keep in mind that based on the enabled features and calendar views (Multi-view calendar), the tab stops will be increased.
 
 ### Behaviors
 #### Tab press behavior:
-- The tabbable elements are the `Navigation buttons*`, and based on the Calendar configuration the Selected date or Current date. The `selected date` takes precedence over the `current date`.
+- The tabbable elements are the `Navigation buttons*` and the active date.
 - If Multi-view is set, the navigation will go through all available `Navigation buttons*` for each calendar view.
-- If multiple dates are selected, the kb navigation will go only through the first selected date.
-- If range selection is selected, the kb navigation will go only though the first date part of the range selection.
-- Disabled dates and special dates are not part of the tab execution sequence.
-- If no selected/current date is present in the Calendar view the first month of the first (not disabled) visible date of the month view will be focused on `Tab key` press.
 
 #### Arrow keys behavior:
 Only the Calendar body is navigable with the arrow keys, as well as the Month and Year view. Use enter to perform day, month, and year selection.
-- If disabled dates are present in the calendar body, these dates will be skipped or arrow keys navigation.
+- The disabled dates won't be skipped on arrow keys navigation, but they can't be selected.
 - Week numbers and weekday labels are not navigable with the arrow keys.
 - Arrow keys navigation is used for the `Month view` and `Year view` component. Use `Enter key` to select a month/year.
 
 *List:
-- Navigation buttons - the buttons part of the top calendar view - Previous month button, Month selection button, Year selection button, Next month button
+- Navigation buttons - the buttons part of the top calendar view - Previous/next month/year/years button, Month selection button, Year selection button
 
 
 #### When the Calendar component is focused:
@@ -159,7 +159,7 @@ Only the Calendar body is navigable with the arrow keys, as well as the Month an
 |&uarr; / &darr; / &larr; / &rarr;| Navigates through the days in the month|
 |<kbd>ENTER</kbd>| Selects the currently focused day|
 |&uarr; / &darr; / &larr; / &rarr;| Moves to next/previous month after navigating from first/last day in current month when more than one month view is displayed|
-|&rarr; / &darr;| Navigating next from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.|
+|&rarr; / &darr;| Navigating next from the last month will shift the months in the view by one, and focus will stay on the last month in the view.|
 |&larr; / &uarr;| Navigating back from the first month will shift the months in the view by one, and focus will stay in the first view.|
 
 3.5. API
@@ -171,26 +171,23 @@ Only the Calendar body is navigable with the arrow keys, as well as the Month an
 | `weekStart` | Sets which day the week will start. | `sunday \| monday \| tuesday \| wednesday \| thursday \| friday \| saturday` | `sunday` | `false` |
 | `locale` | Sets the locale used for formatting and displaying the dates in the calendar. | `string` | `en` | `false` |
 | `selection` | Sets the type of selection in the calendar. | `single \| multi \| range` | `single` | `false` |
-| `viewDate` | Sets the year/month that will be presented in the default view when the calendar renders. By default it is the first day in the current year/month. | `Date` | | `false` |
+| `activeDate` | Sets the date which is shown in view and is highlighted using keyboard navigation. By default it is the current date. | `Date` | | `false` |
 | `value` | Gets/sets the current value of the calendar widget. When selection is set to `single`, it accepts a single `Date` object. Otherwise it is an array of `Date` objects. | `Date \| Date[]` | `undefined` | `false` |
-| `formatOptions` | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions.| `Intl.DateTimeFormatOptions` | `{ day: 'numeric', month: 'short', weekday: 'short', year: 'numeric' }` | `false` |
-| _`formatViews (remove)`_ | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
-| `hasHeader` | Gets/sets whether the calendar has header. | `boolean` | `true` | `false` |
-| `?headerAlignment (headerPosition)` | Controls the alignment of the header. | `vertical \| horizontal ( top, bottom, start, end)` | `horizontal` | `false` |
-| `visibleMonths(Count)` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
-| `hideOutsideDays (leading/trailing)` | Controls the visibility of the dates that do not belong to the current month. | `boolean` | `false` | `false` |
-| `activeView` | Sets the active view | `days \| months \| years` | `days` | `false` |
+| `formatOptions` | Sets the format options. | `Intl.DateTimeFormatOptions` | `{ month: 'long', weekday: 'narrow' }` | `false` |
+| _`formatViews (removed)`_ | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
+| `hasHeader` | Gets/sets whether the calendar has header. The header is not displayed for `multi` selection. | `boolean` | `true` | `false` |
+| `?headerOrientation` | Controls the orientation of the header. | `vertical \| horizontal` | `horizontal` | `true` |
+| `?orientation` | Controls the orientation of the multiple months displayed in days view. | `vertical \| horizontal` | `horizontal` | `false` |
+| `?visibleMonths(Count)` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
+| `hideOutsideDays (leading/trailing)` | Controls the visibility of the dates that do not belong to the current month. When `visibleMonths` is greater than 1 the outside days are not displayed. | `boolean` | `false` | `false` |
+| `activeView` | Gets/sets the active view | `days \| months \| years` | `days` | `false` |
 | `showWeekNumbers` | Show/hide the week numbers in the days-view display | `boolean` | `false` | `false` |
 | `disabledDates` | Gets/sets the disabled dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
 | `specialDates` | Gets/sets the special dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
-| `?resourceStrings` | | | | |
+| `resourceStrings` | Gets/sets the resource strings | `IgcCalendarResourceStrings` | `IgcCalendarResourceStringEN` | `false` |
 
 ### Methods
 _None_
-<!-- |Name|Description|Return type|Parameters|
-|--|--|--|--|
-| `selectDate` | Selects day(s) based on the selection type. | `void` | `value: Date \| Date[]` |
-| `deselectDate` | Deselects day(s) based on the selection type. | `void` | `value?: Date \| Date[]` | -->
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -198,6 +195,11 @@ _None_
 | `igcChange` | Emitted when calendar changes its `value`. | `false` |  |
 <!-- | `igcViewDateChange` | Emitted when `viewDate` changes. | `false` |  |
 | `igcActiveViewChange` | Emitted when `activeView` changes. | `false` |  | -->
+
+### Slots
+|Name|Description|
+|--|--|
+| title | Renders the title of the calendar header. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 

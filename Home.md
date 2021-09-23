@@ -4,11 +4,16 @@
 * [Avatar](./Avatar-Specification)
 * [Badge](./Badge-Specification)
 * [Button](./Button-Specification)
+* [Card](./Card-Specification)
 * [Checkbox](./Checkbox-Specification)
+* [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
 * [Navigation Bar](./Navigation-Bar-Specification)
 * [Radio](./Radio-Specification)
 * [Ripple](./Ripple-Specification)
 * [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
-* [Card](./Card-Specification)
+
+### Documentation and Tooling
+* [Documentation guidelines](./How-to-document-your-component)
+* [VSCode custom data](./VSCode-custom-data-format-setup)
