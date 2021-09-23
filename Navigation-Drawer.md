@@ -73,7 +73,7 @@ It provides API for the most common use cases when it comes to performing app na
 * Should successfully pin `<igc-nav-drawer>`
 * Should successfully set `<igc-nav-drawer-item>` to active
 * Should successfully set `<igc-nav-drawer-item>` to disabled
-* Should emit igcOpening/igcOpened/igcClosing/igcClosed events
+* Should emit `igcOpening`, `igcOpened`, `igcClosing`, `igcClosed` events
 
 
 
