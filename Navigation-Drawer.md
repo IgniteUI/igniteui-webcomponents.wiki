@@ -62,5 +62,18 @@ It provides API for the most common use cases when it comes to performing app na
 | main | The main container. |
 | mini | The mini container. |
 
+## Test Scenarios
+
+**Automation**
+* Should render `<igc-nav-drawer>` with `<igc-nav-drawer-item>` elements inside
+* Should render `<igc-nav-drawer>` with `<igc-nav-drawer-item>` and `<igc-nav-drawer-header-item>` elements inside
+* Should render the content and mini drawer in the correct slots
+* Should successfully change `<igc-nav-drawer>` position
+* Should successfully toggle `<igc-nav-drawer>`
+* Should successfully pin `<igc-nav-drawer>`
+* Should successfully set `<igc-nav-drawer-item>` to active
+* Should successfully set `<igc-nav-drawer-item>` to disabled
+* Should emit igcOpening/igcOpened/igcClosing/igcClosed events
+
 
 
