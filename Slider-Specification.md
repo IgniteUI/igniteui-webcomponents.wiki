@@ -98,7 +98,9 @@ The slider component indicates the current state of the settings they control. T
 **Tick types and orientation**
 
 ![](https://i.ibb.co/fvMxtyb/Tick-Types.png)
+
 ![](https://i.ibb.co/t2G7P5J/Tick-Orientation.png)
+
 ![](https://i.ibb.co/7R31jVB/rotated-labels.png)
 
 **Dark version**
@@ -157,7 +159,7 @@ The slider component indicates the current state of the settings they control. T
 |Name|Description|Type|
 |--|--|--|
 | `oldValue` | The previous value of the slider. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) |
-| `value` | The current value of the slider. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) |
+
 
 #### IRangeSliderValue
 
@@ -171,23 +173,21 @@ The slider component indicates the current state of the settings they control. T
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `value` | The current slider value. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) | `0` | `false` |
-| `minValue` | The minimum value of the slider. | `number` | `0` | `false` |
-| `maxValue` | The maximum value of the slider. | `number` | `100` | `false` |
+| `min` | The minimum value of the slider. | `number` | `0` | `false` |
+| `max` | The maximum value of the slider. | `number` | `100` | `false` |
 | `lowerBound` | The lower boundary of the slider value. If not set is the same as min value. | `number` | `0` | `false` |
-| `upperBound` | The upper boundary of the slider value. If not set is the same as max value. | `number` | `0` | `false` |
-| `type` | Specifies if the slider is of type SLIDER or RANGE. | `SLIDER` \| `RANGE` | `SLIDER` | `false` |
+| `upperBound` | The upper boundary of the slider value. If not set is the same as max value. | `number` | `100` | `false` |
+| `type` | Specifies the type of the slider. | `slider` \| `range` | `slider` | `false` |
 | `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `false` |
 | `continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `false` |
 | `step` | Determines the increments/decrements the thumb will move. | `number` | `1` | `false` |
-| `labels` | Displays thumb labels. Accepts a collection of primitive values with more than one element and spread them evenly over the slider. | `array` | `[]` | `false` |
-| `thumbLabelVisibilityDuration` | Specifies how many milliseconds it will be before the thumb label closes when it is not hovered anymore. | `number` | `750` | `false` |
-| `showTicks` | Shows/hides slider ticks. | `boolean` | `true` | `false` |
-| `primaryTicks` | Sets the number of primary ticks. It should be greater than one for the ticks to be displayed. | `number` | `2` | `false` |
+| ?`labelFormatter` | Format the labels. |  |  | `false` |
+| `primaryTicks` | Sets the number of primary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
 | `secondaryTicks` | Sets the number of secondary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
-| `primaryTickLabels` | Show/hides primary tick labels. | `boolean` | `true` | `false` |
-| `secondaryTickLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `false` |
-| `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `top` \| `bottom` | `bottom` | `false` |
-| `tickLabelOrientation` | Changes the orientation of the tick labels. | `horizontal` \| `toptobottom` \| `bottomtotop` | `horizontal` | `false` |
+| `showPrimaryLabels` | Show/hides primary tick labels. | `boolean` | `true` | `false` |
+| `showSecondaryLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `false` |
+| `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `start` \| `end` | `end` | `false` |
+| ?`tickLabelWritingMode` | Changes the orientation of the tick labels. |  | `horizontal` | `false` |
 
 ### Events
 
@@ -197,15 +197,22 @@ The `igc-slider` should emit the following event:
 |--|--|--|--|
 | `igcChange` | Emitted when the slider value is changed. | `false` | [`ISliderValueChangeEventArgs`](#islidervaluechangeeventargs)|
 
+### Methods
+The `igc-slider` exposes the following methods:
+
+| Name | Description | Arguments |
+|--|--|--|
+| `increment` | Increment the value with one step. | - |
+| `decrement` | Decrement the value with one step. | - |
+
 ### CSS Parts
 |Name|Description|
 |--|--|
 | track | The track of the slider. |
 | fill | Part of the track which is highlighted based on the slider value. |
-| step | The visual representation of the step that is used to increment/decrement the value. |
+| ?step | The visual representation of the step that is used to increment/decrement the value. |
 | tick | The divider of the slider track. |
 | tick-label | The label for the tick. |
-| tick-group | The group of primary/secondary ticks. |
 | thumb | The thumb that can be moved to change the value of the slider. |
 | thumb-label | The label displayed above the thumb. |
 
