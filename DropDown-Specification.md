@@ -35,7 +35,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igc-dropdown` component extends the `igc-toggle` component and displays a list of selectable drop-down items.
+The `igc-dropdown` component uses the `igcToggle` directive and displays a list of selectable drop-down items.
 The `igc-dropdown` should display a scrollable list of items which may be visually grouped. Clicking an item should select it and close the drop down. 
 The `igc-dropdown` should appear above all other in-app UI elements.
 
@@ -153,19 +153,12 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
  `IgcDropDownComponent`
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| selectedItem    | Gets the selected item                    | IgxDropDownItemComponent   || `false` |
-| items           | Gets all non-header items                 | IgxDropDownItemComponent[] || `false` |
-| headers         | Gets all header items                     | IgxDropDownItemComponent[] || `false` |
-| ?allowItemsFocus | Allows items to take focus                | Boolean                    || `false` |   
-| ?width          | Sets/gets the tab width of the control    | String                      || `false` |
-| ?height         | Sets/gets the tab height of the control   | String                      || `false` |
-| element         | Get dropdown html element                 | HtmlElement                || `false` |
-| `collapsed` | Sets dropdown's visibility. | Boolean | `true` | `false` |
+| `open` | Sets dropdown's visibility. | Boolean | `false` | `false` |
 | `placement` | Sets the position of the dropdown. | Placement | `bottom-start` | `false` |
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
-| `modal` | Whether the dropdown is in modal state. | Boolean | `false` | `true` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
-| `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target(anchor). | Boolean | `false` | `false` |
+| `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `false` | `false` |
+| `offset` |
 
  `IgcDropDownItemComponent`
 
@@ -173,18 +166,9 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 |------------|---------------------------------------------------------------------|-------------|---------|---------|
 | selected   | Sets/Gets if the item is the currently selected one in the dropdown | Boolean     | `false` | `true`  |
 | disabled   | Sets/gets if the given item is disabled                             | Boolean     | `false` | `true`  |
-| focused    | Sets/gets if the given item is focused                              | Boolean     | `false` | `true`  |
-| ?index     | Gets item index                                                     | Number      |         | `false` |
-| ?element   | Get item html element                                               | HTMLElement |         | `false` |
+| ?active    | Sets/gets if the currently active item                              | Boolean     | `false` | `true`  |
 
-**Note**: igc-dropdown-item API `selected` setter will not trigger the `igcSelection` event
-**Note**: if an `igc-drop-down-item` is inside of a disabled `igc-drop-down-item-group`, the `disabled` getter will always return `true`
-
- `IgcDropDownGroupComponent`
-
-| Name | Description | Type | Default value | Reflected |
-|----------|---------------------------------------------------------------------------------------------------------|-------- |---------|--------|
-| disabled | Sets/gets if the given item group is disabled. When true, disables all drop down items inside the group.| Boolean | `false` | `true` |
+**Note**: igc-dropdown-item API `selected` setter will not trigger the `igcSelect` event.
 
 #### Methods
 
@@ -195,7 +179,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | toggle | Toggles the dropdown    | none                            |
 | show   | Shows the dropdown      | none                            |
 | hide   | Hides the dropdown      | none                            |
-| select | Select an item by index | new selected item or item index |
+| select | Select an item by value | new value                       |
  
 #### Events
 
@@ -203,19 +187,38 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
-| igcSelection | Emitted when item selection is changing, before the selection completes | false      | {ISelectionEventArgs} |
+| igcSelect    | Emitted when item selection is changing, before the selection completes | false      | {ISelectionEventArgs} |
 | igcOpening   | Emitted before the dropdown is opened                                   | true       | IBaseCancelableBrowserEventArgs |
 | igcOpened    | Emitted after the dropdown is opened                                    | false      |            |
 | igcClosing   | Emitted before the dropdown is closed                                   | true | IBaseCancelableBrowserEventArgs |
 | igcClosed    | Emitted after the dropdown is closed                                    | false      |            |
 
-**Note**: igc-dropdown API `select` method will trigger the `igcSelection` event
+**Note**: igc-dropdown API `select` method will not trigger the `igcSelect` event
 
 #### Slots
 
+`IgcDropDownComponent`
 | Name | Description |
 |--|--|
 | `(default)`| Renders the dropdown's content |
+
+`IgcDropDownItemComponent`
+| Name | Description |
+|--|--|
+| `(default)`| Renders the dropdown item's content |
+| `prefix`| Renders the dropdown item's prefix|
+| `suffix`| Renders the dropdown item's suffix|
+
+`IgcDropDownHeaderComponent`
+| Name | Description |
+|--|--|
+| `(default)`| Renders the dropdown header item's content |
+
+`IgcDropDownGroupComponent`
+| Name | Description |
+|--|--|
+| `(default)`| Renders the dropdown group's content |
+| `label`| Renders the dropdown group's label|
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
@@ -224,14 +227,14 @@ We provide the `aria-selected` property which lets the screen readers know if an
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
+TODO: Add more
+
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
 * the only mode of selection will be single
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
 * Dropdown will not handle page up and page down key actions.
-* We will provide default value for `min-width` with CSS and will allow the users to set actual `width` property. There will not be a default `max-width` set, as it may differ per app-scenario.
-* (?)The `igc-drop-down-item-group` tag should be used only to group `igc-drop-down-item`s. All other content will be disregarded by the `IgcDropDownGroupComponent`.
 
 ## <a name='tests'>6. Test Scenarios</a>
 ### Automated
