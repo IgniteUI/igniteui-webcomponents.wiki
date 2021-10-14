@@ -181,13 +181,13 @@ The slider component indicates the current state of the settings they control. T
 | `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `false` |
 | `continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `false` |
 | `step` | Determines the increments/decrements the thumb will move. | `number` | `1` | `false` |
-| ?`labelFormatter` | Format the labels. |  |  | `false` |
-| `primaryTicks` | Sets the number of primary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
+| `labelFormatter` | Specifies a custom arrow function to format the labels. | `string` \| `undefined` | `undefined` | `false` |
+| `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track | `number` | `0` | `false` |
 | `secondaryTicks` | Sets the number of secondary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
 | `showPrimaryLabels` | Show/hides primary tick labels. | `boolean` | `true` | `false` |
 | `showSecondaryLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `false` |
 | `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `start` \| `end` | `end` | `false` |
-| ?`tickLabelWritingMode` | Changes the orientation of the tick labels. |  | `horizontal` | `false` |
+| ?`tickLabelRotation` | Sets the degrees for the rotation of the tick labels. | `0` \| `90` \| `-90`  | `0` | `true` |
 
 ### Events
 
@@ -202,15 +202,16 @@ The `igc-slider` exposes the following methods:
 
 | Name | Description | Arguments |
 |--|--|--|
-| `increment` | Increment the value with one step. | - |
-| `decrement` | Decrement the value with one step. | - |
+| `incrementValue` | Increment the value with one step. | - |
+| `decrementValue` | Decrement the value with one step. | - |
 
 ### CSS Parts
 |Name|Description|
 |--|--|
+| base | The base wrapper of the slider. |
 | track | The track of the slider. |
 | fill | Part of the track which is highlighted based on the slider value. |
-| ?step | The visual representation of the step that is used to increment/decrement the value. |
+| step | The visual representation of the step that is used to increment/decrement the value. |
 | tick | The divider of the slider track. |
 | tick-label | The label for the tick. |
 | thumb | The thumb that can be moved to change the value of the slider. |
@@ -230,6 +231,7 @@ The `igc-slider` exposes the following methods:
 * `aria-valuemax` - the maximum allowed value;
 * `aria-valuenow` - the current value;
 * `aria-disabled` - indicates if the slider is disabled.
+
 > **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
