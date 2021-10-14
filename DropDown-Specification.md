@@ -35,7 +35,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igc-dropdown` component extends the `igc-toggle` component and displays a list of selectable drop-down items.
+The `igc-dropdown` component uses the `igcToggle` directive and displays a list of selectable drop-down items.
 The `igc-dropdown` should display a scrollable list of items which may be visually grouped. Clicking an item should select it and close the drop down. 
 The `igc-dropdown` should appear above all other in-app UI elements.
 
