@@ -158,6 +158,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `false` | `false` |
+| `offset` |
 
  `IgcDropDownItemComponent`
 
@@ -165,17 +166,9 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 |------------|---------------------------------------------------------------------|-------------|---------|---------|
 | selected   | Sets/Gets if the item is the currently selected one in the dropdown | Boolean     | `false` | `true`  |
 | disabled   | Sets/gets if the given item is disabled                             | Boolean     | `false` | `true`  |
-| focused    | Sets/gets if the given item is focused                              | Boolean     | `false` | `true`  |
-| ?index     | Gets item index                                                     | Number      |         | `false` |
+| ?active    | Sets/gets if the currently active item                              | Boolean     | `false` | `true`  |
 
-**Note**: igc-dropdown-item API `selected` setter will not trigger the `igcSelection` event.
-**Note**: if an `igc-dropdown-item` is inside of a disabled `igc-dropdown-group`, the `disabled` getter will always return `true`.
-
- `IgcDropDownGroupComponent`
-
-| Name | Description | Type | Default value | Reflected |
-|----------|---------------------------------------------------------------------------------------------------------|-------- |---------|--------|
-| disabled | Sets/gets if the given item group is disabled. When true, disables all drop down items inside the group.| Boolean | `false` | `true` |
+**Note**: igc-dropdown-item API `selected` setter will not trigger the `igcSelect` event.
 
 #### Methods
 
@@ -186,7 +179,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | toggle | Toggles the dropdown    | none                            |
 | show   | Shows the dropdown      | none                            |
 | hide   | Hides the dropdown      | none                            |
-| select | Select an item by index | new selected item or item index |
+| select | Select an item by value | new value                       |
  
 #### Events
 
@@ -194,13 +187,13 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
-| igcSelection | Emitted when item selection is changing, before the selection completes | false      | {ISelectionEventArgs} |
+| igcSelect    | Emitted when item selection is changing, before the selection completes | false      | {ISelectionEventArgs} |
 | igcOpening   | Emitted before the dropdown is opened                                   | true       | IBaseCancelableBrowserEventArgs |
 | igcOpened    | Emitted after the dropdown is opened                                    | false      |            |
 | igcClosing   | Emitted before the dropdown is closed                                   | true | IBaseCancelableBrowserEventArgs |
 | igcClosed    | Emitted after the dropdown is closed                                    | false      |            |
 
-**Note**: igc-dropdown API `select` method will trigger the `igcSelection` event
+**Note**: igc-dropdown API `select` method will not trigger the `igcSelect` event
 
 #### Slots
 
@@ -234,14 +227,14 @@ We provide the `aria-selected` property which lets the screen readers know if an
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
+TODO: Add more
+
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
 * the only mode of selection will be single
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
 * Dropdown will not handle page up and page down key actions.
-* We will provide default value for `min-width` with CSS and will allow the users to set actual `width` property. There will not be a default `max-width` set, as it may differ per app-scenario.
-* (?)The `igc-drop-down-item-group` tag should be used only to group `igc-drop-down-item`s. All other content will be disregarded by the `IgcDropDownGroupComponent`.
 
 ## <a name='tests'>6. Test Scenarios</a>
 ### Automated
