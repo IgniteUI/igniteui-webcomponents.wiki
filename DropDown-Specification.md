@@ -153,12 +153,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
  `IgcDropDownComponent`
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| selectedItem    | Gets the selected item                    | IgxDropDownItemComponent   || `false` |
-| items           | Gets all non-header items                 | IgxDropDownItemComponent[] || `false` |
-| headers         | Gets all header items                     | IgxDropDownHeaderComponent[] || `false` |
-| ?allowItemsFocus | Allows items to take focus                | Boolean                    |`true`| `false` |   
-| ?width          | Sets/gets the tab width of the control    | String                      || `false` |
-| ?height         | Sets/gets the tab height of the control   | String                      || `false` |
+| ?allowItemsFocus | Allows items to take focus                | Boolean                    |`true`| `false` |
 | `open` | Sets dropdown's visibility. | Boolean | `false` | `false` |
 | `placement` | Sets the position of the dropdown. | Placement | `bottom-start` | `false` |
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
