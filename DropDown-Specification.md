@@ -153,7 +153,6 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
  `IgcDropDownComponent`
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| ?allowItemsFocus | Allows items to take focus                | Boolean                    |`true`| `false` |
 | `open` | Sets dropdown's visibility. | Boolean | `false` | `false` |
 | `placement` | Sets the position of the dropdown. | Placement | `bottom-start` | `false` |
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
