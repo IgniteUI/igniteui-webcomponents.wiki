@@ -204,8 +204,94 @@ _None_
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+
+## Calendar Test Scenarios
+
+### Calendar Model
+- Verify a proper calendar model:
+    - 2021 September with first day set to Sunday.
+    - 2021 September with first day set to Sunday and extra week.
+    - 2021 September with first day set to Friday.
+    - Leap year tests.
+
+- Verify correct using of utility functions - leap year, timedelta, monthRange
+
+### Rendering
+
+- Rendering of the calendar
+    - Renders a calendar component successfully.
+    - Setting calendar properties
+        * Set multiple `visibleMonths` and verify the count.
+        * Verify `showWeekNumbers` property is set correctly.
+        * Verify calendar `orientation` is set correctly.
+        * Verify `weekStart` is set correctly.
+        * Verify `hideOutsideDays` property is set correctly.
+        * Verify week day and month format is set correctly
+    - Properly render calenadr DOM structure , year view, month view, day view
+    - Multi View Calendar
+        * Component Should render properly when using monthsViewNumber property.
+        * Component Should render properly when using hideOutside days property.
+        * Should be able to change hideOutsideDays and monthsViewNumber runtime.
+        * Verify headerOrientation can be vertical when monthsViewNumber is set.
+        * Verify calendar can be vertical when monthsViewNumber is set.
+
+- Calendar header
+    - Verify show/hide calendar header.
+    - Change calendar header title.
+    - Verify calendar header orientation is set correctly.
+
+### Calendar interactions
+
+- Verify calendar select interactions
+    - Single selection
+    - Multiple selections
+    - Range selections
+
+- Should persist the focus when select date in the (next/prev) month.
+
+- Should change the focus when select date in the (next/prev) month, when multiple month views are displayed.
+
+- Disable dates
+    - Verify dates are disabled for each DateRangeType - Before, After, Between, Specfic, Weekdays, Weekends.
+    - Verify date is disabled when Between DateRangeType is used with the same date items. Example [new Date(2021, 9, 23), new Date(2021, 9, 23)].
+    - Verify date range is disabled when Between DateRangeType is used with dates in switched order. Example [new Date(2021, 9, 28), new Date(2021, 9, 22)];
+    - Verify overlapping ranges; Overlapping ranges should be merged.
+    - Verify disable/enable whole year, month and week.
+    - Verify disable/enable ranges across two years.
+    - Multi View Calendar Selection 
+        * Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date.
+        * When selection is multi and selecting dates should not create a range.
+        * Should change days view when selecting an outside day.
+        * Verify that disabled dates cannot be selected when selection is single, range or multi.
+
+### Keyboard
+
+- Verify Keyboard navigation interactions
+    - `PageUp` / `PageDown`
+    - `Home` / `End` / `ENTER`
+    - Arrow key navigation: `↑ / ↓ / ← / →`
+    -  Multi View Calendar KB Navigation
+
+        * Scenario 1: Should open years view, navigate through and select an year via KB, new month Should come at correct position.
+        * Scenario 2: Should open months view, navigate through and select a month via KB, new month Should come at correct position.
+        * Scenario 3: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Up`.
+        * Scenario 4: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Left`.
+        * Scenario 5: Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Up`.
+        * Scenario 6: Should navigate to the first enabled date from the previous invisibile month when using `Arrow Key Left`.
+        * Scenario 7: Should navigate to the first enabled date from the next visible month when using `Arrow Key Down`.
+        * Scenario 8: Should navigate to the first enabled date from the next invisiblee month when using `Arrow Key Down`.
+        * Scenario 9: Should navigate to the first enabled date from the next visible month when using `Arrow Key Right`.
+        * Scenario 10: Should navigate to the first enabled date from the next invisible month when using `Arrow Key Right`.
+        * Scenario 11: Should preserve the active date on (shift) `Page Up` and `Page Down`.
+        * Scenario 12: When clicking on year/month in the picker, new month should come at the corresponding position, not first `Shift + Tab` goes to arrow next element after last visible day
+        * Scenario 13: `Page Up` + `Page Up`/`Page Down` + `Page Down` changes the view twice, does not lose focus after first change
+
+
+### Events
+- Verify `igcChange` event is emmited when day is selected.
+- Verify `igcActiveDateChange` event is emmited when active date is changed.
+- Verify `igcRangePreviewDateChange` event is emmited when date range is set.
+- Verify `igcOutsideDaySelected` event is emmited when selected date is not in the current selected month.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
