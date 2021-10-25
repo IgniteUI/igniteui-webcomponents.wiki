@@ -201,6 +201,40 @@ _None_
 |--|--|
 | title | Renders the title of the calendar header. |
 
+### CSS Parts
+|Name|Description|
+|--|--|
+| header | The header element. |
+| header-title | The header title element. |
+| header-date | The header date element. |
+| content | The content element which contains the views and navigation elements. |
+| days-view-container | The days view container element. |
+| days-view | Days view element. |
+| months-view | The months view element. |
+| years-view | The years view element. |
+| days-row | Days row element. |
+| label | Week header label element. |
+| week-number | Week number element. |
+| week-number-inner | Week number inner element. |
+| date | Date element. |
+| date-inner | Date inner element. |
+| first | The first selected date element. |
+| last | The last selected date element. |
+| inactive | Inactive date element. |
+| hidden | Hidden date element. |
+| weekend | Weekend date element. |
+| range | Range selected element. |
+| special | Special date element. |
+| disabled | Disabled date element. |
+| single | Single selected date element. |
+| preview | Range selection preview date element. |
+| month | Month element. |
+| month-inner | Month inner element. |
+| year | Year element. |
+| year-inner | Year inner element. |
+| selected | Indicates selected state. Applies to date, month and year elements. |
+| current | Indicates current state. Applies to date, month and year elements. |
+
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
