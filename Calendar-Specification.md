@@ -173,13 +173,13 @@ Only the Calendar body is navigable with the arrow keys, as well as the Month an
 | `selection` | Sets the type of selection in the calendar. | `single \| multi \| range` | `single` | `false` |
 | `activeDate` | Sets the date which is shown in view and is highlighted using keyboard navigation. By default it is the current date. | `Date` | | `false` |
 | `value` | Gets/sets the current value of the calendar widget. When selection is set to `single`, it accepts a single `Date` object. Otherwise it is an array of `Date` objects. | `Date \| Date[]` | `undefined` | `false` |
-| `formatOptions` | Sets the format options. | `Intl.DateTimeFormatOptions` | `{ month: 'long', weekday: 'narrow' }` | `false` |
-| _`formatViews (removed)`_ | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. | `ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
+| `formatOptions` | The options used to format the months and the weekdays in the calendar views. | `Pick<Intl.DateTimeFormatOptions, 'month' | 'weekday'>` | `{ month: 'long', weekday: 'narrow' }` | `false` |
+`ICalendarFormattingViews` | `{ day: false, month: true, year: false }` | `false` |
 | `hasHeader` | Gets/sets whether the calendar has header. The header is not displayed for `multi` selection. | `boolean` | `true` | `false` |
-| `?headerOrientation` | Controls the orientation of the header. | `vertical \| horizontal` | `horizontal` | `true` |
-| `?orientation` | Controls the orientation of the multiple months displayed in days view. | `vertical \| horizontal` | `horizontal` | `false` |
-| `?visibleMonths(Count)` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
-| `hideOutsideDays (leading/trailing)` | Controls the visibility of the dates that do not belong to the current month. When `visibleMonths` is greater than 1 the outside days are not displayed. | `boolean` | `false` | `false` |
+| `headerOrientation` | Controls the orientation of the header. | `vertical \| horizontal` | `horizontal` | `true` |
+| `orientation` | Controls the orientation of the multiple months displayed in days view. | `vertical \| horizontal` | `horizontal` | `false` |
+| `visibleMonths` | Controls the number of months displayed in days view. | `number` | `1` | `false` |
+| `hideOutsideDays` | Controls the visibility of the dates that do not belong to the current month. When `visibleMonths` is greater than 1 the outside days are not displayed. | `boolean` | `false` | `false` |
 | `activeView` | Gets/sets the active view | `days \| months \| years` | `days` | `false` |
 | `showWeekNumbers` | Show/hide the week numbers in the days-view display | `boolean` | `false` | `false` |
 | `disabledDates` | Gets/sets the disabled dates descriptors. | `DateRangeDescriptor[]` | `undefined` | `false` |
