@@ -267,7 +267,7 @@ _None_
         * Verify `weekStart` is set correctly.
         * Verify `hideOutsideDays` property is set correctly.
         * Verify week day and month format is set correctly
-    - Properly render calenadr DOM structure , year view, month view, day view
+    - Properly render calendar DOM structure , year view, month view, day view
     - Multi View Calendar
         * Component Should render properly when using monthsViewNumber property.
         * Component Should render properly when using hideOutside days property.
@@ -292,7 +292,7 @@ _None_
 - Should change the focus when select date in the (next/prev) month, when multiple month views are displayed.
 
 - Disable dates
-    - Verify dates are disabled for each DateRangeType - Before, After, Between, Specfic, Weekdays, Weekends.
+    - Verify dates are disabled for each DateRangeType - Before, After, Between, Specific, Weekdays, Weekends.
     - Verify date is disabled when Between DateRangeType is used with the same date items. Example [new Date(2021, 9, 23), new Date(2021, 9, 23)].
     - Verify date range is disabled when Between DateRangeType is used with dates in switched order. Example [new Date(2021, 9, 28), new Date(2021, 9, 22)];
     - Verify overlapping ranges; Overlapping ranges should be merged.
@@ -317,9 +317,9 @@ _None_
         * Scenario 3: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Up`.
         * Scenario 4: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Left`.
         * Scenario 5: Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Up`.
-        * Scenario 6: Should navigate to the first enabled date from the previous invisibile month when using `Arrow Key Left`.
+        * Scenario 6: Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Left`.
         * Scenario 7: Should navigate to the first enabled date from the next visible month when using `Arrow Key Down`.
-        * Scenario 8: Should navigate to the first enabled date from the next invisiblee month when using `Arrow Key Down`.
+        * Scenario 8: Should navigate to the first enabled date from the next invisible month when using `Arrow Key Down`.
         * Scenario 9: Should navigate to the first enabled date from the next visible month when using `Arrow Key Right`.
         * Scenario 10: Should navigate to the first enabled date from the next invisible month when using `Arrow Key Right`.
         * Scenario 11: Should preserve the active date on (shift) `Page Up` and `Page Down`.
@@ -328,10 +328,10 @@ _None_
 
 
 ### Events
-- Verify `igcChange` event is emmited when day is selected.
-- Verify `igcActiveDateChange` event is emmited when active date is changed.
-- Verify `igcRangePreviewDateChange` event is emmited when date range is set.
-- Verify `igcOutsideDaySelected` event is emmited when selected date is not in the current selected month.
+- Verify `igcChange` event is emitted when day is selected.
+- Verify `igcActiveDateChange` event is emitted when active date is changed.
+- Verify `igcRangePreviewDateChange` event is emitted when date range is set.
+- Verify `igcOutsideDaySelected` event is emitted when selected date is not in the current selected month.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
