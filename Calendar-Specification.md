@@ -208,6 +208,12 @@ _None_
 | header-title | The header title element. |
 | header-date | The header date element. |
 | content | The content element which contains the views and navigation elements. |
+| navigation | The navigation container element. |
+| months-navigation | The months navigation button element. |
+| years-navigation | The years navigation button element. |
+| years-range | The years range element. |
+| navigation-buttons | The navigation buttons container. |
+| navigation-button | Previous/next navigation button. |
 | days-view-container | The days view container element. |
 | days-view | Days view element. |
 | months-view | The months view element. |
