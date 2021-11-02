@@ -59,7 +59,7 @@ Calendar views should provide means for instantiating each available view of the
 
 **End-User Experience**
 
-![](https://i.ibb.co/C88sM9m/years-view.jpg)
+![](https://i.ibb.co/rMjkRWd/Years.png)
 
 **Developer Experience** 
 
@@ -108,7 +108,7 @@ Instantiate the years view as a separate component.
 
 **End-User Experience**
 
-![](https://i.ibb.co/TRjfbSj/months-view.jpg)
+![](https://i.ibb.co/PCDyMk8/Months.png)
 
 **Developer Experience** 
 
@@ -165,7 +165,7 @@ Instantiate the months view as a separate component.
 
 **End-User Experience**
 
-![](https://i.ibb.co/7RxbnW3/days-view-10.jpg)
+![](https://i.ibb.co/VNSfV9S/wnum.png)
 
 **Developer Experience** 
 Instantiate the days view as a separate component.
