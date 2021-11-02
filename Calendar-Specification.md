@@ -105,7 +105,7 @@ Provide `igc-calendar` component that supports the following features:
 - Background color: grays.200
 - Background roundness: 4px
 
-![](https://i.ibb.co/bmZq3jX/Calendar-week-numbers.jpg)
+![](https://i.ibb.co/VNSfV9S/wnum.png)
 
 3.2. Developer Experience 
 
