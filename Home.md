@@ -10,6 +10,7 @@
 * [Icon](./Icon-Specification)
 * [Navigation Bar](./Navigation-Bar-Specification)
 * [Radio](./Radio-Specification)
+* [Rating](./Rating-Specification)
 * [Ripple](./Ripple-Specification)
 * [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
