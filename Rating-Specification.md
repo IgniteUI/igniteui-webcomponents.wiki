@@ -26,9 +26,9 @@
 ### Owned by
 **Team**: Codex
 
-**Developer**: Radoslav Karaivanov
+**Radoslav Karaivanov**
 
-**Designer Name**
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Diyan Dimitrov | Date:
@@ -57,7 +57,7 @@ the user to submit a rating of their own.
 3. The component should provide a way to specify the maximum value that is possible to set.
 4. The component should provide a way to customize the visual representation of the elements corresponding to rated/unrated states.
 5. The component should provide a way to be disabled.
-6. The component should provide a way to be required?
+6. The component should provide a way to be required.
 7. The component should provide a way to add a corresponding label.
 8. The component should be interacted via mouse/touch.
 9. The component should be interacted via keyboard.
@@ -66,10 +66,21 @@ the user to submit a rating of their own.
 
 ## User Stories
 
-### Developer stories
+**Developer stories:**
 
-### End-user stories
+ - Story 1: As a developer, I want to define a rating component with a certain max value, so that users can choose from a controlled set of values.
+ - Story 2: As a developer, I want to place rating in a form and make it required, so that I can enforce users to choose a value.
+ - Story 3: As a developer, I want to have precision on the value, so that I can show aggregate values e.g. 4.56 of 5.
+ - Story 4: As a developer, I want to set the rating element visual, so that I can create various rating shapes e.g. stars, emojis, etc..
 
+
+**End-user stories:**
+
+ - Story 1: As an end-user, I want to click on a rating element, so that I can provide a value e.g. have 5 stars and click on 4th one, to have the first four light up.
+ - Story 2: As an end-user, I want to click a second time on the end value of the rating, so that I can clear my choice.
+ - Story 3: As an end-user, I want to have a label, so that I can read the exact value of the rating.
+ - Story 4: As an end-user, I want to hit a number on my keyboard, so that I can set that value for the rating.
+ - Story 5: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
 ## Functionality
 
