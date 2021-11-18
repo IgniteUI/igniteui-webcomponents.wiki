@@ -86,6 +86,9 @@ the user to submit a rating of their own.
 
 ### End-User Experience
 
+The rating component should come in three sizes defined by the rating element sizes inside of it: 24x24, 36x36 and 48x48. The overall size of the component is a multiple of the element width and the max size of the rating defined in configuration. The rating component should position its rating elements on top of a background which is transparent by default.
+![](https://i.ibb.co/tHkhJCb/Screenshot-2021-11-18-at-16-47-19.png)
+
 ### Developer Experience
 ```html
 <igc-rating length="10" value="3" label="Movie rating" hover></igc-rating>
