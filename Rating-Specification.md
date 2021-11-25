@@ -138,6 +138,32 @@ No slots are exposed by the component.
 
 ### Automation
 
+- The component is successfully initialized with default property values.
+- The component is initialized successfully with passed property values.
+- The component handles gracefully invalid values (negative numbers, out-of-bounds numbers).
+- Fractional values are reflected properly with not fully filled icon.
+- Value is properly changed via mouse click.
+- Value is increased by one via arrow up, arrow right, space & enter keys.
+- Value is decreased by one via arrow down and arrow left keys.
+- Pressing a number key successfully changes the component's value when this number is inside bounds.
+- Pressing an out-of-bounds number key doesn't change the component's value.
+- Pressing the Home key changes the value to min value.
+- Pressing the End key changes the value to max value.
+- Changing the value via mouse and keyboard fires the `igcChange` event.
+- Changing the value via the `value` property doesn't fire the `igcChange` event.
+- Clicking multiple times on the end value does nothing.
+- Setting the `readonly` attribute disables value changes via keyboard and mouse.
+- Setting the `disabled` attribute disables value changes via keyboard and mouse & changes the component's look & feel.
+- The number of icons shown is controlled by the `length` property.
+- The `icon` property defines the icons with index greater than the component's value.
+- The `filledIcon` property defines the icons with index less than or equal to the component's value.
+- Setting the `hover` property to true enables preview behavior on mouse over.
+- The `size` property successfully changes icons' sizes and spacing between them.
+- The component supports setting a different icon at each position.
+- The component supports changing the visual appearance of an icon on selection instead of using `filledIcon` property.
+- The component is included in IgcFormComponent's _controlsWithValue list.
+- The component can be required.
+- The aria-labelledby, aria-valuemin, aria-valuemax and aria-valuenow aria attributes are properly initialized.
 
 ## Accessibility
 * role - range/radiogroup
