@@ -8,14 +8,13 @@
   - [Overview](#overview)
     - [Acceptance criteria](#acceptance-criteria)
   - [User Stories](#user-stories)
-    - [Developer stories](#developer-stories)
-    - [End-user stories](#end-user-stories)
   - [Functionality](#functionality)
     - [End-User Experience](#end-user-experience)
     - [Developer Experience](#developer-experience)
   - [API](#api)
-    - [Properties](#properties)
-    - [Events](#events)
+- [igc-rating](#igc-rating)
+  - [Properties](#properties)
+  - [Events](#events)
     - [Methods](#methods)
     - [Slots](#slots)
     - [CSS Parts](#css-parts)
@@ -40,9 +39,10 @@
 
 ## Revision History
 
-| Version | Users               | Date        | Notes               |
-| ------: | ------------------- | ----------- | ------------------- |
-|       1 | Radoslav Karaivanov | 17-Nov-2021 | First draft version |
+| Version | Users               | Date        | Notes                 |
+| ------: | ------------------- | ----------- | --------------------- |
+|       1 | Radoslav Karaivanov | 17-Nov-2021 | First draft version   |
+|       2 | Radoslav Karaivanov | 2-Dec-2021  | Updated specification |
 
 
 ## Overview
@@ -55,14 +55,18 @@ the user to submit a rating of their own.
 1. The component should be identifiable via an attribute, like name.
 2. The component should represent a unit of information, like value.
 3. The component should provide a way to specify the maximum value that is possible to set.
-4. The component should provide a way to customize the visual representation of the elements corresponding to rated/unrated states.
-5. The component should provide a way to be disabled.
-6. The component should provide a way to be required.
-7. The component should provide a way to add a corresponding label.
-8. The component should be interacted via mouse/touch.
-9. The component should be interacted via keyboard.
-10. The component should be accessible.
-11. The component should emit an event when its value changes.
+4. ? Provide min/max attributes which control the respective bounds for the possible value ?
+5. The component should provide a way ot set precision modifier to enable fraction values (e.g. 4.5 of 5).
+6. The component should provide a way to customize the visual representation of the elements corresponding to rated/unrated states.
+7. The component should provide a way to be disabled.
+8. The component should provide a way to be required.
+9. The component should provide a way to add a corresponding label.
+10. The component should be interacted via mouse/touch.
+11. The component should be interacted via keyboard.
+12. The component should be accessible.
+13. The component should abide by LTR/RTL layouts.
+14. The component should emit an event when its value changes.
+15. The component should emit an event for the currently hovered symbol when hover is enabled.
 
 ## User Stories
 
@@ -70,7 +74,7 @@ the user to submit a rating of their own.
 
  - Story 1: As a developer, I want to define a rating component with a certain max value, so that users can choose from a controlled set of values.
  - Story 2: As a developer, I want to place rating in a form and make it required, so that I can enforce users to choose a value.
- - Story 3: As a developer, I want to have precision on the value, so that I can show aggregate values e.g. 4.56 of 5.
+ - Story 3: As a developer, I want to have precision on the value, so that I can show aggregate values e.g. 4.5 of 5.
  - Story 4: As a developer, I want to set the rating element visual, so that I can create various rating shapes e.g. stars, emojis, etc..
 
 
@@ -79,7 +83,7 @@ the user to submit a rating of their own.
  - Story 1: As an end-user, I want to click on a rating element, so that I can provide a value e.g. have 5 stars and click on 4th one, to have the first four light up.
  - Story 2: As an end-user, I want to click a second time on the end value of the rating, so that I can clear my choice.
  - Story 3: As an end-user, I want to have a label, so that I can read the exact value of the rating.
- - Story 4: As an end-user, I want to hit a number on my keyboard, so that I can set that value for the rating.
+ - ? Story 4: As an end-user, I want to hit a number on my keyboard, so that I can set that value for the rating ?.
  - Story 5: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
 ## Functionality
@@ -99,28 +103,35 @@ It should be possible to set an individual value to every rating element to achi
 
 ## API
 
+# igc-rating
+
+Rating provides insight regarding others' opinions and experiences, and can allow
+the user to submit a rating of their own.
+
 **Mixins:** SizableMixin, EventEmitterMixin
 
-### Properties
+## Properties
 
-| Property     | Attribute    | Type                             | Default          | Description                                   |
-| ------------ | ------------ | -------------------------------- | ---------------- | --------------------------------------------- |
-| `disabled`   | `disabled`   | `boolean`                        | false            | Sets the disabled state of the component      |
-| `filledIcon` | `filledIcon` | `string`                         | "apple"          | The filled symbol/icon to use                 |
-| `hover`      | `hover`      | `boolean`                        | false            | Sets hover preview behavior for the component |
-| `icon`       | `icon`       | `string`                         | "dollar-circled" | The unfilled symbol/icon to use               |
-| `label`      | `label`      | `string`                         |                  | The label of the control.                     |
-| `length`     | `length`     | `number`                         | 5                | The number of icons to render                 |
-| `name`       | `name`       | `string`                         |                  | The name attribute of the control             |
-| `readonly`   | `readonly`   | `boolean`                        | false            | Sets the readonly state of the component      |
-| `size`       | `size`       | `"small" \| "medium" \| "large"` | "large"          | Determines the size of the component.         |
-| `value`      | `value`      | `number`                         | -1               | The current value of the component            |
+| Property     | Attribute    | Type                                    | Default          | Description                                                                                                                                                                 |
+| ------------ | ------------ | --------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disabled`   | `disabled`   | `boolean`                               | false            | Sets the disabled state of the component                                                                                                                                    |
+| `filledIcon` | `filledIcon` | `string \| ((index: number) => string)` | "apple"          | The filled symbol/icon to use.<br />Additionally it accepts a callback function which accepts the current position<br />index so the symbol can be resolved per position.   |
+| `hover`      | `hover`      | `boolean`                               | false            | Sets hover preview behavior for the component                                                                                                                               |
+| `icon`       | `icon`       | `string \| ((index: number) => string)` | "dollar-circled" | The unfilled symbol/icon to use.<br />Additionally it accepts a callback function which accepts the current position<br />index so the symbol can be resolved per position. |
+| `label`      | `label`      | `string`                                |                  | The label of the control.                                                                                                                                                   |
+| `length`     | `length`     | `number`                                | 5                | The number of icons to render                                                                                                                                               |
+| `name`       | `name`       | `string`                                |                  | The name attribute of the control                                                                                                                                           |
+| `readonly`   | `readonly`   | `boolean`                               | false            | Sets the readonly state of the component                                                                                                                                    |
+| `size`       | `size`       | `"small" \| "medium" \| "large"`        | "large"          | Determines the size of the component.                                                                                                                                       |
+| `value`      | `value`      | `number`                                | 0                | The current value of the component                                                                                                                                          |
 
-### Events
+## Events
 
-| Event       | Description                                    |
-| ----------- | ---------------------------------------------- |
-| `igcChange` | Emitted when the value of the control changes. |
+| Event       | Description                                                                    |
+| ----------- | ------------------------------------------------------------------------------ |
+| `igcChange` | Emitted when the value of the control changes.                                 |
+| `igcHover`  | Emitted when hover is enabled and the user mouses over a symbol of the rating. |
+
 
 ### Methods
 No specific methods are exposed by the component.
@@ -129,9 +140,9 @@ No specific methods are exposed by the component.
 No slots are exposed by the component.
 
 ### CSS Parts
-| Name | Description                    |
-| ---- | ------------------------------ |
-| base | The base wrapper of the rating |
+| Part   | Description                                            |
+| ------ | ------------------------------------------------------ |
+| `base` | The main container which holds all the rating symbols. |
 
 
 ## Test Scenarios
@@ -143,9 +154,9 @@ No slots are exposed by the component.
 - The component handles gracefully invalid values (negative numbers, out-of-bounds numbers).
 - Fractional values are reflected properly with not fully filled icon.
 - Value is properly changed via mouse click.
-- Value is increased by one via arrow up, arrow right, space & enter keys.
+- ? Value is increased by one via arrow up, arrow right, space & enter keys ?.
 - Value is decreased by one via arrow down and arrow left keys.
-- Pressing a number key successfully changes the component's value when this number is inside bounds.
+- ? Pressing a number key successfully changes the component's value when this number is inside bounds ?.
 - Pressing an out-of-bounds number key doesn't change the component's value.
 - Pressing the Home key changes the value to min value.
 - Pressing the End key changes the value to max value.
