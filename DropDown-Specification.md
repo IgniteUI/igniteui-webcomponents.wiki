@@ -30,7 +30,8 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Galina Edinakova                   | 13-Sep-2021       |                                           
+| 1       | Galina Edinakova                   | 13-Sep-2021       |                                           |
+| 2       | Galina Edinakova                   | 9-Dec-2021        |                                           |
 
 ## <a name='overview'>1. Overview</a>
 
