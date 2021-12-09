@@ -83,16 +83,16 @@ Users are able to select an item from a predefined list of items which is displa
 Developers are able to select items programatically like:
 
 ```typescript
-igcDropDown.select(2/item);
+igcDropDown.select(value);
 ```
 
 Developers can also subscribe to an event emitted before the item selection is completed:
 
 ```html
-<igc-dropdown @igcSelection="itemSelection"></igc-dropdown>
+<igc-dropdown @igcSelect="itemSelection"></igc-dropdown>
 ```
 
-The ***igc-drop-down-item-group*** component can be used inside of the ***igc-drop-down*** to group ***igc-drop-down-items***. The example below illustrates how to display hierarchical data in drop down groups:
+The ***igc-dropdown-item-group*** component can be used inside of the ***igc-dropdown*** to group ***igc-dropdown-items***. The example below illustrates how to display hierarchical data in drop down groups:
 ```typescript
     // in example.ts
     export class MyExampleComponent {
@@ -125,17 +125,17 @@ The ***igc-drop-down-item-group*** component can be used inside of the ***igc-dr
 ```html
     <!-- example.ts -->
    render() {
-    return html`<igc-drop-down>
+    return html`<igc-dropdown>
       ${foods.map((item) => {
         return html`
         <igc-dropdown-item-group>
           ${item.name}
            ${item.entries.map((food) => {
             return html`
-            <igc-drop-down-item>${food.name}<igc-drop-down-item>`
+            <igc-dropdown-item>${food.name}<igc-dropdown-item>`
         </igc-dropdown-item-group>`
       })}
-    </igc-drop-down>`;
+    </igc-dropdown>`;
   }
 ```
 
@@ -158,7 +158,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `false` | `false` |
-| `offset` |
+| `offset` |||||
 
  `IgcDropDownItemComponent`
 
@@ -179,7 +179,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | toggle | Toggles the dropdown    | none                            |
 | show   | Shows the dropdown      | none                            |
 | hide   | Hides the dropdown      | none                            |
-| select | Select an item by value | new value                       |
+| select | Selects an item by value | new value                       |
  
 #### Events
 
@@ -187,10 +187,10 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
-| igcSelect    | Emitted when item selection is changing, before the selection completes | false      | {ISelectionEventArgs} |
+| igcSelect    | Emitted when item selection is changing, before the selection completes | true       | {ISelectionEventArgs} |
 | igcOpening   | Emitted before the dropdown is opened                                   | true       | IBaseCancelableBrowserEventArgs |
 | igcOpened    | Emitted after the dropdown is opened                                    | false      |            |
-| igcClosing   | Emitted before the dropdown is closed                                   | true | IBaseCancelableBrowserEventArgs |
+| igcClosing   | Emitted before the dropdown is closed                                   | true       | IBaseCancelableBrowserEventArgs |
 | igcClosed    | Emitted after the dropdown is closed                                    | false      |            |
 
 **Note**: igc-dropdown API `select` method will not trigger the `igcSelect` event
