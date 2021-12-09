@@ -181,6 +181,7 @@ The slider component indicates the current state of the settings they control. T
 | `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `true` |
 | ?`continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `true` |
 | ?`showTooltip` |
+| ?`showTrackFill` |
 | `step` | Determines the increments/decrements the thumb will move. | `number` | `1` | `false` |
 | `labelFormatter` | Specifies a custom arrow function to format the labels. | `(value: number) => string` | `undefined` | `false` |
 | `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track | `number` | `0` | `false` |
