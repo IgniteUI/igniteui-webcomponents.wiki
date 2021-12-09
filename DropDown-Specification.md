@@ -239,8 +239,8 @@ TODO: Add more
 ## <a name='tests'>6. Test Scenarios</a>
 ### Automated
 * The dropdown shows all items properly
-* The dropdown is properly positioned according to the placement setting
-* The user should be able to select an item by SPACE/ENTER keys and by click
+* The dropdown is properly positioned according to the placement settings
+* The user should be able to select an item by pressing SPACE/ENTER keys and by click
 * The user can navigate through the items using Up/Down/Home/End keys
 * The dropdown should support disabled items
 * The items can be disabled/enabled at runtime
@@ -257,7 +257,6 @@ TODO: Add more
 * Disabled items cannot be selected
 * Items do not loose focus when a disabled item is clicked
 * Drop down groups do render all items in them correctly
-* All drop down items in a disabled drop down group are also disabled
 
 ### Manual
 * The dropdown shows/hides in a timely manner with a big number of items
