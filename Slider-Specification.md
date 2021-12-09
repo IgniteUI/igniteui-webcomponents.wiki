@@ -148,18 +148,18 @@ The slider component indicates the current state of the settings they control. T
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+| Right Arrow | Increases slider value one step. |
+| Up Arrow | Increases slider value one step. |
+| Left Arrow | Decreases slider value one step. |
+| Down Arrow | Decreases slider value one step. |
+| Page Up | Increases temperature slider value multiple steps (1/10th of its range). |
+| Page Down | Decreases temperature slider value multiple steps (1/10th of its range). |
+| Home | Sets slider to its minimum value. |
+| End | Sets slider to its maximum value. |
 
 3.5. API
 
 ### Interfaces
-
-#### ISliderValueChangeEventArgs
-
-|Name|Description|Type|
-|--|--|--|
-| `oldValue` | The previous value of the slider. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) |
-
 
 #### IRangeSliderValue
 
@@ -172,20 +172,21 @@ The slider component indicates the current state of the settings they control. T
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `value` | The current slider value. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) | `0` | `false` |
+| ?`value` | The current slider value. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) | `0` | `false` |
 | `min` | The minimum value of the slider. | `number` | `0` | `false` |
 | `max` | The maximum value of the slider. | `number` | `100` | `false` |
-| `lowerBound` | The lower boundary of the slider value. If not set is the same as min value. | `number` | `0` | `false` |
-| `upperBound` | The upper boundary of the slider value. If not set is the same as max value. | `number` | `100` | `false` |
-| `type` | Specifies the type of the slider. | `slider` \| `range` | `slider` | `false` |
-| `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `false` |
-| `continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `false` |
+| `lowerBound` | The lower boundary of the slider value. If not set is the same as min value. | `number` | `undefined` | `false` |
+| `upperBound` | The upper boundary of the slider value. If not set is the same as max value. | `number` | `undefined` | `false` |
+| ?`type` | Specifies the type of the slider. | `slider` \| `range` | `slider` | `false` |
+| `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `true` |
+| ?`continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `true` |
+| ?`showTooltip` |
 | `step` | Determines the increments/decrements the thumb will move. | `number` | `1` | `false` |
-| `labelFormatter` | Specifies a custom arrow function to format the labels. | `string` \| `undefined` | `undefined` | `false` |
+| `labelFormatter` | Specifies a custom arrow function to format the labels. | `(value: number) => string` | `undefined` | `false` |
 | `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track | `number` | `0` | `false` |
 | `secondaryTicks` | Sets the number of secondary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
-| `showPrimaryLabels` | Show/hides primary tick labels. | `boolean` | `true` | `false` |
-| `showSecondaryLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `false` |
+| `showPrimaryLabels` | Show/hides primary tick labels. | `boolean` | `true` | `true` |
+| `showSecondaryLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `true` |
 | `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `start` \| `end` | `end` | `false` |
 | ?`tickLabelRotation` | Sets the degrees for the rotation of the tick labels. | `0` \| `90` \| `-90`  | `0` | `true` |
 
@@ -195,15 +196,16 @@ The `igc-slider` should emit the following event:
 
 | Name | Description | Cancelable | Parameters |
 |--|--|--|--|
-| `igcChange` | Emitted when the slider value is changed. | `false` | [`ISliderValueChangeEventArgs`](#islidervaluechangeeventargs)|
+| `igcChange` | Emitted when a value change is committed. | `false` | `number \| IgcRangeSliderValue` |
+| `igcInput` | Emitted when the value is changed. | `false` | `number \| IgcRangeSliderValue` |
 
 ### Methods
 The `igc-slider` exposes the following methods:
 
 | Name | Description | Arguments |
 |--|--|--|
-| `incrementValue` | Increment the value with one step. | - |
-| `decrementValue` | Decrement the value with one step. | - |
+| ?`incrementValue (stepUp)` | Increment the value with one step. | - |
+| ?`decrementValue (stepDown)` | Decrement the value with one step. | - |
 
 ### CSS Parts
 |Name|Description|
@@ -226,10 +228,11 @@ The `igc-slider` exposes the following methods:
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
-* `<igc-slider>` have `role="slider"`;
+* slider thumbs have `role="slider"`;
 * `aria-valuemin` - the minimum allowed value;
 * `aria-valuemax` - the maximum allowed value;
 * `aria-valuenow` - the current value;
+* `aria-valuetext` - the formatted label of the current value;
 * `aria-disabled` - indicates if the slider is disabled.
 
 > **RTL Support**
