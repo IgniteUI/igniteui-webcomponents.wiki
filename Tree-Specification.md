@@ -328,23 +328,23 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    | Name           | Description               | Parameters             | Returns |
    |-----------------|----------------------------|-------------------------|--------|
    | findNodes     | Returns an array of nodes which match the specified data. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** nodes match | `data: T\|, comparer?: (data: T, node: IgcTreeNodeComponent<T>) => boolean` | `IgcTreeNodeComponent<T>[]` \| `null` | 
-   | deselectAll | Deselects all nodes. If a nodes array is passed, deselects only the specified nodes. **Does not** emit `nodeSelection` event. | `nodes?: IgxTreeNodeComponent[]` | `void` |
-   | collapseAll |  Collapses the specified nodes. If no nodes passed, collapses **all parent nodes**. | `nodes?: IgxTreeNodeComponent[]` | `void` |
-   | expandAll   | Sets the specified nodes as expanded. If no nodes passed, expands **all parent nodes**. | `nodes?: IgxTreeNodeComponent[]` | `void` |
+   | deselectAll | Deselects all nodes. If a nodes array is passed, deselects only the specified nodes. **Does not** emit `nodeSelection` event. | `nodes?: IgcTreeNodeComponent[]` | `void` |
+   | collapseAll |  Collapses the specified nodes. If no nodes passed, collapses **all parent nodes**. | `nodes?: IgcTreeNodeComponent[]` | `void` |
+   | expandAll   | Sets the specified nodes as expanded. If no nodes passed, expands **all parent nodes**. | `nodes?: IgcTreeNodeComponent[]` | `void` |
  
 #### Events
 
    | Name           | Description                                                             | Cancelable | Arguments |
    |----------------|-------------------------------------------------------------------------|------------|------------|
-   | nodeSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ owner: IgxTreeComponent, newSelection: IgxTreeNodeComponent<any>[], oldSelection: IgxTreeNodeComponent<any>[], added: IgxTreeNodeComponent<any>[], removed: IgxTreeNodeComponent<any>[], cancel: true }` |
-   | nodeCollapsed  | Emitted when node collapsing animation finishes and node is collapsed.  | false      | `{ node: IgxTreeNodeComponent<any>, owner: IgxTreeComponent }` |
-   | nodeCollapsing | Emitted when node collapsing animation starts, when `node.expanded` is set to transition from `true` to `false`. | true  | `{ node: IgxTreeNodeComponent<any>, owner: IgxTreeComponent, cancel: boolean }` |
-   | nodeExpanded   | Emitted when node expanding animation finishes and node is expanded.    | false      | `{ node: IgxTreeNodeComponent<any>, owner: IgxTreeComponent }` |
-   | nodeExpanding  | Emitted when node expanding animation starts, when `node.expanded` is set to transition from `false` to `true`. | true  | `node: IgxTreeNodeComponent<any>, owner: IgxTreeComponent, cancel: boolean }` |
-   | activeNodeChanged | Emitted when the tree's `active` node changes | false | `IgxTreeNodeComponent<any>` |
-   | onDensityChanged | Emitted when the display density of the tree is changed | false | `{ oldDensity: DisplayDensity, newDensity: DisplayDensity }` |
+   | nodeSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ owner: IgcTreeComponent, newSelection: IgcTreeNodeComponent<any>[], oldSelection: IgcTreeNodeComponent<any>[], added: IgcTreeNodeComponent<any>[], removed: IgcTreeNodeComponent<any>[], cancel: true }` |
+   | nodeCollapsed  | Emitted when node is collapsed.  | false      | `{ node: IgcTreeNodeComponent<any>, owner: IgcTreeComponent }` |
+   | nodeCollapsing | Emitted when node is collapsing, when `node.expanded` is set to transition from `true` to `false`. | true  | `{ node: IgcTreeNodeComponent<any>, owner: IgcTreeComponent, cancel: boolean }` |
+   | nodeExpanded   | Emitted when node is expanded.    | false      | `{ node: IgcTreeNodeComponent<any>, owner: IgcTreeComponent }` |
+   | nodeExpanding  | Emitted when node expanding animation starts, when `node.expanded` is set to transition from `false` to `true`. | true  | `node: IgcTreeNodeComponent<any>, owner: IgcTreeComponent, cancel: boolean }` |
+   | activeNodeChanged | Emitted when the tree's `active` node changes | false | `IgcTreeNodeComponent<any>` |
+   | onSizeChanged | Emitted when the display size of the tree is changed | false | `{ oldSize: Size, newSize: Size }` |
 
-### IgxTreeNodeComponent<T>
+### IgcTreeNodeComponent<T>
 
 #### Accessors
 
@@ -352,11 +352,11 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
   | Name           | Description                                                                  | Type               |
   |-----------------|-------------------------------------------------------------------------------|---------------------|
-  | parentNode      | The parent node of the current node (if any)                                  | `IgxTreeNodeComponent<any>`  |
-  | path            | The full path to the node, starting from the top-most ancestor                | `IgxTreeNodeComponent<any>[]` |
+  | parentNode      | The parent node of the current node (if any)                                  | `IgcTreeNodeComponent<any>`  |
+  | path            | The full path to the node, starting from the top-most ancestor                | `IgcTreeNodeComponent<any>[]` |
   | level           | The "depth" of the node. If root node - 0, if a child of parent  - `parent.level` + 1 | `number`    |
-  | tree            | A reference to the tree the node is a part of                                 | `IgxTreecomponent`           |
-  | children        | A collection of child nodes. `null` if node does not have children            |  `IgxTreeNodeComponent<any>[]` \| `null`  |
+  | tree            | A reference to the tree the node is a part of                                 | `IgcTreecomponent`           |
+  | children        | A collection of child nodes. `null` if node does not have children            |  `IgcTreeNodeComponent<any>[]` \| `null`  |
 
 #### Properties
 
@@ -375,9 +375,9 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
    | Name            | Description                                                                   | Parameters | Returns |
    |-----------------|-------------------------------------------------------------------------------|------------|---------|
-   | expand | Expands the node, triggering animations                                                    | None | `void` |
-   | collapse | Collapses the node, triggering animations                                | None | `void` |
-   | toggle | Toggles node expansion state, triggering animations       | None    | `void` |\
+   | expand | Expands the node                                                    | None | `void` |
+   | collapse | Collapses the node                                | None | `void` |
+   | toggle | Toggles node expansion state       | None    | `void` |\
 
 #### Events
 
