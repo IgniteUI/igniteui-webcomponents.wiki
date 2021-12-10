@@ -181,7 +181,7 @@ Pressing the End key scrolls the list and sets the focus to the last selectable 
 | show   | Shows the dropdown      | none          |
 | hide   | Hides the dropdown      | none          |
 | select | Selects an item by value | new value    |
-| clearSelection | Clears current selection | none |
+| ?clearSelection | Clears current selection | none |
  
 #### Events
 
