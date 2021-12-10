@@ -272,8 +272,8 @@ The active node, in most cases, is the last node on which user interaction took 
 
 In most cases, moving the focused node also moves the active node.
 
-When navigating to nodes that are outside of view, if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
-When finishing state transition animations (expand/collapse), if the target node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
+When navigating to nodes that are outside of view, if the tree (`igc-tree` tag) has a scrollbar, scrolls the focused node into view.
+If the target node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
 When initializing the tree and a node is marked as active, if that node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the activated node into view.
 
 _FIRST and LAST node refers to the respective visible node WITHOUT expanding/collapsing any existing node._
@@ -304,7 +304,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
 3.5 API 
 
-### IgxTreeComponent
+### IgcTreeComponent
 
 #### Accessors
 
@@ -312,7 +312,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
    | Name           | Description                                                                  | Type               |
    |----------------|------------------------------------------------------------------------------|---------------------|
-   | rootNodes      | Returns all of the tree's nodes that are on root level                       | `IgxTreeNodeComponent[]`           |
+   | rootNodes      | Returns all of the tree's nodes that are on root level                       | `IgcTreeNodeComponent[]`           |
 
 
 #### Properties
@@ -327,7 +327,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 #### Methods
    | Name           | Description               | Parameters             | Returns |
    |-----------------|----------------------------|-------------------------|--------|
-   | findNodes     | Returns an array of nodes which match the specified data. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** nodes match | `data: T\|, comparer?: (data: T, node: IgxTreeNodeComponent<T>) => boolean` | `IgxTreeNodeComponent<T>[]` \| `null` | 
+   | findNodes     | Returns an array of nodes which match the specified data. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** nodes match | `data: T\|, comparer?: (data: T, node: IgcTreeNodeComponent<T>) => boolean` | `IgcTreeNodeComponent<T>[]` \| `null` | 
    | deselectAll | Deselects all nodes. If a nodes array is passed, deselects only the specified nodes. **Does not** emit `nodeSelection` event. | `nodes?: IgxTreeNodeComponent[]` | `void` |
    | collapseAll |  Collapses the specified nodes. If no nodes passed, collapses **all parent nodes**. | `nodes?: IgxTreeNodeComponent[]` | `void` |
    | expandAll   | Sets the specified nodes as expanded. If no nodes passed, expands **all parent nodes**. | `nodes?: IgxTreeNodeComponent[]` | `void` |
