@@ -302,7 +302,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 |---------------|-----------|-----------|
 | SHIFT + CLICK / SPACE | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT. | true |
 
-## <a name='API'>3.5 API</a> 
+3.5 API 
 
 ### IgxTreeComponent
 
@@ -320,10 +320,9 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    | Name           | Description                                                                  | Type                                   |
    |----------------|------------------------------------------------------------------------------|----------------------------------------|
    | selection      | The selection state of the tree                                              | `"None"` \| `"BiState"` \| `"Cascading"` |
-   | animationSettings | The setting for the animation when opening / closing a node               |  `{ openAnimation: AnimationMetadata, closeAnimation: AnimationMetadata }`                 |
    | singleBranchExpand | Whether a single or multiple of a parent's child nodes can be expanded. Default is `false` | `boolean` |
    | expandIndicator | Get\Set a reference to a custom template that should be used for rendering the expand/collapse indicators of nodes. | `TemplateRef<any>` |
-   | displayDensity  | Get\Set the display density of the tree. Affects all child nodes | `DisplayDensity` |
+   | size | Get\Set the size of the tree. Affects all child nodes | `small | medium | large` |
 
 #### Methods
    | Name           | Description               | Parameters             | Returns |
@@ -378,7 +377,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    |-----------------|-------------------------------------------------------------------------------|------------|---------|
    | expand | Expands the node, triggering animations                                                    | None | `void` |
    | collapse | Collapses the node, triggering animations                                | None | `void` |
-   | toggle| Toggles node expansion state, triggering animations       | None    | `void` |\
+   | toggle | Toggles node expansion state, triggering animations       | None    | `void` |\
 
 #### Events
 
