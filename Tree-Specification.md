@@ -226,18 +226,17 @@ To render a tree you do not necessarily need a data set - developers can create 
 </igx-tree>
 ```
 
-
 #### Finding nodes
 When finding nodes, you can pass a custom comparer function in order to find the data
 ```html
 <igx-tree>
-	<igx-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
-		{{ node.text }}
-		<img [src]="node.image" [alt]="node.imageAlt" />
-		<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
-      {{ child.text }}
-		</igx-tree-node>
+    <igx-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+        {{ node.text }}
+	<img [src]="node.image" [alt]="node.imageAlt" />
+	<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
+            {{ child.text }}
 	</igx-tree-node>
+    </igx-tree-node>
 </igx-tree>
 ```
 
@@ -255,7 +254,7 @@ export class MyTreeViewComponent {
 }
 ```
 
-<a name='globalization'>3.3. Globalization/Localization</a>
+3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
@@ -264,7 +263,7 @@ Resource stings for the following:
 1. Default expand/collapse icon template label when **collapsed** - `ITreeResourceStrings.igx_expand` (Default (EN): `"Expand"`)
 2. Default expand/collapse icon template label when **expanded** - `ITreeResourceStrings.igx_collapse` (Default (EN): `"Collapse"`)
 
-<a name='keyboard'>3.4. Keyboard Navigation</a>
+3.4. Keyboard Navigation
 
 The keyboard can be used to navigate through all nodes in the tree.
 The control distinguishes two states - `focused` and `active`.
