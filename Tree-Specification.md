@@ -51,7 +51,7 @@ The `<igc-tree>` allows users to represent hierarchical data in a tree-view stru
         <igc-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpanded(child)" [selected]="isNodeSelected(child)">
             {{ child.text }}
             <igc-tree-node *ngFor="let leafChild of child.children" [data]="leafChild" [expanded]="isNodeExpanded(leafChild)" [selected]="isNodeSelected(leafChild)">
-                <a igxTreeNodeLink href="{{leafChild.location}}" target="_blank">{{ leafChild.text }}</a>
+                <a href="{{leafChild.location}}" target="_blank">{{ leafChild.text }}</a>
             </igc-tree-node>
         </igc-tree-node>
     </igc-tree-node>
