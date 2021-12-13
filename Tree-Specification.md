@@ -298,8 +298,6 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
 #### Accessors
 
-**Get**
-
    | Name           | Description                                             | Type                |
    |----------------|---------------------------------------------------------|---------------------|
    | rootNodes      | Returns all of the tree's nodes that are on root level  | `IgcTreeNodeComponent[]` |
@@ -337,8 +335,6 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 ### `IgcTreeNodeComponent<T>`
 
 #### Accessors
-
-**Get**
 
   | Name           | Description                                                                  | Type               |
   |-----------------|-------------------------------------------------------------------------------|---------------------|
