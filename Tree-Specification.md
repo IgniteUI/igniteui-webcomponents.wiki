@@ -162,13 +162,13 @@ Developers are able to declare the tree and its nodes by specifying the node hie
 
 #### Simple tree w/ links
 
-When a node should render a link, add `disabledTab` to the `<igc-tree-node>` tag. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
+When a node should render a link, add `disableTab` to the `<igc-tree-node>` tag. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
 ```html
 <igc-tree>
     <igc-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
         {{ node.text }}
 	<img [src]="node.image" [alt]="node.imageAlt" />
-	<igc-tree-node *ngFor="let child of node.children" [data]="child">
+	<igc-tree-node *ngFor="let child of node.children" [data]="child" [disableTab]="true">
 	    <a [href]="child.url" target="_blank">{{ child.text }}</a>
 	</igc-tree-node>
     </igc-tree-node>
@@ -357,7 +357,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    | selected        | The node selection state.| `boolean` |`false`|`true`|
    | data            | The data entry that the node is visualizing. Required for searching through nodes.  | `T` |||
    | active          | Marks the node as the tree's active node | `boolean` |`false`|`true`|
-   | disabledTab     | Get/Set whether the node is tabbable. If the property is set to `true` the node cannot be focused. | `boolean` |`false`|`true`|
+   | disableTab     | Get/Set whether the node is tabbable. If the property is set to `true` the node cannot be focused. | `boolean` |`false`|`true`|
    | resourceStrings | An accessor for the current resource strings used for the node | `ITreeResourceStrings` |||
    | loading         | Specifies whether the node is loading data. Loading nodes do not render children. To be used for load-on-demand scenarios | `boolean` |`false`|`true`|
 
@@ -426,7 +426,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
   - Should emit node's `selectedChange` event when `node.selected` changes
   - Should support two-way binding for `node.selected`
 
-####Cascading
+#### Cascading
   - Selecting a node should select its children
   - Selecting all children of a parent should mark the parent as selected. All direct and non-direct parents should be affected correctly.
   - Deselecting all children of a parent should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
@@ -482,7 +482,7 @@ An `igc-tree` will have `role="tree"`. `aria-labelledby` should be manually adde
 
 An `igc-tree-node`'s child will be held in a container w/ `role="group"`.
 
-An `igc-tree-node` will have `role="treeitem"` if its `disabledTab` property is **not** enabled.
+An `igc-tree-node` will have `role="treeitem"` if its `disableTab` property is **not** enabled.
 If it is enabled, the `role="treeitem"` will go on the child element.
 
 A node's expanded state will be properly reflected in the node's `aria-expanded` attribute.
