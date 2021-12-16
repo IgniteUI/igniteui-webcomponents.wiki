@@ -309,7 +309,6 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    |----------------|---------------|-------| --------------|-----------|
    | selection      | The selection state of the tree. | `"None"` \| `"BiState"` \| `"Cascading"` |`"None"`|`true`|
    | singleBranchExpand | Whether a single or multiple of a parent's child nodes can be expanded. | `boolean` |`false`|`true`|
-   | expandIndicator | Get\Set a reference to a custom template that should be used for rendering the expand/collapse indicators of nodes. | `TemplateRef<any>` |||
    | size | Get\Set the size of the tree. Affects all child nodes | `small \| medium \| large` |`large` | `true` |
 
 #### Methods
