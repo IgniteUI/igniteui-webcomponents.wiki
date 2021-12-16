@@ -168,45 +168,68 @@ The slider component indicates the current state of the settings they control. T
 | `lower` | The lower value of the range slider or the lower index of the labels collection. | `number` |
 | `upper` | The upper value of the range slider or the upper index of the labels collection. | `number` |
 
-### Properties
+### IgcSliderBaseComponent 
+
+#### Properties
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| ?`value` | The current slider value. | `number` \| [`IRangeSliderValue`](#irangeslidervalue) | `0` | `false` |
 | `min` | The minimum value of the slider. | `number` | `0` | `false` |
 | `max` | The maximum value of the slider. | `number` | `100` | `false` |
 | `lowerBound` | The lower boundary of the slider value. If not set is the same as min value. | `number` | `undefined` | `false` |
 | `upperBound` | The upper boundary of the slider value. If not set is the same as max value. | `number` | `undefined` | `false` |
-| ?`type` | Specifies the type of the slider. | `slider` \| `range` | `slider` | `false` |
 | `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `true` |
-| ?`continuous` | Marks slider as continuous so it does not display ticks and bubble labels for values. By default the slider is considered discrete. | `boolean` | `false` | `true` |
-| ?`showTooltip` |
-| ?`showTrackFill` |
-| `step` | Determines the increments/decrements the thumb will move. | `number` | `1` | `false` |
-| `labelFormatter` | Specifies a custom arrow function to format the labels. | `(value: number) => string` | `undefined` | `false` |
-| `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track | `number` | `0` | `false` |
+| `discreteTrack` | Marks the slider track as discrete so it displays the steps. | `boolean` | `false` | `false` |
+| `hideTooltip` |  Hides thumb tooltip. | `boolean` | `false` | `false` |
+| `step` | Determines the increments/decrements the thumb will move. | `number \| undefined` | `1` | `false` |
+| `labelFormatter` | Specifies a custom function to format the labels. | `(value: number) => string` | `undefined` | `false` |
+| `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track. | `number` | `0` | `false` |
 | `secondaryTicks` | Sets the number of secondary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
-| `showPrimaryLabels` | Show/hides primary tick labels. | `boolean` | `true` | `true` |
-| `showSecondaryLabels` | Show/hides secondary tick labels. | `boolean` | `true` | `true` |
+| `hidePrimaryLabels` | Hides primary tick labels. | `boolean` | `false` | `false` |
+| `hideSecondaryLabels` | Hides secondary tick labels. | `boolean` | `false` | `false` |
 | `tickOrientation` | Changes the orientation of the ticks. | `mirror` \| `start` \| `end` | `end` | `false` |
-| ?`tickLabelRotation` | Sets the degrees for the rotation of the tick labels. | `0` \| `90` \| `-90`  | `0` | `true` |
+| ?`tickLabelRotation` | Sets the degrees for the rotation of the tick labels. | `0` \| `90` \| `-90` \| ?`45`  | `0` | `true` |
 
-### Events
+### IgcSliderComponent 
 
-The `igc-slider` should emit the following event:
+#### Properties
+
+|Name|Description|Type|Default value|Reflected|
+|--|--|--|--|--|
+| `value` | The current slider value. | `number` | `0` | `false` |
+| `ariaLabel` | The aria label of the thumb. | `string` | `undefined` | `false` |
+
+#### Events
 
 | Name | Description | Cancelable | Parameters |
 |--|--|--|--|
-| `igcChange` | Emitted when a value change is committed. | `false` | `number \| IgcRangeSliderValue` |
-| `igcInput` | Emitted when the value is changed. | `false` | `number \| IgcRangeSliderValue` |
+| `igcChange` | Emitted when a value change is committed. | `false` | `number` |
+| `igcInput` | Emitted when the value is changed. | `false` | `number` |
 
 ### Methods
-The `igc-slider` exposes the following methods:
 
 | Name | Description | Arguments |
 |--|--|--|
-| ?`incrementValue (stepUp)` | Increment the value with one step. | - |
-| ?`decrementValue (stepDown)` | Decrement the value with one step. | - |
+| `stepUp` | Increment the value with one step. |  |
+| `stepDown` | Decrement the value with one step. |  |
+
+### IgcRangeSliderComponent 
+
+#### Properties
+
+|Name|Description|Type|Default value|Reflected|
+|--|--|--|--|--|
+| `lower` | The current value of the lower thumb. | `number` | `0` | `false` |
+| `upper` | The current value of the upper thumb. | `number` | `0` | `false` |
+| `ariaLabelUpper`| The aria label of the lower thumb. | `string` | `undefined` | `false` |
+| `ariaLabelLower`| The aria label of the upper thumb. | `string` | `undefined` | `false` |
+
+#### Events
+
+| Name | Description | Cancelable | Parameters |
+|--|--|--|--|
+| `igcChange` | Emitted when a value change is committed. | `false` | `IgcRangeSliderValue` |
+| `igcInput` | Emitted when the value is changed. | `false` | `IgcRangeSliderValue` |
 
 ### CSS Parts
 |Name|Description|
@@ -235,6 +258,7 @@ The `igc-slider` exposes the following methods:
 * `aria-valuenow` - the current value;
 * `aria-valuetext` - the formatted label of the current value;
 * `aria-disabled` - indicates if the slider is disabled.
+aria-label
 
 > **RTL Support**
 
