@@ -206,7 +206,7 @@ The slider component indicates the current state of the settings they control. T
 | `igcChange` | Emitted when a value change is committed. | `false` | `number` |
 | `igcInput` | Emitted when the value is changed. | `false` | `number` |
 
-### Methods
+#### Methods
 
 | Name | Description | Arguments |
 |--|--|--|
