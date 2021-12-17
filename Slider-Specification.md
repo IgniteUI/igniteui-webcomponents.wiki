@@ -126,17 +126,13 @@ The slider component indicates the current state of the settings they control. T
 3.2. Developer Experience 
 
 ```html
-<igc-slider type="slider" 
+<igc-slider
     step="5"
-    lowerBound="20"
-    upperBound="80"
-    showTicks="true"
-    primaryTicks="5"
-    secondaryTicks="20"
-    primaryTickLabels="true"
-    secondaryTickLabels="false"
-    tickLabelOrientation="${labelOrientation}"
-    tickOrientation="${tickOrientation}">
+    lower-bound="20"
+    upper-bound="80"
+    primary-ticks="5"
+    secondary-ticks="20"
+    hide-secondary-labels
 </igc-slider>
 ```
 
@@ -181,7 +177,7 @@ The slider component indicates the current state of the settings they control. T
 | `disabled` | Disables or enables UI interaction. | `boolean` | `false` | `true` |
 | `discreteTrack` | Marks the slider track as discrete so it displays the steps. | `boolean` | `false` | `false` |
 | `hideTooltip` |  Hides thumb tooltip. | `boolean` | `false` | `false` |
-| `step` | Determines the increments/decrements the thumb will move. | `number \| undefined` | `1` | `false` |
+| `step` | Specifies the granularity that the value must adhere to. If set to 0 no stepping is implied and any value in the range is allowed. | `number` | `1` | `false` |
 | `labelFormatter` | Specifies a custom function to format the labels. | `(value: number) => string` | `undefined` | `false` |
 | `primaryTicks` | Sets the number of primary ticks. If the property is set to `1` or `2`, primary ticks are displayed at the beginning and at the end of the track. | `number` | `0` | `false` |
 | `secondaryTicks` | Sets the number of secondary ticks. It should be greater than one for the ticks to be displayed. | `number` | `0` | `false` |
@@ -257,8 +253,8 @@ The slider component indicates the current state of the settings they control. T
 * `aria-valuemax` - the maximum allowed value;
 * `aria-valuenow` - the current value;
 * `aria-valuetext` - the formatted label of the current value;
-* `aria-disabled` - indicates if the slider is disabled.
-aria-label
+* `aria-disabled` - indicates if the slider is disabled;
+* `aria-label` - the label of the slider;
 
 > **RTL Support**
 
