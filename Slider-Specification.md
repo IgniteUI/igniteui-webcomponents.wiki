@@ -241,9 +241,52 @@ The slider component indicates the current state of the settings they control. T
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+**Slider**
+* Value should be restricted by min, max, lowerBound, upperBound and step properties.
+* Value should be changed when clicking on the slider.
+* Value should be changed when dragging the thumb.
+* Track fill should be displayed between the start and current values.
+* igcInput event should be emitted while dragging the thumb.
+* igcChange event should be emitted when dragging the thumb stops.
+* Thumb should have correct aria attributes set.
+* stepUp/stepDown method should increase/decrease the value with 1 step.
+
+**Range**
+* Lower value should be restricted by min, max, lowerBound, upperBound, step properties.
+* Upper value should be restricted by min, max, lowerBound, upperBound, step properties.
+* Closest thumb value should be changed when clicking on the slider.
+* Lower or upper value should be changed when dragging the thumb.
+* When the lower thumb is dragged beyond the upper thumb, the upper thumb should be focused and its dragging should continue.
+* Track fill should be displayed between the lower and upper values.
+* igcInput event should be emitted while dragging any of the thumbs.
+* igcChange event should be emitted when dragging the any of the thumbs stops.
+* Thumbs should have correct aria attributes set.
+
+**Common**
+* Min value should be restricted by the max value.
+* Max value should be restricted by the min value.
+* Lower bound should be restricted by the min, max and upper bound values.
+* Upper bound should be restricted by the min, max and lower bound values.
+* Value should adhere to the step.
+* Any value on the track should be accepted when step is set to 0.
+* Primary tick marks should be displayed when primaryTickMarks is greater than 0.
+* Secondary tick marks should be displayed when secondaryTickMarks is greater than 0.
+* Track and track fill should be continuos lines by default.
+* Track and track fill should have dashes and gaps based on the step when discreteTrack is set to true.
+* Primary tick mark labels should appear when there are primary tick marks.
+* Secondary rick mark labels should appear when there are secondary tick marks.
+* Primary tick mark labels should be hidden when hidePrimaryLabels is set to true.
+* Secondary tick mark labels should be hidden when hideSecondaryLabels is set to true.
+* Tick marks and their labels should be displayed correctly when tickOrientation is start, end or mirror.
+* Tick mark labels should be displayed correctly when tickLabelRotation is 0, 90 or -90.
+* When the slider is disabled the UI interactions should not be possible.
+* Tick mark labels and thumb tooltip should be formatted by the labelFormatter function.
+* Thumb tooltip should be displayed on hovering the thumb.
+* Thumb tooltip should not be displayed when hideTooltip is set to true.
+* Thumb value should be increased or decreased with 1 step when pressing right/top or down/left arrow keys.
+* Thumb value should be increased/decreased with 1/10th of the slider range when pressing page up/down keys.
+* Thumb value should be set to minimum when pressing home key.
+* Thumb value should be set to maximum when pressing end key.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
