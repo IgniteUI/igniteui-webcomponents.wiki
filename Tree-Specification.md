@@ -409,8 +409,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should expand items when `item.expand()` is called
   - Should collapse items when `item.collapse()` is called
   - Should toggle item state when `item.toggle()` is called
-  - Should emit item's `expandedChange` when `item.expanded` changes
-  - Should support two-way binding for `item.expanded`
+  - Should be able to set `item.expanded` correctly
 
 ### Selection
   - Should be able to change selection type to all 3 options ('None' (default), 'Multiple', 'Cascading')
@@ -425,11 +424,10 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should select/deselect item by click on checkbox
   - Should emit `igcSelection` event w/ correct args when an item is selected / deselected
   - Should support multiple selection (e.g. newly selected items do not empty selected collection)
-  - Should emit item's `selectedChange` event when `item.selected` changes
-  - Should support two-way binding for `item.selected`
+  - Should be able to set `item.selected` correctly
 
 #### Cascading
-  - Selecting an itemshould select its children
+  - Selecting an item should select its children
   - Selecting all children of a parent should mark the parent as selected. All direct and non-direct parents should be affected correctly.
   - Deselecting all children of a parent should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
   - Selecting a single child should mark the parent as indeterminate. All direct and non-direct parents should be affected correctly.
@@ -439,8 +437,8 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
 ##### Tri-state Navigation
   - When selecting a range of records using Shift + click key selection of parents should select all their children even if they are not in the selected range.
-  - In case that that there are already selected items in the tree, click on the parent item, that is not selected, should select only the newly clicked item and its children and deselect the rest.
-  - In case that that there are already selected items in the tree, click on the parent item that is not selected should add the item and its children to the selected rows collection even if child items are not in the selected range.
+  - In case that there are already selected items in the tree, click on the parent item, that is not selected, should select only the newly clicked item and its children and deselect the rest.
+  - In case that there are already selected items in the tree, click on the parent item that is not selected should add the item and its children to the selected rows collection even if child items are not in the selected range.
 
 
 ### Keyboard Navigation
