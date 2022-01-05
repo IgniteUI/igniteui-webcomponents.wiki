@@ -248,11 +248,6 @@ export class MyTreeViewComponent {
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-Resource stings for the following:
-
-1. Default expand/collapse icon template label when **collapsed** - `ITreeResourceStrings.igc_expand` (Default (EN): `"Expand"`)
-2. Default expand/collapse icon template label when **expanded** - `ITreeResourceStrings.igc_collapse` (Default (EN): `"Collapse"`)
-
 <a name='keyboard'>3.4. Keyboard Navigation</a>
 
 The keyboard can be used to navigate through all items in the tree.
