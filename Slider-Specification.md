@@ -267,19 +267,18 @@ The slider component indicates the current state of the settings they control. T
 * Max value should be restricted by the min value.
 * Lower bound should be restricted by the min, max and upper bound values.
 * Upper bound should be restricted by the min, max and lower bound values.
-* Value should adhere to the step.
 * Any value on the track should be accepted when step is set to 0.
 * Primary tick marks should be displayed when primaryTickMarks is greater than 0.
 * Secondary tick marks should be displayed when secondaryTickMarks is greater than 0.
 * Track and track fill should be continuos lines by default.
 * Track and track fill should have dashes and gaps based on the step when discreteTrack is set to true.
 * Primary tick mark labels should appear when there are primary tick marks.
-* Secondary rick mark labels should appear when there are secondary tick marks.
+* Secondary tick mark labels should appear when there are secondary tick marks.
 * Primary tick mark labels should be hidden when hidePrimaryLabels is set to true.
 * Secondary tick mark labels should be hidden when hideSecondaryLabels is set to true.
 * Tick marks and their labels should be displayed correctly when tickOrientation is start, end or mirror.
 * Tick mark labels should be displayed correctly when tickLabelRotation is 0, 90 or -90.
-* When the slider is disabled the UI interactions should not be possible.
+* UI interactions should not be possible when the slider is disabled.
 * Tick mark labels and thumb tooltip should be formatted by the labelFormatter function.
 * Thumb tooltip should be displayed on hovering the thumb.
 * Thumb tooltip should not be displayed when hideTooltip is set to true.
