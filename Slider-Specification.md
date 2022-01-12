@@ -91,6 +91,9 @@ The slider component indicates the current state of the settings they control. T
 
 3.1. End-User Experience 
 
+Slider should support one or two thumbs i.e. 20x20 ovals on material theme and come in discrete/continuous modes with enabled/disabled state. You can also see for the material theme below that the track is 6px wide while the base is 4px wide and both are rounded at their ends.
+![](https://i.ibb.co/DVWMGjQ/Screenshot-2022-01-12-at-17-03-33.png)
+
 **Slider types**
 
 ![](https://i.ibb.co/ckbDHNk/Anatomy.png)
