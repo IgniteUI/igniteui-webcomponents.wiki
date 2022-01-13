@@ -164,7 +164,10 @@ Pressing the End key scrolls the list and activates the last selectable item.
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `false` | `false` |
-| `offset` | The amount of offset in horizontal and/or vertical direction. | { x: number, y: number } | none | `false` |
+| `offset` | The amount of offset in horizontal and/or vertical direction. | { x: number, y: number } | | `false` |
+| `width` | The width of the dropdown. | String|| `false` |
+| `height` |The height of the dropdown. | String || `false` |
+| `maxHeight` | The height of the dropdown. | String || `false` |
 
  `IgcDropDownItemComponent`
 
