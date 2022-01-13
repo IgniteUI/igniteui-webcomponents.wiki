@@ -145,6 +145,7 @@ The ***igc-dropdown-item-group*** component can be used inside of the ***igc-dro
 
 The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER and SPACE keys. Pressing UP and DOWN keys activates the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after changing the selection.
 
+Pressing the Enter key when focus is in the target shows the dropdown list.
 Pressing the Esc key closes the dropdown without changing the selection.
 Pressing the Home key scrolls the list and activates the first selectable item (not disabled or header).
 Pressing the End key scrolls the list and activates the last selectable item.
