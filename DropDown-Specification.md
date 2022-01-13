@@ -94,7 +94,7 @@ Developers can also subscribe to an event emitted before the item selection is c
 <igc-dropdown @igcSelect="selectionHandler"></igc-dropdown>
 ```
 
-The ***igc-dropdown-item-group*** component can be used inside of the ***igc-dropdown*** to group ***igc-dropdown-items***. The example below illustrates how to display hierarchical data in drop down groups:
+The ***igc-dropdown-group*** component can be used inside the ***igc-dropdown*** to group ***igc-dropdown-items***. The example below illustrates how to display hierarchical data in drop down groups:
 ```typescript
     // in example.ts
     export class MyExampleComponent {
