@@ -71,7 +71,6 @@ The `igc-dropdown` should appear above all other in-app UI elements.
 * to have visual clue if a choice from the list is selected, focused or hovered.
 * to change the selected values indefinitely, so that I can change my choice.
 * to have dropdown opening positions that are meaningful and dependent on my needs.
-* to have separators in the dropdown list, so that I have the items organized depending on my needs.
 * when the item content/text is too long to cut it and add ... to fit the available width (ellipsis).
  
 ## <a name='functionality'>3. Functionality</a>
