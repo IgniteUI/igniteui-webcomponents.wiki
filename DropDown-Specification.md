@@ -191,6 +191,7 @@ Pressing the End key scrolls the list and activates the last selectable item.
 | hide   | Hides the dropdown      | none          |
 | select | Selects an item by value | new value    |
 | ?clearSelection | Clears current selection | none |
+| ?navigateItem | Navigates to the item with specified value| value |
  
 #### Events
 
@@ -234,12 +235,11 @@ Pressing the End key scrolls the list and activates the last selectable item.
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-We provide the `aria-selected` property which lets the screen readers know if an item is selected or not.
-
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 * dropdown list - role="listbox"
 * dropdown item - role="option"
+* dropdown group - role="group"
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
