@@ -85,6 +85,7 @@ Developers are able to select items programatically like:
 
 ```typescript
 igcDropDown.select(value);
+igcDropDown.select(index);
 ```
 
 Developers can also subscribe to an event emitted before the item selection is completed:
@@ -142,14 +143,10 @@ The ***igc-dropdown-group*** component can be used inside the ***igc-dropdown***
 
 ### 3.3. Keyboard Navigation
 
-The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER and SPACE keys. Pressing UP and DOWN keys activates the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after changing the selection.
-
-Pressing the Enter key when focus is in the target shows the dropdown list.
+The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER key. Pressing UP and DOWN keys activates the previous/next item but is not changing the selection. Pressing ENTER key is closing the dropdown after changing the selection.
 Pressing the Esc key closes the dropdown without changing the selection.
-Pressing the Home key scrolls the list and activates the first selectable item (not disabled or header).
-Pressing the End key scrolls the list and activates the last selectable item.
 
-**Note**: The dropdown itself has not tabIndex and is not focusable by default. This way we allow the dropdown's target to keep the focus if necessary.
+**Note**: The dropdown itself has no tabIndex and is not focusable by default. This way we allow the dropdown's target to keep the focus if necessary.
 
 ### 3.4. API
 #### Properties
@@ -159,14 +156,12 @@ Pressing the End key scrolls the list and activates the last selectable item.
 |--|--|--|--|--|
 | `open` | Sets dropdown's visibility. | Boolean | `false` | `false` |
 | `placement` | Sets the position of the dropdown. | Placement | `bottom-start` | `false` |
-| `strategy` | The positioning strategy to use. | `'absolute' \| 'fixed'` | 'absolute' | `false` |
-| ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `absolute \| block \| close \| noop` | `absolute` | `false` |
+| `positionStrategy` | The positioning strategy to use. | `'absolute' \| 'fixed'` | 'absolute' | `false` |
+| ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `scroll \| block \| close \| noop` | `scroll` | `false` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
-| `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `false` | `false` |
+| `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `true` | `false` |
 | `offset` | The amount of offset in horizontal and/or vertical direction. | { x: number, y: number } | | `false` |
-| `width` | The width of the dropdown. | String|| `false` |
-| `height` |The height of the dropdown. | String || `false` |
-| `maxHeight` | The height of the dropdown. | String || `false` |
+| ?`width` | The width of the dropdown. | String|| `false` | through parts
 
  `IgcDropDownItemComponent`
 
@@ -174,7 +169,6 @@ Pressing the End key scrolls the list and activates the last selectable item.
 |------------|---------------------------------------------------------------------|-------------|---------|---------|
 | selected   | Sets/Gets if the item is the currently selected one in the dropdown | Boolean     | `false` | `true`  |
 | disabled   | Sets/gets if the item is disabled                             | Boolean     | `false` | `true`  |
-| active     | Sets/gets if the item is active                              | Boolean     | `false` | `true`  |
 | value      | The item's value. If not specified, defaults to the text content. | String | none | `true` |
 
 **Note**: igc-dropdown-item API `selected` setter will not trigger the `igcSelect` event.
@@ -188,9 +182,9 @@ Pressing the End key scrolls the list and activates the last selectable item.
 | toggle | Toggles the dropdown    | none          |
 | show   | Shows the dropdown      | none          |
 | hide   | Hides the dropdown      | none          |
-| select | Selects an item by value | new value    |
-| ?clearSelection | Clears current selection | none |
-| ?navigateItem | Navigates to the item with specified value| value |
+| select | Selects an item by value | `new value \| index`   |
+| clearSelection | Clears current selection | none |
+| navigateTo | Navigates to the item with specified value| `value \| index` |
  
 #### Events
 
@@ -198,13 +192,19 @@ Pressing the End key scrolls the list and activates the last selectable item.
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
-| igcSelect    | Emitted when item selection is changing, before the selection completes | true       | {ISelectionEventArgs} |
+| igcChange    | Emitted when item selection is changing, before the selection completes | false      | {newValue} |
 | igcOpening   | Emitted before the dropdown is opened                                   | true       |  |
 | igcOpened    | Emitted after the dropdown is opened                                    | false      |  |
 | igcClosing   | Emitted before the dropdown is closed                                   | true       |  |
 | igcClosed    | Emitted after the dropdown is closed                                    | false      |  |
 
 **Note**: igc-dropdown `select` method will not trigger the `igcSelect` event.
+
+`IgcDropDownItemComponent`
+| Name         | Description                                                             | Cancelable | Parameters |
+|--------------|-------------------------------------------------------------------------|------------|------------|
+| igcSelect    | Emitted when item selection is changing, before the selection completes | true       | {ISelectionEventArgs} |
+| ?igcActivate | Emitted when item's active state is changing                            | true       | {ISelectionEventArgs} |
 
 #### Slots
 
@@ -236,9 +236,10 @@ Pressing the End key scrolls the list and activates the last selectable item.
 
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
-* dropdown list - role="listbox"
+* dropdown list - role="listbox", aria-expanded
 * dropdown item - role="option"
 * dropdown group - role="group"
+* target - aria-activedescendant, aria-owns
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
