@@ -310,7 +310,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 #### Methods
    | Name           | Description               | Parameters             | Returns |
    |-----------------|----------------------------|-------------------------|--------|
-   | findItems     | Returns an array of tree items which match the specified value. `[vallue]` input should be specified in order to find items. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** items match | `value: T\|, comparer?: (value: T, item: IgcTreeItemComponent<T>) => boolean` | `IgcTreeItemComponent<T>[]` \| `null` | 
+   | findItems     | Returns an array of tree items which match the specified value. `[vallue]` input should be specified in order to find items. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** items match | `value: T\|, comparer?: (value: T, item: IgcTreeItemComponent) => boolean` | `IgcTreeItemComponent[]` \| `null` | 
    | deselect | Deselects all items. If items array is passed, deselects only the specified items. **Does not** emit `igcSelection` event. | `items?: IgcTreeItemComponent[]` | `void` |
    | select  | Selects all tree items. If items array is passed, selects only the specified items. **Does not** emit `igcSelection` event. | `items?: IgcTreeItemComponent[]` | `void` |
    | collapse |  Collapses the specified tree items. If no items passed, collapses **all parent items**. | `items?: IgcTreeItemComponent[]` | `void` |
@@ -320,26 +320,26 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
    | Name           | Description                                                             | Cancelable | Arguments |
    |----------------|-------------------------------------------------------------------------|------------|------------|
-   | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent<any>[], oldSelection: IgcTreeItemComponent<any>[] }` |
-   | igcItemCollapsed  | Emitted when tree item is collapsed.  | false      | `{ item: IgcTreeItemComponent<any> }` |
-   | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `{ item: IgcTreeItemComponent<any> }` |
-   | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `{ item: IgcTreeItemComponent<any> }` |
-   | igcItemExpanding  | Emitted when tree item expanding animation starts, when `item.expanded` is set to transition from `false` to `true`. | true  | `item: IgcTreeItemComponent<any>, owner: IgcTreeComponent }` |
-   | igcActiveItem | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent<any>` |
+   | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent[], oldSelection: IgcTreeItemComponent[] }` |
+   | igcItemCollapsed  | Emitted when tree item is collapsed.  | false      | `{ item: IgcTreeItemComponent }` |
+   | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `{ item: IgcTreeItemComponent }` |
+   | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `{ item: IgcTreeItemComponent }` |
+   | igcItemExpanding  | Emitted when tree item expanding animation starts, when `item.expanded` is set to transition from `false` to `true`. | true  | `item: IgcTreeItemComponent, owner: IgcTreeComponent }` |
+   | igcActiveItem | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent` |
 
 #### Slots
 |Name|Description|
 |--|--|
 | (default) | Renders the tree. |
 
-### `IgcTreeItemComponent<T>`
+### `IgcTreeItemComponent`
 
 #### Accessors
 
   | Name           | Description                                                                  | Type               |
   |-----------------|-------------------------------------------------------------------------------|---------------------|
-  | parentItem      | The parent item of the current tree item (if any)                                  | `IgcTreeItemComponent<any>`  |
-  | path            | The full path to the tree item, starting from the top-most ancestor                | `IgcTreeItemComponent<any>[]` |
+  | parentItem      | The parent item of the current tree item (if any)                                  | `IgcTreeItemComponent`  |
+  | path            | The full path to the tree item, starting from the top-most ancestor                | `IgcTreeItemComponent[]` |
   | level           | The "depth" of the tree item. If root item - 0, if a child of parent  - `parent.level` + 1 | `number`    |
   | tree  ?          | A reference to the tree the item is a part of                                 | `IgcTreecomponent`           |
 
@@ -362,7 +362,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | expand | Expands the tree item | None | `void` |
    | collapse | Collapses the tree item | None | `void` |
    | toggle | Toggles tree item expansion state | None | `void` |
-   | getChildren        | Returns a collection of child items. `null` if tree item does not have children. If the parameter value is `true` returns all tree item's direct children, otherwise - only the direct children.  |  `boolean`  |`IgxTreeItemComponent[]`\|`null`|\
+   | getChildren        | Returns a collection of child items. If the parameter value is `true` returns all tree item's direct children, otherwise - only the direct children.  |  `boolean`  |`IgxTreeItemComponent[]`|\
 
 #### Slots
 |Name|Description|
@@ -409,7 +409,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 ### Selection
   - Should be able to change selection type to all 3 options ('None' (default), 'Multiple', 'Cascading')
   - Should deselect all selected items w/ `tree.deselect()`
-  - Should deselect only specified items w/ `tree.deselect(item: IgcTreeItemComponent<any>[])`
+  - Should deselect only specified items w/ `tree.deselect(item: IgcTreeItemComponent[])`
 
 #### None
    - Should allow setting items as selected through API when `tree.selection === 'None'`
