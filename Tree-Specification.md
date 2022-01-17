@@ -353,6 +353,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | value           | The value entry that the tree item is visualizing. Required for searching through items.  | `T` |||
    | active          | Marks the item as the tree's active item | `boolean` |`false`|`true`|
    | loading   ?     | Specifies whether the item is loading data. Loading items do not render children. To be used for load-on-demand scenarios | `boolean` |`false`|`true`|
+| loadOnDemand       | Specifies whether the item expands indicator should be calculated even when children are not loaded. To be used for load-on-demand scenarios | `boolean` |`false`|`true`|
 
 
 #### Methods
