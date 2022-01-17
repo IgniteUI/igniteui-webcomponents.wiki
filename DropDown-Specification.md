@@ -252,8 +252,8 @@ The following components gets the corresponding aria attributes
 ### Automated
 * The dropdown shows all items properly
 * The dropdown is properly positioned according to the placement settings
-* The user should be able to select an item by pressing SPACE/ENTER keys and by click
-* The user can navigate through the items using Up/Down/Home/End keys
+* The user should be able to select an item by pressing ENTER key and by click
+* The user can navigate through the items using Up & Down keys
 * The dropdown should support disabled items
 * The items can be disabled/enabled at runtime
 * The dropdown should support headers
@@ -261,13 +261,11 @@ The following components gets the corresponding aria attributes
 * The dropdown should persist selection through scrolling
 * The Escape key should close the dropdown and not change the selection
 * The dropdown should not change selection when setting it to non-existing item
-* Home key should focus the first enabled and non-header item
-* End key should focus the last enabled and non-header item
 * Key navigation through disabled items should skip the disabled items
 * Width and height can be changed at run-time
 * Disabled items cannot be activated
 * Disabled items cannot be selected
-* Items do not lose focus when a disabled item is clicked
+* Currently active iten is not changed when a disabled item is clicked
 * Drop down groups do render all items in them correctly
 
 ### Manual
