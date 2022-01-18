@@ -92,7 +92,6 @@ The tree should have the following features out-of-the-box
 - Story 9: As a developer, I want to set an item's selection state programmatically, even when selection through user interaction is disabled.
 - Story 10: As a developer, I want to be able to perform custom handling on user interaction - item selection, expansion/collapsing.
 - Story 11: As a developer, I expect that manipulating the data source would update the visualized tree accordingly.
-- Story 12: As a developer, I want to be able to load data on demand to expedite initial load times.
 - Story 13: As a developer, I want to be able to ensure accessibility e.g. via proper `aria` roles in different cases.
 - Story 14: As a developer, I want to be able to mark items as disabled, so they are ignored in user interaction.
 - Story 15: As a developer, I want to mark an item as the tree's active item, styling it in a pre-defined way and marking it as a point of interest to the users.
@@ -127,9 +126,6 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 
 
 - Story 9: As an end-user, I want to be able to quickly expand/collapse/select an item with a mouse and keyboard, so that I have a variety of convenient ways to interact with the hierarchy.
-- Story 10: As an end-user, I want to have a clear visual indication of when an item is loading its information/children, so that I have expectancy in scenarios with remote data/load on demand.
-
-![](https://i.ibb.co/kJFgF6G/Load-on-Demand.png)
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -160,6 +156,21 @@ Developers are able to declare the tree and its items by specifying the item hie
 	</igc-tree-item>
     </igc-tree-item>
 </igc-tree>
+```
+
+#### Simple tree w/ links
+
+When a node should render a link, button or some tabbable element, enable the tree hasFocusableContent prop. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
+```html
+<igc-tree>
+	<igc-tree-node *ngFor="let node of data" hasFocusableContent="true">
+		{{ node.text }}		
+		<igc-tree-node *ngFor="let child of node.children">
+				<a [href]="child.url" target="_blank">{{ child.text }}</a>
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+
 ```
 
 #### Two-way data binding item states
@@ -338,7 +349,6 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should calculate items' `path` and `level` correctly, depending on data hierarchy
   - Should not render collapsed item's children
   - Should not render expand indicator if an item has no children
-  - Should not render children if an item is loading
   - Should not render default select indicator if selection mode is `'None'`
   - Should render default indicator for expansion properly depending on item state
   - Should render default select marker properly depending on item state
