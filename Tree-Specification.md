@@ -263,6 +263,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    |----------------|---------------|-------| --------------|-----------|
    | selection      | The selection state of the tree. | `"None"` \| `"Multiple"` \| `"Cascading"` |`"None"`|`true`|
    | singleBranchExpand | Whether a single or multiple of a parent's child items can be expanded. | `boolean` |`false`|`true`|
+   | hasFocusableContent | Determines whether the tree items has content which should be tabbable. | `boolean` | `false` | `true` |
    | size | Get\Set the size of the tree. Affects all child items | `small \| medium \| large` |`large` | `true` |
 
 #### Methods
@@ -282,7 +283,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `{ item: IgcTreeItemComponent }` |
    | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `{ item: IgcTreeItemComponent }` |
    | igcItemExpanding  | Emitted when tree item expanding animation starts, when `item.expanded` is set to transition from `false` to `true`. | true  | `item: IgcTreeItemComponent, owner: IgcTreeComponent }` |
-   | igcActiveItem | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent` |
+   | igcItemActivated | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent` |
 
 #### Slots
 |Name|Description|
@@ -309,9 +310,6 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | selected        | The tree item selection state.| `boolean` |`false`|`true`|
    | value           | The value entry that the tree item is visualizing. Required for searching through items.  | `any` |||
    | active          | Marks the item as the tree's active item | `boolean` |`false`|`true`|
-   | loading        | Specifies whether the item is loading data. Loading items do not render children. To be used for load-on-demand scenarios | `boolean` |`false`|`true`|
-| loadOnDemand       | Specifies whether the item expands indicator should be visible even when children are not loaded. To be used for load-on-demand scenarios | `boolean` |`false`|`true`|
-
 
 #### Methods
 
