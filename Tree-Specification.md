@@ -14,6 +14,8 @@
 
     3.4 [Keyboard Navigation](#keyboard)
 
+    3.5 [API](#API)
+
 4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
