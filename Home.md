@@ -8,6 +8,7 @@
 * [Calendar Views](./Calendar-Views-Specification)
 * [Card](./Card-Specification)
 * [Checkbox](./Checkbox-Specification)
+* [Circular Progress Indicator](./Circular-Progress-Indicator-Specification)
 * [DropDown](./DropDown-Specification)
 * [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
