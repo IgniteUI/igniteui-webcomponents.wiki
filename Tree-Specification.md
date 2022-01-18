@@ -163,13 +163,13 @@ Developers are able to declare the tree and its items by specifying the item hie
 When a node should render a link, button or some tabbable element, enable the tree hasFocusableContent prop. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
 ```html
 <igc-tree>
-	<igc-tree-node *ngFor="let node of data" hasFocusableContent="true">
+	<igc-tree-item *ngFor="let node of data" hasFocusableContent="true">
 		{{ node.text }}		
-		<igc-tree-node *ngFor="let child of node.children">
+		<igc-tree-item *ngFor="let child of node.children">
 				<a [href]="child.url" target="_blank">{{ child.text }}</a>
-		</igx-tree-node>
-	</igx-tree-node>
-</igx-tree>
+		</igc-tree-item>
+	</igc-tree-item>
+</igc-tree>
 
 ```
 
