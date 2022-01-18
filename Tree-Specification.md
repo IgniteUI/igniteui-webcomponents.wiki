@@ -88,8 +88,8 @@ The tree should have the following features out-of-the-box
 - Story 5: As a developer, I want to enable/disable the selection of a single item.
 - Story 6: As a developer, I want to enable/disable the selection of multiple items.
 - Story 7: As a developer, I want to enable/disable cascading selection of items so that selecting an item, selects all items in the tree below it as well and the state of each item reflects the cumulative one of its children.
-- Story 8: As a developer, I want to set a item's selection state programmatically.
-- Story 9: As a developer, I want to set a item's selection state programmatically, even when selection through user interaction is disabled.
+- Story 8: As a developer, I want to set an item's selection state programmatically.
+- Story 9: As a developer, I want to set an item's selection state programmatically, even when selection through user interaction is disabled.
 - Story 10: As a developer, I want to be able to perform custom handling on user interaction - item selection, expansion/collapsing.
 - Story 11: As a developer, I expect that manipulating the data source would update the visualized tree accordingly.
 - Story 12: As a developer, I want to be able to load data on demand to expedite initial load times.
@@ -162,21 +162,6 @@ Developers are able to declare the tree and its items by specifying the item hie
 </igc-tree>
 ```
 
-#### Simple tree w/ links
-
-When an item should render a link, add `disableTab` to the `<igc-tree-item>` tag. This will make sure the proper `aria` `role` is assigned to the item's `DOM` elements.
-```html
-<igc-tree>
-    <igc-tree-item *ngFor="let item of data" [value]="item" [expanded]="isItemExpaded(item)" [selected]="isItemSelected(item)">
-        {{ item.text }}
-	<img [src]="item.image" [alt]="item.imageAlt" />
-	<igc-tree-item *ngFor="let child of item.children" [value]="child" [disableTab]="true">
-	    <a [href]="child.url" target="_blank">{{ child.text }}</a>
-	</igc-tree-item>
-    </igc-tree-item>
-</igc-tree>
-```
-
 #### Two-way data binding item states
 
 Tree items can be bound to a data model so that their `expanded` and `selected` states are reflected in the data.
@@ -216,34 +201,6 @@ To render a tree you do not necessarily need a data set - developers can create 
 	</igc-tree-item>
     </igc-tree-item>
 </igx-tree>
-```
-
-#### Finding tree items
-When finding items, you can pass a custom comparer function in order to find the value
-```html
-<igc-tree>
-    <igc-tree-item *ngFor="let item of data" [value]="item" [expanded]="isItemExpaded(item)" [selected]="isItemSelected(item)">
-        {{ item.text }}
-	<img [src]="item.image" [alt]="item.imageAlt" />
-	<igc-tree-item *ngFor="let child of item.children" [value]="child" [expanded]="isItemExpaded(child)" [selected]="isItemSelected(child)">
-            {{ child.text }}
-	</igc-tree-item>
-    </igc-tree-item>
-</igc-tree>
-```
-
-```typescript
-export class MyTreeViewComponent {
-  public value: { [key: string]: any, valueKey: string } = MY_VALUE;
-  @ViewChild(IgcTreeComponent, { read: IgcTreeComponent })
-  public tree;
-
-  findItem(valueKey: string) {
-    const comparer: (itemValue: any, item: IgcTreeItemComponent) => boolean =
-      (value: any, Item: IgcTreeItemComponent) => item.value.valueKey === value;
-    const matchItems: IgcTreeItem<{ [key: string]: any, valueKey: string }>[] = this.tree.findItems(valueKey, comparer);
-  }
-}
 ```
 
 <a name='globalization'>3.3. Globalization/Localization</a>
