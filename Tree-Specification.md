@@ -147,13 +147,15 @@ Developers are able to declare the tree and its items by specifying the item hie
 ```html
 <!-- Standard example -->
 <igc-tree>
-    <igc-tree-item *ngFor="let item of data" [value]="item" [expanded]="isItemExpaded(item)" [selected]="isItemSelected(item)">
-        {{ item.text }}
-	<img [src]="item.image" [alt]="item.imageAlt" />
-	<igc-tree-item *ngFor="let child of item.children" [value]="child" [expanded]="isItemExpaded(child)" [selected]="isItemSelected(child)">
-	    {{ child.text }}
-	</igc-tree-item>
-    </igc-tree-item>
+    ${data.map((x) => html`
+        <igc-tree-item .value=${x} .expanded=${x.expanded} .selected=${x.selected} .label=${x.value}>
+              ${x.children.map((y) => html`
+                  <igc-tree-item .value=${y} .expanded=${y.expanded} .selected=${y.selected}>
+                      <img slot="label" src=${y.image} alt=${y.imageAlt}>
+                  </igc-tree-item>
+              `
+        </igc-tree-item>
+    `
 </igc-tree>
 ```
 
@@ -161,28 +163,11 @@ Developers are able to declare the tree and its items by specifying the item hie
 
 When a node should render a link, button or some tabbable element, enable the tree hasFocusableContent prop. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
 ```html
-<igc-tree>
-	<igc-tree-item *ngFor="let node of data" hasFocusableContent="true">
-		{{ node.text }}		
-		<igc-tree-item *ngFor="let child of node.children">
-				<a [href]="child.url" target="_blank">{{ child.text }}</a>
-		</igc-tree-item>
-	</igc-tree-item>
-</igc-tree>
-
-```
-
-#### Two-way data binding item states
-
-Tree items can be bound to a data model so that their `expanded` and `selected` states are reflected in the data.
-```html
-<igc-tree (igcSelection)="handleSelectionEvent($event)">
-    <igc-tree-item *ngFor="let item of data" [value]="item" [(expanded)]="item.expanded" [(selected)]="item.selected">
-        {{ item.text }}
-	<img [src]="item.image" [alt]="item.imageAlt" />
-	<igc-tree-item *ngFor="let child of item.children" [value]="child">
-	    <a [href]="child.url" target="_blank">{{ child.text }}</a>
-	</igc-tree-item>
+<igc-tree hasFocusableContent>
+    <igc-tree-item>
+        <p slot="label">
+            <a href="https://www.infragistics.com/" target="_blank">Infragistics</a>
+        </p>
     </igc-tree-item>
 </igc-tree>
 ```
@@ -193,16 +178,16 @@ To render a tree you do not necessarily need a data set - developers can create 
 ```html
 <!-- Simple example with hardcoded items -->
 <igc-tree>
-    <igc-tree-item [expanded]="true" [selected]="false">
-        I am a parent item 1
-	<img [src]="hard_coded_src.webb" alt="Alt Text" />
-		
-	<igc-tree-item [expanded]="true" [selected]="false">
-	    I am a child item 1	    
+    <igc-tree-item expanded>
+        <div slot="label">
+            I am a parent item 1
+	    <img src="hard_coded_src.webb" alt="Alt Text">
+        </div>
+	<igc-tree-item expanded .label="I am a child item 1">    
 	</igc-tree-item>
     </igc-tree-item>
 	
-    <igc-tree-item [expanded]="false" [selected]="false">
+    <igc-tree-item selected>
         I am a parent item 2
 	<img src="hard_coded_src.webb" alt="Alt Text" />
 		
