@@ -177,7 +177,7 @@ When a node should render a link, button or some tabbable element, enable the tr
 To render a tree you do not necessarily need a data set - developers can create individual items w/o binding them to data:
 ```html
 <!-- Simple example with hardcoded items -->
-<igc-tree>
+<igc-tree .selection="multiple">
     <igc-tree-item expanded>
         <div slot="label">
             I am a parent item 1
@@ -188,14 +188,14 @@ To render a tree you do not necessarily need a data set - developers can create 
     </igc-tree-item>
 	
     <igc-tree-item selected>
-        I am a parent item 2
-	<img src="hard_coded_src.webb" alt="Alt Text" />
-		
-	<igc-tree-item [expanded]="false" [selected]="false">
-	    I am a child item 1
+        <div slot="label">
+            I am a parent item 2
+	    <img src="hard_coded_src.webb" alt="Alt Text">
+        </div>
+	<igc-tree-item .label="I am a child item 1">
 	</igc-tree-item>
     </igc-tree-item>
-</igx-tree>
+</igc-tree>
 ```
 
 <a name='globalization'>3.3. Globalization/Localization</a>
