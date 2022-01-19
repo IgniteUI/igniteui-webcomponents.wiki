@@ -30,7 +30,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date:
-- [ ] Design Manager Stefan Ivanov| Date:
+- [x] Design Manager Stefan Ivanov| Date: 19 Jan 2022
 
 ### Signed off by
 - [ ] Radoslav Mirchev| Date:
