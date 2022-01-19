@@ -69,7 +69,7 @@ The tree should have the following features out-of-the-box
 1. Rendering nested items in a hierarchical fashion, maintaining a parent-child relationship
 2. Expanding and collapsing items, so all crucial information can be clearly visible at all times
 3. Disabled items which do not support any user interaction (e.g. permission-based tree view)
-4. Active items - a note marked as "active" is highlighted w/ a specific style (e.g. the current location on a site map)
+4. Active items - a node marked as "active" is highlighted w/ a specific style (e.g. the current location on a site map)
 5. Selection
     - 5.1. None - no selection through user input. API selection manipulation is still possible
     - 5.2. Multiple - each item has a checkbox through which it can be selected via user input. Each item has two states - selected or not. Supports multiple selection.
@@ -90,24 +90,23 @@ The tree should have the following features out-of-the-box
 - Story 8: As a developer, I want to set an item's selection state programmatically.
 - Story 9: As a developer, I want to set an item's selection state programmatically, even when selection through user interaction is disabled.
 - Story 10: As a developer, I want to be able to perform custom handling on user interaction - item selection, expansion/collapsing.
-- Story 11: As a developer, I expect that manipulating the data source would update the visualized tree accordingly.
-- Story 13: As a developer, I want to be able to ensure accessibility e.g. via proper `aria` roles in different cases.
-- Story 14: As a developer, I want to be able to mark items as disabled, so they are ignored in user interaction.
-- Story 15: As a developer, I want to mark an item as the tree's active item, styling it in a pre-defined way and marking it as a point of interest to the users.
-- Story 16: As a developer, I want to be able to distinguish when the active item changes through user interaction.
-- Story 17: As a developer, I want to be able to bind an item's expansion state to a data model and ensure consistency between the two.
-- Story 18: As a developer, I want to be able to bind an item's selection state to a data model and ensure consistency between the two.
-- Story 19: As a developer, I want to be able to template the expand/collapse indicators for the tree.
-- Story 20: As a developer, I want to be able to specify how many expanded sibling items there can be (`singleBranchExpand` input).
+- Story 11: As a developer, I want to be able to ensure accessibility e.g. via proper `aria` roles in different cases.
+- Story 12: As a developer, I want to be able to mark items as disabled, so they are ignored in user interaction.
+- Story 13: As a developer, I want to mark an item as the tree's active item, styling it in a pre-defined way and marking it as a point of interest to the users.
+- Story 14: As a developer, I want to be able to distinguish when the active item changes through user interaction.
+- Story 15: As a developer, I want to be able to bind an item's expansion state to a data model and ensure consistency between the two.
+- Story 16: As a developer, I want to be able to bind an item's selection state to a data model and ensure consistency between the two.
+- Story 17: As a developer, I want to be able to template the expand/collapse indicators for the tree.
+- Story 18: As a developer, I want to be able to specify how many expanded sibling items there can be (`singleBranchExpand` input).
 
 **End-user stories:**
 
 The tree should allow me, as an end-user, to understand the relationships between the various items and use it to navigate the hierarchy of content.
 
 - Story 1: As an end-user, I want to have the items organized in a clear hierarchy, so that I can understand their relationship with one another.
-- Story 2: As an end-user, I want to have the items organized in a clear hierarchy, so that I can easily expand/collapse them and select the items I am looking for.
+- Story 2: As an end-user, I want to have the items organized in a clear hierarchy, so that I can easily expand/collapse them to get to the items I am looking for.
 - Story 3: As an end-user, I want to be able to expand/collapse items, so that I can create a state with the most viable information for me on my screen.
-- Story 4: As an end-user, I want to have a clear indication of the selected (active) item, so that I have a better understanding of the information I'm looking at on the rest of my screen.
+- Story 4: As an end-user, I want to have a clear indication of the active item, so that I have a better understanding of the information I'm looking at on the rest of my screen.
 
 ![](https://i.ibb.co/TPKWNmF/Active.png)
 
