@@ -47,16 +47,15 @@ The `<igc-tree>` allows users to represent hierarchical data in a tree-view stru
 
 ```html
 <igc-tree>
-    <igc-tree-item *ngFor="let item of data" [value]="item" [expanded]="isItemExpanded(item)" [selected]="isItemSelected(item)">
-        {{ item.text }}
-        <img [src]="item.image" alt="item.imageAlt" />
-        <igc-tree-item*ngFor="let child of item.children" [value]="child" [expanded]="isItemExpanded(child)" [selected]="isItemSelected(child)">
-            {{ child.text }}
-            <igc-tree-item *ngFor="let leafChild of child.children" [value]="leafChild" [expanded]="isItemExpanded(leafChild)" [selected]="isItemSelected(leafChild)">
-                <a href="{{leafChild.location}}" target="_blank">{{ leafChild.text }}</a>
-            </igc-tree-item>
+    ${data.map((x) => html`
+        <igc-tree-item .value=${x} .expanded=${x.expanded} .selected=${x.selected} .label=${x.value}>
+              ${x.children.map((y) => html`
+                  <igc-tree-item .value=${y} .expanded=${y.expanded} .selected=${y.selected}>
+                      <img slot="label" src=${y.image} alt=${y.imageAlt}>
+                  </igc-tree-item>
+              `
         </igc-tree-item>
-    </igc-tree-item>
+    `
 </igc-tree>
 ```
 
