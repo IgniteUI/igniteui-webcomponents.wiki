@@ -449,7 +449,7 @@ An `igc-tree` will have `role="tree"`. `aria-labelledby` should be manually adde
 
 An `igc-tree-item`'s child will be held in a container w/ `role="group"`.
 
-An `igc-tree-item` will have `role="treeitem"` if its `disableTab` property is **not** enabled.
+An `igc-tree-item` will have `role="treeitem"` if its `hasFocusableContent` property is **not** enabled.
 If it is enabled, the `role="treeitem"` will go on the child element.
 
 A item's expanded state will be properly reflected in the item's `aria-expanded` attribute.
