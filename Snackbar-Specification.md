@@ -34,7 +34,7 @@
 The `<igc-snackbar>` component is used to provide feedback about an operation by showing a brief message at the bottom of the screen.
 
 ### Objectives
-The `<igc-snackbar>` component should inform users about a performed action that is important or could be ‘undone’. It should not interrupt the user experience thus should be displayed temporarily and close without compulsory user action.
+The `<igc-snackbar>` component should inform users about a performed action that is important or could be undone. It should not interrupt the user experience thus should be displayed temporarily and close without compulsory user action.
 
 ### Acceptance criteria 
 
@@ -53,8 +53,14 @@ The `<igc-snackbar>` component should inform users about a performed action that
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to be able to 
- - Story 2: As a developer, I want to be able to 
+ - Story 1: As a developer, I want to be able to provide a way to inform a user about an application operation.
+ - Story 2: As a developer, I want to be able to customize the snackbar message.
+ - Story 3: As a developer, I want to be able to place an action button inside the snackbar content.
+ - Story 4: As a developer, I want to be able to specify if the snackbar should hide automatically or not.
+ - Story 5: As a developer, I want to be able to specify the display time of the snackbar.
+ - Story 6: As a developer, I want to be able to place content between the opening and closing brackets of the snackbar component, so that it can be used as a corresponding message.
+ - Story 7: As a developer, I want to be able to listen to show, hide, and action events, so that I can better manage the state of the snackbar component.
+ - Story 8: As a developer, I want to be able to customize the appearance of the snackbar component, so that it better fits the design language of my application.
 
 **End-user stories:**
 
@@ -94,7 +100,7 @@ The `igc-snackbar` should emit the following events:
 |--|--|--|
 | `igcShow` | Emitted when the snackbar opens | - |
 | `igcHide` | Emitted when the snackbar closes | - |
-| `igcAction` | Emitted when the snackbar action is executed | - |
+| `igcAction` | Emitted when the snackbar action is executed | ? |
 
 ### Methods
 
