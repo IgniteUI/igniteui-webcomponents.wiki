@@ -64,18 +64,21 @@ The `<igc-snackbar>` component should inform users about a performed action that
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to be 
- - Story 2: As an end-user, I want to be 
+ - Story 1: As an end-user, I want to be shown a message notification about a certain operation.
+ - Story 2: As an end-user, I want to be able to change the snackbar display time duration.
+ - Story 3: As an end-user, I want to be able to prevent the automatic hiding of the snackbar.
+ - Story 4: As an end-user, I want to be able to perform an action by pressing a button inside the snackbar.
 
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
 
+The snackbar component displays a rectangular container with a solid background and a shadow positioned at the bottom of the screen. It contains a single-line text message and an optional action text. Only one snackbar should be displayed at a time and it should be above all other screen elements but without interfering with the navigation. The component can be hidden automatically or by pressing a Dismiss / Close button. 
 
 3.2. Developer Experience 
 
 ```html
-<igc-snackbar>
+<igc-snackbar autoHide="false" actionText="Dismiss">
 Snackbar Message
 </igc-snackbar>
 ```
@@ -127,8 +130,12 @@ The `igc-snackbar` exposes the following methods:
 
 **Automation**
 
-* Scenario 1: 
-* Scenario 2: 
+* Scenario 1: Should change the snackbar display time correctly.
+* Scenario 2: Should change the snackbar auto-hide option correctly.
+* Scenario 3: Should perform an action when the snackbar action button is clicked.
+* Scenario 4: Should emit event when the snackbar opens.
+* Scenario 5: Should emit event when the snackbar closes.
+* Scenario 6: Should emit event when a user action is executed.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
