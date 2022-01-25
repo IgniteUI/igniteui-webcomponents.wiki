@@ -91,9 +91,10 @@ You should be able to configure the `igc-snackbar` by setting its properties:
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `displayTime ` | Sets the duration of time span in ms in which the snackbar will be visible. | number | 4000 |  |
-| `autoHide` | Sets whether the snackbar should close after the `displayTime` is over. | boolean | true |  |
-| `actionText` | Sets the `actionText` attribute, which will be displayed in the action button. | string | - |  |
+| `open ` | Determines if the snackbar is opened. | boolean | false | true |
+| `displayTime ` | Sets the duration of time span in ms in which the snackbar will be visible. | number | 4000 | false |
+| `autoHide` | Sets whether the snackbar should close after the `displayTime` is over. | boolean | true | true |
+| `actionText` | Sets the `actionText` attribute, which will be displayed in the action button. | string | - | false |
 
 ### Events
 
