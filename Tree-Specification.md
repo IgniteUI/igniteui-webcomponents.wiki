@@ -26,7 +26,7 @@
 
 **Developer Name**: Martin Evtimov, Monika Kirkova
 
-**Designer Name**:
+**Designer Name**: Marin Popov
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date:
