@@ -63,10 +63,9 @@ The `<igc-snackbar>` component should inform users about a performed action that
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to be shown a message notification about a certain operation.
- - Story 2: As an end-user, I want to be able to change the snackbar display time duration.
- - Story 3: As an end-user, I want to be able to prevent the automatic hiding of the snackbar.
- - Story 4: As an end-user, I want to be able to perform an action by pressing a button inside the snackbar.
+ - Story 1: As an end-user, I want to be shown a message notification about a certain operation, so that I can understand its implications.
+ - Story 2: As an end-user, I expect that the snackbar does not hide other critical information, so that I have context about the message it displays.
+ - Story 3: As an end-user, I want to be able to perform an action by pressing a button inside the snackbar, so that I can react to it e.g. undo something I deleted by mistake.
 
 ## <a name='functionality'>3. Functionality</a>
 
