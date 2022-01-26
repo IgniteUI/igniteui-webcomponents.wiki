@@ -67,7 +67,7 @@ The toast component displays a rectangular container with a solid background and
 3.2. Developer Experience 
 
 ```html
-<igc-toast autoHide="false">
+<igc-toast keepOpen="true">
 Toast Message
 </igc-toast>
 ```
@@ -82,7 +82,7 @@ You should be able to configure the `igc-toast` by setting its properties:
 |--|--|--|--|--|
 | `open ` | Determines if the toast is opened. | boolean | false | true |
 | `displayTime ` | Sets the duration of time span in ms in which the toast will be visible. | number | 4000 | false |
-| `autoHide` | Sets whether the toast should close after the `displayTime` is over. | boolean | false | true |
+| `keepOpen` | Sets whether the toast should close after the `displayTime` is over. | boolean | false | true |
 
 ### Events
 
@@ -115,7 +115,7 @@ The `igc-toast` exposes the following methods:
 **Automation**
 
 * Scenario 1: Should change the toast display time correctly.
-* Scenario 2: Should change the toast autoHide option correctly.
+* Scenario 2: Should change the toast keepOpen option correctly.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
