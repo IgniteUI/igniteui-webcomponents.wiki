@@ -45,7 +45,7 @@ The `<igc-snackbar>` component should inform users about a performed action that
 5. The snackbar component should be able to display an action text.
 6. The snackbar component should disappear automatically.
 8. The snackbar component should be able to prevent auto-hiding.
-9. Only one snackbar can be visible at a time. ?
+9. Only one snackbar can be visible at a time.
 10. The snackbar component should emit an event when an action is executed.
 
 ## <a name='user-stories'>2. User Stories</a>
