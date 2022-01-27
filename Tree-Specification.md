@@ -342,12 +342,13 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should accept custom slot for the tree item loading indicator  
   - Should emit igcActiveItem event when the active item changes through UI
   - Should activate the last tree item set as active if there are multiple  
-  - Should scroll to `active` item (when set through API) if the tree has scrollbar and item is out of view
+  - Should scroll to `active` item (when set through API) if the tree has a scrollbar and the item is out of view
   - Should render items correctly depending on `size` settings
   - `tree.items` should return all tree items
   - Should be able to set tree item's `value` and `label` properties successfully
   - `item.getChildren({flatten: true})` should return all item's children
   - `item.getChildren({flatten: false})` should return only the direct children of item
+  - When an item is deleted/added the visible tree items collection should be calculated properly
 
 ### Expand/Collapse
   - Should expand all collapsed (including the disabled) items w/ `tree.expand()`
@@ -367,7 +368,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 ### singleBranchExpand
   - If `singleBranchExpand === true`, should support only one expanded tree item per level.
   - If `singleBranchExpand === true` and `item.active` is set to `true`, should expand all item to the active one and collapse the other branches.
-  - If `singleBranchExpand === true` and item is expanded through API, should not collapse the currently expanded items.
+  - If `singleBranchExpand === true` and the item is expanded through API, should not collapse the currently expanded items.
   - Should collapse all items when setting `singleBranchExpand` to `true` and there is no active tree item.
   - When enabling `singleBranchExpand` and there is an active item, should collapse all tree items except the active item's ancestors.
 
@@ -402,11 +403,11 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Selecting the last non-selected child should mark the parent as selected and NOT indeterminate. All direct and non-direct parents should be affected correctly.
   - Deselecting the last selected child should mark the parent as deselected and NOT indeterminate. All direct and non-direct parents should be affected correctly.
   - Set nested child, that has its own children, as initially selected. Verify that direct and indirect parents have correct states.
-  - If parent is initially selected, all of its children should be selected even if they are initially marked as deselected.
+  - If a parent is initially selected, all of its children should be selected even if they are initially marked as deselected.
   - Partially selected parents should have the default indicator rendered as `indeterminate`
   - Deleting a single selected child should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
   - Deleting a single deselected child should mark the parent as selected. All direct and non-direct parents should be affected correctly.
-  - Deleting a child should from selected/deselected parent should not affect its selection state.
+  - Deleting a child should from a selected/deselected parent should not affect its selection state.
   - Adding a selected child to deselected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
   - Adding a deselected child to selected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
   - Adding a (de)selected child to (de)selected parent should not affect the parent selection state.
@@ -414,8 +415,8 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - When selecting a range of records using Shift + click key selection of parents should select all their children even if they are not in the selected range.
 
 ### Disabled item
-   - Should not be able to interact (select / activate / expand) with disabled item through UI
-   - Should be able to select / activate / expand disabled item through API
+   - Should not be able to interact (select/activate/expand) with disabled item through UI
+   - Should be able to select/activate/expand disabled item through API
    - Should render disabled items as not reachable for tab navigation (`tabIndex` should `-1`)
    - Should not count disabled items as traversable items for keyboard navigation purposes
    - If a tree item is expanded and all its children are disabled the focus and activation should not be moved from the item on `Arrow Right` key press
