@@ -303,6 +303,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | selected        | The tree item selection state.| `boolean` |`false`|`true`|
    | value           | The value entry that the tree item is visualizing. Required for searching through items.  | `any` |||
    | active          | Marks the item as the tree's active item | `boolean` |`false`|`true`|
+   | label           | Gets/Set the item label | `string` | | `true` |
    | loading         | Specifies whether the node is loading data. Loading nodes do not render children. To be used for load-on-demand scenarios |`boolean` |`false`|`true`|
 
 #### Methods
@@ -323,12 +324,12 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 | loadingIndicator | The loading indicator container. |
 | indentation | The container (by default the space) before the tree item. |
 
-
-
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 **Automation**
 ### Basic
   - Should render tree w/ items
+  - Verify tree item slots are rendered successfully.
+  - Verify the elements defined in the slots are displayed.
   - Should support multiple levels of nesting (igc-tree-item under igc-tree-item)
   - Should calculate items' `path` and `level` correctly, depending on data hierarchy
   - Should not render collapsed item's children
@@ -336,31 +337,47 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should not render default select indicator if selection mode is `'None'`
   - Should render default indicator for expansion properly depending on item state
   - Should render default select marker properly depending on item state
-  - Should accept template for expansion indicator
-  - Should accept template for indentation area
-  - Should accept template for the item label
-  - Should emit igcActiveItem event when the active item changes
-  - Should activate the last tree item set as active if there are multiple
+  - Should accept custom slot for the tree item expansion indicator
+  - Should accept custom slot for the tree item indentation area
+  - Should accept custom slot for the tree item label
+  - Should accept custom slot for the tree item loading indicator  
+  - Should emit igcActiveItem event when the active item changes through UI
+  - Should activate the last tree item set as active if there are multiple  
+  - Should scroll to `active` item (when set through API) if the tree has scrollbar and item is out of view
   - Should render items correctly depending on `size` settings
+  - `tree.items` should return all tree items
+  - Should be able to set tree item's `value` and `label` properties successfully
+  - `item.getChildren({flatten: true})` should return all item's children
+  - `item.getChildren({flatten: false})` should return only the direct children of item
 
 ### Expand/Collapse
+  - Should expand all collapsed (including the disabled) items w/ `tree.expand()`
+  - Should expand only specified items w/ `tree.expand(item: IgcTreeItemComponent[])`
+  - Should collapse all expanded  (including the disabled) items w/ `tree.collapse()`
+  - Should collapse only specified items w/ `tree.collapse(item: IgcTreeItemComponent[])`
   - Should collapse items when user interacts w/ indicator and `item.expanded === false`
   - Should expand items when user interacts w/ indicator and `item.expanded === true`
-  - Should emit `ing` and `ed` events when item state is toggled
-  - Should collapse all child items when collapsing a item 
-  - Should collapse sibling items when `singleBranchExpand === true`
+  - Should emit `ing` and `ed` events when item state is toggled through UI
   - Should collapse items when `item.expanded` is set to `false`
   - Should expand items when `item.expanded` is set to `true`
   - Should expand items when `item.expand()` is called
   - Should collapse items when `item.collapse()` is called
   - Should toggle item state when `item.toggle()` is called
 
+### singleBranchExpand
+  - If `singleBranchExpand === true`, should support only one expanded tree item per level.
+  - If `singleBranchExpand === true` and `item.active` is set to `true`, should expand all item to the active one and collapse the other branches.
+  - If `singleBranchExpand === true` and item is expanded through API, should not collapse the currently expanded items.
+  - Should collapse all items when setting `singleBranchExpand` to `true` and there is no active tree item.
+  - When enabling `singleBranchExpand` and there is an active item, should collapse all tree items except the active item's ancestors.
+
 ### Selection
-  - Should be able to change selection type to all 3 options ('None' (default), 'Multiple', 'Cascading')
+  - Should be able to change selection type to all 3 options ('None' (default), 'Multiple', 'Cascade')
   - Should deselect all selected items w/ `tree.deselect()`
   - Should deselect only specified items w/ `tree.deselect(item: IgcTreeItemComponent[])`
   - Should select all deselected items w/ `tree.select()`
   - Should select only specified items w/ `tree.select(item: IgcTreeItemComponent[])`
+  - Deleting an item should keep its selection state.
 
 #### None
    - Should allow setting items as selected through API when `tree.selection === 'None'`
@@ -373,13 +390,23 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should be able to set `item.selected` correctly
 
 #### Cascading
-  - Selecting an item should select its children
+  - Selecting an item should select its not selected children
+  - Deselecting selected item should deselect its children
   - Selecting all children of a parent should mark the parent as selected. All direct and non-direct parents should be affected correctly.
-  - Deselecting all children of a parent should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
+  - Deselecting all children of a parent (through API) should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
   - Selecting a single child should mark the parent as indeterminate. All direct and non-direct parents should be affected correctly.
+  - Deselecting a single child should mark the parent as indeterminate. All direct and non-direct parents should be affected correctly.
   - Selecting the last non-selected child should mark the parent as selected and NOT indeterminate. All direct and non-direct parents should be affected correctly.
+  - Deselecting the last selected child should mark the parent as deselected and NOT indeterminate. All direct and non-direct parents should be affected correctly.
   - Set nested child, that has its own children, as initially selected. Verify that direct and indirect parents have correct states.
+  - If parent is initially selected, all of its children should be selected even if they are initially marked as deselected.
   - Partially selected parents should have the default indicator rendered as `indeterminate`
+  - Deleting a single selected child should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
+  - Deleting a single deselected child should mark the parent as selected. All direct and non-direct parents should be affected correctly.
+  - Deleting a child should from selected/deselected parent should not affect its selection state.
+  - Adding a selected child to deselected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
+  - Adding a deselected child to selected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
+  - Adding a (de)selected child to (de)selected parent should not affect the parent selection state.
 
 ##### Tri-state Navigation
   - When selecting a range of records using Shift + click key selection of parents should select all their children even if they are not in the selected range.
@@ -405,20 +432,20 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    - Should expand all sibling tree items of the focused item on asterisk (`*`) key press
    - Should active the focused tree item on `Enter` key press
    - Should not prevent event's default behavior on `Enter` key press
-   - Should perform nothing when `tree.selection === 'None'` on `Space` key press
-   - Should select item when `tree.selection !== 'None'` on `Space` key press, moving active
+   - Should only activate the tree item when `tree.selection === 'None'` on `Space` key press
+   - Should select and activate item when `tree.selection !== 'None'` on `Space` key press
    - Should select item range when `tree.selection !== 'None'` on `Space + Shift` keys press, moving active
-   - Should emit `tree.igcActiveItemChange` when the active item changes
-   - Should scroll to `active` item if the tree has scrollbar and item is out of view
+   - Should emit the correct activation, selection and expansion events
 
-#### Disabled item tests
+### Disabled item tests
+   - Should not be able to interact (select / activate / expand) with disabled item through UI
+   - Should be able to select / activate / expand disabled item through API
    - Should render disabled items as not reachable for tab navigation (`tabIndex` should `-1`)
    - Should not count disabled items as traversable items for keyboard navigation purposes
    - If a tree item is expanded and all its children are disabled the focus and activation should not be moved from the item on `Arrow Right` key press
    - If a tree item is expanded and has enabled children the focus and activation should be moved to the first enabled child on `Arrow Right` key press
    - Pressing Arrow Up/Down should move the focus and activation to the previous/next enabled and visible item (if there is any) (skipping disabled)
    - Pressing Asterisk on a focused item should expand only the enabled and expandable items in the same group
-
 
 ### Aria
    - Should render proper role and attributes for the tree
