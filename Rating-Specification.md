@@ -44,6 +44,7 @@
 |       1 | Radoslav Karaivanov | 17-Nov-2021 | First draft version   |
 |       2 | Radoslav Karaivanov | 2-Dec-2021  | Updated specification |
 |       3 | Radoslav Karaivanov | 21-Dec-2021 | Updated specification |
+|       4 | Radoslav Karaivanov | 27-Jan-2022 | Updated specification |
 
 
 ## Overview
@@ -95,7 +96,7 @@ It should be possible to set an individual value to every rating element to achi
 
 ### Developer Experience
 ```html
-<igc-rating length="10" value="3" label="Movie rating" hover></igc-rating>
+<igc-rating max="10" value="3" label="Movie rating" hover-preview></igc-rating>
 ```
 
 ## API
@@ -109,27 +110,27 @@ and can allow the user to submit a rating of their own
 
 ## Properties
 
-| Property         | Attribute   | Type                                    | Default | Description                                      |
-|------------------|-------------|-----------------------------------------|---------|--------------------------------------------------|
-| `disabled`       | `disabled`  | `boolean`                               | false   | Sets the disabled state of the component         |
-| `hover`          | `hover`     | `boolean`                               | false   | Sets hover preview behavior for the component    |
-| `label`          | `label`     | `string`                                |         | The label of the control.                        |
-| `labelFormatter` |             | `(index: number) => string`             |         | A callback function which gets the index for each symbol in the control<br />and returns a user-friendly representation for it setting it as aria-label.<br />Important for screen-readers and useful for localization. |
-| `max`            | `max`       | `number`                                | 5       | The maximum value for the rating                 |
-| `name`           | `name`      | `string`                                |         | The name attribute of the control                |
-| `precision`      | `precision` | `number`                                | 1       | The minimum increment value change allowed.      |
-| `readonly`       | `readonly`  | `boolean`                               | false   | Sets the readonly state of the component         |
-| `size`           | `size`      | `"small" \| "medium" \| "large"`        | "large" | Determines the size of the component.            |
-| `symbol`         | `symbol`    | `string \| ((index: number) => string)` | "⭐"     | The symbol to the rating will display.<br />It also accepts a callback function which gets the current symbol<br />index so the symbol can be resolved per position. |
-| `value`          | `value`     | `number`                                | 0       | The current value of the component               |
-| `valueFormatter` |             | `(value: number) => string`             |         | A callback function which gets the value for the position<br />and returns a user-friendly representation of the value setting it as aria-valuetext.<br />Important for screen-readers and useful for localization. |
+| Property          | Attribute       | Type                             | Default | Description                                      |
+|-------------------|-----------------|----------------------------------|---------|--------------------------------------------------|
+| `disabled`        | `disabled`      | `boolean`                        | false   | Sets the disabled state of the component         |
+| `hoverPreview`    | `hover-preview` | `boolean`                        | false   | Sets hover preview behavior for the component    |
+| `label`           | `label`         | `string`                         |         | The label of the control.                        |
+| `max`             | `max`           | `number`                         | 5       | The maximum value for the rating                 |
+| `name`            | `name`          | `string`                         |         | The name attribute of the control                |
+| `readonly`        | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component         |
+| `size`            | `size`          | `"small" \| "medium" \| "large"` | "large" | Determines the size of the component.            |
+| `step`            | `step`          | `number`                         | 1       | The minimum value change allowed.                |
+| `symbol`          | `symbol`        | `string`                         | "⭐"     | The symbol which the rating will display.        |
+| `symbolFormatter` |                 | `(index: number) => any`         |         | Callback for customizing the rendered symbols (e.g. svg, icons, etc.)<br />Takes precedence over symbol. |
+| `value`           | `value`         | `number`                         | 0       | The current value of the component               |
+| `valueFormatter`  |                 | `(value: number) => string`      |         | A callback function which gets the value for the position<br />and returns a user-friendly representation of the value setting it as aria-valuetext.<br />Important for screen-readers and useful for localization. |
 
 ## Methods
 
 | Method     | Type                 | Description                                      |
 |------------|----------------------|--------------------------------------------------|
-| `stepDown` | `(n?: number): void` | Decrements the value of the control by `n` steps multiplied by<br />the precision factor. |
-| `stepUp`   | `(n?: number): void` | Increments the value of the control by `n` steps multiplied by the<br />precision factor. |
+| `stepDown` | `(n?: number): void` | Decrements the value of the control by `n` steps multiplied by<br />the step factor. |
+| `stepUp`   | `(n?: number): void` | Increments the value of the control by `n` steps multiplied by the<br />step factor. |
 
 ## Events
 
@@ -152,28 +153,21 @@ and can allow the user to submit a rating of their own
 - The component is successfully initialized with default property values.
 - The component is initialized successfully with passed property values.
 - The component handles gracefully invalid values (negative numbers, out-of-bounds numbers).
-- Fractional values are reflected properly with not fully filled icon.
+- Fractional values are reflected properly with not fully filled symbol.
 - Value is properly changed via mouse click.
-- ? Value is increased by one via arrow up, arrow right, space & enter keys ?.
+- Value is increased by one via arrow up and arrow right keys.
 - Value is decreased by one via arrow down and arrow left keys.
-- ? Pressing a number key successfully changes the component's value when this number is inside bounds ?.
-- Pressing an out-of-bounds number key doesn't change the component's value.
 - Pressing the Home key changes the value to min value.
 - Pressing the End key changes the value to max value.
 - Changing the value via mouse and keyboard fires the `igcChange` event.
 - Changing the value via the `value` property doesn't fire the `igcChange` event.
-- Clicking multiple times on the end value does nothing.
 - Setting the `readonly` attribute disables value changes via keyboard and mouse.
 - Setting the `disabled` attribute disables value changes via keyboard and mouse & changes the component's look & feel.
-- The number of icons shown is controlled by the `length` property.
-- The `icon` property defines the icons with index greater than the component's value.
-- The `filledIcon` property defines the icons with index less than or equal to the component's value.
-- Setting the `hover` property to true enables preview behavior on mouse over.
+- The number of symbols shown is controlled by the `max` property.
+- Setting the `hoverPreview` property to true enables preview behavior on mouse over.
 - The `size` property successfully changes icons' sizes and spacing between them.
-- The component supports setting a different icon at each position.
-- The component supports changing the visual appearance of an icon on selection instead of using `filledIcon` property.
+- The component supports setting a different symbol at each position.
 - The component is included in IgcFormComponent's _controlsWithValue list.
-- The component can be required.
 - The aria-labelledby, aria-valuemin, aria-valuemax and aria-valuenow aria attributes are properly initialized.
 
 ## Accessibility
