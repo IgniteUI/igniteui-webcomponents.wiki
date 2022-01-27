@@ -334,7 +334,6 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should calculate items' `path` and `level` correctly, depending on data hierarchy
   - Should not render collapsed item's children
   - Should not render expand indicator if an item has no children
-  - Should not render default select indicator if selection mode is `'None'`
   - Should render default indicator for expansion properly depending on item state
   - Should render default select marker properly depending on item state
   - Should accept custom slot for the tree item expansion indicator
@@ -363,6 +362,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should expand items when `item.expand()` is called
   - Should collapse items when `item.collapse()` is called
   - Should toggle item state when `item.toggle()` is called
+  - Should be able to prevent the expansion through the `ing` events.
 
 ### singleBranchExpand
   - If `singleBranchExpand === true`, should support only one expanded tree item per level.
@@ -384,14 +384,17 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    - Should not render indicators when `tree.selection === 'None'`
 
 #### Multiple
-  - Should select/deselect item by click on checkbox
+  - Should select/deselect an item by clicking on the checkbox
   - Should emit `igcSelection` event w/ correct args when an item is selected / deselected
   - Should support multiple selection (e.g. newly selected items do not empty selected collection)
   - Should be able to set `item.selected` correctly
+  - Should be able to prevent the `igcSelection` event.
+  - When selecting a range of records using Shift + click key selection of parents should NOT select their children if they are not in the selected range.
 
 #### Cascading
   - Selecting an item should select its not selected children
   - Deselecting selected item should deselect its children
+  - Should be able to set `item.selected` correctly. All direct and non-direct parents and children should be affected correctly.
   - Selecting all children of a parent should mark the parent as selected. All direct and non-direct parents should be affected correctly.
   - Deselecting all children of a parent (through API) should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
   - Selecting a single child should mark the parent as indeterminate. All direct and non-direct parents should be affected correctly.
@@ -407,12 +410,18 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Adding a selected child to deselected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
   - Adding a deselected child to selected parent should mark it as indeterminate. All direct and non-direct parents should be affected correctly.
   - Adding a (de)selected child to (de)selected parent should not affect the parent selection state.
-
-##### Tri-state Navigation
+  - Should be able to prevent the `igcSelection` event.
   - When selecting a range of records using Shift + click key selection of parents should select all their children even if they are not in the selected range.
-  - In case that there are already selected items in the tree, click on the parent item, that is not selected, should select only the newly clicked item and its children and deselect the rest.
-  - In case that there are already selected items in the tree, click on the parent item that is not selected should add the item and its children to the selected rows collection even if child items are not in the selected range.
 
+### Disabled item
+   - Should not be able to interact (select / activate / expand) with disabled item through UI
+   - Should be able to select / activate / expand disabled item through API
+   - Should render disabled items as not reachable for tab navigation (`tabIndex` should `-1`)
+   - Should not count disabled items as traversable items for keyboard navigation purposes
+   - If a tree item is expanded and all its children are disabled the focus and activation should not be moved from the item on `Arrow Right` key press
+   - If a tree item is expanded and has enabled children the focus and activation should be moved to the first enabled child on `Arrow Right` key press
+   - Pressing Arrow Up/Down should move the focus and activation to the previous/next enabled and visible item (if there is any) (skipping disabled)
+   - Pressing Asterisk on a focused item should expand only the enabled and expandable items in the same group
 
 ### Keyboard Navigation
 
@@ -437,17 +446,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    - Should select item range when `tree.selection !== 'None'` on `Space + Shift` keys press, moving active
    - Should emit the correct activation, selection and expansion events
 
-### Disabled item tests
-   - Should not be able to interact (select / activate / expand) with disabled item through UI
-   - Should be able to select / activate / expand disabled item through API
-   - Should render disabled items as not reachable for tab navigation (`tabIndex` should `-1`)
-   - Should not count disabled items as traversable items for keyboard navigation purposes
-   - If a tree item is expanded and all its children are disabled the focus and activation should not be moved from the item on `Arrow Right` key press
-   - If a tree item is expanded and has enabled children the focus and activation should be moved to the first enabled child on `Arrow Right` key press
-   - Pressing Arrow Up/Down should move the focus and activation to the previous/next enabled and visible item (if there is any) (skipping disabled)
-   - Pressing Asterisk on a focused item should expand only the enabled and expandable items in the same group
-
-### Aria
+#### Aria
    - Should render proper role and attributes for the tree
    - Should render proper aria attributes for each tree-item
 
