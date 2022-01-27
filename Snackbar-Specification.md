@@ -17,7 +17,7 @@
 
 ### Requires approval from
 - [ ] Simeon Simeonov | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 
 
 ### Signed off by
 - [ ] Product Owner: Radoslav Mirchev | Date: 
