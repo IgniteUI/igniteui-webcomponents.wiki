@@ -38,7 +38,7 @@ It displays at the bottom of the screen and cannot be dismissed by the user.
 
 1. The toast component should represent a message or notification. 
 2. The toast component should appear above all other screen elements.
-3. The toast component should be placed at the bottom of the screen.
+3. The toast component should be placed at the top, middle, bottom of the screen.
 4. The toast component should support a message only.
 5. The toast component should disappear automatically.
 6. The toast component should be able to prevent auto-hiding.
