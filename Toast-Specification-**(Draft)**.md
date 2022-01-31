@@ -65,6 +65,8 @@ It displays at the bottom of the screen and cannot be dismissed by the user.
 
 The toast component displays a rectangular container with a solid background and a shadow positioned at the bottom of the screen. It contains a single-line text message. The toast should be displayed above all other screen elements but without interfering with the navigation. The component should hide automatically. 
 
+![](https://i.ibb.co/d2PM0Fp/Screenshot-2022-01-31-at-13-42-56.png)
+
 3.2. Developer Experience 
 
 ```html
