@@ -271,7 +271,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
    | Name           | Description                                                             | Cancelable | Arguments |
    |----------------|-------------------------------------------------------------------------|------------|------------|
-   | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent[], oldSelection: IgcTreeItemComponent[] }` |
+   | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent[] }` |
    | igcItemCollapsed  | Emitted when tree item is collapsed.  | false      | `{ item: IgcTreeItemComponent }` |
    | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `{ item: IgcTreeItemComponent }` |
    | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `{ item: IgcTreeItemComponent }` |
