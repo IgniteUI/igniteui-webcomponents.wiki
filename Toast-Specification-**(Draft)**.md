@@ -86,12 +86,7 @@ You should be able to configure the `igc-toast` by setting its properties:
 | `open ` | Determines if the toast is opened. | boolean | false | true |
 | `displayTime ` | Sets the duration of time span in ms in which the toast will be visible. | number | 4000 | false |
 | `keepOpen` | Sets whether the toast should close after the `displayTime` is over. | boolean | false | true |
-
-### Events
-
-The `igc-toast` should emit the following events:
-
-Open/Close?
+| `message` | Sets the message of the toast | string | | |
 
 ### Methods
 
@@ -102,16 +97,10 @@ The `igc-toast` exposes the following methods:
 | `show` | Displays the toast. | - |
 | `hide` | Closes the toast. | - |
 
-### Slots
-|Name|Description|
-|--|--|
-| (default) | The toast content. |
-
 ### CSS Parts
 |Name|Description|
 |--|--|
 | base | The base wrapper of the toast. |
-| message | The toast message. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
