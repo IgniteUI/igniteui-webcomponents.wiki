@@ -26,74 +26,68 @@
 
 ## Revision History
 
-| Version | Users                              | Date              | Notes                                     |
-|--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Galina Edinakova                   | 7-Sep-2021       |                                           
+| Version | Users              | Date       | Notes |
+|--------:|--------------------|------------|-------|
+| 1       | Galina Edinakova   | 7-Sep-2021 |       |
+| 2       | Galina Edinakova   | 8-Feb-2022 |       |  
 
 ## <a name='overview'>1. Overview</a>
 
-The `<igc-toggle>` component displays some content on top of another. It can be positioned relative to a specified target DOM element or a virtual area defined by its coordinates.
+The `igcToggle` directive marks content to be displayed on top of all other content. It should be positioned relative to a specified target DOM element or ?a virtual area defined by its coordinates.
+The `IgcToggleController` bundles the creation of a toggle directive and handles global events, related to the configuration of togglable components.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 **Developer stories:**
 
- - As a developer, I want to specify the toggle's position relative to a target(anchor) element.
- - As a developer, I want to display the toggle relative to a certain virtual rectangular area without having an actual target DOM element.
- - As a developer, I want to be able to control whether the toggle component is modal or not.
- - As a developer, I want to control whether the toggle component's position should be automatically addjusted according to the available space.
- - As a developer, I want to control the opening and closing of the component via events.
- - As a developer, I want to control what happens with the open toggle during scrolling.
- - As a developer, I want to have API to show and hide the toggle.
+ - As a developer, I want to specify the toggle's position relative to a target element.
+ - ?As a developer, I want to display the toggle relative to a certain virtual rectangular area without having an actual target DOM element.
+ - As a developer, I want to be able to pass a set of options to the directive controlling the element's position, open state and behavior based on the available space.
+ - As a developer, I want to use the controller to update the toggle directive parameters.
 
 **End-user stories:**
 
  - As an end-user, I want to be able to show and hide the toggle on performing an action like clicking a button.
+ - As an end-user, I want to be able to position the toggle according to the available space.
  - As an end-user, I want to hide(or keep) the toggle when clicking outside of it.
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. API
+### 3.1. IgcToggle directive
 
-#### 3.1.1 Properties
-You should be able to configure the `igc-toggle` by setting its properties:
+The directive is a function that returns a value to render. It takes 3 arguments:
+
+| Name | Description | Type | Default value |
+|--|--|--|--|
+| `target`| The target element to position the popper. | `HTMLElement \| VirtualElement` ||
+| `open`| The initial open state. | Boolean ||
+| `options`| The options describing the positioning and behavior of the toggle. | `IToggleOptions`||
+
+#### 3.1.1 Usage
+```html
+<div ${igcToggle(target, open, options)}>Toggle Content</div>
+```
+
+### 3.2. IgcToggleController API
+
+#### 3.2.1 Properties
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `collapsed` | Sets toggle's visibility. | Boolean | `true` | `false` |
-| `placement` | Sets the position of the toggle. | Placement | `bottom-start` | `false` |
-| ` scrollStrategy` | Determines the behavior of the toggle while scrolling the container. |`absolute \| block \| close \| noop`| `absolute` | `false` |
-| `modal` | Whether the toggle is in modal state. | Boolean | `false` | `true` |
-| `flip` | Whether to adjust toggle's position based on the available space. | Boolean | `true` | `false`|
-| `closeOnOutsideClick` | Whether the toggle should close on clicking outside of it or its target. | Boolean | `true` | `false` |
-| `target` | The target element to position the popper. | `HTMLElement \| VirtualElement` | | `false` |
+| `open`| Sets the open state of the toggle. | Boolean | `false` | `false` |
+| `target`| The target element to position the popper. | `HTMLElement \| VirtualElement` | | `false` |
+| `options`| The options describing the positioning and behavior of the toggle. | `IToggleOptions`|`false`|
+| `toggleDirective`| The directive that marks the toggle. | `DirectiveResult<typeof IgcToggleDirective>`|||
 
-#### 3.1.2 Methods
+#### 3.2.2 Methods
 | Name | Description | Parameters |
 |--|--|--|
-| `show`| Shows the toggle. | - |
-| `hide` | Hides the toggle. | - |
-| `toggle` | Toggles between open and collapsed. | - |
-| `setOffset` | Offsets the toggle along the corresponding axis by the provided amount | deltaX: number, deltaY: number | 
-
-#### 3.1.3 Events
-
-| Name | Description | Cancelable | Arguments |
-|--|--|--|--|
-| `igcOpening`| Emitted just before opening the toggle. | `true` | |
-| `igcOpened` | Emitted after opening the toggle. | `false` | |
-| `igcClosing` | Emitted just before closing the toggle. | `true` | |
-| `igcClosed` | Emitted after closing the toggle. | `false` | |
-
-#### 3.1.4 Slots
-
-| Name | Description |
-|--|--|
-| `(default)`| Renders the toggle's content |
+| `documentClicked`| The document's click event handler to override in the host component. | MouseEvent |
+| `handleScroll` | The document's scroll event handler to override in the host component. | Event | 
 
 ## <a name='aria-support'>4. Accessibility & ARIA Support</a>
 
 ## <a name='references'>5. References</a>
 
 ## <a name='dependencies'>6. Dependencies</a>
-The `igc-toggle` component depends on [Popper](https://popperjs.bootcss.com/docs/v2/) and utilizes its positioning capabilities.
+The `igcToggle` directive uses [Popper](https://popperjs.bootcss.com/docs/v2/) and utilizes its positioning capabilities.
