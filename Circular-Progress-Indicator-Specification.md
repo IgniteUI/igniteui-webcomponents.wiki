@@ -99,7 +99,7 @@ The end-user must not be able to change the circular progress bar value, max and
 |--|--|--|--|--|
 | value | Get/Set the value that indicates the completed indicator position. Should be a positive number in the range min - max. | `number` | 0 | `true` |
 | max | Get/Set the maximum fill range of the progress indicator. | `number` | 100 | `true` |
-| textFormat | Get/Set the the format of the displayed progress indicator's value. |`string`| 'undefined' | `true` |
+| textFormat | Get/Set the the format of the displayed progress indicator's value. |`string`| `undefined` | `true` |
 | animated | Get/Set whether the progress would be animated. | `boolean` | `false` | `true` |
 | indeterminate | Determines whether the progress indicator is in an indeterminate state i.e. an infinitely looping loading progress. | `boolean` | `false` | `true` |
 | variant | Get/Set the progress indicator type and apply a proper styles. | `primary` \| `success` \| `info` \| `warning` \|`danger` | `primary` | `true` |
