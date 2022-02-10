@@ -13,7 +13,7 @@
 ### Owned by
 **Team Name**: Astrea
 
-**Developer Name**: 
+**Developer Name**: Martin Evtimov
 
 **Designer Name**:
 
@@ -33,7 +33,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The Circular Progress Indicator component provides the ability to display a round progress indicator and its state changes. The value property determines the load state. The size of the filled-in part is calculated as a percentage based on the current value vs the max value property. The default max value is 100. The circular progress bar shows percentage value, does not interact with the end-user and is read-only, i.e. the user could not change its state or value.
+The Circular Progress Indicator component provides the ability to display a round progress indicator and its state changes. The value property determines the load state. The size of the filled-in part is calculated as a percentage based on the current value vs the max value property. The default max value is 100. The circular progress indicator shows percentage value, does not interact with the end-user and is read-only, i.e. the user could not change its state or value.
 
 ### Objectives
 The Circular Progress Indicator component is providing minimal API for the most common use cases, leaving maximum flexibility in the developer's hands. It shows the progression of a system operation such as downloading, uploading, processing, etc. in a visual way and can represent determinate or indeterminate progress.
@@ -41,8 +41,10 @@ The Circular Progress Indicator component is providing minimal API for the most 
 ### Acceptance criteria
    - Have a determinate circular progress indicator that shows only increasing action.
    - Have a circular progressive indicator that only increases in the clockwise direction starting from the position of 12 o’clock.
+   - The progress indicator must have a variant (Primary, Warning, Danger, Info, Success) changing its background color.
+   - The progress indicator must indicate the current state as a percentage and display it as such or any other way.
    - The indicator's value and max value must be configurable through the API.
-   - The indicator's text which shows its progress should be able to change its state to hidden.
+   - The indicator's text which shows its progress should be templatable.
    - The circular progress indicator should provide an indeterminate mode to indicate an operation that is not clear how long will be needed until completion.
 
 
@@ -58,8 +60,8 @@ The Circular Progress Indicator component is providing minimal API for the most 
  - Story 4: As a developer, I want to be able to implement a circular progress indicator with starting position at 12 o’clock that increases in a clockwise direction.
 
 ```html
-<igc-circular-progress-indicator indeterminate>   
-</igc-circular-progress-indicator>
+<igc-circular-progress indeterminate>   
+</igc-circular-progress>
 ```
 
 
@@ -71,7 +73,7 @@ The Circular Progress Indicator component is providing minimal API for the most 
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+> **Describe behavior, design, look and feel of the implemented feature. Always include a visual mock-up**
 
 
 3.1. End-User Experience 
@@ -79,7 +81,7 @@ The circular progress indicator should always fill from 0% to 100% in a clockwis
 
 3.2. Developer Experience 
  - Developers are able to specify the value and max value of the circular progress indicator via the exposed `value` and `max` properties.
- - Developers could show/hide the text displayed inside of the indicator via the `textVisibility` property.
+ - Developers could re-template the text area of the indicator via the `text` slot.
 
 3.3. Globalization/Localization 
 
@@ -91,41 +93,32 @@ The end-user must not be able to change the circular progress bar value, max and
 
 3.5. API
 
-### `IgcCircularProgressIndicatorComponent` Properties
+### `IgcCircularProgressComponent` Properties
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| value | Get/Set the value that indicates the completed indicator position. Should be positive number in the range min - max. | `number` | | `true` |
+| value | Get/Set the value that indicates the completed indicator position. Should be a positive number in the range min - max. | `number` | 0 | `true` |
 | max | Get/Set the maximum fill range of the progress indicator. | `number` | 100 | `true` |
-| text | Get/Set the text to be displayed inside the indicator. | `string` | | `false` |
-| textVisibility | Determines whether the text should be displayed inside of the progress indicator. | `boolean` | `false` | `true` |
-| valueInPercent | Get/Set the value converted into percentage based on max value. | `number` | | `true` |
-| indeterminate | Determines whether the progress indicator is in indeterminate state i.e. an infinitely looping loading progress. | `boolean` | `false` | `true` |
+| textFormat | Get/Set the the format of the displayed progress indicator's value. |`string`| '{0%}' | `true` |
+| animated | Get/Set whether the progress would be animated. | `boolean` | `false` | `true` |
+| indeterminate | Determines whether the progress indicator is in an indeterminate state i.e. an infinitely looping loading progress. | `boolean` | `false` | `true` |
+| variant | Get/Set the progress indicator type and apply a proper styles. | `primary` \| `success` \| `info` \| `warning` \|`danger` | `primary` | `true` |
+| thickness | Get/Set the width of the progress indicator | `number` | | `true` |
 | size | The size of the progress indicator. | `small \| medium \| large` | `small` | `true` |
-
-
-### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|convertInPercentage| Converts value into percentage based on passed number and max value.| `number` | `value: number, max: number`|
-
-
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| igcProgressChanged | An event, which is triggered after a progress is changed. | `false` | `{currentValue: number, previousValue: number}` |
 
 
 ### Slots
 |Name|Description|
 |--|--|
 | (default) | Renders the progress indicator content. |
+| text | The text area container. |
 
 
 ### CSS Parts
 |Name|Description|
 |--|--|
+| track | The progress ring's track area. |
+| indicator | The progress indicator area. |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
@@ -133,22 +126,25 @@ The end-user must not be able to change the circular progress bar value, max and
 - Should respond to passed values correctly.
 - Should set the value to 0 for negative numbers.
 - Should set the value to the maximum (default or custom max) if we try passing a value higher than the max.
-- Should not change the value if the max value is updated.
+- Should change the value to max if the max value is updated to a lower (or equal) value.
+- Should not change the value if the max value is increased.
 - Should update the value when we try to decrease it.
 - Should not update the value if we try to set not a valid number.
-- When passing string as value it should be parsed correctly.
+- When passing a string as a value it should be parsed correctly.
 - The update step should be 1% of the maximum value in order to prevent slow updates with big numbers.
 - Value should not exceed the lower limit (0).
 - Value should not exceed the max limit.
-- Should follow the value representation if the update step is bigger than passed value the progress indicator.
+- Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
 - Value should not be updated if the progress indicator mode is indeterminate.
-
+- Should display the value properly depending on the textFormat. If it is not set, the value should be displayed in percent.
+- Should not display the value if textFormat is set to '' (empty string).
+- Should render the defined text slot if there is defined and hide the displayed value.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
 
-The circular bar has the progressbar role - https://www.w3.org/TR/wai-aria-1.1/#progressbar
+The circular indicator has the progress bar role - https://www.w3.org/TR/wai-aria-1.1/#progressbar
 
 > **RTL Support**
 
