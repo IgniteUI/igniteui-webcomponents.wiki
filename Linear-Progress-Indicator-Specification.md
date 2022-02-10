@@ -13,7 +13,7 @@
 ### Owned by
 **Team Name**: Astrea
 
-**Developer Name**: 
+**Developer Name**: Martin Evtimov
 
 **Designer Name**:
 
