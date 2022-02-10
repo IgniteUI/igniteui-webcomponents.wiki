@@ -151,12 +151,12 @@ The end-user must not be able to change the linear progress indicator value, max
 
 > **ARIA Support**
 
-The circular indicator has the progress bar role - https://www.w3.org/TR/wai-aria-1.1/#progressbar
+The linear indicator has the progress bar role - https://www.w3.org/TR/wai-aria-1.1/#progressbar
 
 > **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
 ## <a name='references'>7. References</a>
-- https://material.io/components/progress-indicators#circular-progress-indicators
-- https://www.infragistics.com/products/ignite-ui-angular/angular/components/circular-progress
+- https://material.io/components/progress-indicators#linear-progress-indicators
+- https://www.infragistics.com/products/ignite-ui-angular/angular/components/linear-progress
