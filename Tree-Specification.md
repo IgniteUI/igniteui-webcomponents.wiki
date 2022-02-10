@@ -324,6 +324,18 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 | loadingIndicator | The loading indicator container. |
 | indentation | The container (by default the space) before the tree item. |
 
+### CSS Parts
+|Name|Description|
+|--|--|
+| wrapper | The wrapper for the tree item. |
+| selected | Indicates selected state. Applies to `wrapper`. |
+| focused | Indicates focused state. Applies to `wrapper`. |
+| active | Indicates an active state. Applies to `wrapper`. |
+| indicator | The expand indicator of the tree item. |
+| label | The tree item content. |
+| text | The tree item displayed text. |
+| select | The checkbox of the tree item when selection is enabled. |
+
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 **Automation**
 ### Basic
