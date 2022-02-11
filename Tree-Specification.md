@@ -73,7 +73,7 @@ The tree should have the following features out-of-the-box
 5. Selection
     - 5.1. None - no selection through user input. API selection manipulation is still possible
     - 5.2. Multiple - each item has a checkbox through which it can be selected via user input. Each item has two states - selected or not. Supports multiple selection.
-    - 5.3. Cascading - selecting an item selects its child items. Partially selected collections mark the resp. items as indeterminate.
+    - 5.3. Cascade - selecting an item selects its child items. Partially selected collections mark the resp. items as indeterminate.
 6. Keyboard navigation, supporting all of the previously mention features
 7. Accessibility features - all items should have proper aria roles and be fully readable and traversable via screen readers
 
@@ -86,7 +86,7 @@ The tree should have the following features out-of-the-box
 - Story 4: As a developer, I want to expand/collapse one or more items programmatically.
 - Story 5: As a developer, I want to enable/disable the selection of a single item.
 - Story 6: As a developer, I want to enable/disable the selection of multiple items.
-- Story 7: As a developer, I want to enable/disable cascading selection of items so that selecting an item, selects all items in the tree below it as well and the state of each item reflects the cumulative one of its children.
+- Story 7: As a developer, I want to enable/disable cascade selection of items so that selecting an item, selects all items in the tree below it as well and the state of each item reflects the cumulative one of its children.
 - Story 8: As a developer, I want to set an item's selection state programmatically.
 - Story 9: As a developer, I want to set an item's selection state programmatically, even when selection through user interaction is disabled.
 - Story 10: As a developer, I want to be able to perform custom handling on user interaction - item selection, expansion/collapsing.
@@ -118,7 +118,7 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 ![](https://i.ibb.co/JHDK5cn/Multiple-Selection-of-Bottom-Two.png)
 
 
-- Story 8: As an end-user, I want to have a cascading selection of a parent item implicitly selecting all of its children, grandchildren, etc., so that I can perform an operation on all of them at once.
+- Story 8: As an end-user, I want to have a cascade selection of a parent item implicitly selecting all of its children, grandchildren, etc., so that I can perform an operation on all of them at once.
 
 ![](https://i.ibb.co/ZhDY38G/Cascading-Selection-of-Papa-Johnes.png)
 
@@ -255,7 +255,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
    | Name           | Description   | Type  | Default value | Reflected |
    |----------------|---------------|-------| --------------|-----------|
-   | selection      | The selection state of the tree. | `"None"` \| `"Multiple"` \| `"Cascading"` |`"None"`|`true`|
+   | selection      | The selection state of the tree. | `"None"` \| `"Multiple"` \| `"Cascade"` |`"None"`|`true`|
    | singleBranchExpand | Whether a single or multiple of a parent's child items can be expanded. | `boolean` |`false`|`true`|
    | size | Get\Set the size of the tree. Affects all child items | `small \| medium \| large` |`large` | `true` |
 
@@ -404,7 +404,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should be able to prevent the `igcSelection` event.
   - When selecting a range of records using Shift + click key selection of parents should NOT select their children if they are not in the selected range.
 
-#### Cascading
+#### Cascade
   - Selecting an item should select its not selected children
   - Deselecting selected item should deselect its children
   - Should be able to set `item.selected` correctly. All direct and non-direct parents and children should be affected correctly.
