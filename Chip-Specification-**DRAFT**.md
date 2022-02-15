@@ -100,20 +100,11 @@ The chip component appears in a slightly rounded container. Chip containers can 
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| data | Stores data related to the chip.
-| any | - | true |
-
-| disabled | Sets the disabled state for the chip.
- | boolean | false | true |
-
-| draggable | Defines if the chip is draggable or not.
- | boolean | false | false |
-
-| removable | Defines if the chip is removable or not.
- | boolean | false | false |
-
-| selectable | Defines if the chip is selectable or not.
- | boolean | false | false |
+| data | Stores data related to the chip. | any | - | true |
+| disabled | Sets the disabled state for the chip.| boolean | false | true |
+| draggable | Defines if the chip is draggable or not.| boolean | false | false |
+| removable | Defines if the chip is removable or not.| boolean | false | false |
+| selectable | Defines if the chip is selectable or not.| boolean | false | false |
 
 
 ### Methods
