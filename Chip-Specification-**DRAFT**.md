@@ -86,12 +86,12 @@ The chip component appears in a slightly rounded container. Chip containers can 
 |Keys|Description|
 |----|-----------|
 | <kbd>LEFT</kbd> |   Moves the focus to the chip on the left.  |
-| <kbd>Right</kbd> |   Moves the focus to the chip on the right.  |
-| <kbd>Space</kbd> |   Toggles chip selection if it is selectable.  |
-| <kbd>Delete</kbd> |   Triggers the `remove` event for the chip component so the chip deletion can be handled manually.  |
-| <kbd>Shift + Left</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the left.  |
-| <kbd>Shift + Right</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the right.  |
-| <kbd>Space/Enter</kbd> |   When the remove button is focused fires the `remove` output so the chip deletion can be handled manually  |
+| <kbd>RIGHT</kbd> |   Moves the focus to the chip on the right.  |
+| <kbd>SPACE</kbd> |   Toggles chip selection if it is selectable.  |
+| <kbd>DELETE</kbd> |   Triggers the `remove` event for the chip component so the chip deletion can be handled manually.  |
+| <kbd>SHIFT+LEFT</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the left.  |
+| <kbd>SHIFT+RIGHT</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the right.  |
+| <kbd>SPACE/ENTER</kbd> |   When the remove button is focused fires the `remove` output so the chip deletion can be handled manually  |
 
 
 3.5. API
