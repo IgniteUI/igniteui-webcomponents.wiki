@@ -75,17 +75,23 @@ There are four types of chips: assist, filter, input, and suggestion.
 
 The chip component appears in a slightly rounded container. Chip containers can be elevated or outlined depending on the background. The component should be selected/deselected on click.
 
+<img width="297" alt="Screenshot 2022-02-15 at 8 53 52" src="https://user-images.githubusercontent.com/45598235/154116724-980f28ba-35ad-454e-a0b5-8a51be7833b7.png">
+<img width="492" alt="Screenshot 2022-02-15 at 11 09 03" src="https://user-images.githubusercontent.com/45598235/154116828-d97db880-8877-44cb-b60b-91eee519a030.png">
+<img width="598" alt="Screenshot 2022-02-15 at 11 11 09" src="https://user-images.githubusercontent.com/45598235/154116876-dfe71062-959e-4a8b-8657-8d3bbffb25e3.png">
+<img width="446" alt="Screenshot 2022-02-15 at 11 17 30" src="https://user-images.githubusercontent.com/45598235/154116915-7f3dcd36-469a-42fb-b7cb-e6f9cc74bb7b.png">
+
+
 3.4. Keyboard Navigation
 
 |Keys|Description|
 |----|-----------|
 | <kbd>LEFT</kbd> |   Moves the focus to the chip on the left.  |
-| Right |   Moves the focus to the chip on the right.  |
-| Space |   Toggles chip selection if it is selectable.  |
-| Delete |   Triggers the `remove` event for the chip component so the chip deletion can be handled manually.  |
-| Shift + Left |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the left.  |
-| Shift + Right |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the right.  |
-| Space/Enter |   When the remove button is focused fires the `remove` output so the chip deletion can be handled manually  |
+| <kbd>Right</kbd> |   Moves the focus to the chip on the right.  |
+| <kbd>Space</kbd> |   Toggles chip selection if it is selectable.  |
+| <kbd>Delete</kbd> |   Triggers the `remove` event for the chip component so the chip deletion can be handled manually.  |
+| <kbd>Shift + Left</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the left.  |
+| <kbd>Shift + Right</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the right.  |
+| <kbd>Space/Enter</kbd> |   When the remove button is focused fires the `remove` output so the chip deletion can be handled manually  |
 
 
 3.5. API
