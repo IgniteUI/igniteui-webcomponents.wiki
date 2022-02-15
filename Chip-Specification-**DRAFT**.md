@@ -6,7 +6,7 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Accessibility](#accessibility)
-5. [References] (#references)
+5. [References](#references)
 
 ### Owned by
 Team Name: Design and Web Development (DnD)
