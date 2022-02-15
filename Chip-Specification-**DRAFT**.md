@@ -6,6 +6,7 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Accessibility](#accessibility)
+5. [References] (#references)
 
 ### Owned by
 Team Name: Design and Web Development (DnD)
@@ -32,13 +33,9 @@ Designer: Stefan Ivanov
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-> Chips help people enter information, make selections, filter content, or trigger actions. Chips can show multiple interactive elements together in the same area, such as a list of selectable movie times, or a series of email contacts.
+Chips help people enter information, make selections, filter content, or trigger actions. Chips can show multiple interactive elements together in the same area, such as a list of selectable movie times, or a series of email contacts.
 
 There are four types of chips: assist, filter, input, and suggestion.
-
-[Material Design 3](https://m3.material.io/components/chips/guidelines?preview=true#5dd1928c-1476-4029-bdc5-fde66fc0dcb1)
-
-[Material Design 2](https://material.io/components/chips)
 
 <img width="1026" alt="Screenshot 2022-02-15 at 8 45 50" src="https://user-images.githubusercontent.com/45598235/154024919-1807a04f-ef12-45eb-9ca0-ff05090d42a3.png">
 
@@ -151,3 +148,8 @@ The chip component appears in a slightly rounded container. Chip containers can 
 **Automation**
 * Scenario 1: 
 * scenario 2:
+
+## <a name='references'>5. References</a>
+[Material Design 3](https://m3.material.io/components/chips/guidelines?preview=true#5dd1928c-1476-4029-bdc5-fde66fc0dcb1)
+
+[Material Design 2](https://material.io/components/chips)
