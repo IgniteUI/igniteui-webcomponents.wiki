@@ -140,11 +140,13 @@ The chip component appears in a slightly rounded container. Chip containers can 
 
 ### Slots
 |Name|Description|
+|----|-----------|
 | prefix | The prefix slot |
 | suffix | The suffix slot |
 
 ### CSS Parts
 |Name|Description|
+|----|-----------|
 | base | The base container |
 | prefix | The prefix container |
 | suffix | The suffix container |
