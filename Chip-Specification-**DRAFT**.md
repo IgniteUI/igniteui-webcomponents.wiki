@@ -76,7 +76,7 @@ The chip component appears in a slightly rounded container. Chip containers can 
 <img width="446" alt="Screenshot 2022-02-15 at 11 17 30" src="https://user-images.githubusercontent.com/45598235/154116915-7f3dcd36-469a-42fb-b7cb-e6f9cc74bb7b.png">
 <img width="297" alt="Screenshot 2022-02-15 at 8 53 52" src="https://user-images.githubusercontent.com/45598235/154116724-980f28ba-35ad-454e-a0b5-8a51be7833b7.png">
 
-3.5. API
+3.1. API
 
 ### Properties
 
