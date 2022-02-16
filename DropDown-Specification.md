@@ -160,6 +160,7 @@ Pressing the Esc key closes the dropdown without changing the selection.
 | ` scrollStrategy` | Determines the behavior of the dropdown while scrolling the container. | `scroll \| block \| close \| noop` | `scroll` | `false` |
 | `flip` | Whether to adjust dropdown's position based on the available space. | Boolean | `true` | `false`|
 | `closeOnOutsideClick` | Whether the dropdown should close on clicking outside of it or its target. | Boolean | `true` | `false` |
+| `closeOnSelect` | Whether the dropdown should close on selecting an item. | Boolean | `true` | `false` |
 | `offset` | The amount of offset in horizontal and/or vertical direction. | { x: number, y: number } | | `false` |
 | ?`width` | The width of the dropdown. | String|| `false` | through parts
 
