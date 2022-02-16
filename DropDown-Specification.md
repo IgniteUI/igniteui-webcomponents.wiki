@@ -263,11 +263,16 @@ The following components gets the corresponding aria attributes
 * The Escape key should close the dropdown and not change the selection
 * The dropdown should not change selection when setting it to non-existing item
 * Key navigation through disabled items should skip the disabled items
-* Width and height can be changed at run-time
 * Disabled items cannot be activated
 * Disabled items cannot be selected
-* Currently active iten is not changed when a disabled item is clicked
+* Currently active item is not changed when a disabled item is clicked
 * Drop down groups do render all items in them correctly
+* The dropdown is closed on clicking outside of it when `closeOnOutsideClick`=true and not closed when `closeOnOutsideClick`=false
+* The dropdown is closed on selecting an item when `closeOnSelect`=true and not closed when `closeOnSelect`=false
+* The dropdown's width is the same as its target's when `sameWidth`=true
+* The current selection is cleared on calling `clearSelection()` method
+* The `igcClosing` and `igcClosed` events are fired when the dropdown is closed by clicking outside of it.
+* The `igcClosing` and `igcClosed` events are fired when the dropdown is closed after selecting an item (via click or Enter key).
 
 ### Manual
 * The dropdown shows/hides in a timely manner with a big number of items
