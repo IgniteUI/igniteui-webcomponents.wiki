@@ -88,8 +88,8 @@ The chip component appears in a slightly rounded container. Chip containers can 
 | removable | Defines if the chip is removable or not.| boolean | false | false |
 | removeIcon | A property that overrides the default icon that the chip applies to the remove button.| string | | false |
 | selectable | Defines if the chip is selectable or not.| boolean | false | false |
-| selectIcon | An property that overrides the default icon that the chip applies when it is selected.| string | | false |
-| displayDensity | An property that sets the size of the chip component.| comfortable, cosy, compact | comfortable | false |
+| selectIcon | A property that overrides the default icon that the chip applies when it is selected.| string | | false |
+| displayDensity | A property that sets the size of the chip component.| comfortable, cosy, compact | comfortable | false |
 
 
 ### Methods
