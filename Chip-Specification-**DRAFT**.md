@@ -49,7 +49,6 @@ There are four types of chips: assist, filter, input, and suggestion.
 6. Overflowing chips should break to the next line.
 7. There should be 4 different types of chips - assist, filter, input, and suggestion.
 8. The chip component should select/deselect on click.
-9. The chips component should have the option to be dragged so you can reorder chips in a group.
 
 ...
 
@@ -57,19 +56,16 @@ There are four types of chips: assist, filter, input, and suggestion.
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to be able to provide a way for the user to enter information, make selections, filter content, or trigger actions.
- - Story 2: As a developer, I want the chip component to offer different action depending on the nature of the content it supports.
-- Story 3: As a developer, I want to be able to create different types of chips so that I can use them based for different kinds of purposes.
-- Story 4: As a developer, I want to be able to customize the message and the contents of the chip component such as icons and images.
-- Story 5: As a developer, I want to be able to create a chip group, where just one chip can be selected as an alternative to toggle buttons, radio buttons, or single select menus. Where filter chips can be set so that selecting a single chip automatically deselects all other chips in the set.
-- Story 6: As a developer, I want to be able to provide suggestions through chips.
+- Story 1: As a developer, I want to be able to provide a way for the user to enter information, make selections, filter content, or trigger actions.
+- Story 2: As a developer, I want to be able to create different types of chips so that I can use them based for different kinds of purposes.
+- Story 3: As a developer, I want to be able to customize the message and the contents of the chip component such as icons and images.
+- Story 4: As a developer, I want to be able to provide suggestions through chips.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be able to select multiple chips to filter out my preferences.
  - Story 2: As an end-user, I want to use chips for automated actions. (add to calendar, walk there, save to.., share with..)
  - Story 3: As an end-user, I want to verify inputs by converting text into chips.
- - Story 4: As an end-user, I want to be able to reorder and move the chips.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -79,20 +75,6 @@ The chip component appears in a slightly rounded container. Chip containers can 
 <img width="598" alt="Screenshot 2022-02-15 at 11 11 09" src="https://user-images.githubusercontent.com/45598235/154116876-dfe71062-959e-4a8b-8657-8d3bbffb25e3.png">
 <img width="446" alt="Screenshot 2022-02-15 at 11 17 30" src="https://user-images.githubusercontent.com/45598235/154116915-7f3dcd36-469a-42fb-b7cb-e6f9cc74bb7b.png">
 <img width="297" alt="Screenshot 2022-02-15 at 8 53 52" src="https://user-images.githubusercontent.com/45598235/154116724-980f28ba-35ad-454e-a0b5-8a51be7833b7.png">
-
-
-3.4. Keyboard Navigation
-
-|Keys|Description|
-|----|-----------|
-| <kbd>LEFT</kbd> |   Moves the focus to the chip on the left.  |
-| <kbd>RIGHT</kbd> |   Moves the focus to the chip on the right.  |
-| <kbd>SPACE</kbd> |   Toggles chip selection if it is selectable.  |
-| <kbd>DELETE</kbd> |   Triggers the `remove` event for the chip component so the chip deletion can be handled manually.  |
-| <kbd>SHIFT+LEFT</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the left.  |
-| <kbd>SHIFT+RIGHT</kbd> |   Triggers `reorder` event for the chip area, the currently focused chip should move position to the right.  |
-| <kbd>SPACE/ENTER</kbd> |   When the remove button is focused fires the `remove` output so the chip deletion can be handled manually  |
-
 
 3.5. API
 
