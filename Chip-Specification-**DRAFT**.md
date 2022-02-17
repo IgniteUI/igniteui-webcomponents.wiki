@@ -96,8 +96,6 @@ The chip component appears in a slightly rounded container. Chip containers can 
 
 |Name|Description|Parameters|
 |--|--|--|
-| select | Selects the chip | - |
-| deselect | Deselects the chip | - |
 | toggleSelection | Toggles selection of the chip | - |
 | remove | Removes the chip | - |
 
@@ -113,12 +111,6 @@ The chip component appears in a slightly rounded container. Chip containers can 
 | remove | Emits an event when the chip component is removed. Returns the removed chip component. | 
 | selectedChanged | Emits event when the chip component is selected/deselected and any related animations and transitions also end. | 
 | selectedChanging | Emits event when the chip component is selected/deselected. Returns the selected chip reference |  
-
-### Slots
-|Name|Description|
-|----|-----------|
-| prefix | The prefix slot |
-| suffix | The suffix slot |
 
 ### CSS Parts
 |Name|Description|
