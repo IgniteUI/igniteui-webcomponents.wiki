@@ -106,7 +106,7 @@ The chip component appears in a slightly rounded container. Chip containers can 
 |--|--|
 | select | Renders the select icon of the chip. |
 | start | Renders the data in front of the chip. |
-| (default) | Renders the data in the chip. |
+| (default) | Renders the label of the chip. |
 | end | Renders the data at the end of the chip. |
 | remove | Renders the remove icon of the chip. |
 
