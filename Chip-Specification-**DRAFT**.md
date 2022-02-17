@@ -82,42 +82,33 @@ The chip component appears in a slightly rounded container. Chip containers can 
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| data | Stores data related to the chip. | any | - | true |
 | disabled | Sets the disabled state for the chip.| boolean | false | true |
-| draggable | Defines if the chip is draggable or not.| boolean | false | false |
 | removable | Defines if the chip is removable or not.| boolean | false | false |
-| removeIcon | A property that overrides the default icon that the chip applies to the remove button.| string | | false |
 | selectable | Defines if the chip is selectable or not.| boolean | false | false |
-| selectIcon | A property that overrides the default icon that the chip applies when it is selected.| string | | false |
-| displayDensity | A property that sets the size of the chip component.| comfortable, cosy, compact | comfortable | false |
-
-
-### Methods
-
-|Name|Description|Parameters|
-|--|--|--|
-| toggleSelection | Toggles selection of the chip | - |
-| remove | Removes the chip | - |
+| size | A property that sets the size of the chip component.| small, medium, large | medium | false |
+| variant | A property that sets the color variant of the chip component.| primary, secondary, success, danger, warning, info, light, dark| - |false|
 
 ### Events
 |Name|Description|
 |--|--|
-| chipClick | Emits an event when the chip component is clicked. | 
-| dragEnter | Emits an event when the chip component has entered the chip area | 
-| keyDown | Emits an event when the chip component keyboard navigation is being used. | 
-| moveEnd | Emits an event when the chip component moving ends. Returns the moved chip component. | 
-| moveStart | Emits an event when the chip component moving starts. Returns the moving chip component. | 
-| onDensityChanged | Emits an event when the chip component density changes | 
-| remove | Emits an event when the chip component is removed. Returns the removed chip component. | 
-| selectedChanged | Emits event when the chip component is selected/deselected and any related animations and transitions also end. | 
-| selectedChanging | Emits event when the chip component is selected/deselected. Returns the selected chip reference |  
+| igcRemoved | Emits an event when the chip component is removed. Returns the removed chip component. | 
+| igcSelected | Emits event when the chip component is selected/deselected and any related animations and transitions also end. | 
 
 ### CSS Parts
 |Name|Description|
 |----|-----------|
-| base | The base container |
 | prefix | The prefix container |
+| base | The base container |
 | suffix | The suffix container |
+
+### Slots
+|Name|Description|
+|--|--|
+| select | Renders the select icon of the chip. |
+| start | Renders the data in front of the chip. |
+| (default) | Renders the data in the chip. |
+| end | Renders the data at the end of the chip. |
+| remove | Renders the remove icon of the chip. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
