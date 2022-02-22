@@ -85,8 +85,9 @@ The chip component appears in a slightly rounded container. Chip containers can 
 | disabled | Sets the disabled state for the chip.| boolean | false | true |
 | removable | Defines if the chip is removable or not.| boolean | false | false |
 | selectable | Defines if the chip is selectable or not.| boolean | false | false |
+| selected | A property that changes when the chip gets selected.| boolean | false | false |
 | size | A property that sets the size of the chip component.| small, medium, large | medium | false |
-| variant | A property that sets the color variant of the chip component.| primary, secondary, success, danger, warning, info, light, dark| - |false|
+| variant | A property that sets the color variant of the chip component.| none, primary, success, danger, warning, info| none |false|
 
 ### Events
 |Name|Description|
