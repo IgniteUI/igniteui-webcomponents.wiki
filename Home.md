@@ -13,6 +13,7 @@
 * [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
+* [Linear Progress Indicator](./Linear-Progress-Indicator-Specification)
 * [List](./List-Specification)
 * [Masked Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Masked-input)
 * [Navigation Bar](./Navigation-Bar-Specification)
