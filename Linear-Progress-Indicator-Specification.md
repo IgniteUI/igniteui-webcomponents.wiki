@@ -149,6 +149,7 @@ the length of a process.
 - Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
 - Value should not be updated if the progress indicator mode is indeterminate.
 - Should correctly display the progress indicator style (striped or solid) based on the striped property.
+- Should show/hide the label depending on the hideLabel property.
 - Should display the value properly depending on the label-format. If it is not set, the value should be displayed in percent.
 - Should not display the value if label-format is set to '' (empty string).
 - Should position the text correctly based on the label-align value. By default it is 'top-start'.
