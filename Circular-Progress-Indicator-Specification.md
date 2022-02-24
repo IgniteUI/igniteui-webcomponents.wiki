@@ -145,7 +145,6 @@ the length of a process.
 - Should show/hide the label depending on the hideLabel property.
 - Should display the value properly depending on the labelFormat. If it is not set, the value should be displayed in percent.
 - Should not display the value if label-format is set to '' (empty string).
-- Should render the defined text slot if there is defined and hide the displayed value.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
