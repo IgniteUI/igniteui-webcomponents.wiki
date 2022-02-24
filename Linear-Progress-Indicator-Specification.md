@@ -123,7 +123,7 @@ the length of a process.
 
 | Name | Description              |
 | ---- | ------------------------ |
-|      | The text area container. |
+|  (default)   | The text area container. |
 
 ### CSS Parts
 
