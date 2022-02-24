@@ -142,7 +142,8 @@ the length of a process.
 - Value should not exceed the max limit.
 - Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
 - Value should not be updated if the progress indicator mode is indeterminate.
-- Should display the value properly depending on the textFormat. If it is not set, the value should be displayed in percent.
+- Should show/hide the label depending on the hideLabel property.
+- Should display the value properly depending on the labelFormat. If it is not set, the value should be displayed in percent.
 - Should not display the value if label-format is set to '' (empty string).
 - Should render the defined text slot if there is defined and hide the displayed value.
 
