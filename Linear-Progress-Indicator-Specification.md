@@ -153,7 +153,6 @@ the length of a process.
 - Should display the value properly depending on the label-format. If it is not set, the value should be displayed in percent.
 - Should not display the value if label-format is set to '' (empty string).
 - Should position the text correctly based on the label-align value. By default it is 'top-start'.
-- Should render the defined text slot if there is defined and hide the displayed value.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
