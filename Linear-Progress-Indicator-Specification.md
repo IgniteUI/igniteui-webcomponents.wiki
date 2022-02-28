@@ -129,10 +129,25 @@ the length of a process.
 
 | Name               | Description                      |
 | ------------------ | -------------------------------- |
-| track              | The progress track area.         |
-| fill               | The progress indicator area.     |
-| indeterminate      | The progress indeterminate state |
-| label              | The progress label               |
+| track              | The progress ring's track area.       |
+| fill               | The progress indicator area.          |
+| striped            | The progress striped indicator        |
+| label              | The progress label                    |
+| value              | The progress label value              |
+| indeterminate      | The progress indeterminate state      |
+| primary            | The progress indicator primary state. |
+| danger             | The progress indicator error state.   |
+| warning            | The progress indicator warning state. |
+| info               | The progress indicator info state.    |
+| success            | The progress indicator success state. |
+| gradient_start     | The linear-gradient start color.      |
+| gradient_end       | The linear-gradient end color.        |
+| top                | The progress label position.          |
+| top-start          | The progress label position.          |
+| top-end            | The progress label position.          |
+| bottom             | The progress label position.          |
+| bottom-start       | The progress label position.          |
+| bottom-end         | The progress label position.          |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
