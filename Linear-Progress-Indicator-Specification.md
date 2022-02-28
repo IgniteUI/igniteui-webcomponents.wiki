@@ -140,8 +140,6 @@ the length of a process.
 | warning            | The progress indicator warning state. |
 | info               | The progress indicator info state.    |
 | success            | The progress indicator success state. |
-| gradient_start     | The linear-gradient start color.      |
-| gradient_end       | The linear-gradient end color.        |
 | top                | The progress label position.          |
 | top-start          | The progress label position.          |
 | top-end            | The progress label position.          |
