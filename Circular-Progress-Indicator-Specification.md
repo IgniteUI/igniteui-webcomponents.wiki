@@ -121,13 +121,20 @@ the length of a process.
 
 ### CSS Parts
 
-| Name               | Description                      |
-| ------------------ | -------------------------------- |
-| svg                | The progress SVG element.        |
-| track              | The progress ring's track area.  |
-| fill               | The progress indicator area.     |
-| indeterminate      | The progress indeterminate state |
-| label              | The progress label               |
+| Name               | Description                           |
+| ------------------ | ------------------------------------- |
+| svg                | The progress SVG element.             |
+| track              | The progress ring's track area.       |
+| fill               | The progress indicator area.          |
+| label              | The progress label                    |
+| value              | The progress label value              |
+| indeterminate      | The progress indeterminate state      |
+| danger             | The progress indicator error state.   |
+| warning            | The progress indicator warning state. |
+| info               | The progress indicator info state.    |
+| success            | The progress indicator success state. |
+| gradient_start     | The linear-gradient start.            |
+| gradient_end       | The linear-gradient end.              |
 
 
 
