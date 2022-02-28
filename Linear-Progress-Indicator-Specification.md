@@ -127,10 +127,13 @@ the length of a process.
 
 ### CSS Parts
 
-| Name      | Description                     |
-| --------- | ------------------------------- |
-| track     | The progress ring's track area. |
-| indicator | The progress indicator area.    |
+| Name               | Description                      |
+| ------------------ | -------------------------------- |
+| track              | The progress track area.         |
+| fill               | The progress indicator area.     |
+| indeterminate      | The progress indeterminate state |
+| label              | The progress label               |
+
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
