@@ -174,14 +174,14 @@ For each `igc-circular-gradient` defined as gradient slot of `igc-circular-progr
 - Should set the value to the maximum (default or custom max) if we try passing a value higher than the max.
 - Should change the value to max if the max value is updated to a lower (or equal) value.
 - Should not change the value if the max value is increased.
-- Should update the value when we try to decrease it.
-- Should not update the value if we try to set not a valid number.
-- When passing a string as a value it should be parsed correctly.
+- Should update the value when we increase/decrease it.
 - The update step should be 1% of the maximum value in order to prevent slow updates with big numbers.
 - Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
 - If the progress indicator mode is indeterminate and the value is updated, it should be displayed correctly when the mode is switched to determinate.
-- Should correctly display the progress indicator background based on the variant property.
-- Should show/hide the label depending on the hideLabel property.
+- Should correctly display the progress fill background based on the variant property.
+- Should hide the default label when in indeterminate mode.
+- Should show/hide the default label depending on the hideLabel property.
+- indeterminate and hideLabel properties should not affect the slotted label.
 - Should display the value properly depending on the labelFormat. If it is not set, the value should be displayed in percent.
 - Should be able to define a gradient color using the igc-circular-gradient elements instead of solid via the exposed gradient slot.
 
