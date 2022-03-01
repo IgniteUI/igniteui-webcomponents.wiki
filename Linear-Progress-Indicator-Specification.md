@@ -60,10 +60,11 @@ It shows the status of an ongoing operation in a visual way and can represent de
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Linear Progress Indicator and visually matches the Material Guidelines indeterminate state.
+- Story 1: As a developer, I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Linear Progress Indicator and visually matches the Material Guidelines' indeterminate state.
 - Story 2: As a developer, I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed.
 - Story 3: As a developer, I want to be able to implement determined linear progress indicator visual styles so that I can integrate it better with the overall look and feel of the application.
 - Story 4: As a developer, I would like to hide, show, change the position and override the text which linear progress indicator shows.
+- Story 5: As a developer, I would like to be able to change the duration of the progress animation.
 
 ```html
 <igc-linear-progress indeterminate striped> </igc-linear-progress>
@@ -86,8 +87,10 @@ It shows the status of an ongoing operation in a visual way and can represent de
 ### 3.2. Developer Experience
 
 > - Developers are able to specify the value and max value of the linear progress indicator via the exposed `value` and `max` properties.
-> - Developers are able to specify the displayed text position via the exposed `labelAlign` property.
+> - Developers are able to specify the displayed text position, visibility and format via the exposed `labelAlign`, `hideLabel` and `labelFormat` properties.
 > - Developers are able to specify the progress type and style via the exposed `variant` and `striped` properties.
+> - Developers are able to specify the duration of the progress animation via the exposed `animationDuration` property.
+> - Developers are able to specify the progress as determinate or indeterminate via the exposed `indeterminate` property.
 > - Developers could re-template the text area of the indicator via the default slot.
 
 ### 3.3. Globalization/Localization
@@ -109,7 +112,7 @@ the length of a process.
 
 | Property            | Attribute            | Type                                                                              | Default     | Description                                                                                                                                            |
 | ------------------- | -------------------- | --------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `animationDuration` | `animation-duration` | `number`                                                                          | 2000        | Animation duration in milliseconds.                                                                                                                    |
+| `animationDuration` | `animation-duration` | `number`                                                                          | 500        | Animation duration in milliseconds.                                                                                                                    |
 | `hideLabel`         | `hide-label`         | `boolean`                                                                         | false       | Shows/hides the label of the control.                                                                                                                  |
 | `indeterminate`     | `indeterminate`      | `boolean`                                                                         | false       | The indeterminate state of the control.                                                                                                                |
 | `labelAlign`        | `label-align`        | `"top" \| "bottom" \| "top-start" \| "top-end" \| "bottom-start" \| "bottom-end"` | "top-start" | The position for the default label of the control.                                                                                                     |
@@ -160,15 +163,13 @@ the length of a process.
 - Should not update the value if we try to set not a valid number.
 - When passing a string as a value it should be parsed correctly.
 - The update step should be 1% of the maximum value in order to prevent slow updates with big numbers.
-- Value should not exceed the lower limit (0).
-- Value should not exceed the max limit.
 - Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
-- Value should not be updated if the progress indicator mode is indeterminate.
+- If the progress indicator mode is indeterminate and the value is updated, it should be displayed correctly when the mode is switched to determinate.
 - Should correctly display the progress indicator style (striped or solid) based on the striped property.
+- Should correctly display the progress indicator background based on the variant property.
 - Should show/hide the label depending on the hideLabel property.
 - Should display the value properly depending on the label-format. If it is not set, the value should be displayed in percent.
-- Should not display the value if label-format is set to '' (empty string).
-- Should position the text correctly based on the label-align value. By default it is 'top-start'.
+- Should position the text correctly based on the label-align value. By default, it is 'top-start'.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
