@@ -58,13 +58,22 @@ The Circular Progress Indicator component is providing minimal API for the most 
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Circular Progress Indicator and visually matches the Material Guidelines indeterminate state.
-- Story 2: As a developer, I want to be able to display certain progress for a concrete action so that the end-users know how much of a task has been completed.
-- Story 3: As a developer, I want to be able to implement determinate circular progress indicator visual styles so that I can integrate it better with the overall look and feel of the application.
-- Story 4: As a developer, I want to be able to implement a circular progress indicator with starting position at 12 o’clock that increases in a clockwise direction.
+- Story 1: As a developer, I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Circular Progress Indicator and visually matches the Material Guidelines' indeterminate state.
 
 ```html
 <igc-circular-progress indeterminate> </igc-circular-progress>
+```
+- Story 2: As a developer, I want to be able to display certain progress for a concrete action so that the end-users know how much of a task has been completed.
+- Story 3: As a developer, I want to be able to implement determinate circular progress indicator visual styles so that I can integrate it better with the overall look and feel of the application.
+- Story 4: As a developer, I want to be able to implement a circular progress indicator with starting position at 12 o’clock that increases in a clockwise direction.
+- Story 5: As a developer, I would like to be able to change the duration of the progress animation.
+- Story 6: As a developer, I would like to be able to define the indicator color as a gradient.
+```html
+<igc-circular-progress> 
+ <igc-circular-gradient slot="gradient" offset="0%" color="#ff9a40" opacity="0.5"></igc-circular-gradient>
+ <igc-circular-gradient slot="gradient" offset="50%" color="#1eccd4"></igc-circular-gradient>
+ <igc-circular-gradient slot="gradient" offset="100%" color="#ff0079"></igc-circular-gradient>
+</igc-circular-progress>
 ```
 
 **End-user stories:**
@@ -84,7 +93,11 @@ The Circular Progress Indicator component is providing minimal API for the most 
 ### 3.2. Developer Experience
 
 > - Developers are able to specify the value and max value of the circular progress indicator via the exposed `value` and `max` properties.
-> - Developers could re-template the text area of the indicator via the `text` slot.
+> - Developers could re-template, show/hide the label of the indicator via the exposed `labelFormat` and `hideLabel` properties.
+> - Developers are able to specify the progress type via the exposed `variant` property.
+> - Developers are able to specify the duration of the progress animation via the exposed `animationDuration` property.
+> - Developers are able to specify the progress as determinate or indeterminate via the exposed `indeterminate` property.
+> - Developers are able to specify the progress indicator color via the exposed gradient slot.
 
 ### 3.3. Globalization/Localization
 
@@ -105,7 +118,7 @@ the length of a process.
 
 | Property            | Attribute            | Type                                                        | Default   | Description                                                                                                                                            |
 | ------------------- | -------------------- | ----------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `animationDuration` | `animation-duration` | `number`                                                    | 2000      | Animation duration in milliseconds.                                                                                                                    |
+| `animationDuration` | `animation-duration` | `number`                                                    | 500      | Animation duration in milliseconds.                                                                                                                    |
 | `hideLabel`         | `hide-label`         | `boolean`                                                   | false     | Shows/hides the label of the control.                                                                                                                  |
 | `indeterminate`     | `indeterminate`      | `boolean`                                                   | false     | The indeterminate state of the control.                                                                                                                |
 | `labelFormat`       | `label-format`       | `string`                                                    |           | Format string for the default label of the control.<br />Placeholders:<br /> {0} - current value of the control.<br /> {1} - max value of the control. |
@@ -140,7 +153,9 @@ the length of a process.
 
 ## igc-circular-gradient
 
-Used for defining gradient stops in the igc-circular-progress.
+Used for defining gradient stops in the `igc-circular-progress`.
+
+For each `igc-circular-gradient` defined as gradient slot of `igc-circular-progress` element would be created a [SVG stop](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/stop) element. The values passed as `color`, `offset` and `opacity` would be set as `stop-color`, `offset` and `stop-opacity` of the SVG element without further validations.
 
 ### Properties
 
@@ -152,7 +167,7 @@ Used for defining gradient stops in the igc-circular-progress.
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
-
+### IgcCircularProgressComponent Tests
 - The Circular Progress Indicator should be initialized correctly with default values.
 - Should respond to passed values correctly.
 - Should set the value to 0 for negative numbers.
@@ -163,13 +178,18 @@ Used for defining gradient stops in the igc-circular-progress.
 - Should not update the value if we try to set not a valid number.
 - When passing a string as a value it should be parsed correctly.
 - The update step should be 1% of the maximum value in order to prevent slow updates with big numbers.
-- Value should not exceed the lower limit (0).
-- Value should not exceed the max limit.
 - Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
-- Value should not be updated if the progress indicator mode is indeterminate.
+- If the progress indicator mode is indeterminate and the value is updated, it should be displayed correctly when the mode is switched to determinate.
+- Should correctly display the progress indicator background based on the variant property.
 - Should show/hide the label depending on the hideLabel property.
 - Should display the value properly depending on the labelFormat. If it is not set, the value should be displayed in percent.
-- Should not display the value if label-format is set to '' (empty string).
+- Should be able to define a gradient color using the igc-circular-gradient elements instead of solid via the exposed gradient slot.
+
+### IgcCircularGradientComponent Tests
+- Should respond to passed color, offset and opacity correctly.
+- The SVG stop elements should have the same order as the defined igc-circular-gradient elements.
+- The opacity should accept a number value. By default, its value is 1.
+- The color and offset properties should accept string values.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
