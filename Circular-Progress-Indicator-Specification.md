@@ -118,6 +118,7 @@ the length of a process.
 | Name | Description              |
 | ---- | ------------------------ |
 |   (default)   | The text area container. |
+| gradient | Customize the progress bar in order to use a color gradient instead of a solid color. Accepts igc-circular-gradient elements. |
 
 ### CSS Parts
 
@@ -128,15 +129,26 @@ the length of a process.
 | gradient_end       | The progress linear-gradient end color.   |
 | track              | The progress ring's track area.           |
 | fill               | The progress indicator area.              |
-| label              | The progress label                        |
-| value              | The progress label value                  |
-| indeterminate      | The progress indeterminate state          |
+| label              | The progress label.                       |
+| value              | The progress label value.                 |
+| indeterminate      | The progress indeterminate state.         |
 | primary            | The progress indicator primary state.     |
 | danger             | The progress indicator error state.       |
 | warning            | The progress indicator warning state.     |
 | info               | The progress indicator info state.        |
 | success            | The progress indicator success state.     |
 
+## igc-circular-gradient
+
+Used for defining gradient stops in the igc-circular-progress.
+
+### Properties
+
+| Property  | Attribute | Type     | Default | Description                                      |
+|-----------|-----------|----------|---------|--------------------------------------------------|
+| `color`   | `color`   | `string` |         | Defines the color of the gradient stop.          |
+| `offset`  | `offset`  | `string` | "0%"    | Defines where the gradient stop is placed along the gradient vector. |
+| `opacity` | `opacity` | `number` | 1       | Defines the opacity of the gradient stop.        |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
