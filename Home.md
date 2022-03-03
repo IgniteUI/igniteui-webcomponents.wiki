@@ -30,3 +30,6 @@
 ### Documentation and Tooling
 * [Documentation guidelines](./How-to-document-your-component)
 * [VSCode custom data](./VSCode-custom-data-format-setup)
+
+### Contributing
+* [Styling & Themes](./Styling-and-themes)
