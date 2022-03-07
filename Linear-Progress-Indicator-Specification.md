@@ -153,6 +153,8 @@ the length of a process.
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
+### Automated
+
 - The Linear Progress Indicator should be initialized correctly with default values.
 - Should respond to passed values correctly.
 - Should set the value to 0 for negative numbers.
@@ -160,16 +162,22 @@ the length of a process.
 - Should change the value to max if the max value is updated to a lower (or equal) value.
 - Should not change the value if the max value is increased.
 - Should update the value when we try to increase/decrease it.
-- The update step should be 1% of the maximum value in order to prevent slow updates with big numbers.
-- Should follow the value representation if the update step is bigger than the passed value of the progress indicator.
 - If the progress indicator mode is indeterminate and the value is updated, it should be displayed correctly when the mode is switched to determinate.
-- Should correctly display the progress indicator style (striped or solid) based on the striped property.
-- Should correctly display the progress indicator background based on the variant property.
+- Should handle animations correctly when toggling indeterminate mode.
 - Should hide the default label when in indeterminate mode.
+- Should update the progress indicator part (striped) based on the striped property.
 - Should show/hide the default label depending on the hideLabel property.
 - The slotted label should not be affected by indeterminate and hideLabel properties.
 - Should display the value properly depending on the label-format. If it is not set, the value should be displayed in percent.
-- Should position the text correctly based on the label-align value. By default, it is 'top-start'. Should respect the RTL mode.
+- Should position the text correctly based on the label-align value. By default, it is 'top-start'.
+- Animations should respect RTL mode.
+- Should render proper aria attributes.
+
+### Manual
+- The update step should be 1% of the maximum value.
+- Should correctly display the progress fill background based on the variant property.
+- Should correctly display the progress fill style (striped or solid) based on the striped property.
+- Should position the text correctly based on the label-align value in RTL mode.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
