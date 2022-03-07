@@ -194,11 +194,11 @@ export default IgcOtherComponent extends LitElement {
 You will have to create _`themes > dark > other-component.material.scss`_ and include the `test-component` material dark theme there:
 
 ```scss
-@use '../../../test-component/themes/dark/test-component.material.scss' as test-component;
+@use "../../../test-component/themes/dark/test-component.material.scss" as test-component;
 /// ./themes/dark/other-component.material.scss
 
 @mixin theme() {
-    @include test-component.theme();
+  @include test-component.theme();
 }
 ```
 
@@ -214,3 +214,18 @@ Then add the other-component dark theme to the global material dark theme:
 ```
 
 In conclusion, the fewer differences there are between the default component themes and their dark counterparts in the design spec, the fewer styles customizations will need to be implemented.
+
+## Configuring Themes
+
+Bootstrap is the default theme used by all components. To change the theme adopted at component instantiation you can use the `configureTheme` function exposed by the Ignite UI for Web Components library.
+
+Call it in the boot script of your application and pass it one of the four valid themes - `bootstrap`(default), `material`, `fluent`, or `indigo`;
+
+```ts
+import { configureTheme } from "igniteui-webcomponents";
+
+// Sets material as the default theme
+configureTheme({ theme: "material" });
+```
+
+The `configureTheme` function can be called at runtime, which will update all components with the passed theme.
