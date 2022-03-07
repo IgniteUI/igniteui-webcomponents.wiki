@@ -167,7 +167,10 @@ For each `igc-circular-gradient` defined as gradient slot of `igc-circular-progr
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
-### IgcCircularProgressComponent Tests
+
+### Automated
+
+#### `IgcCircularProgressComponent` Tests
 - The Circular Progress Indicator should be initialized correctly with default values.
 - Should respond to passed values correctly.
 - Should set the value to 0 for negative numbers.
@@ -182,14 +185,19 @@ For each `igc-circular-gradient` defined as gradient slot of `igc-circular-progr
 - The slotted label should not be affected by indeterminate and hideLabel properties.
 - Should display the value properly depending on the labelFormat. If it is not set, the value should be displayed in percent.
 - Should be able to define a gradient color using the igc-circular-gradient elements instead of solid via the exposed gradient slot.
-- Should respect RTL mode.
+- Animations should respect RTL mode.
 - Should render proper aria attributes.
 
-### IgcCircularGradientComponent Tests
+#### `IgcCircularGradientComponent` Tests
 - Should respond to passed color, offset and opacity correctly.
 - The SVG stop elements should have the same order as the defined igc-circular-gradient elements.
 - The opacity should accept a number value. By default, its value is 1.
 - The color and offset properties should accept string values.
+
+### Manual
+
+- The update step should be 1% of the maximum value.
+- Should correctly display the progress fill background based on the variant property.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
