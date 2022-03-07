@@ -161,7 +161,7 @@ For each `igc-circular-gradient` defined as gradient slot of `igc-circular-progr
 
 | Property  | Attribute | Type     | Default | Description                                      |
 |-----------|-----------|----------|---------|--------------------------------------------------|
-| `color`   | `color`   | `string` |         | Defines the color of the gradient stop.          |
+| `color`   | `color`   | `string` | "black" | Defines the color of the gradient stop.          |
 | `offset`  | `offset`  | `string` | "0%"    | Defines where the gradient stop is placed along the gradient vector. |
 | `opacity` | `opacity` | `number` | 1       | Defines the opacity of the gradient stop.        |
 
