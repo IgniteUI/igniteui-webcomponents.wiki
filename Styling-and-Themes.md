@@ -131,7 +131,7 @@ export default IgcTestComponent extends LitElement implements ReactiveTheme {
         this.tc = controller;
     }
 
-    public override willUpdate() {
+    protected override willUpdate() {
         this.theme = this.tc.theme;
     }
 
