@@ -225,7 +225,7 @@ Call it in the boot script of your application and pass it one of the four valid
 import { configureTheme } from "igniteui-webcomponents";
 
 // Sets material as the default theme
-configureTheme({ theme: "material" });
+configureTheme("material");
 ```
 
 The `configureTheme` function can be called at runtime, which will update all components with the passed theme.
