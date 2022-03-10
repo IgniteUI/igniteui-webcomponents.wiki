@@ -100,6 +100,9 @@ export default IgcTestComponent extends LitElement implements ReactiveTheme {
 
 The `ThemeController` provides access to the currently active theme via it's `theme` member, which is updated on consequent changes to the theme at runtime. This allows us to make changes to the component template based on the currently active theme.
 
+
+### Changing the layout based on the active theme
+
 Given the previous example, here's an updated version of the `render` method that takes advantage of the `ThemeController`'s theme member:
 
 ```ts
@@ -110,6 +113,32 @@ protected override render() {
     }
 
     return html`<div>default template</div>`;
+}
+```
+
+
+### Running business logic when the theme changes
+```ts
+// test-component.ts
+export default IgcTestComponent extends LitElement implements ReactiveTheme {
+    public static override styles = styles;
+    protected tc!: ThemeController;
+
+    @state()
+    protected theme: Theme;
+
+    public themeAdopted(controller: ThemeController) {
+        this.tc = controller;
+    }
+
+    public override willUpdate() {
+        this.theme = this.tc.theme;
+    }
+
+    @watch('theme')
+    protected runOnThemeChange() {
+       /* executes every time the theme changes */
+    }
 }
 ```
 
