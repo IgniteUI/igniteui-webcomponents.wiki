@@ -125,7 +125,7 @@ export default IgcTestComponent extends LitElement implements ReactiveTheme {
     protected tc!: ThemeController;
 
     @state()
-    protected theme: Theme;
+    protected theme!: Theme;
 
     public themeAdopted(controller: ThemeController) {
         this.tc = controller;
