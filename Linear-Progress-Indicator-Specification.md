@@ -143,12 +143,6 @@ the length of a process.
 | warning            | The progress indicator warning state. |
 | info               | The progress indicator info state.    |
 | success            | The progress indicator success state. |
-| top                | The progress label position.          |
-| top-start          | The progress label position.          |
-| top-end            | The progress label position.          |
-| bottom             | The progress label position.          |
-| bottom-start       | The progress label position.          |
-| bottom-end         | The progress label position.          |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
