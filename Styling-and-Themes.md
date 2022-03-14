@@ -98,7 +98,7 @@ export default IgcTestComponent extends LitElement implements ReactiveTheme {
 }
 ```
 
-The `ThemeController` provides access to the currently active theme via it's `theme` member, which is updated on consequent changes to the theme at runtime. This allows us to make changes to the component template based on the currently active theme.
+The `ThemeController` provides access to the currently active theme via its `theme` member, which is updated on consequent changes to the theme at runtime. This allows us to make changes to the component template based on the currently active theme.
 
 
 ### Changing the layout based on the active theme
