@@ -99,9 +99,11 @@ As an end user, I want:
 
 | Name | Description | Return type |
 |:-----|:------------|:-------|
-| clear | Clears the input element of user input. | `(): void`  |
-| stepUp| Increments the current date/time portion. | `(): void`  |
-| stepDown | Decrements the current date/time portion. | `(): void`  |
+| `clear`    | Clears the input element of user input. | `(): void`  |
+| `stepUp`   | Increments the current date/time portion. | `(): void`  |
+| `stepDown` | Decrements the current date/time portion. | `(): void`  |
+| `blur`     | Removes focus from the component. | `(): void` |
+| `focus`    | Focuses the component. | `(options?: FocusOptions \| undefined): void` |
 
 ### Events
 
