@@ -24,7 +24,6 @@ As a developer I expect to be able to:
 - expect that the editor will clear invalid input on blur
 - enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03
 - specify the step (spin delta) at which the selected time part will be incremented/decremented
-- have validation on blur for date/time formats e.g. 30/02/2020 is not a valid date and on blur it will be changed to nearest valid calendar date 29/02/2020 or will revert to empty. Or will stay as it as now and form component will be marked as invalid. ?
 
 **End user stories:**
 
@@ -35,9 +34,8 @@ As an end user, I want:
 - To be able to paste or drag-and-drop dates from elsewhere into the input
 - The fields that need to be filled, to be clearly indicated with prompt characters
 - To see a placeholder text when the input is empty, suggesting me what to type in
-- The editor to handle partial dates or dates in short date format
+- The editor to handle partial dates
 - The editor to have buttons for incrementing/decrementing the currently selected date/time portion ?
-- To have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background/text coloring???
 - To be able to use the mouse wheel to spin date/time portions. The spinning should occur for the date/time portion where the caret currently is in the editor
 
 ## Functionality
@@ -93,7 +91,6 @@ As an end user, I want:
 | `minValue`     | `min-value`      | `Date`                         |          | Sets the minimum value required for the editor to remain valid.
 | `maxValue`     | `max-value`      | `Date`                         |          | Sets the maximum value required for the editor to remain valid.
 | `spinLoop`     | `spin-loop`      | `boolean`                         | false | Loop over the currently spun segment.
-| `withLiterals` | `with-literals` | `boolean`                        | false  | When enabled, retrieving the value of the control will return it<br />with literal symbols applied.     
 
 ### Methods
 
