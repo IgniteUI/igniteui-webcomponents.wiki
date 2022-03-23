@@ -1,4 +1,4 @@
-# Tab Specification 
+# Tabs Specification 
 
 ### Contents
 
@@ -142,16 +142,12 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 3.2. Developer Experience 
 
 ```html
-<igc-tab>
-    <igc-tab-item>
-        <igc-tab-header>Tab 1</igc-tab-header>
-        <span>Content 1</span>
-    </igc-tab-item>
-    <igc-tab-item>
-        <igc-tab-header>Tab 2</igc-tab-header>
-        <span>Content 2</span>
-    </igc-tab-item>
-</igc-tab>
+<igc-tabs selectedTab="second">    
+      <igc-tab-header name="first">Item 1</igc-tab-header>
+      <igc-tab-header name="second">Item 2</igc-tab-header>
+      <igc-tab-panel slot="panel" name="first">Content 1</igc-tab-panel>
+      <igc-tab-panel slot="panel" name="second">Content 2</igc-tab-panel>
+  </igc-tabs>
 ```
 
 3.3. Globalization/Localization 
@@ -170,38 +166,80 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 
 3.5. API
 
-### IgcTabComponent
+## IgcTabsComponent
 
-#### Properties
+### Properties
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| ?`selectedIndex` | Gets/sets the index of the selected tab. | `number` | `0` | `false` |
-| `selectedItem` | Gets the selected tab item component. | `igc-tab-item` |  | `false` |
+| ?`activeTab/selectedTab` | Gets/sets the name of the selected tab. By default first tab is selected. | `string` | `IgcTabHeaderComponent[0].name` | `false` |
 | `tabAlignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `false` |
-| `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` | `false` |
-
-
-### Methods
-
-|Name|Description|Arguments|
-|--|--|--|
-| ?`activateTab` | Activates the tab at the given index. | `number` \| `igcTabItemComponent` |
+| ?`disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` | `false` |
+| ?`(automatic)activation/selection` | Determines whether the tab's content is displayed when navigating with arrow keys or after pressing space/enter. | `boolean` | `true` | `false` |
 
 ### Events
 | Name | Description | Cancelable | Parameters |
 |--|--|--|--|
-| ?`selectedIndexChange` | Emitted when the selected index changes. | `false` | `number` |
-| `selectedItemChange` | Emitted when the selected tab item changes. | `false` | `IgcTabItemComponent` |
+| ?`igcChange` | Emitted when the selected tab is changed. | `false` | - |
 
-### IgcTabItemComponent
+### Slots
 
-#### Properties
+| Name | Description |
+|--|--|
+| `(default)`| Renders the tab's header. |
+| `panel` | Renders the tab's content. |
+
+### CSS Parts
+
+|Name|Description|
+|--|--|
+| `base` | The base wrapper of the tabs component. |
+| `tabs-header-container` | The container for the tab headers and select indicator. |
+| `tab-selected-indicator` | The selected indicator. |
+| `tabs-content` | The container for the tab's content. |
+| `scroll-button` | The scroll buttons displayed when the tab headers overflow. |
+
+## IgcTab(Header)Component
+
+### Properties
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
+| `name`| The name used to identify the tab header. | `string` | ` ` | `false` |
 | `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `false` |
 | `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `false` |
+
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)`| Renders the tab's header content. |
+
+### CSS Parts
+
+|Name|Description|
+|--|--|
+| `base` | The base wrapper of the tab header. |
+
+## IgcTabPanelComponent
+
+### Properties
+
+| Name | Description | Type | Default value | Reflected |
+|--|--|--|--|--|
+| `name`| The name used to identify the tab panel and link it to the header. | `string` | ` ` | `false` |
+
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)`| Renders the tab's panel content. |
+
+### CSS Parts
+
+|Name|Description|
+|--|--|
+| `base` | The base wrapper of the tab panel. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -213,9 +251,11 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 
 > **ARIA Support**
 
-* tab component has `role="tablist"`;
-* tab headers have `role="tab"`;
-* `aria-selected` - indicates the tab item is selected and its associated panel is displayed;
+* the element that contains the tab headers has `role="tablist"`;
+* the tab header has `role="tab"`;
+* the tab panel has  `role="tabpanel"`;
+* `aria-selected` - indicates the tab header is selected and its associated panel is displayed;
+* `aria-disabled` - indicates the tab header is disabled.
 
 > **RTL Support**
 
