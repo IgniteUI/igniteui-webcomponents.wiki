@@ -11,7 +11,7 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**Astrea**
 
 **Developer Name**
 
@@ -32,6 +32,10 @@
 | 1       | Names of Developers and Designers  | Date              |                                           |
 
 ## <a name='overview'>1. Overview</a>
+
+The `ExpansionPanelComponent` provides a way to display information in a toggleable way - 
+ - compact *summary* view containing title and description and
+ - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ### Objectives
 > **Define the high-level goals**
