@@ -73,6 +73,8 @@ Story 5: As an end user, I expect that defined components, such as the igx-Navba
 
 Story 6: As an end user, I would like to have the option to "expand/collapse all" or "expand/collapse single" content area(s).
 
+Story 7: As an end user, I would like to have the option for adding links/icons etc in the navigation area.
+
 ## <a name='functionality'>3. Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
