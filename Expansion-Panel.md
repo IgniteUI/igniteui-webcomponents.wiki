@@ -71,8 +71,16 @@ The `ExpansionPanelComponent` provides a way to display information in a togglea
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
+> Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
+
+> Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
+
+> Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with a nice animation).
+
+> Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
+
+> Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
+
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
 3.2. Developer Experience 
