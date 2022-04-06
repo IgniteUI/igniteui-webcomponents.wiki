@@ -61,9 +61,17 @@ The `ExpansionPanelComponent` provides a way to display information in a togglea
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
+
+Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
+
+Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with an animation).
+
+Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
+
+Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view
+
+Story 6: As an end user, I would like to have the option to "expand/collapse all" or "expand/collapse single" content area(s).
 
 ## <a name='functionality'>3. Functionality</a>
 
