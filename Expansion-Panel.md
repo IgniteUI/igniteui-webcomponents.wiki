@@ -71,13 +71,9 @@ Story 4: As an end user, I want to expand/collapse a content area using my keybo
 
 Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view
 
-Story 6: As an end user, I would like to have the option to "expand/collapse all" or "expand/collapse single" content area(s).
+Story 6: As an end user, I would like to be able to customize the expand icon.
 
-Story 7: As an end user, I would like to have the option for adding links/icons etc in the navigation area.
-
-Story 8: As an end user, I would like to be able to customize (single, multiple, all) the expand icons.
-
-Story 9: As an end user, I would like to be able to disable the interaction with the expansion panels (single, multiple, all).
+Story 7: As an end user, I would like to be able to disable the interaction with the expansion panel.
 
 ## <a name='functionality'>3. Functionality</a>
 
