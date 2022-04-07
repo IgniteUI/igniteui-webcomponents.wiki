@@ -1,4 +1,4 @@
-# {Feature name} Specification 
+# Expansion Panel Specification 
 
 ### Contents
 
