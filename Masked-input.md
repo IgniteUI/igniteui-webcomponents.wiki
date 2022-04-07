@@ -115,6 +115,8 @@ As an end user, I want to:
 A masked input is a text field where user input is controlled and filtered by a predefined masked pattern.
 The masked input can be validated. Helper text, placeholders, and visual states can be updated accordingly upon string input/interaction and data can be submitted.
 
+The mask pattern required flags should participate in the component validation - i.e. the input should become invalid when there are some positions filled but not all required ones are (no positions filles/empty value is still responsibility of `required`). This applies in general - to both stand-alone inputs and when in form.
+
 ### End-user experience
 
 - Input masks add formatting characters to user input, and prevent users from
@@ -164,7 +166,7 @@ based on configurable rules
 | `required`     | `required`      | `boolean`                        | false    | Makes the control a required field.                                                                                                      |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                    |
 | `value`        | `value`         | `string`                         |          | The value of the input.<br /><br />If `with-literals` is set, it will return the current value with the mask (literals and all) applied. |
-| `withLiterals` | `with-literals` | `boolean`                        | false    | When enabled, retrieving the value of the control will return it<br />with literal symbols applied.                                      |
+| `valueMode`          | `value-mode`           | `"raw" \| "withFormatting"`       | "raw"   | Dictates the behavior when retrieving the value of the control.<br />`raw` will return the clean user input.<br />`withFormatting` will return the value with all literals and prompts.<br />Note: In all modes including formatting, if there is no value the control should still return an empty string - there's nothing to format and avoids confusing an empty input with one that has a value.                                                                                   |
 
 ### Methods
 
