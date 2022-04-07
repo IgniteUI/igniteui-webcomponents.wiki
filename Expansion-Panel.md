@@ -75,7 +75,9 @@ Story 6: As an end user, I would like to have the option to "expand/collapse all
 
 Story 7: As an end user, I would like to have the option for adding links/icons etc in the navigation area.
 
-Story 8: As an end user, I would like to be able t o customize (single, multiple, all) the expand icons
+Story 8: As an end user, I would like to be able to customize (single, multiple, all) the expand icons.
+
+Story 9: As an end user, I would like to be able to disable the interaction with the expansion panels (single, multiple, all).
 
 ## <a name='functionality'>3. Functionality</a>
 
