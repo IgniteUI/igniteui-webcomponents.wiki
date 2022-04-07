@@ -29,8 +29,8 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Radoslav Mirchev                   | Date  01-Apr-2022 | Created                                   |
-| 1.01       | Radoslav Mirchev                   | Date  07-Apr-2022 | End User Stories are added                                   |
+| 1       | Radoslav Mirchev                   | 01-Apr-2022 | Created                                   |
+| 1.01       | Radoslav Mirchev                   |  07-Apr-2022 | End User Stories are added                                   |
 
 ## <a name='overview'>1. Overview</a>
 
