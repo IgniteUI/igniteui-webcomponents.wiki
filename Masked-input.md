@@ -1,9 +1,9 @@
 # Masked input specification
 
 - [Masked input specification](#masked-input-specification)
-    - [Owned by](#owned-by)
-    - [Requires approval from](#requires-approval-from)
-    - [Signed off by](#signed-off-by)
+  - [Owned by](#owned-by)
+  - [Requires approval from](#requires-approval-from)
+  - [Signed off by](#signed-off-by)
   - [Revision history](#revision-history)
   - [Overview](#overview)
     - [Acceptance criteria](#acceptance-criteria)
@@ -12,7 +12,7 @@
     - [End-user experience](#end-user-experience)
     - [Developer experience](#developer-experience)
   - [API](#api)
-    - [igc-masked-input](#igc-masked-input)
+    - [igc-mask-input](#igc-mask-input)
     - [Properties](#properties)
     - [Methods](#methods)
     - [Events](#events)
@@ -41,13 +41,14 @@
 ### Signed off by
 
 - [ ] Product Owner: Radoslav Mirchev | Date:
-- [ ] Platform Architect: Damyan Petev | Date:
+- [x] Platform Architect: Damyan Petev | Date: 2022-04-11
 
 ## Revision history
 
 | Version | Author              | Date        | Notes       |
 | ------: | ------------------- | ----------- | ----------- |
 |       1 | Radoslav Karaivanov | 21-Feb-2022 | First draft |
+|       2 | Damyan Petev & R.K. | 11-Apr-2022 | Finalize    |
 
 ## Overview
 
@@ -63,18 +64,18 @@ the visible value, based on configurable rules.
    | 0 | Digit character [0-9]. Entry is required. |
    | 9 | Digit character [0-9]. Entry is optional. |
    | # | Digit character [0-9], plus (+), or minus (-) sign. Entry is required. |
-   | L | requires a letter [a-Z]. Entry is required. |
-   | ? | requires a letter [a-Z]. Entry is optional. |
-   | A | requires an alphanumeric [0-9a-Z]. Entry is required. |
-   | a | requires an alphanumeric [0-9a-Z]. Entry is optional. |
-   | & | any keyboard character. Entry is required. |
-   | C | any keyboard character. Entry is optional. |
-   | \ | escapes a mask flag and turns it into a literal. |
+   | L | Letter character. Entry is required. |
+   | ? | Letter character. Entry is optional. |
+   | A | Alphanumeric (letter or digit) character. Entry is required. |
+   | a | Alphanumeric (letter or digit) character. Entry is optional. |
+   | & | Any keyboard character. Entry is required. |
+   | C | Any keyboard character. Entry is optional. |
+   | \ | Escapes a mask flag and turns it into a literal. |
 3. Should support static symbols (literals) in the mask pattern
 4. Should provide a prompt symbol for customizing the unfilled parts of the masked pattern
 5. Should provide a way to get the control value verbatim (with literals included) or parsed and striped from literals/formatting
 6. Should support all the properties/API surface of the **igc-input** element where applicable.
-7. Should correctly manage and report its validation state, if any validation constraints are applied
+7. Should correctly manage and report its validation state, if any validation constraints or required positions are applied
 8. Should be supported as a component which participates in an **igc-form** submission
 
 ## User stories
@@ -115,69 +116,73 @@ As an end user, I want to:
 A masked input is a text field where user input is controlled and filtered by a predefined masked pattern.
 The masked input can be validated. Helper text, placeholders, and visual states can be updated accordingly upon string input/interaction and data can be submitted.
 
+The mask pattern required flags participate in the component validation - i.e. the input should become invalid when there are some positions filled but not all required ones are (no positions filled/empty value is still responsibility of `required`). This applies in general - to both stand-alone inputs and when in form.
+
 ### End-user experience
 
 - Input masks add formatting characters to user input, and prevent users from
   typing input that doesn't match the mask.
 - The control should match the behavior of the standard browser input as close
   as possible (behavior/accessibility) while still enforcing the mask rules.
-- By default, the mask string is applied in the input field regardless of the current value and focus state.
-- Provided there is a **placeholder** attribute applied, then the mask string is shown only in focused state or when dragging text over the input.
+- By default, the mask string is applied in the input field when there is a value regardless of the focus state.
+- For empty inputs a **placeholder** is applied - by default using the mask pattern if the same attribute isn't set. The mask string is shown only in focused state or when dragging text over the input.
 - Inputting a character will advance the current caret position as long as the
   character matches the underlying mask rule (it is valid). Otherwise the caret will remain at its current position.
 - Pressing <kbd>Backspace</kbd> will delete a character from the string, moving the caret to the previous index and replacing the deleted character with the mask placeholder symbol.
-- Pressing <kbd>Delete</kbd> will delete a character from the string, moving the
-  caret to the next index and replacing the deleted character with the mask placeholder symbol.
-- Users can copy and paste text into the mask input field. When the texts are pasted,
-  they take on the format defined for the mask. Copying from a mask input field, always returns the formatted string.
+- Pressing <kbd>Delete</kbd> will delete a character from the string, moving the caret to the next index and replacing the deleted character with the mask placeholder symbol.
+- Users can copy and paste text into the mask input field. When the texts are pasted, they take on the format defined for the mask. Copying from a mask input field, always returns the formatted string.
 - Users can drag and drop text into the mask input field. When the texts are dropped, they take on the format defined for the mask.
 - The mask supports entering text through an input method editor (IME). While in composition mode, the pattern is not enforced and it is applied upon exiting composition mode when the user commits the value.
+- Text selection behaviors:
+  - focusing the mask control with <kbd>Tab</kbd> will select the text inside the input field
+  - clicking inside an empty mask will select the text in the input field
+  - clicking at the end of the input field will select the text, regardless of the current value state
 
 ### Developer experience
 
 - By default, when retrieving the value of the mask input, it will be a stripped of
-  all formatting and literals. If a developer needs the verbatim formatted value, make sure to set the **with-literals** attribute on the component.
+  all formatting and literals. If a developer needs the verbatim formatted value, make sure to set the **value-mode** attribute on the component.
 
 ## API
 
-### igc-masked-input
+### igc-mask-input
 
-A masked input is an input field where a developer can control user input and format the visible value,
-based on configurable rules
+A masked input is an input field where a developer can control user input and format the visible value, based on configurable rules
 
 **Mixins:** SizableMixin, EventEmitterMixin
 
 ### Properties
 
-| Property       | Attribute       | Type                             | Default  | Description                                                                                                                              |
-| -------------- | --------------- | -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `dir`          | `dir`           | `"ltr" \| "rtl" \| "auto"`       | "auto"   | The direction attribute of the control.                                                                                                  |
-| `disabled`     | `disabled`      | `boolean`                        | false    | Makes the control a disabled field.                                                                                                      |
-| `invalid`      | `invalid`       | `boolean`                        | false    | Controls the validity of the control.                                                                                                    |
-| `label`        | `label`         | `string`                         |          | The label for the control.                                                                                                               |
-| `mask`         | `mask`          | `string`                         |          | The mask pattern to apply on the input.                                                                                                  |
-| `name`         | `name`          | `string`                         |          | The name attribute of the control.                                                                                                       |
-| `outlined`     | `outlined`      | `boolean`                        | false    |                                                                                                                                          |
-| `placeholder`  | `placeholder`   | `string`                         |          | The placeholder attribute of the control.                                                                                                |
-| `prompt`       | `prompt`        | `string`                         |          | The prompt symbol to use for unfilled parts of the mask.                                                                                 |
-| `readonly`     | `readonly`      | `boolean`                        | false    | Makes the control a readonly field.                                                                                                      |
-| `required`     | `required`      | `boolean`                        | false    | Makes the control a required field.                                                                                                      |
-| `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                    |
-| `value`        | `value`         | `string`                         |          | The value of the input.<br /><br />If `with-literals` is set, it will return the current value with the mask (literals and all) applied. |
-| `withLiterals` | `with-literals` | `boolean`                        | false    | When enabled, retrieving the value of the control will return it<br />with literal symbols applied.                                      |
+| Property      | Attribute     | Type                             | Default  | Description                                                                                                                                                                                       |
+| ------------- | ------------- | -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dir`         | `dir`         | `"ltr" \| "rtl" \| "auto"`       | "auto"   | The direction attribute of the control.                                                                                                                                                           |
+| `disabled`    | `disabled`    | `boolean`                        | false    | Makes the control a disabled field.                                                                                                                                                               |
+| `invalid`     | `invalid`     | `boolean`                        | false    | Controls the validity of the control.                                                                                                                                                             |
+| `label`       | `label`       | `string`                         |          | The label for the control.                                                                                                                                                                        |
+| `mask`        | `mask`        | `string`                         |          | The mask pattern to apply on the input.                                                                                                                                                           |
+| `name`        | `name`        | `string`                         |          | The name attribute of the control.                                                                                                                                                                |
+| `outlined`    | `outlined`    | `boolean`                        | false    |                                                                                                                                                                                                   |
+| `placeholder` | `placeholder` | `string`                         |          | The placeholder attribute of the control.                                                                                                                                                         |
+| `prompt`      | `prompt`      | `string`                         |          | The prompt symbol to use for unfilled parts of the mask.                                                                                                                                          |
+| `readonly`    | `readonly`    | `boolean`                        | false    | Makes the control a readonly field.                                                                                                                                                               |
+| `required`    | `required`    | `boolean`                        | false    | Makes the control a required field.                                                                                                                                                               |
+| `size`        | `size`        | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                             |
+| `value`       | `value`       | `string`                         |          | The value of the input.<br /><br />Regardless of the currently set `value-mode`, an empty value will return an empty string.                                                                      |
+| `valueMode`   | `value-mode`  | `"raw" \| "withFormatting"`      | "raw"    | Dictates the behavior when retrieving the value of the control:<br /><br />- `raw` will return the clean user input.<br />- `withFormatting` will return the value with all literals and prompts. |
+|  |
 
 ### Methods
 
-| Method              | Type                                                                                                               | Description                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `blur`              | `(): void`                                                                                                         | Removes focus from the control.                                                                                              |
-| `focus`             | `(options?: FocusOptions \| undefined): void`                                                                      | Sets focus on the control.                                                                                                   |
-| `reportValidity`    | `(): boolean`                                                                                                      | Checks for validity of the control and shows the browser message if it's invalid.                                            |
-| `select`            | `(): void`                                                                                                         | Selects all text within the input.                                                                                           |
-| `setCustomValidity` | `(message: string): void`                                                                                          | Sets a custom validation message for the control.<br />As long as `message` is not empty, the control is considered invalid. |
-| `setRangeText`      | `(replacement: string, start: number, end: number, selectMode?: "select" \| "start" \| "end" \| "preserve"): void` | Replaces the selected text in the control and re-applies the mask                                                            |
-| `setSelectionRange` | `(start: number, end: number, direction?: "none" \| "backward" \| "forward" \| undefined): void`                   | Sets the text selection range of the control                                                                                 |
-| `themeAdopted`      | `(controller: ThemeController): void`                                                                              | [object Object],[object Object]                                                                                              |
+| Method              | Type                                                                                                                | Description                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `blur`              | `(): void`                                                                                                          | Removes focus from the control.                                                                                              |
+| `focus`             | `(options?: FocusOptions \| undefined): void`                                                                       | Sets focus on the control.                                                                                                   |
+| `reportValidity`    | `(): boolean`                                                                                                       | Checks for validity of the control and shows the browser message if it's invalid.                                            |
+| `select`            | `(): void`                                                                                                          | Selects all text within the input.                                                                                           |
+| `setCustomValidity` | `(message: string): void`                                                                                           | Sets a custom validation message for the control.<br />As long as `message` is not empty, the control is considered invalid. |
+| `setRangeText`      | `(replacement: string, start: number, end: number, _selectMode?: "select" \| "start" \| "end" \| "preserve"): void` | Replaces the selected text in the control and re-applies the mask                                                            |
+| `setSelectionRange` | `(start: number, end: number, direction?: "none" \| "backward" \| "forward" \| undefined): void`                    | Sets the text selection range of the control                                                                                 |
+|  |
 
 ### Events
 
