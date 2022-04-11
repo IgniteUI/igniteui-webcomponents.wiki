@@ -180,7 +180,7 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 ### Events
 | Name | Description | Cancelable | Parameters |
 |--|--|--|--|
-| ?`igcChange` | Emitted when the selected tab is changed. | `false` | - |
+| `igcChange` | Emitted when the selected tab is changed. | `false` | - |
 
 ### Slots
 
@@ -213,13 +213,19 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 
 | Name | Description |
 |--|--|
-| `(default)`| Renders the tab's header content. |
+| `(default)`| Renders the tab header's content. |
+| `icon`| Renders the tab header's icon. |
+| `prefix`| Renders the tab header's prefix. |
+| `suffix`| Renders the tab header's suffix. |
 
 ### CSS Parts
 
 |Name|Description|
 |--|--|
 | `base` | The base wrapper of the tab header. |
+| `icon` | The icon wrapper. |
+| `prefix` | The prefix wrapper. |
+| `suffix` | The suffix wrapper. |
 
 ## IgcTabPanelComponent
 
