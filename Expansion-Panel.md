@@ -159,7 +159,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making in inaccessi
 |Name|Description|
 |--|--|
 | (default) | The default slot. |
-| header| Slat for the label of the panel. |
+| header| Slot for the label of the panel. |
 | indicator| Slot for the expand/collapsed indicator.|
 | content | Slot for the content area of the panel.|
 
