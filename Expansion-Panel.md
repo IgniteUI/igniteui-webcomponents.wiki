@@ -163,23 +163,22 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 **Automation**
 * Verify panel slots are rendered successfully.
 * Verify the elements defined in the slots are displayed.
-- Should render the panel correctly depending on `size` settings
 * The component gets expanded/collapsed on 
     - header clicking
-    - expand/collapse icon clicking
+    - expand/collapse indicator clicking
     - using the keyboard (enter/space/alt+arrowdown/alt+arrowup key pressing)
     - using the API toggle() method
     - using the API expand()/collapse() methods
-    - setting component's collapsed property
-* The events are fired properly on collapsing/expanding the panel 
+    - setting component's open property
+* The events are fired properly on opening/closing the panel 
 * The component is not interactable when disabled 
-* User can choose if the expand/collapse icon will be displayed
-* User can choose the position of the expand/collapse icon (left/right)
-* Expansion panel applies all appropriate classes on initialization, on panel expanding and collapsing.
+* User can choose the position of the expansion indicator (start/end)
+* Expansion panel applies all appropriate classes on initialization, on panel opening and closing.
 * Should be able to prevent the expansion through the `ing` events.
 * Should render default indicator for expansion properly depending on panel state
 * Should accept custom slot for the panel expansion indicator
-* Should accept custom slot for the panel header
+* Should accept custom slot for the panel title
+* Should accept custom slot for the panel sub-title
 * Should accept custom slot for the panel content
 
 ## <a name='accessibility'>5. Accessibility</a>
