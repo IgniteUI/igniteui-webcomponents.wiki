@@ -123,21 +123,9 @@ Tabs with a suffix - close button
 
 ![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
 
-_Active tab indication line positioned at the top (Not supported)_
-
-![](https://i.ibb.co/D5pX6fL/Tabs-indication-line-at-the-top.png)
-
 Wrapped long label to a second line
 
 ![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
-
-_Vertical orientation (Not supported)_
-
-![](https://i.ibb.co/WnRsDQF/Tabs-vertical-orientation.png)
-
-_A dropdown (show more) button that shows the hidden content (Not supported)_
-
-![](https://i.ibb.co/HLZLpqS/Tabs-dropdown-icon.png)
 
 3.2. Developer Experience 
 
@@ -172,15 +160,19 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| ?`activeTab/selectedTab` | Gets/sets the name of the selected tab. By default first tab is selected. | `string` | `IgcTabHeaderComponent[0].name` | `false` |
-| `tabAlignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `false` |
-| ?`disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` | `false` |
-| ?`(automatic)activation/selection` | Determines whether the tab's content is displayed when navigating with arrow keys or after pressing space/enter. | `boolean` | `true` | `false` |
+| ?`selected` | Gets/sets the selected tab. The first tab is selected by default. | `string` | `tab[0].panel` | `false` |
+| `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `false` |
+| `activation` | Determines whether moving the focus also select the tab and the corresponding panel is displayed (the default behavior), or after selection happens when pressing space/enter. | `focus \| select` | `select` | `false` |
 
 ### Events
 | Name | Description | Cancelable | Parameters |
 |--|--|--|--|
 | `igcChange` | Emitted when the selected tab is changed. | `false` | - |
+
+### Methods
+| Method | Description | Return Type |
+|--|--|--|
+| ?`select` | Selects a tab by the value of the panel property or an element reference. | `(tab: string \| HTMLElement): void` |
 
 ### Slots
 
@@ -194,18 +186,18 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 |Name|Description|
 |--|--|
 | `base` | The base wrapper of the tabs component. |
-| `tabs-header-container` | The container for the tab headers and select indicator. |
-| `tab-selected-indicator` | The selected indicator. |
-| `tabs-content` | The container for the tab's content. |
+| `header-container` | The container for the tab headers and select indicator. |
+| `selected-indicator` | The selected indicator. |
+| `content` | The container for the tab's content. |
 | `scroll-button` | The scroll buttons displayed when the tab headers overflow. |
 
-## IgcTab(Header)Component
+## IgcTabComponent
 
 ### Properties
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `name`| The name used to identify the tab header. | `string` | ` ` | `false` |
+| `panel`| The name used to identify the tab header. | `string` | `undefined` | `false` |
 | `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `false` |
 | `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `false` |
 
@@ -214,7 +206,6 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 | Name | Description |
 |--|--|
 | `(default)`| Renders the tab header's content. |
-| `icon`| Renders the tab header's icon. |
 | `prefix`| Renders the tab header's prefix. |
 | `suffix`| Renders the tab header's suffix. |
 
@@ -223,7 +214,6 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 |Name|Description|
 |--|--|
 | `base` | The base wrapper of the tab header. |
-| `icon` | The icon wrapper. |
 | `prefix` | The prefix wrapper. |
 | `suffix` | The suffix wrapper. |
 
@@ -233,7 +223,7 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `name`| The name used to identify the tab panel and link it to the header. | `string` | ` ` | `false` |
+| `name`| The name used to identify the tab panel and link it to the header. | `string` | `undefined ` | `false` |
 
 ### Slots
 
