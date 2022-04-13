@@ -128,7 +128,6 @@ Story 6: As an end user, I would like to be able to disable the interaction with
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `open` | Should the contents of the control be visible. | `boolean` | `false` | `true` |
-| `label` | The title element of the panel header | `string` |`null` | `true`|
 | `indicatorAlignment` | Where should the icon be displayed ('start' or 'end') | `end` \| `start`  | `start` |`true` |
 | `disabled`        | Get/Set whether the expansion panel is disabled. Disabled panels are ignored for user interactions. | `boolean` |`false`| `true`|
 
