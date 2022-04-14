@@ -135,17 +135,17 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `close` | Close/Collapses the control | `void` | |
-| `open` | Open/Expands the control | `void` | |
+| `hide` | Hide/Collapses the control | `void` | |
+| `show` | Show/Expands the control | `void` | |
 | `toggle` | Toggles the control | `void` | |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| `igcContentClosed` | Emitted when `close()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentOpeneded` | Emitted when `open()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
-| `igcContentClosing` | Emitted when the expansion panel starts closing | `true` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentOpening` | Emitted when the expansion panel starts opening | `true` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcContentClosed` | Emitted when `hide()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcContentOpeneded` | Emitted when `show()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcContentClosing` | Emitted when the expansion panel starts hiding | `true` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcContentOpening` | Emitted when the expansion panel starts showing | `true` | `{ panel: IgcExpansionPanelComponent }` |
 
 #### Slots
 |Name|Description|
