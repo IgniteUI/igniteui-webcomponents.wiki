@@ -60,21 +60,19 @@ The expansion panel should have the following features out-of-the-box
 
 **Developer stories:**
 
-Story 1: As a developer, I want a component that is able to expand its content upon user interaction or collapse it if already expanded to return to the default state i.e. **collapsed**. I expect that I am able to change this default state to expanded if I need to.
+Story 1: As a developer, I want a component that is able to expand its content upon user interaction or collapse it if already expanded to return to the default state i.e. **collapsed**. I expect that I am able to change this default state to expand if I need to.
 
 Story 2: As a developer, I want to be able to template the expanded and collapsed content areas.
 
-Story 3: As a developer, I want to be able to template the expanded and collapsed indicator areas.
+Story 3: As a developer, I want to be able to template the expansion indicator area.
 
-Story 4: As a developer, I want to be able to show, hide the expand/collapse icon.
+Story 4: As a developer, I want to be able to show and hide the expansion indicator.
 
-Story 5: As a developer, I want to be able to determine the position of the expand/collapse icon.
+Story 5: As a developer, I want to be able to determine the position of the expansion indicator.
 
-Story 6: As a developer, I want to be able to select an icon glyph for the expand/collapse icon.
+Story 6: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
 
-Story 7: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
-
-Story 8: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
+Story 7: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
 
 **End-user stories:**
 
@@ -86,11 +84,9 @@ Story 3: As an end user, I expect that the expansion and collapsing happens smoo
 
 Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
-Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view
+Story 5: As an end user, I would like to be able to customize the expand icon.
 
-Story 6: As an end user, I would like to be able to customize the expand icon.
-
-Story 7: As an end user, I would like to be able to disable the interaction with the expansion panel.
+Story 6: As an end user, I would like to be able to disable the interaction with the expansion panel.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -105,8 +101,6 @@ Story 7: As an end user, I would like to be able to disable the interaction with
 > Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with a nice animation).
 
 > Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
-
-> Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
@@ -131,125 +125,73 @@ Story 7: As an end user, I would like to be able to disable the interaction with
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `collapsed` | Should the contents of the control be hidden. Does not trigger animations. | `boolean` | `true` | `true` |
-| `size` | Get\Set the size of the tree. Affects all child items | `small \| medium \| large` |`large` | `true` |
-| `label` | The title element of the panel header | `string` |`null` | `true`|
-| `iconRef` | Gets the reference to the element being used as expand/collapse indicator. If `iconPosition` is `NONE` - return `null` | `ElementRef` | | `true`|
-| `iconPosition` | Where should the icon be displayed ('left', 'right' or 'none') | `left` \| `right` \| `none` | `left` |`true` |
+| `open` | Should the contents of the control be visible. | `boolean` | `false` | `true` |
+| `indicatorAlignment` | Where should the icon be displayed ('start' or 'end') | `end` \| `start`  | `start` |`true` |
 | `disabled`        | Get/Set whether the expansion panel is disabled. Disabled panels are ignored for user interactions. | `boolean` |`false`| `true`|
 
-__**Marking a panel as disabled sets its `tabindex` to `-1`, making in inaccessible via `Tab` navigation.**__
+__**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessible via `Tab` navigation.**__
 
 #### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `collapse` | Collapses the control | `void` | |
-| `expand` | Expands the control | `void` | |
+| `close` | Close/Collapses the control | `void` | |
+| `open` | Open/Expands the control | `void` | |
 | `toggle` | Toggles the control | `void` | |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| `igcContentCollapsed` | Emitted when `collapse()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentExpanded` | Emitted when `expanded()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
-| `igcContentCollapsing` | Emitted when the expansion panel starts collapsing | `true` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentExpanding` | Emitted when the expansion panel starts expanding | `true` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcContentClosed` | Emitted when `close()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcContentOpeneded` | Emitted when `open()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcContentClosing` | Emitted when the expansion panel starts closing | `true` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcContentOpening` | Emitted when the expansion panel starts opening | `true` | `{ panel: IgcExpansionPanelComponent }` |
 
 #### Slots
 |Name|Description|
 |--|--|
 | (default) | The default slot. |
-| header| Slot for the label of the panel. |
+| title| Slot for the title of the panel's header. |
+| subTitle| Slot for the sub-title of the panel's header. |
 | indicator| Slot for the expand/collapsed indicator.|
 | content | Slot for the content area of the panel.|
-
-### `IgcExpansionPanelHeaderComponent`
-
-#### Properties
-
-|Name|Description|Type|Default value|Reflected|
-|--|--|--|--|--|
-|  |  |  |  |  |
-
-#### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Slots
-|Name|Description|
-|--|--|
-| (default) | The default slot. |
-
-### `IgcExpansionPanelBodyComponent`
-
-#### Properties
-
-|Name|Description|Type|Default value|Reflected|
-|--|--|--|--|--|
-|  |  |  |  |  |
-
-#### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Slots
-|Name|Description|
-|--|--|
-| (default) | The default slot. |
-
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
 * Verify panel slots are rendered successfully.
 * Verify the elements defined in the slots are displayed.
-- Should render the panel correctly depending on `size` settings
 * The component gets expanded/collapsed on 
     - header clicking
-    - expand/collapse icon clicking
+    - expand/collapse indicator clicking
     - using the keyboard (enter/space/alt+arrowdown/alt+arrowup key pressing)
     - using the API toggle() method
     - using the API expand()/collapse() methods
-    - setting component's collapsed property
-* The events are fired properly on collapsing/expanding the panel 
+    - setting component's open property
+* The events are fired properly on opening/closing the panel 
 * The component is not interactable when disabled 
-* User can choose if the expand/collapse icon will be displayed
-* User can choose the position of the expand/collapse icon (left/right)
-* Expansion panel applies all appropriate classes on initialization, on panel expanding and collapsing.
+* User can choose the position of the expansion indicator (start/end)
+* Expansion panel applies all appropriate classes on initialization, on panel opening and closing.
 * Should be able to prevent the expansion through the `ing` events.
 * Should render default indicator for expansion properly depending on panel state
 * Should accept custom slot for the panel expansion indicator
-* Should accept custom slot for the panel header
+* Should accept custom slot for the panel title
+* Should accept custom slot for the panel sub-title
 * Should accept custom slot for the panel content
 
 ## <a name='accessibility'>5. Accessibility</a>
 
-IgcExpansionPanel:
+IgcExpansionPanel Content area:
 - `role` defaults to `region`.
 - `aria-labelledby` attribute contains the element IDs of labels. If the title text is visible on screen, defaults to the expansion panel's title id. If title is not specified, `aria-label` takes precedence for readers.
 - `aria-label` attribute to be used by readers if title text(respectively `aria-labelledby`) are not present.  
 
-IgcExpansionPanelHeader @Host:
+IgcExpansionPanel Header @Host:
 - `role` defaults to `heading`.
 - `aria-level` attribute defaults to `level 3`.
 - `aria-labelledby` attribute is set if the title text is visible on screen, defaults to the expansion panel's title id.
 
-IgcExpansionPanelHeader @Content:
+IgcExpansionPanel Header @Content:
 - `role` defaults to `button`.
 - `aria-expanded` attributes indicates whether the collapsible content below is in the expanded or in the collapsed state.
 - `aria-disabled` attribute indicates that the collapsible-header is perceivable but disabled, so it is not collapsible.
