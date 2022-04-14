@@ -29,6 +29,7 @@ Designer: Stefan Ivanov
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Dilyana Yarabanova  | 15 February 2022   |       Write Chip Specification |
+| 2       | Damyan Petev                       |   14 April 2022   |       Update prefix and suffix slots      |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -105,9 +106,9 @@ The chip component appears in a slightly rounded container. Chip containers can 
 |Name|Description|
 |--|--|
 | select | Renders the select icon of the chip. |
-| start | Renders the data in front of the chip. |
+| prefix | Renders content in front of the chip label. |
 | (default) | Renders the label of the chip. |
-| end | Renders the data at the end of the chip. |
+| suffix | Renders content after the chip label. |
 | remove | Renders the remove icon of the chip. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
