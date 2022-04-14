@@ -130,12 +130,15 @@ Wrapped long label to a second line
 3.2. Developer Experience 
 
 ```html
-<igc-tabs selectedTab="second">    
-      <igc-tab-header name="first">Item 1</igc-tab-header>
-      <igc-tab-header name="second">Item 2</igc-tab-header>
-      <igc-tab-panel slot="panel" name="first">Content 1</igc-tab-panel>
-      <igc-tab-panel slot="panel" name="second">Content 2</igc-tab-panel>
-  </igc-tabs>
+<igc-tabs selected="second">    
+    <igc-tab panel="first">Item 1</igc-tab>
+    <igc-tab panel="second">Item 2</igc-tab>
+    <igc-tab panel="third" disabled>Item 3</igc-tab>
+
+    <igc-tab-panel slot="panel" name="first">Content 1</igc-tab-panel>
+    <igc-tab-panel slot="panel" name="second">Content 2</igc-tab-panel>
+    <igc-tab-panel slot="panel" name="third">Content 3</igc-tab-panel>
+</igc-tabs>
 ```
 
 3.3. Globalization/Localization 
@@ -199,7 +202,7 @@ Wrapped long label to a second line
 |--|--|--|--|--|
 | `panel`| The name used to identify the tab header. | `string` | `undefined` | `false` |
 | `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `false` |
-| `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `false` |
+| `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `true` |
 
 ### Slots
 
