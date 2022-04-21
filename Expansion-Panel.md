@@ -143,10 +143,10 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| `igcContentClosed` | Emitted when `hide()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentOpeneded` | Emitted when `show()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
-| `igcContentClosing` | Emitted when the expansion panel starts hiding | `true` |`{ panel: IgcExpansionPanelComponent }`|
-| `igcContentOpening` | Emitted when the expansion panel starts showing | `true` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcClosed` | Emitted when `hide()` finishes | `false` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcOpeneded` | Emitted when `show()` finishes |`false` | `{ panel: IgcExpansionPanelComponent }` |
+| `igcClosing` | Emitted when the expansion panel starts hiding | `true` |`{ panel: IgcExpansionPanelComponent }`|
+| `igcOpening` | Emitted when the expansion panel starts showing | `true` | `{ panel: IgcExpansionPanelComponent }` |
 
 #### Slots
 |Name|Description|
