@@ -157,7 +157,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 | indicator| Slot for the expand/collapsed indicator.|
 | content | Slot for the content area of the panel.|
 
-## <a name='test-scenarios'>4. Design</a>
+## <a name='design'>4. Design</a>
 
 ## <a name='test-scenarios'>5. Test Scenarios</a>
 
