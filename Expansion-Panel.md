@@ -158,6 +158,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 | content | Slot for the content area of the panel.|
 
 ## <a name='design'>4. Design</a>
+> **  [Figma Link](https://www.figma.com/file/GjfbpwcQ1Gh1XEsNwmhHMG/Expansion-Panel?node-id=0%3A1)
 
 ## <a name='test-scenarios'>5. Test Scenarios</a>
 
