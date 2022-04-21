@@ -5,10 +5,11 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [Test Scenarios](#test-scenarios)
-5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+4. [Design](#design)
+5. [Test Scenarios](#test-scenarios)
+6. [Accessibility](#accessibility)
+7. [Assumptions and Limitations](#assumptions-and-limitations)
+8. [References](#references)
 
 ### Owned by
 **Astrea**
@@ -156,7 +157,9 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 | indicator| Slot for the expand/collapsed indicator.|
 | content | Slot for the content area of the panel.|
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+## <a name='test-scenarios'>4. Design</a>
+
+## <a name='test-scenarios'>5. Test Scenarios</a>
 
 **Automation**
 * Verify panel slots are rendered successfully.
@@ -179,7 +182,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 * Should accept custom slot for the panel sub-title
 * Should accept custom slot for the panel content
 
-## <a name='accessibility'>5. Accessibility</a>
+## <a name='accessibility'>6. Accessibility</a>
 
 IgcExpansionPanel Content area:
 - `role` defaults to `region`.
@@ -199,10 +202,10 @@ IgcExpansionPanel Header @Content:
 
 > **RTL Support**
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
-## <a name='references'>7. References</a>
+## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
