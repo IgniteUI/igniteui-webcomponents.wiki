@@ -14,7 +14,7 @@
 ### Owned by
 **Astrea**
 
-**Developer Name**
+**Developer Name** : Monika Kirkova, Bozhidara Pachilova
 
 **Designer Name**
 
@@ -182,24 +182,19 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 * Should accept custom slot for the panel title
 * Should accept custom slot for the panel sub-title
 * Should accept custom slot for the panel content
+* Should render proper role and attributes for the expansion panel header and content
 
 ## <a name='accessibility'>6. Accessibility</a>
 
 IgcExpansionPanel Content area:
 - `role` defaults to `region`.
-- `aria-labelledby` attribute contains the element IDs of labels. If the title text is visible on screen, defaults to the expansion panel's title id. If title is not specified, `aria-label` takes precedence for readers.
-- `aria-label` attribute to be used by readers if title text(respectively `aria-labelledby`) are not present.  
+- `aria-labelledby` attribute defaults to the expansion panel's header id. 
 
-IgcExpansionPanel Header @Host:
-- `role` defaults to `heading`.
-- `aria-level` attribute defaults to `level 3`.
-- `aria-labelledby` attribute is set if the title text is visible on screen, defaults to the expansion panel's title id.
-
-IgcExpansionPanel Header @Content:
+IgcExpansionPanel Header area:
 - `role` defaults to `button`.
-- `aria-expanded` attributes indicates whether the collapsible content below is in the expanded or in the collapsed state.
-- `aria-disabled` attribute indicates that the collapsible-header is perceivable but disabled, so it is not collapsible.
-- `aria-controls` attribute indicates what element's functionality is governed by this element. Defaults to expansion panel's id.
+- `aria-expanded` attributes indicate whether the collapsible content below is in the expanded or in the collapsed state.
+- `aria-disabled` attribute indicates that the collapsible header is perceivable but disabled, so it is not collapsible.
+- `aria-controls` attribute indicates what element's functionality is governed by this element. Defaults to expansion panel's content id.
 
 > **RTL Support**
 
