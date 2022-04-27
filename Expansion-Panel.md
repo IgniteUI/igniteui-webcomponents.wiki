@@ -23,8 +23,8 @@
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Damyan Petev | Date: 
 
 ## Revision History
 
