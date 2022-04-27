@@ -20,7 +20,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 27-Apr-2022
