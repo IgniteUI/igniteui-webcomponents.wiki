@@ -23,7 +23,7 @@
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
+- [ ] Radoslav Mirchev | Date: 27-Apr-2022
 - [ ] Damyan Petev | Date: 
 
 ## Revision History
