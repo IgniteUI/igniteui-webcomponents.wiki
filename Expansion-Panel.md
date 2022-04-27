@@ -103,7 +103,7 @@ Story 6: As an end user, I would like to be able to disable the interaction with
 
 > Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/file/GjfbpwcQ1Gh1XEsNwmhHMG/Expansion-Panel?node-id=0%3A1)
 
 3.2. Developer Experience 
 
