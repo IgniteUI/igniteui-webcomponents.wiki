@@ -37,7 +37,7 @@
 ## <a name='overview'>1. Overview</a>
 
 The `ExpansionPanelComponent` provides a way to display information in a toggleable way - 
- - compact *summary* view containing title and description and
+ - compact *summary* view containing title and description and expand indicator
  - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ### Objectives
@@ -67,13 +67,11 @@ Story 2: As a developer, I want to be able to template the expanded and collapse
 
 Story 3: As a developer, I want to be able to template the expansion indicator area.
 
-Story 4: As a developer, I want to be able to show and hide the expansion indicator.
+Story 4: As a developer, I want to be able to determine the position of the expansion indicator.
 
-Story 5: As a developer, I want to be able to determine the position of the expansion indicator.
+Story 5: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
 
-Story 6: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
-
-Story 7: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
+Story 6: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
 
 **End-user stories:**
 
@@ -81,7 +79,7 @@ Story 1: As an end user, I want to be able to expand an area in order to reveal 
 
 Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
 
-Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with an animation).
+Story 3: As an end user, I expect that the expansion and collapsing happen smoothly.
 
 Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
@@ -99,7 +97,7 @@ Story 6: As an end user, I would like to be able to disable the interaction with
 
 > Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
 
-> Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with a nice animation).
+> Story 3: As an end user, I expect that the expansion and collapsing happens smoothly.
 
 > Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
@@ -126,7 +124,7 @@ Story 6: As an end user, I would like to be able to disable the interaction with
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `open` | Should the contents of the control be visible. | `boolean` | `false` | `true` |
+| `open` | Get/Set whether the contents of the control be visible. | `boolean` | `false` | `true` |
 | `indicatorAlignment` | Where should the icon be displayed ('start' or 'end') | `end` \| `start`  | `start` |`true` |
 | `disabled`        | Get/Set whether the expansion panel is disabled. Disabled panels are ignored for user interactions. | `boolean` |`false`| `true`|
 
@@ -151,11 +149,10 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 #### Slots
 |Name|Description|
 |--|--|
-| (default) | The default slot. |
+| (default) | The default slot. Slot for the content area of the panel. |
 | title| Slot for the title of the panel's header. |
 | subTitle| Slot for the sub-title of the panel's header. |
 | indicator| Slot for the expand/collapsed indicator.|
-| content | Slot for the content area of the panel.|
 
 ## <a name='design'>4. Design</a>
 > [Design Implementation](https://www.figma.com/file/GjfbpwcQ1Gh1XEsNwmhHMG/Expansion-Panel?node-id=0%3A1)
