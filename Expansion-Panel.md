@@ -167,7 +167,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
     - expand/collapse indicator clicking
     - using the keyboard (enter/space/alt+arrowdown/alt+arrowup key pressing)
     - using the API toggle() method
-    - using the API expand()/collapse() methods
+    - using the API show()/hide() methods
     - setting component's open property
 * The events are fired properly on opening/closing the panel 
 * The component is not interactable when disabled 
@@ -178,7 +178,6 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 * Should accept custom slot for the panel expansion indicator
 * Should accept custom slot for the panel title
 * Should accept custom slot for the panel sub-title
-* Should accept custom slot for the panel content
 * Should render proper role and attributes for the expansion panel header and content
 
 ## <a name='accessibility'>6. Accessibility</a>
