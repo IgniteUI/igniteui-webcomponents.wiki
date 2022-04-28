@@ -19,7 +19,7 @@
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
+- [ ] Martin Evtimov | Date: 
 - [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
