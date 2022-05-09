@@ -127,7 +127,7 @@ Wrapped long label to a second line
 
 ![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
 
-** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off (https://www.figma.com/file/ehPlFd2vk3t60b22mXpqoJ/Tabs?node-id=0%3A1)
+** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off] (https://www.figma.com/file/ehPlFd2vk3t60b22mXpqoJ/Tabs?node-id=0%3A1)
 
 3.2. Developer Experience 
 
