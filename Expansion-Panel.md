@@ -20,7 +20,7 @@
 
 ### Requires approval from
 - [x] Martin Evtimov | Date: 29-Apr-2022
-- [ ] Svilen Dimchevski | Date: 
+- [x] Svilen Dimchevski | Date: 9-May-2022
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 27-Apr-2022
