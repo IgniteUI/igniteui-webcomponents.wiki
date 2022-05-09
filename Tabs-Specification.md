@@ -149,11 +149,11 @@ Wrapped long label to a second line
 
 |Keys|Description|
 |----|-----------|
-|Tab|When the focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tab content element|
-|Right Arrow|Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab|
-|Left Arrow|Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab|
-|Home|Moves focus to the first tab and activates it|
-|End|Moves focus to the last tab and activates it|
+|Tab|When the focus moves to the tabs component, places focus on the active tab element. When the tabs component contains the focus, moves focus to the next element in the tab sequence, which is the tab panel element or navigation button|
+|Right Arrow|Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value)|
+|Left Arrow|Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value)|
+|Home|Moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value)|
+|End|Moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value)|
 
 3.5. API
 
@@ -164,7 +164,7 @@ Wrapped long label to a second line
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
 | ?`selected` | Gets/sets the selected tab. The first tab is selected by default. | `string` | `tab[0].panel` | `false` |
-| `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `false` |
+| `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `true` |
 | `activation` | Determines whether moving the focus also select the tab and the corresponding panel is displayed (the default behavior), or after selection happens when pressing space/enter. | `focus \| select` | `select` | `false` |
 
 ### Events
