@@ -132,7 +132,7 @@ Wrapped long label to a second line
 3.2. Developer Experience 
 
 ```html
-<igc-tabs selected="second">    
+<igc-tabs>    
     <igc-tab panel="first">Item 1</igc-tab>
     <igc-tab panel="second">Item 2</igc-tab>
     <igc-tab panel="third" disabled>Item 3</igc-tab>
@@ -165,9 +165,9 @@ Wrapped long label to a second line
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| ?`selected` | Gets/sets the selected tab. The first tab is selected by default. | `string` | `tab[0].panel` | `false` |
+| `selected` | Gets the selected tab. The first not-disabled tab is selected by default when no other selection is specified. | `string` | `tab[0].panel` | `false` |
 | `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `true` |
-| `activation` | Determines whether moving the focus also select the tab and the corresponding panel is displayed (the default behavior), or after selection happens when pressing space/enter. | `focus \| select` | `select` | `false` |
+| `activation` | Determines whether new tab is selected when pressing Left/Right/Home/End keys (the default behavior), or only focused - selection happens when pressing Enter/Space. | `auto \| manual` | `auto` | `false` |
 
 ### Events
 | Name | Description | Cancelable | Parameters |
@@ -177,7 +177,7 @@ Wrapped long label to a second line
 ### Methods
 | Method | Description | Return Type |
 |--|--|--|
-| ?`select` | Selects a tab by the value of the panel property or an element reference. | `(tab: string \| HTMLElement): void` |
+| `select` | Selects a tab by the value of the panel property or an element reference. | `(tab: string \| HTMLElement): void` |
 
 ### Slots
 
@@ -188,13 +188,16 @@ Wrapped long label to a second line
 
 ### CSS Parts
 
-|Name|Description|
+| Name | Description |
 |--|--|
-| `base` | The base wrapper of the tabs component. |
-| `header-container` | The container for the tab headers and select indicator. |
+| `headers` | The wrapper of the tabs including the headers and the scroll buttons. |
+| `headers-content` | The container for the tab headers. |
+| `headers-wrapper` | The wrapper for the tab headers and the selected indicator. |
+| `headers-scroll` | The container for the tab headers. |
 | `selected-indicator` | The selected indicator. |
+| `start-scroll-button` | The start scroll button displayed when the tabs overflow. |
+| `end-scroll-button` | The end scroll button displayed when the tabs overflow. |
 | `content` | The container for the tab's content. |
-| `scroll-button` | The scroll buttons displayed when the tab headers overflow. |
 
 ## IgcTabComponent
 
@@ -203,7 +206,7 @@ Wrapped long label to a second line
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
 | `panel`| The name used to identify the tab header. | `string` | `undefined` | `false` |
-| `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `false` |
+| `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `true` |
 | `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `true` |
 
 ### Slots
@@ -236,17 +239,25 @@ Wrapped long label to a second line
 |--|--|
 | `(default)`| Renders the tab's panel content. |
 
-### CSS Parts
-
-|Name|Description|
-|--|--|
-| `base` | The base wrapper of the tab panel. |
-
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+* Tabs should select the first enabled tab by default.
+* Tabs should select tab on click if it is not disabled.
+* Tabs should select/deselect tab using select() method.
+* Tabs should select next/previous tab when pressing Right/Left Arrow.
+* Tabs should select first/last enabled tab when pressing Home/End button.
+* Tabs should focus next/previous tab when pressing Right/Left Arrow and activation is set to manual.
+* Tabs should select the focused tab when Enter/Space is pressed and activation is set to manual.
+* Tabs should scroll tab headers area when clicking left/right scroll buttons.
+* Tabs should not select disabled tabs on Left/Right/Home/End key down or click.
+* Tabs should hide the selected indicator when no tab is selected.
+* The change event is fired when selected tab changes.
+* Tabs should show prefix and suffix properly.
+* TabAlignment should be set to start by default.
+* Tabs should align tab headers properly when tabAlignment is set to start/end/center/justify.
+* Scroll buttons should be hidden when tabAlignment is justify.
+* Selected indicator should align with the selected tab.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
