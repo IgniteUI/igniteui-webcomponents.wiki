@@ -274,9 +274,9 @@ When selection is enabled, end-user selection of tree items is **only allowed th
    | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent[] }` |
    | igcItemCollapsed  | Emitted when tree item is collapsed.  | false      | `IgcTreeItemComponent` |
    | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `IgcTreeItemComponent` |
-   | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `item: IgcTreeItemComponent` |
+   | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `IgcTreeItemComponent` |
    | igcItemExpanding  | Emitted when tree item expanding animation starts, when `item.expanded` is set to transition from `false` to `true`. | true  | `IgcTreeItemComponent` |
-   | igcItemActivated | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent`\| `null` |
+   | igcItemActivated | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent` |
 
 #### Slots
 |Name|Description|
