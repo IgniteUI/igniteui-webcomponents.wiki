@@ -34,21 +34,21 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The `igc-tab` component is used to organize or switch between similar data sets. It contains `igc-tab-item` components. The `igc-tab-item` component is a wrapper for the content slot and `igc-tab-header` component that will represent respectively the container for the data and the tab header. The `igc-tab-header` may contain a label and/or icon or other custom content.
+The `igc-tabs` component is used to organize or switch between similar data sets. It is a wrapper for the content slot named `panel` and the default slot. These slots will represent the containers for the content and the tab headers respectively. `igc-tab-panel` components are used for the panel. `igc-tab` components are set for the default slot to show the tab headers. The `igc-tab` may contain a label and/or icon or other custom content.
 
 Tabs are ordered in a single row above their associated content.
 
 ### Objectives
 
-The tab component provides tab selection and viewing of its content, differentiating between tab items states (active, inactive, disabled)
+The tabs component provides tab selection and viewing of its content, differentiating between tab states (active, inactive, disabled)
 
 ### Acceptance criteria 
 
-1. The tab component should support start (default), end, center and justify tab alignments.
-2. The tab component should allow scrolling when there are multiple tab items which does not fit in view.
-3. The tab component should support keyboard navigation between tab items.
-4. The tab component should wrap long labels in tab headers to a second lines.
-5. The tab component should support disabling of tab items.
+1. The tabs component should support start (default), end, center and justify tab alignments.
+2. The tabs component should allow scrolling when there are multiple tabs which does not fit in view.
+3. The tabs component should support keyboard navigation between tabs.
+4. The tabs component should wrap long label in a tab to a second line.
+5. The tabs component should support disabling of tabs.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -62,10 +62,9 @@ The tab component provides tab selection and viewing of its content, differentia
     * Center - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to center.
     * Justify - all tab headers are equal in size and fit the width of the tabs component.
     
-    If the alignment is not justify and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
- - Story 4: As a developer, I want to control the animation of the transition of the tabs' content, so that I can decide whether to have it.
+    If the alignment is not justify and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons) to show the tabs that are not in view.
  - Story 5: As a developer, I want to disable certain tabs, so that the end user cannot interact with them.
- - Story 5: As a developer, I want to wrap long labels in the tab header to a second line so that text is fully visible. In case the text is too long it will be truncated and three periods will be displayed at the end.
+ - Story 6: As a developer, I want to wrap long labels in the tab header to a second line so that text is fully visible. In case the text is too long it will be truncated and three periods will be displayed at the end.
  
 
 **End-user stories:**
@@ -101,9 +100,9 @@ Alignment
 
 
 **Scrollable Tabs**:
-As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
+As the tab headers overflow the tabs container, a designated area appears at the end of the tabs container. It has an arrow pointing to the end. After scrolling by pressing this arrow, the beginning of the tabs container is populated with an arrow pointing to the start. 
 
-In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. 
+In case of a selection of a partially visible tab, the tabs pre-scroll so that the latter is seen fully visible. 
 
 The scroll's range is done in pixels.
 
@@ -166,7 +165,7 @@ Wrapped long label to a second line
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
 | `selected` | Gets the selected tab. The first not-disabled tab is selected by default when no other selection is specified. | `string` | `tab[0].panel` | `false` |
-| `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab item width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `true` |
+| `alignment` | Gets/sets the tab header alignment. By default, it is `start` and the tab width is sized to its content in the range of min/max width. When `justify` is set, all tabs have equal size to fit the view port. | `start` \| `end` \| `center` \| `justify` | `start` | `true` |
 | `activation` | Determines whether new tab is selected when pressing Left/Right/Home/End keys (the default behavior), or only focused - selection happens when pressing Enter/Space. | `auto \| manual` | `auto` | `false` |
 
 ### Events
@@ -206,8 +205,8 @@ Wrapped long label to a second line
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
 | `panel`| The name used to identify the tab header. | `string` | `undefined` | `false` |
-| `selected`| Gets/sets whether the tab item is selected. | `boolean` | `false` | `true` |
-| `disabled` | Gets/sets whether the tab item is disabled. | `boolean` | `false` | `true` |
+| `selected`| Gets/sets whether the tab is selected. | `boolean` | `false` | `true` |
+| `disabled` | Gets/sets whether the tab is disabled. | `boolean` | `false` | `true` |
 
 ### Slots
 
