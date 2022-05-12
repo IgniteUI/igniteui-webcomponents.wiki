@@ -10,6 +10,7 @@
 * [Checkbox](./Checkbox-Specification)
 * [Circular Progress Indicator](./Circular-Progress-Indicator-Specification)
 * [Dropdown](./DropDown-Specification)
+* [Expansion Panel](./Expansion-Panel)
 * [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
