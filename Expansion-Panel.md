@@ -81,9 +81,7 @@ Story 1: As an end user, I want to be able to expand an area in order to reveal 
 
 Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
 
-Story 3: As an end user, I expect that the expansion and collapsing happen smoothly. [Pending animations]
-
-Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
+Story 3: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
 
 ## <a name='functionality'>3. Functionality</a>
