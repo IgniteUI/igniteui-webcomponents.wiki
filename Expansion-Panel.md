@@ -24,7 +24,7 @@
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 27-Apr-2022
-- [ ] Damyan Petev | Date: 
+- [x] Damyan Petev | Date: 13-May-2022
 
 ## Revision History
 
@@ -190,6 +190,7 @@ IgcExpansionPanel Header area:
 - `aria-expanded` attributes indicate whether the collapsible content below is in the expanded or in the collapsed state.
 - `aria-disabled` attribute indicates that the collapsible header is perceivable but disabled, so it is not collapsible.
 - `aria-controls` attribute indicates what element's functionality is governed by this element. Defaults to expansion panel's content id.
+- The indicator container is marked with `aria-hidden` as it only serves as visual indication equivalent to `aria-expanded`
 
 > **RTL Support**
 
