@@ -73,19 +73,18 @@ Story 5: As a developer, I expect that the component can be used as an element o
 
 Story 6: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
 
+Story 7: As a developer, I would like to be able to disable the interaction with the expansion panel (header).
+
 **End-user stories:**
 
 Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
 
 Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
 
-Story 3: As an end user, I expect that the expansion and collapsing happen smoothly.
+Story 3: As an end user, I expect that the expansion and collapsing happen smoothly. [Pending animations]
 
 Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
-Story 5: As an end user, I would like to be able to customize the expand icon.
-
-Story 6: As an end user, I would like to be able to disable the interaction with the expansion panel.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -100,6 +99,8 @@ Story 6: As an end user, I would like to be able to disable the interaction with
 > Story 3: As an end user, I expect that the expansion and collapsing happens smoothly.
 
 > Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
+
+> Story 5: As an end user, I expect the indicator icon to visually reflect the expanded/collapsed state of the component.
 
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/file/GjfbpwcQ1Gh1XEsNwmhHMG/Expansion-Panel?node-id=0%3A1)
 
