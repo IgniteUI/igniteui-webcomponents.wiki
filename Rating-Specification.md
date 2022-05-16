@@ -33,12 +33,12 @@
 
 ### Requires approval from
 
-- [ ] Diyan Dimitrov | Date:
-- [ ] Design Manager: Stefan Ivanov | Date:
+- [ ] Developer | Date:
+- [ ] Design Manager: Svilen Dimchevsky | Date:
 
 ### Signed off by
 
-- [ ] Product Owner: Radoslav Mirchev | Date:
+- [x] Product Owner: Radoslav Mirchev | Date: 16-May-2022
 - [ ] Platform Architect: Damyan Petev | Date:
 
 ## Revision History
