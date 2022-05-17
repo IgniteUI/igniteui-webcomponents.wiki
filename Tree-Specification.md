@@ -379,7 +379,7 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
 ### singleBranchExpand
   - If `singleBranchExpand === true`, should support only one expanded tree item per level.
-  - If `singleBranchExpand === true` and `item.active` is set to `true`, should expand all item to the active one and collapse the other branches.
+  - If `singleBranchExpand === true` and `item.active` is set to `true`, should expand all item to the active one and preserve the state of the other branches.
   - If `singleBranchExpand === true` and the item is expanded through API, should not collapse the currently expanded items.
   - Should collapse all items when setting `singleBranchExpand` to `true` and there is no active tree item.
   - When enabling `singleBranchExpand` and there is an active item, should collapse all tree items except the active item's ancestors.
