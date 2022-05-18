@@ -124,7 +124,7 @@ Story 3: As an end user, I want to expand/collapse a content area using my keybo
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `open` | Get/Set whether the contents of the control be visible. | `boolean` | `false` | `true` |
-| `indicatorPosition` | Where should the icon be displayed ('start' or 'end') | `end` \| `start`  | `start` |`true` |
+| `indicatorPosition` | Where should the icon be displayed ('start' or 'end') | `end` \| `start`\| `none`  | `start` |`true` |
 | `disabled`        | Get/Set whether the expansion panel is disabled. Disabled panels are ignored for user interactions. | `boolean` |`false`| `true`|
 
 __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessible via `Tab` navigation.**__
