@@ -118,10 +118,6 @@ Content-fit Type - text and icon stacked horizontally
 
 ![](https://i.ibb.co/mNBQ9Dz/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
-Tabs with a suffix - close button
-
-![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
-
 Wrapped long label to a second line
 
 ![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
