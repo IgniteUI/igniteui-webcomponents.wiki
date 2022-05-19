@@ -34,7 +34,7 @@
 
 ### Signed off by
 - [ ] Radoslav Mirchev| Date:
-- [ ] Radoslav Karaivanov | Date:
+- [x] Radoslav Karaivanov | Date: 2022-05-19
 
 ## Revision History
 
