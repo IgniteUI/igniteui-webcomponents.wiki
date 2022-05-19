@@ -130,7 +130,7 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
-<a name='end-user-xp'>3.1. End-User Experience</a> 
+<a name='end-user-xp'>3.1. End-User Experience</a>
 
 The `IgcTreeComponent` should support the three display sizes available for other components - `'small'`, `'medium'` and `'large'`(default). They come with distinct item heights and padding.
 
@@ -182,10 +182,10 @@ To render a tree you do not necessarily need a data set - developers can create 
             I am a parent item 1
 	    <img src="hard_coded_src.webb" alt="Alt Text">
         </div>
-	<igc-tree-item expanded .label="I am a child item 1">    
+	<igc-tree-item expanded .label="I am a child item 1">
 	</igc-tree-item>
     </igc-tree-item>
-	
+
     <igc-tree-item selected>
         <div slot="label">
             I am a parent item 2
@@ -244,97 +244,98 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 
 ### `IgcTreeComponent`
 
-#### Accessors
+The tree allows users to represent hierarchical data in a tree-view structure,
+maintaining parent-child relationships, as well as to define static tree-view structure without a corresponding data model.
 
-   | Name       | Description                     | Type                     |
-   |------------|---------------------------------|--------------------------|
-   | items      | Returns all of the tree's items | `IgcTreeItemComponent[]` |
+**Mixins:** SizableMixin, EventEmitterMixin
 
+### Properties
 
-#### Properties
+| Property             | Attribute              | Modifiers | Type                                | Default | Description                                      |
+|----------------------|------------------------|-----------|-------------------------------------|---------|--------------------------------------------------|
+| `dir`                | `dir`                  |           | `Direction`                         | "auto"  | The direction attribute of the control.          |
+| `items`              |                        | readonly  | `IgcTreeItemComponent[]`            |         | Returns all of the tree's items.                 |
+| `selection`          | `selection`            |           | `"multiple" \| "none" \| "cascade"` | "none"  | The selection state of the tree.                 |
+| `singleBranchExpand` | `single-branch-expand` |           | `boolean`                           | false   | Whether a single or multiple of a parent's child items can be expanded. |
+| `size`               | `size`                 |           | `"small" \| "medium" \| "large"`    | "large" | Determines the size of the component.            |
 
-   | Name           | Description   | Type  | Default value | Reflected |
-   |----------------|---------------|-------| --------------|-----------|
-   | selection      | The selection state of the tree. | `"None"` \| `"Multiple"` \| `"Cascade"` |`"None"`|`true`|
-   | singleBranchExpand | Whether a single or multiple of a parent's child items can be expanded. | `boolean` |`false`|`true`|
-   | size | Get\Set the size of the tree. Affects all child items | `small \| medium \| large` |`large` | `true` |
+### Methods
 
-#### Methods
-   | Name           | Description               | Parameters             | Returns |
-   |-----------------|----------------------------|-------------------------|--------|
-   | deselect | Deselects all items. If items array is passed, deselects only the specified items. **Does not** emit `igcSelection` event. | `items?: IgcTreeItemComponent[]` | `void` |
-   | select  | Selects all tree items. If items array is passed, selects only the specified items. **Does not** emit `igcSelection` event. | `items?: IgcTreeItemComponent[]` | `void` |
-   | collapse |  Collapses the specified tree items. If no items passed, collapses **all parent items**. | `items?: IgcTreeItemComponent[]` | `void` |
-   | expand  | Sets the specified tree items as expanded. If no items passed, expands **all parent items**. | `items?: IgcTreeItemComponent[]` | `void` |
- 
-#### Events
+| Method     | Type                                             | Description                                      |
+|------------|--------------------------------------------------|--------------------------------------------------|
+| `collapse` | `(items?: IgcTreeItemComponent[] \| undefined): void` | Collapses all of the passed items.<br />If no items are passed, collapses ALL items. |
+| `deselect` | `(items?: IgcTreeItemComponent[] \| undefined): void` | Deselect all items if the items collection is empty. Otherwise, deselect the items in the items collection. |
+| `expand`   | `(items?: IgcTreeItemComponent[] \| undefined): void` | Expands all of the passed items.<br />If no items are passed, expands ALL items. |
+| `select`   | `(items?: IgcTreeItemComponent[] \| undefined): void` | Select all items if the items collection is empty. Otherwise, select the items in the items collection. |
 
-   | Name           | Description                                                             | Cancelable | Arguments |
-   |----------------|-------------------------------------------------------------------------|------------|------------|
-   | igcSelection  | Emitted when item selection is changing, before the selection completes | true       | `{ newSelection: IgcTreeItemComponent[] }` |
-   | igcItemCollapsed  | Emitted when tree item is collapsed.  | false      | `IgcTreeItemComponent` |
-   | igcItemCollapsing | Emitted when tree item is collapsing, when `item.expanded` is set to transition from `true` to `false`. | true  | `IgcTreeItemComponent` |
-   | igcItemExpanded   | Emitted when tree item is expanded.    | false      | `IgcTreeItemComponent` |
-   | igcItemExpanding  | Emitted when tree item expanding animation starts, when `item.expanded` is set to transition from `false` to `true`. | true  | `IgcTreeItemComponent` |
-   | igcItemActivated | Emitted when the tree's `active` item changes | false | `IgcTreeItemComponent` |
+### Events
 
-#### Slots
-|Name|Description|
-|--|--|
-| (default) | Renders the tree. |
+| Event               | Description                                      |
+|---------------------|--------------------------------------------------|
+| `igcItemActivated`  | Emitted when the tree's `active` item changes.   |
+| `igcItemCollapsed`  | Emitted when tree item is collapsed.             |
+| `igcItemCollapsing` | Emitted when tree item is about to collapse.     |
+| `igcItemExpanded`   | Emitted when tree item is expanded.              |
+| `igcItemExpanding`  | Emitted when tree item is about to expand.       |
+| `igcSelection`      | Emitted when item selection is changing, before the selection completes. |
+
+### Slots
+
+| Name | Description                                 |
+|------|---------------------------------------------|
+|      | Renders the tree items inside default slot. |
 
 ### `IgcTreeItemComponent`
 
-#### Accessors
+The tree-item component represents a child item of the tree component or another tree item.
 
-  | Name           | Description                                                                  | Type               |
-  |-----------------|-------------------------------------------------------------------------------|---------------------|
-  | parent      | The parent item of the current tree item (if any)                                  | `IgcTreeItemComponent`  |
-  | path            | The full path to the tree item, starting from the top-most ancestor                | `IgcTreeItemComponent[]` |
-  | level           | The "depth" of the tree item. If root item - 0, if a child of parent  - `parent.level` + 1 | `number`    |
-  | tree           | A reference to the tree the item is a part of                                 | `IgcTreecomponent`           |
+### Properties
 
-#### Properties
+| Property   | Attribute  | Modifiers | Type                            | Default     | Description                                      |
+|------------|------------|-----------|---------------------------------|-------------|--------------------------------------------------|
+| `active`   | `active`   |           | `boolean`                       | false       | Marks the item as the tree's active item.        |
+| `disabled` | `disabled` |           | `boolean`                       | false       | Get/Set whether the tree item is disabled. Disabled items are ignored for user interactions. |
+| `expanded` | `expanded` |           | `boolean`                       | false       | The tree item expansion state.                   |
+| `label`    | `label`    |           | `string`                        | ""          | The tree item label.                             |
+| `level`    |            |           | `number`                        | 0           | The depth of the item, relative to the root.     |
+| `loading`  | `loading`  |           | `boolean`                       | false       | To be used for load-on-demand scenarios in order to specify whether the item is loading data. |
+| `parent`   |            |           | `IgcTreeItemComponent \| null`  | null        | The parent item of the current tree item (if any) |
+| `path`     |            | readonly  | `IgcTreeItemComponent[]`        |             | The full path to the tree item, starting from the top-most ancestor. |
+| `selected` | `selected` |           | `boolean`                       | false       | The tree item selection state.                   |
+| `tree`     |            |           | `IgcTreeComponent \| undefined` |             | A reference to the tree the item is a part of.   |
+| `value`    | `value`    |           |                                 | "undefined" | The value entry that the tree item is visualizing. Required for searching through items. |
 
-   | Name            | Description                                                                   | Type                |Default value|Reflected|
-   |-----------------|-------------------------------------------------------------------------------|---------------------|-------------|---------|
-   | disabled        | Get/Set whether the tree item is disabled. Disabled items are ignored for user interactions. | `boolean` |`false`|`true`|
-   | expanded        | The tree item expansion state. | `boolean` \| `null` |`false`|`true`|
-   | selected        | The tree item selection state.| `boolean` |`false`|`true`|
-   | value           | The value entry that the tree item is visualizing. Required for searching through items.  | `any` |||
-   | active          | Marks the item as the tree's active item | `boolean` |`false`|`true`|
-   | label           | Gets/Set the item label | `string` | | `true` |
-   | loading         | Specifies whether the node is loading data. Loading nodes do not render children. To be used for load-on-demand scenarios |`boolean` |`false`|`true`|
+### Methods
 
-#### Methods
+| Method        | Type                                             | Description                                      |
+|---------------|--------------------------------------------------|--------------------------------------------------|
+| `collapse`    | `(): void`                                       | Collapses the tree item.                         |
+| `expand`      | `(): void`                                       | Expands the tree item.                           |
+| `getChildren` | `(options?: { flatten: boolean; }): IgcTreeItemComponent[]` | Returns a collection of child items.<br />If the parameter value is true returns all tree item's direct children,<br />otherwise - only the direct children. |
+| `toggle`      | `(): void`                                       | Toggles tree item expansion state.               |
 
-   | Name            | Description          | Parameters | Returns |
-   |-----------------|----------------------|------------|---------|
-   | expand | Expands the tree item | None | `void` |
-   | collapse | Collapses the tree item | None | `void` |
-   | toggle | Toggles tree item expansion state | None | `void` |
-   | getChildren        | Returns a collection of child items. If the parameter value is `true` returns all tree item's children, otherwise - only the direct children.  |  `{ flatten: boolean }`  |`IgxTreeItemComponent[]`|\
+### Slots
 
-#### Slots
-|Name|Description|
-|--|--|
-| (default) | Renders the tree item. |
-| label | The tree item container. |
-| indicator | The expand indicator container.|
-| loadingIndicator | The loading indicator container. |
-| indentation | The container (by default the space) before the tree item. |
+| Name          | Description                                      |
+|---------------|--------------------------------------------------|
+|               | Renders nested tree-item component.              |
+| `indentation` | Renders the container (by default the space) before the tree item. |
+| `indicator`   | Renders the expand indicator container.          |
+| `label`       | Renders the tree item container.                 |
+| `loading`     | Renders the tree item loading indicator container. |
 
-### CSS Parts
-|Name|Description|
-|--|--|
-| wrapper | The wrapper for the tree item. |
-| selected | Indicates selected state. Applies to `wrapper`. |
-| focused | Indicates focused state. Applies to `wrapper`. |
-| active | Indicates an active state. Applies to `wrapper`. |
-| indicator | The expand indicator of the tree item. |
-| label | The tree item content. |
-| text | The tree item displayed text. |
-| select | The checkbox of the tree item when selection is enabled. |
+### CSS Shadow Parts
+
+| Part        | Description                                      |
+|-------------|--------------------------------------------------|
+| `active`    | Indicates an active state. Applies to `wrapper`. |
+| `focused`   | Indicates focused state. Applies to `wrapper`.   |
+| `indicator` | The expand indicator of the tree item.           |
+| `label`     | The tree item content.                           |
+| `select`    | The checkbox of the tree item when selection is enabled. |
+| `selected`  | Indicates selected state. Applies to `wrapper`.  |
+| `text`      | The tree item displayed text.                    |
+| `wrapper`   | The wrapper for the tree item.                   |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 **Automation**
@@ -351,9 +352,9 @@ When selection is enabled, end-user selection of tree items is **only allowed th
   - Should accept custom slot for the tree item expansion indicator
   - Should accept custom slot for the tree item indentation area
   - Should accept custom slot for the tree item label
-  - Should accept custom slot for the tree item loading indicator  
+  - Should accept custom slot for the tree item loading indicator
   - Should emit igcActiveItem event when the active item changes through UI
-  - Should activate the last tree item set as active if there are multiple  
+  - Should activate the last tree item set as active if there are multiple
   - Should scroll to `active` item (when set through API) if the tree has a scrollbar and the item is out of view
   - Should render items correctly depending on `size` settings
   - `tree.items` should return all tree items
@@ -441,12 +442,12 @@ When selection is enabled, end-user selection of tree items is **only allowed th
 #### Basic
    - Should focus and activate the first tree item on `Home` key press
    - Should focus and activate the last visible tree item on `End` key press
-   - Should not navigate when a tree item has no parent and item is collapsed on `Arrow Left` key press 
-   - Should navigate to the parent item of a tree item w/ `expanded === true` on `Arrow Left` key press, moving focus and active 
-   - Should collapse expanded tree items on `Arrow Left` key press 
-   - Should not navigate when a tree item has no children on `Arrow Right` key press 
-   - Should navigate to the first child of an expanded on `Arrow Right` key press, moving focus and active 
-   - Should expand collapsed tree item w/ children on `Arrow Right` key press 
+   - Should not navigate when a tree item has no parent and item is collapsed on `Arrow Left` key press
+   - Should navigate to the parent item of a tree item w/ `expanded === true` on `Arrow Left` key press, moving focus and active
+   - Should collapse expanded tree items on `Arrow Left` key press
+   - Should not navigate when a tree item has no children on `Arrow Right` key press
+   - Should navigate to the first child of an expanded on `Arrow Right` key press, moving focus and active
+   - Should expand collapsed tree item w/ children on `Arrow Right` key press
    - Should focus and activate the next visible tree item on `Arrow Down` key press
    - Should only focus the next visible tree item on `Arrow Down + Ctrl` key press
    - Should focus and activate the previous visible tree item on `Arrow Up` key press
