@@ -84,15 +84,15 @@ the user to submit a rating of their own.
 
 - Story 1: As an end-user, I want to click on a rating element, so that I can provide a value e.g. have 5 stars and click on 4th one, to have the first four light up.
 - Story 2: As an end-user, I want to click a second time on the end value of the rating, so that I can clear my choice.
-- Story 3: As an end-user, I want to have a label, so that I can read the exact value of the rating.
+- Story 3: As an end-user, I want to have a value label, so that I can read the exact value of the rating.
 - Story 4: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
 ## Functionality
 
 ### End-User Experience
 
-The rating component should come in a default size where each of its elements will be 24x24 px with padding around it shown on the image below. It should be easy to change that element size e.g. to 18x18 or 36x36 in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.
-![](https://i.ibb.co/85fZhVY/Screenshot-2022-01-10-at-18-02-54.png)
+The rating component should come in a default size where each of its elements will be 24x24 px with padding around it shown on the image below and the provided link. It should be easy to change that element size e.g. to 18x18 or 36x36 in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.
+![](https://ibb.co/BPxSkG4)
 
 It should be possible to set an individual value to every rating element to achieve scenarios like in the following feedback form of the App Builder
 ![](https://i.ibb.co/qjVYBY7/Screenshot-2021-11-18-at-16-53-15.png)
