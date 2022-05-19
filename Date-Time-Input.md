@@ -10,6 +10,7 @@
   - [User stories](#user-stories)
   - [Functionality](#functionality)
     - [Custom input format](#custom-input-format)
+    - [Custom display format](#custom-display-format)
     - [Keyboard navigation](#keyboard-navigation)
     - [End-user experience](#end-user-experience)
     - [Developer experience](#developer-experience)
@@ -114,6 +115,56 @@ A date time input is a text field that allows the user to set and edit the date 
 | `mm` | Minutes with an explicitly set leading zero. |
 | `tt` | AM/PM section for 12-hour format. |
 
+### Custom display format
+
+* The date time input exposes predefined formats for displaying date/time in various manners. All of the examples below are given in `en-US` locale.
+
+| Option | Example |
+|:-------:|:-----------|
+| `short` | 7/17/22, 12:00 AM |
+| `medium` | Jul 17, 2022, 12:00:00 AM |
+| `long` | July 17, 2022 at 12:00:00 AM GMT+3 |
+| `full` | Sunday, July 17, 2022 at 12:00:00 AM Eastern European Summer Time |
+| `shortDate` | 7/17/22 |
+| `mediumDate` | Jul 17, 2022 |
+| `longDate` | July 17, 2022 |
+| `fullDate` | Sunday, July 17, 2022 |
+| `shortTime` | 12:00 AM |
+| `mediumTime` | 12:00:00 AM |
+| `longTime` | 12:00:00 AM GMT+3 |
+| `fullTime` | 12:00:00 AM Eastern European Summer Time |
+
+Furthermore, users can construct a displayFormat string using the supported symbols described in the following table.
+
+Type | Format | Description | Example |
+|:---|:-------:|:-----------|:--------|
+Date | `d` | Minimum digits. | 7, 17 |
+|| `dd` | Zero padded. | 07, 17 |
+Month | `M` | Minimum digits. | 3, 10 |
+|| `MM` | Zero padded. | 03, 10 |
+|| `MMM` | Abbreviated | Oct |
+|| `MMMM` | Wide | October |
+|| `MMMMM` | Narrow | O |
+Year | `y` | Numeric | 2022
+|| `yy` | Two digit | 22
+|| `yyy` | Numeric | 2022
+|| `yyyy` | Numeric  | 2022
+Hour 1-12 | `h` | Minimum digits | 1, 12
+|| `hh` | Zero padded | 01, 12
+Hour 1-24 | `H` | Zero padded | 01, 23
+|| `HH` | Zero padded | 01, 23
+Minute | `m` | Minimum digits | 1, 60
+|| `mm` | Zero padded | 01, 60
+Second | `s` | Minimum digits | 1, 60
+|| `ss` | Zero padded | 01, 60
+Time Period | `t` | Abbreviated | AM, PM 
+|| `tt` | Abbreviated | AM, PM
+|| `ttt` | Short | noon
+|| `tttt` | Long | noon
+|| `ttttt` | Narrow | n
+
+> Note: 
+Many locales use the same time period string, irrespective of the format specified. Also, it has an effect only if a 12-hour clock is used. 
 
 ### Keyboard Navigation
 
@@ -201,7 +252,7 @@ A date time input is a text field that allows the user to set and edit the date 
 ## Assumptions and limitations
 
 - The igc-date-input does not expose a _type_ attribute since it is always an input of type **text**
-- Undo/redo behavior is currently unsupported.
+- Undo/redo behavior is currently not supported.
 
 ## Test scenarios
 
@@ -218,7 +269,7 @@ A date time input is a text field that allows the user to set and edit the date 
 - Should correctly increment/decrement different date/time parts based on spinLoop
 - Should correctly increment/decrement with mouse wheel and the arrow buttons
 - Should correctly fill the missing parts on blur if input is incomplete
-- Should clear input on blur if value is invalid
+- Should clear input on blur if value is an invalid date
 - Should respect min/maxValue
 - Should correctly set min/maxValue by providing an ISO string
 - Should correctly switch between valid/invalid state when required.
