@@ -117,7 +117,7 @@ A date time input is a text field that allows the user to set and edit the date 
 
 ### Custom display format
 
-* The date time input exposes predefined formats for displaying date/time in various manners. All of the examples below are given in `en-US` locale.
+The date time input exposes predefined formats for displaying date/time in various manners. All of the examples below are given in `en-US` locale.
 
 | Option | Example |
 |:-------:|:-----------|
