@@ -256,13 +256,13 @@ Many locales use the same time period string, irrespective of the format specifi
 
 ## Test scenarios
 
-- Should correctly set default prompt, mask and placeholder values.
-- Should correctly update mask according to the input format.
-- Should correctly update mask according to the locale.
-- Should correctly use display format when defined.
+- Should correctly set default prompt, mask and placeholder values
+- Should correctly update mask according to the input format
+- Should correctly update mask according to the locale
+- Should correctly use display format when defined
 - Should correctly switch between pre-defined display formats
-- Should correctly clear value on clear.
-- Should correctly increment/decrement.
+- Should correctly clear value on clear
+- Should correctly increment/decrement
 - Should initialize new date on stepUp/Down if value is empty
 - Should correctly set value by providing an ISO string
 - Should correctly increment/decrement different date/time parts based on spinDelta
@@ -272,4 +272,4 @@ Many locales use the same time period string, irrespective of the format specifi
 - Should clear input on blur if value is an invalid date
 - Should respect min/maxValue
 - Should correctly set min/maxValue by providing an ISO string
-- Should correctly switch between valid/invalid state when required.
+- Should correctly switch between valid/invalid state when required
