@@ -92,7 +92,7 @@ the user to submit a rating of their own.
 ### End-User Experience
 
 The rating component should come in a default size where each of its elements will be 24x24 px with padding around it shown on the image below and the provided link. It should be easy to change that element size e.g. to 18x18 or 36x36 in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.
-![](https://i.ibb.co/1n5wcMs/Themes.png)
+![](https://i.ibb.co/5BxSvkr/Themes.png)
 
 It should be possible to set an individual value to every rating element to achieve scenarios like in the following feedback form of the App Builder
 ![](https://i.ibb.co/qjVYBY7/Screenshot-2021-11-18-at-16-53-15.png)
