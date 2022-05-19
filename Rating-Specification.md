@@ -92,6 +92,7 @@ the user to submit a rating of their own.
 ### End-User Experience
 
 The rating component should come in a default size where each of its elements will be 24x24 px with padding around it shown on the image below and the provided link. It should be easy to change that element size e.g. to 18x18 or 36x36 in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.
+- [Figma-file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
 ![](https://i.ibb.co/92HZfNr/Themes.png)
 
 It should be possible to set an individual value to every rating element to achieve scenarios like in the following feedback form of the App Builder
@@ -122,7 +123,7 @@ and can allow the user to submit a rating of their own
 | `max`          | `max`           | `number`                         | 5       | The maximum value for the rating                                                                                                                                                              |
 | `name`         | `name`          | `string`                         |         | The name attribute of the control                                                                                                                                                             |
 | `readonly`     | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component                                                                                                                                                      |
-| `size`         | `size`          | `"small" \| "medium" \| "large"` | "large" | Determines the size of the component.                                                                                                                                                         |
+| `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                         |
 | `step`         | `step`          | `number`                         | 0.5       | The minimum value change allowed.                                                                                                                                                             |
 | `icon`         | `icon`          | `icon`                           | "star icon"    | The symbol which the rating will display.                                                                                                                                                     |
 | `value`        | `value`         | `number`                         | 0       | The current value of the component                                                                                                                                                            |
