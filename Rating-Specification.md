@@ -108,7 +108,7 @@ The end-user can select all icons/elements (1 to 5) and by that provide insight 
 
 ### Value Label
 
-In case a value label is displayed, the default value should be a numeric rate (1 to 5). The value label should be able to be set to a custom text, e.g "good", "bad", "excellent" and so on.
+In case a value label is displayed, the default value should be a numeric rate (1 to 5), equal to the value of the component. The value label should be able to be set to a custom text, e.g "good", "bad", "excellent" and so on.
 
 ### Developer Experience
 
