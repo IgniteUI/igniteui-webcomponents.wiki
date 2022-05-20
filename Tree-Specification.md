@@ -33,7 +33,7 @@
 - [x] Design Manager Stefan Ivanov| Date: 19 Jan 2022
 
 ### Signed off by
-- [ ] Radoslav Mirchev| Date:
+- [x] Radoslav Mirchev| Date:2022-05-20
 - [x] Radoslav Karaivanov | Date: 2022-05-19
 
 ## Revision History
