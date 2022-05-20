@@ -87,7 +87,8 @@ the user to submit a rating of their own.
 - Story 3: As an end-user, I want to have a value label, so that I can read the exact value of the rating.
 - Story 4: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
-## Functionality- [Figma file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
+## Functionality
+[Figma file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
 
 ### Size
 
@@ -130,8 +131,8 @@ and can allow the user to submit a rating of their own
 | `name`         | `name`          | `string`                         |         | The name attribute of the control                                                                                                                                                             |
 | `readonly`     | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component                                                                                                                                                      |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                         |
-| `step`         | `step`          | `number`                         | 0.5       | The minimum value change allowed.                                                                                                                                                             |
-| `icon`         | `icon`          | `icon`                           | "star icon"    | The symbol which the rating will display.                                                                                                                                                     |
+| `step`         | `step`          | `number`                         | 1       | The minimum value change allowed.                                                                                                                                                             |
+|  ?`icon`         | `icon`          | `icon`                           | "star icon"    | The symbol which the rating will display.                                                                                                                                                     |
 | `value`        | `value`         | `number`                         | 0       | The current value of the component                                                                                                                                                            |
 | `valueFormat`  | `value-format`  | `string`                         |         | A format string which sets aria-valuetext. All instances of '{0}' will be replaced<br />with the current value of the control.<br />Important for screen-readers and useful for localization. |
 
