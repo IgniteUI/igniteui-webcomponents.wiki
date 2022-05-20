@@ -87,16 +87,22 @@ the user to submit a rating of their own.
 - Story 3: As an end-user, I want to have a value label, so that I can read the exact value of the rating.
 - Story 4: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
-## Functionality
+## Functionality- [Figma-file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
 
-### End-User Experience
+### Size
 
-The rating component should come in a default size where each of its elements will be 24x24 px with padding around it shown on the image below and the provided link. It should be easy to change that element size e.g. to 18x18 or 36x36 in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.- [Figma-file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
+The rating component should come in a default size where each of its elements will be 24x24 px (medium) with 2 px padding around it. It should be easy to change that element size e.g. to 18x18 px (small) or 36x36 px (large) in order to make it smaller or larger. The rating component supports label above the graphics and value label adjacent to the graphics, both of these are text elements.
 ![](image)
 
+### Selection
 
-It should be possible to set an individual value to every rating element to achieve scenarios like in the following feedback form of the App Builder
-![](image)
+**Single-Selection**
+
+In this scenario, the component should react as a radio group, where only one of the icons/elements can be selected and reflect the feedback given by the end-user. There should be a possibility for the icons/elements to differ visually one from another so that they indicate the value they represent. ![](image)
+
+**Continuous Selection**
+
+The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1-3) to the selected mode as well.
 
 ### Developer Experience
 
@@ -124,7 +130,7 @@ and can allow the user to submit a rating of their own
 | `name`         | `name`          | `string`                         |         | The name attribute of the control                                                                                                                                                             |
 | `readonly`     | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component                                                                                                                                                      |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                         |
-| `step`         | `step`          | `number`                         | 1       | The minimum value change allowed.                                                                                                                                                             |
+| `step`         | `step`          | `number`                         | 0.5       | The minimum value change allowed.                                                                                                                                                             |
 | `icon`         | `icon`          | `icon`                           | "star icon"    | The symbol which the rating will display.                                                                                                                                                     |
 | `value`        | `value`         | `number`                         | 0       | The current value of the component                                                                                                                                                            |
 | `valueFormat`  | `value-format`  | `string`                         |         | A format string which sets aria-valuetext. All instances of '{0}' will be replaced<br />with the current value of the control.<br />Important for screen-readers and useful for localization. |
