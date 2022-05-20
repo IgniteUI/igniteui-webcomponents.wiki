@@ -102,7 +102,7 @@ In this scenario, the component should react as a radio group, where only one of
 
 **Continuous Selection**
 
-The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1-3) to the selected mode as well.
+The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1-3) to the selected mode as well. "Continuous Selection" allows the end-user to select a fraction of the icon/element.
 
 ### Developer Experience
 
