@@ -87,7 +87,7 @@ the user to submit a rating of their own.
 - Story 3: As an end-user, I want to have a value label, so that I can read the exact value of the rating.
 - Story 4: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
-## Functionality- [Figma-file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
+## Functionality- [Figma file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
 
 ### Size
 
@@ -102,7 +102,7 @@ In this scenario, the component should react as a radio group, where only one of
 
 **Continuous Selection**
 
-The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1-3) to the selected mode as well. "Continuous Selection" allows the end-user to select a fraction of the icon/element.
+The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1 to 3) to the selected mode as well. "Continuous Selection" allows the end-user to select a fraction of the icon/element.
 
 ### Developer Experience
 
