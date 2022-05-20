@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maria Tsvyatkova  | 5-Mar-2022              |                                           |
+| 1.01| Radoslav Mirchev | 20-May-2022 | Update of the User Stories |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -72,6 +73,7 @@ The tabs component provides tab selection and viewing of its content, differenti
  - Story 1: As an end-user, I want to click on tab header, so that I can view the tab content.
  - Story 2: As an end-user, I want to scroll tab headers, so that I can view the ones which are not displayed on load because they are too many to fit the parent container.
  - Story 3: As an end-user, I want to visually differentiate tab states, so that I know if tab is active, inactive, and disabled.
+- Story 4: As an end-user, I want to have customized tab headers e.g. with a label, an icon, both, close button.
 
 
 ## <a name='functionality'>3. Functionality</a>
