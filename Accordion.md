@@ -34,7 +34,10 @@ Astrea
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-> **Define the high-level goals**
+> Accordion web component combining a collection of `IgcExpansionPanelComponent`s in a vertical layout. It allows the end-user to see an overview of data and dig into the details that come with it in an interactive fashion. The Accordion does not overload the user with information, making it compact in size and using progressive disclosure to unveil more of it. Its items are templatable out of the box since each of them is an `IgcExpansionPanelComponent` that comes with built-in templating. The Accordion has two interactive modes:
+* only one `igx-expansion-panel` can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time) [prototype]()
+* multiple `IgcExpansionPanelComponent`s can be expanded together, which means that only explicit user interaction or use of the API affects the state of the `igx-accordion` [prototype]()
+
 > **End-to-end user experience [prototype](www.example.com)**
 
 ### Acceptance criteria 
