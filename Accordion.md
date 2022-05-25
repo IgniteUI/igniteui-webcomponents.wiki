@@ -43,7 +43,7 @@ Astrea
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1.
+1. Sign off from @radosl Mirchev
 2.
 3.
 ...
