@@ -43,10 +43,11 @@ Astrea
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1. Sign off from @radomirchev
-2.
-3.
-...
+1. Sign off 
+2. Available prototypes and Figma designs
+3. Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107)
+4. 
+
 
 ## <a name='user-stories'>2. User Stories</a>
 
