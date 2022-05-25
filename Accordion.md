@@ -19,10 +19,10 @@ Astrea
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Svilen Dimchevsky | Date: 
+- [ ] Design Manager: Svilen Dimchevsky | Date: 
 
 ### Signed off by
-- [ ] Product Owner Radoslav Mirchev | Date: 
+- [ ] Product Owner: Radoslav Mirchev | Date: 
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
