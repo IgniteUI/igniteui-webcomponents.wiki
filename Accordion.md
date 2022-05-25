@@ -43,9 +43,9 @@ Astrea
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1. Sign off 
-2. Available prototypes and Figma designs
-3. Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107)
+1. Sign off [ ]
+2. Available prototypes and Figma designs [ ]
+3. Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107) [x]
 4. 
 
 
