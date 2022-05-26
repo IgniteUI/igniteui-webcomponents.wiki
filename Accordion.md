@@ -13,17 +13,17 @@
 ### Owned by
 Astrea
 
-**Developer Name**
+**Developer Name**: Monika Kirkova, Bozhidara Pachilova
 
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
+- [ ] Peer Developer: Martin Evtimov | Date: 
 - [ ] Design Manager: Svilen Dimchevski | Date: 
 
 ### Signed off by
 - [ ] Product Owner: Radoslav Mirchev | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Platform Architect Damyan Petev | Date: 
 
 ## Revision History
 
@@ -55,9 +55,12 @@ Astrea
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+- Story 1: As a developer, I want to create a simple accordion in a declarative fashion, showing a title when collapsed and complementing it with a text paragraph when expanded, so that I can display a compact FAQ section.
+ - Story 2: As a developer, I want to be able to choose whether single or multiple panels can be expanded at the same time so that I can determine the accordion interactivity.
+ - Story 3: As a developer, I expect that each `igc-expansion-panel` within an `igc-accordion` supports the same degree of customizations and styling as they normally do as a standalone component.
+ - Story 4: As a developer, I want to be able to remove the default margins added to an expanded panel, so that it does not stand out as much from the rest of the accordion.
+ - Story 5: As a developer, I expect that the accordion is accessible and supports keyboard navigation out of the box.
+ - Story 6: As a developer, I want to be able to place an accordion within another component e.g. a side panel, navigation drawer or dock-manager pane, so that I can create elaborate UIs.
 
 **End-user stories:**
 
@@ -118,21 +121,43 @@ Astrea
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| igcPanelOpened | Re-emits the `IgcExpansionPanel.igcOpened` event. | `false` |  |
-| igcPanelClosed | Re-emits the `IgxExpansionPanel.igcClosed` event. | `false` |  |
-| igcPanelOpening | Re-emits the `IgxExpansionPanel.igcOpening` event. | `true` |  |
-| igcPanelClosing | Re-emits the `IgxExpansionPanel.igcClosng` event. | `true` |  |
+| igcPanelOpened | Re-emits the `IgcExpansionPanel.igcOpened` event. | `false` | `{ panel: IgcExpansionPanelComponent }` |
+| igcPanelClosed | Re-emits the `IgxExpansionPanel.igcClosed` event. | `false` | `{ panel: IgcExpansionPanelComponent }` |
+| igcPanelOpening | Re-emits the `IgxExpansionPanel.igcOpening` event. | `true` | `{ panel: IgcExpansionPanelComponent }` |
+| igcPanelClosing | Re-emits the `IgxExpansionPanel.igcClosing` event. | `true` | `{ panel: IgcExpansionPanelComponent }` |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
+### Basic
+- Should render accordion w/ expansion panels
+- Should calculate accordion's panels correctly
+- Should be able to render nested accordions
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+### Expand/Collapse
+- Should update the current expansion state when hideAll is invoked.
+- Should update the current expansion state when showAll is invoked.
+- Should be able to expand only one panel when singleBranchExpand is set to `true`
+- Should be able to expand multiple panels when singleBranchExpand is set to `false`
+- Should emit ing and ed events when panel open state is toggled
+- Should preserve expanded panel when singleBranchExpand is changed from `false` to `true`
+
+### Keyboard Navigation
+- Should navigate to first (if the focus is before accordion)/next panel on TAB key press
+- Should navigate to last (if the focus is after accordion)/previous panel on SHIFT + TAB key press
+- Should navigate to the panel below on Arrow Down key press
+- Should navigate to the panel above on Arrow Up key press
+- Should navigate between direct child panels only (nested accordion scenario)
+- Should expand the focused panel on ALT + Arrow Down key press
+- Should collapse the focused panel on ALT + Arrow Up key press
+- Should expand all panels when singleBranchExpand is `false` on Shift + Alt + Arrow Down key press
+- Should collapse all panels on Shift + Alt + Arrow Up key press
+- Should navigate to the first panel on Home key press
+- Should navigate to the last panel on End key press
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
 [fill from here](https://www.w3.org/TR/wai-aria-practices/#accordion)
+
 > **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
