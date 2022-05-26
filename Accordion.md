@@ -29,7 +29,8 @@ Astrea
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date    25-Nay-2022          |                                           |
+| 1       | Names of Developers and Designers  | Date    25-May-2022          |                                           |
+| 1.01    | Teodosia Hristodorova | Date  26-May-2022 | Developer Stories, API and Test Scenarios   |
 
 ## <a name='overview'>1. Overview</a>
 
