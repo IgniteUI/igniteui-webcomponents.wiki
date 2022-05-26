@@ -150,7 +150,7 @@ __**Marking a panel as disabled sets its `tabindex` to `-1`, making it inaccessi
 |--|--|
 | (default) | The default slot. Slot for the content area of the panel. |
 | title| Slot for the title of the panel's header. |
-| subTitle| Slot for the sub-title of the panel's header. |
+| subtitle| Slot for the subtitle of the panel's header. |
 | indicator| Slot for the expand/collapsed indicator.|
 
 ## <a name='design'>4. Design</a>
