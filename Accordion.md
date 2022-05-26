@@ -87,7 +87,16 @@ Astrea
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+| Tab | Moves the focus to the first(if the focus is before accordion)/next panel |
+| Shift + Tab | Moves the focus to the last(if the focus is after accordion)/previous panel |
+| Arrow Down | Move the focus to the panel below |
+| Arrow Up | Move the focus to the panel above |
+| Alt + Arrow Down | Expand the focused panel in the accordion |
+| Alt + Arrow Up | Collapse the focused panel in the accordion |
+| Shift + Alt + Arrow Down | Expand all panels when this is enabled |
+| Shift + Alt + Arrow Up | Collapse all panels whichever panel is focused |
+| Home | Navigates to the first panel in the accordion |
+| End | Navigates to the last panel in the accordion |
 
 3.5. API
 
@@ -95,18 +104,24 @@ Astrea
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' | |
+| singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` | |
+| panels | Get all `IgcExpansionPanel` children of the accordion | `IgcExpansionPanelComponent[]` | |
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| hideAll | Collapse all expanded expansion panels | `void` | N/A |
+| showAll | Expands all collapsed expansion panels when `singleBranchExpand === false` | `void` | N/A |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| igcPanelOpened | Re-emits the `IgcExpansionPanel.igcOpened` event. | `false` |  |
+| igcPanelClosed | Re-emits the `IgxExpansionPanel.igcClosed` event. | `false` |  |
+| igcPanelOpening | Re-emits the `IgxExpansionPanel.igcOpening` event. | `true` |  |
+| igcPanelClosing | Re-emits the `IgxExpansionPanel.igcClosng` event. | `true` |  |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -117,7 +132,7 @@ Astrea
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
-
+[fill from here](https://www.w3.org/TR/wai-aria-practices/#accordion)
 > **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
