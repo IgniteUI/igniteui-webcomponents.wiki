@@ -94,7 +94,7 @@ Height
 Alignment
 
     Centered, start, or end
-![](https://i.ibb.co/GMBgvx9/alignment-tabs.png)
+![](https://i.ibb.co/9yL5Fy7/alignment-tabs.png)
 
     Justify
 
