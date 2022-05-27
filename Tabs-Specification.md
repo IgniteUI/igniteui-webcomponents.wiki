@@ -110,7 +110,7 @@ The scroll's range is done in pixels.
 
 Icons
 
-![](https://ibb.co/p01wgrd)
+![](https://ibb.co/p01wgrd/Tabs-icon-only.png)
 
 Text and icon stacked vertically
 
