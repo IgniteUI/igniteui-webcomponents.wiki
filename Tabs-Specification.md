@@ -118,11 +118,11 @@ Text and icon stacked vertically
 
 Content-fit Type - text and icon stacked horizontally
 
-![](https://i.ibb.co/BnbLG8L/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
+![](https://i.ibb.co/Zmz3MdT/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
 Wrapped long label to a second line
 
-![](https://i.ibb.co/0f5XKTY/Tabs-second-line-text.png)
+![](https://i.ibb.co/FsnkTnR/Tabs-second-line-text.png)
 
 ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/file/ehPlFd2vk3t60b22mXpqoJ/Tabs?node-id=0%3A1)
 
