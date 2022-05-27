@@ -98,7 +98,7 @@ Alignment
 
     Justify
 
-![](https://i.ibb.co/ry0tBhk/Fluid-Tab-Type-text-only-with-all-states.png)
+![](https://i.ibb.co/rtcKkqX/Fluid-Tab-Type-text-only-with-all-states.png)
 
 
 **Scrollable Tabs**:
