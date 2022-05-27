@@ -114,7 +114,7 @@ Icons
 
 Text and icon stacked vertically
 
-![](https://i.ibb.co/19dZ4ch/Tabs-text-and-icon-stacked-vertically.png)
+![](https://i.ibb.co/PcXCJK9/Tabs-text-and-icon-stacked-vertically.png)
 
 Content-fit Type - text and icon stacked horizontally
 
