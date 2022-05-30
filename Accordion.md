@@ -64,9 +64,9 @@ Astrea
  - Story 6: As a developer, I want to be able to place an accordion within another component e.g. a side panel, navigation drawer or dock-manager pane, so that I can create elaborate UIs.
 
 **End-user stories:**
- - Story 3: As an end-user, I want to be able to collapse all accordion items/panels at once, so that I can move on to the next section of the webpage.
- - Story 4: As an end-user, I want to be able to navigate the accordion and its items with the keyboard, so that I can navigate faster and take advantage of screen readers.
- - Story 5: As an end-user, I want to be able to expand all or only one branch at the time.
+ - Story 1: As an end-user, I want to be able to collapse all accordion items/panels at once, so that I can move on to the next section of the webpage.
+ - Story 2: As an end-user, I want to be able to navigate the accordion and its items with the keyboard, so that I can navigate faster and take advantage of screen readers.
+ - Story 3: As an end-user, I want to be able to expand all or only one branch at the time.
 
 ## <a name='functionality'>3. Functionality</a>
 
