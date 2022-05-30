@@ -120,6 +120,10 @@ Content-fit Type - text and icon stacked horizontally
 
 ![](https://i.ibb.co/Zmz3MdT/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
+Tabs with a suffix - for example a close button
+
+![](https://i.ibb.co/WnZpKVY/Tabs-suffix-close-button.png)
+
 Wrapped long label to a second line
 
 ![](https://i.ibb.co/FsnkTnR/Tabs-second-line-text.png)
