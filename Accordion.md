@@ -60,13 +60,10 @@ Astrea
  - Story 2: As a developer, I want to be able to choose whether single or multiple panels can be expanded at the same time so that I can determine the accordion interactivity.
  - Story 3: As a developer, I expect that each `igc-expansion-panel` within an `igc-accordion` supports the same degree of customizations and styling as they normally do as a standalone component.
  - Story 4: As a developer, I want to be able to remove the default margins added to an expanded panel, so that it does not stand out as much from the rest of the accordion.
- - Story 5: As a developer, I expect that the accordion is accessible and supports keyboard navigation out of the box.
+ - Story 5: As a developer, I expect the accordion is accessible and supports keyboard navigation out of the box.
  - Story 6: As a developer, I want to be able to place an accordion within another component e.g. a side panel, navigation drawer or dock-manager pane, so that I can create elaborate UIs.
 
 **End-user stories:**
-
- - Story 1: As an end-user, I want to be able to expand an accordion item/panel, so that I can read more details about it.
- - Story 2: As an end-user, I want to be able to collapse an accordion item/panel, so that I can hide the details and focus on another one.
  - Story 3: As an end-user, I want to be able to collapse all accordion items/panels at once, so that I can move on to the next section of the webpage.
  - Story 4: As an end-user, I want to be able to navigate the accordion and its items with the keyboard, so that I can navigate faster and take advantage of screen readers.
  - Story 5: As an end-user, I want to be able to expand all or only one branch at the time.
@@ -108,7 +105,6 @@ Astrea
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' | |
 | singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` | |
 | panels | Get all `IgcExpansionPanel` children of the accordion | `IgcExpansionPanelComponent[]` | |
 
@@ -116,16 +112,9 @@ Astrea
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| hideAll | Collapse all expanded expansion panels | `void` | N/A |
-| showAll | Expands all collapsed expansion panels when `singleBranchExpand === false` | `void` | N/A |
+| hideAll | Hide all opened expansion panels | `void` | N/A |
+| showAll | Show all closed expansion panels | `void` | N/A |
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| igcPanelOpened | Re-emits the `IgcExpansionPanel.igcOpened` event. | `false` | `{ panel: IgcExpansionPanelComponent }` |
-| igcPanelClosed | Re-emits the `IgxExpansionPanel.igcClosed` event. | `false` | `{ panel: IgcExpansionPanelComponent }` |
-| igcPanelOpening | Re-emits the `IgxExpansionPanel.igcOpening` event. | `true` | `{ panel: IgcExpansionPanelComponent }` |
-| igcPanelClosing | Re-emits the `IgxExpansionPanel.igcClosing` event. | `true` | `{ panel: IgcExpansionPanelComponent }` |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 ### Basic
