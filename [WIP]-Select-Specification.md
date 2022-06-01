@@ -65,21 +65,18 @@ The `<igc-select>` component provides an input with a dropdown list allowing the
  - Story 06: I want to be able to provide a placeholder text, so that I can showcase a sample input value or provide a call-to-action message.
  - Story 07: I want to be able to show icons at the beginning/end of the component, so that I can communicate the meaning of the input data clearer.
  - Story 08: I want to be able to customize the size of the component, so that I can better manage the layout of my app.
- - Story 09: I want to be able to customize placement of the list of items, so that I can better manage the layout of my app.
+ - Story 09: I want to be able to see the list of items at all times, regardless of where I place the component in the layout of my app.???
  - Story 10: I want to be able to customize visual style of the component, so that it can fit the design language of my app.
- - Story 11: I want to be able to specify how many items can be selected from the list of options, so that I can collect more data from the same input source.
- - Story 12: I want to be able to disable the component, so that I can control the flow of information based on design requirements/constraints.
- - Story 13: I want to be able to disable the component, so that I can control the flow of information based on design requirements/constraints.
- - Story 14: I want to pad the list of items with a header and/or footer, so that I can provide additional information/functionality in the provided area(s).
- - Story 15: I want to bundle the list options into labeled groups, so that I can control the properties of all items in the group at the same time.
- - Story 16: I want to be able to mark the component as required, so that I can enforce the collection of data from the users of my app.
- - Story 17: I want to be able to control the validity of the component, so that I can have better control of whether the selected data is valid or not.
- - Story 18: I want to be able to disable individual options from the list of items, so that I can have better control over which options are selectable and which are not.
- - Story 19: I want to be able to use the component in the context of web forms, so that I can collect its data alongside other inputs.
- - Story 19: I want to be able to use the component in the context of web forms, so that I can collect its data alongside other inputs.
+ - Story 11: I want to be able to disable the component, so that I can control the flow of information based on design requirements/constraints.
+ - Story 12: I want to pad the list of items with a header and/or footer, so that I can provide additional information/functionality in the provided area(s).
+ - Story 13: I want to bundle the list options into labeled groups, so that I can control the properties of all items in the group at the same time.
+ - Story 14: I want to be able to mark the component as required, so that I can enforce the collection of data from the users of my app.
+ - Story 15: I want to be able to control the validity of the component, so that I can have better control of whether the selected data is valid or not.
+ - Story 16: I want to be able to disable individual options from the list of items, so that I can have better control over which options are selectable and which are not.
+ - Story 17: I want to be able to use the component in the context of the `<igc-form>` component, so that I can collect its data alongside other inputs.
 
 **End-User Stories:**
- - Story 01: I want to be able to select an item or multiple items from a list of options, so that I can fill in an input from a list of pre-defined values.
+ - Story 01: I want to be able to select an item from a list of options, so that I can fill in an input from a list of pre-defined values.
  - Story 02: I want to be able to identify the selected item from the list of options, so that I can know which item is the currently selected one.
  - Story 03: I want to be able to navigate and select the list of options using my keyboard and mouse, so that I can use the best input method for me.
 
@@ -92,9 +89,7 @@ The `<igc-select>` component provides an input with a dropdown list allowing the
     placeholder="Please choose an option"
     size="small"
     value="apple"
-    placement="top"
     outlined
-    multiple?
     required>
     <header slot="header"></header>
     <igc-icon slot="suffix">clear</igc-icon>
@@ -127,7 +122,8 @@ The `<igc-select-item>` component allows the users to declaratively specify a li
 
 Multiple `<igc-select-item>`s can be placed between the opening and close brackets of an `<igc-select-group>` component. This component allows the users to visually group items together. The `<igc-select-group>` can be labelled via its `label` slot.
 
-3.1. Keyboard Navigation
+## <a name='user-stories'> 3. Keyboard Navigation</a>
+
 To trigger any keyboard navigation event, the `<igc-select>` must be in focus. To trigger open the list of options the `Enter`, `Spacebar` or `Alt + Up/Down` keys are pressed. Using the `Up` and `Right` arrow keys will select the next item in the list until the end of the list of options is reached, in which case the keyboard navigation will do nothing upon pressing the aforementioned keys. The `Down` and `Left` keys will select the previous item in the list of options until the beginning of the list is reached, in which case the keyboard navigation will do nothing upon pressing the aforementioned keys.
 
 If the list of options has been triggered either via mouse click or by pressing the `Enter` or `Spacebar` keys, pressing `Up` or `Left` and `Down` or `Right` arrow keys activates the previous/next item, but it will not change the selection. Pressing the `Enter` key will close the dropdown and will change the currently selected option.
@@ -152,43 +148,39 @@ Pressing the `Esc` key closes the list of options without changing the selection
 
 #### Keyboard navigation when the list of options is visible:
 
-| Keys            | Description                                           |
-| --------------- | ----------------------------------------------------- |
-| `Enter`         | Selects the active item.                              |
-| `Alt + Up/Down` | Toggles the list of options.                          |
-| `Down`          | Activates the next item from the list of options.     |
-| `Right`         | Activates the next item from the list of options.     |
-| `Up`            | Activates the previous item from the list of options. |
-| `Left`          | Activates the previous item from the list of options. |
-| `Home`          | Activates the first item from the list of options.    |
-| `End`           | Activates the last item from the list of options.     |
-| `Esc`           | Closes the list of options.                           |
+| Keys            | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `Enter`         | Selects the active item and closes the lit of options. |
+| `Alt + Up/Down` | Toggles the list of options.                           |
+| `Down`          | Activates the next item from the list of options.      |
+| `Right`         | Activates the next item from the list of options.      |
+| `Up`            | Activates the previous item from the list of options.  |
+| `Left`          | Activates the previous item from the list of options.  |
+| `Home`          | Activates the first item from the list of options.     |
+| `End`           | Activates the last item from the list of options.      |
+| `Esc`           | Closes the list of options.                            |
+
+**Additional functionality:**
+Typing while the component is in focus will query the list of items and select the one that most closely matches the current user input.
 
 3.2. API
 
 ### Properties
 The following properties are available on the `<igc-select>` component:
 
-| Name               | Description                                                                                       | Type                               | Default value  | Reflected |
-| ------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------- | --------- |
-| `open`             | Opens the list of items by default.                                                               | Boolean                            | `false`        | `false`   |
-| `placement`        | Sets the position of the list of options.                                                         | IgcPlacement                       | `bottom-start` | `false`   |
-| `positionStrategy` | The positioning strategy to use when placing the list of options.                                 | `'absolute' \| 'fixed'`            | `absolute`     | `false`   |
-| `scrollStrategy`   | Determines the behavior of the list of options while scrolling the ancestor container.            | `scroll \| block \| close \| none` | `scroll`       | `false`   |
-| `flip`             | Whether to adjust the position of the list of options based on the available space.               | Boolean                            | `true`         | `false`   |
-| `offset`           | The amount of offset in horizontal and/or vertical direction.                                     | { x: number, y: number }           | `-`            | `false`   |
-| `name`             | Sets the name of the component.                                                                   | string                             | `-`            | `false`   |
-| `value`            | Sets the value of the component. Marks the item matching the value as selected.                   | string                             | `-`            | `false`   |
-| `multiple`         | Permits the selection of more than one item.                                                      | Boolean                            | `false`        | `true`    |
-| `disabled`         | Sets the disabled state of the component.                                                         | Boolean                            | `false`        | `true`    |
-| `required`         | Sets the required state of the component.                                                         | Boolean                            | `false`        | `true`    |
-| `invalid`          | Sets the validity of the component.                                                               | Boolean                            | `false`        | `true`    |
-| `autocomplete`     | The autocomplete attribute of the component.                                                      | string                             | `-`            | `false`   |
-| `autofocus`        | Automatically focuses the component on page load.                                                 | Boolean                            | `false`        | `false`   |
-| `label`            | Sets the label of the component.                                                                  | string                             | `-`            | `false`   |
-| `placeholder`      | Sets the placeholder of the component.                                                            | string                             | `-`            | `false`   |
-| `outlined`         | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode. | Boolean                            | `false`        | `true`    |
-| `size`             | Sets the size of the component.                                                                   | `small \| medium \| large`         | `medium`       | `true`    |
+| Name          | Description                                                                                       | Type                       | Default value | Reflected |
+| ------------- | ------------------------------------------------------------------------------------------------- | -------------------------- | ------------- | --------- |
+| `open`        | Opens the list of items by default.                                                               | Boolean                    | `true`        | `false`   |
+| `name`        | Sets the name of the component.                                                                   | string                     | `-`           | `false`   |
+| `value`       | Sets the value of the component. Marks the item matching the value as selected.                   | string                     | `-`           | `false`   |
+| `disabled`    | Sets the disabled state of the component.                                                         | Boolean                    | `false`       | `true`    |
+| `required`    | Sets the required state of the component.                                                         | Boolean                    | `false`       | `true`    |
+| `invalid`     | Sets the validity of the component.                                                               | Boolean                    | `false`       | `true`    |
+| `autofocus`   | Automatically focuses the component on page load.                                                 | Boolean                    | `false`       | `false`   |
+| `label`       | Sets the label of the component.                                                                  | string                     | `-`           | `false`   |
+| `placeholder` | Sets the placeholder of the component.                                                            | string                     | `-`           | `false`   |
+| `outlined`    | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode. | Boolean                    | `false`       | `true`    |
+| `size`        | Sets the size of the component.                                                                   | `small \| medium \| large` | `medium`      | `true`    |
 
 The following properties are available on the `<igc-select-item>` component:
 
@@ -232,14 +224,6 @@ The following events are emitted for the `<igc-select>` component:
 | `igcClosing` | Emitted before the dropdown is closing                                  | `true`     |            |
 | `igcClosed`  | Emitted after the list of options is closed                             | `false`    |            |
 
-
-The following events are emitted for the `<igc-select-item>` component:
-
-| Name           | Description                                                             | Cancelable | Parameters            |
-| -------------- | ----------------------------------------------------------------------- | ---------- | --------------------- |
-| `igcSelect`    | Emitted when item selection is changing, before the selection completes | `true`     | {ISelectionEventArgs} |
-| `?igcActivate` | Emitted when item's active state is changing                            | `true`     | {ISelectionEventArgs} |
-
 ### Slots
 
 The `<igc-select>` component provides the following slots:
@@ -263,10 +247,10 @@ The `<igc-select-item>` component provides the following slots:
 
 The `<igc-select-group>` component provides the following slots:
 
-| Name        | Description                  |
-| ----------- | ---------------------------- |
-| `(default)` | Renders the group's content. |
-| `label`     | Renders the group's label.   |
+| Name                      | Description                  |
+| ------------------------- | ---------------------------- |
+| `(default)`               | Renders the group's content. |
+| `label`(could be a prop?) | Renders the group's label.   |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -278,17 +262,16 @@ The `<igc-select-group>` component provides the following slots:
 
 > **ARIA Support**
 
-* `<igc-select>` - role `listbox` with single selection or `combobox` with multiple selection.
-    - `aria-describedby` - `helper-text`
+* `<igc-select>` - role `combobox`.
+    - `aria-describedby` - `helper-text`???
     - `aria-haspopup` - `true`
-    - `aria-disabled` - controlled via the value of the `disabled` property
     - `aria-expanded` - controlled via the value of the `open` property
-    - `aria-activedescendant`
-    - `aria-owns`
-* `<igc-selecte-item selected>` item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
-* `<igc-select-item>` - role="option"
-* `<igc-select-group>` - role="group"
-* encapsulated `<igc-dropdown>` - role="menu"
+    - `aria-activedescendant` - to be linked to the encapsulated dropdown item
+    - `aria-owns` - to be linked to the encapsulated dropdown
+* `<igc-select-item selected>` item - aria-selected="true" (https://www.w3.org/TR/wai-aria-1.1/#aria-selected) - provided by the `<igc-dropdown-item>` item
+* `<igc-select-item>` - role="option" - provided by the `<igc-dropdown-item>` item
+* `<igc-select-group>` - role="group" - provided by the `<igc-dropdown-item>` item
+* encapsulated `<igc-dropdown>` - role="listbox"
 
 The component should provide full RTL support by default.
 
