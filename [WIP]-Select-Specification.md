@@ -236,6 +236,7 @@ The `<igc-select>` component provides the following slots:
 | `prefix`      | Renders the prefix element.      |
 | `suffix`      | Renders the suffix element.      |
 | `helper-text` | Renders the helper-text element. |
+| `toggle-icon` | Renders the toggle-icon element. |
 
 The `<igc-select-item>` component provides the following slots:
 
@@ -254,9 +255,58 @@ The `<igc-select-group>` component provides the following slots:
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+* The `<igc-select>` renders 
+* The `<igc-select>` renders and `<igc-input>`
+* The `<igc-select>` renders all <igc-select-item>`(s) properly
+* The `<igc-select>` renders all <igc-select-group>`(s) properly
+* The `<igc-select>` list of options are properly positioned
+* The `<igc-select>` list of options takes the width of the input
+* The `<igc-select>` should open the list of options on ENTER or by click
+* The `<igc-select>` should accept a name property
+* The `<igc-select>` should accept a value property
+* The `<igc-select>` should accept a label property
+* The `<igc-select>` should accept a placeholder property
+* The `<igc-select>` should accept an invalid property
+* The `<igc-select>` should accept a size property
+* The `<igc-select>` should accept an autofocus property
+* The `<igc-select>` should be able to be marked as disabled
+* The `<igc-select>` should be able to be marked as required
+* The `<igc-select>` should be able to be marked as outlined
+* The `<igc-select>` should support a helper-text slot
+* The `<igc-select>` should support a header slot
+* The `<igc-select>` should support a footer slot
+* The `<igc-select>` should support a toggle-icon slot that replaces the default toggle icon
+* The `<igc-select>` should support accept any number of elements rendered in the prefix slot
+* The `<igc-select>` should support accept any number of elements rendered in the suffix slot
+* The `<igc-select>` should notify when the selection has changed
+* The `<igc-select>` should persist selection through scrolling
+* The `<igc-select-group>` groups renders all items in them correctly
+* The `<igc-select-group>` should be able to be marked as disabled
+* The `<igc-select-item>` should be able to be marked as disabled
+* The `<igc-select-item>` should accept a value property
+* The `igcClosing` and `igcClosed` events are fired when the `<igc-select>` is closed by clicking outside of it.
+* The `igcClosing` and `igcClosed` events are fired when the `<igc-select>` is closed after selecting an item (via click or Enter key).
+* The `igcChange` event is fired when the selected item changes
+* The `igcFocus` event is fired when the `<igc-select>` gains focus
+* The `igcBlur` event is fired when the `<igc-select>` loses focus
+* The `navigateTo()` method should navigate to the item either by index or value
+* The `select()` method should select the item either by index or value
+* The `reportValidity()` method should report query the current validity status
+* The `setCustomValidity()` method should allow users to set the validity message shown
+* The `show()` method show the list of options
+* The `hide()` method hide the list of options
+* The `toggle()` method open the list of options if not shown and vice-versa
+* The user should be able to select an item by pressing Enter, Spacebar key, and by clicking
+* The user can navigate through the items using Up & Down and Left & Right arrow keys
+* The items can be disabled/enabled at runtime
+* The Escape key should close the list of options and not change the selection
+* The list of options should not change selection when setting it to non-existing item
+* Key navigation through disabled items should skip the disabled items
+* Disabled items cannot be activated
+* Disabled items cannot be selected
+* Currently active item is not changed when a disabled item is clicked
+* The list of options is closed on selecting an item 
+* The current selection is cleared on calling `clearSelection()` method
 
 ## <a name='accessibility'>5. Accessibility</a>
 
