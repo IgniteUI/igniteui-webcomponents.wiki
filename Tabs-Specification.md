@@ -102,7 +102,7 @@ Alignment
 
 
 **Scrollable Tabs**:
-As the tab headers overflow the tabs container, a designated area appears at the end of the tabs container. It has an arrow pointing to the end. After scrolling by pressing this arrow, the beginning of the tabs container is populated with an arrow pointing to the start. 
+As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. It has an arrow in disabled state pointing to the start and an arrow in enabled state pointing to the end. After scrolling by pressing the enabled arrow at the end, once you have tabs that are not fully visible in the left of the container the left arrow becomes enabled as well. After scrolling to the end of the container, the arrow at the end of the tabs container becomes disabled.
 
 In case of a selection of a partially visible tab, the tabs pre-scroll so that the latter is seen fully visible. 
 
