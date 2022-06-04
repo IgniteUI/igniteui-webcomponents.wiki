@@ -170,7 +170,7 @@ The following properties are available on the `<igc-select>` component:
 
 | Name          | Description                                                                                       | Type                       | Default value | Reflected |
 | ------------- | ------------------------------------------------------------------------------------------------- | -------------------------- | ------------- | --------- |
-| `open`        | Opens the list of items by default.                                                               | Boolean                    | `true`        | `false`   |
+| `open`        | Opens the list of items by default.                                                               | Boolean                    | `false`        | `false`   |
 | `name`        | Sets the name of the component.                                                                   | string                     | `-`           | `false`   |
 | `value`       | Sets the value of the component. Marks the item matching the value as selected.                   | string                     | `-`           | `false`   |
 | `disabled`    | Sets the disabled state of the component.                                                         | Boolean                    | `false`       | `true`    |
