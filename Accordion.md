@@ -129,6 +129,7 @@ Astrea
 - Should be able to expand multiple panels when singleBranchExpand is set to `false`
 - Should emit ing and ed events when panel open state is toggled
 - Should preserve expanded panel when singleBranchExpand is changed from `false` to `true`
+- Should preserve expanded panels when singleBranchExpand is changed from `true` to `false`
 
 ### Keyboard Navigation
 - Should navigate to first (if the focus is before accordion)/next panel on TAB key press
@@ -139,7 +140,9 @@ Astrea
 - Should expand the focused panel on ALT + Arrow Down key press
 - Should collapse the focused panel on ALT + Arrow Up key press
 - Should expand all panels when singleBranchExpand is `false` on Shift + Alt + Arrow Down key press
+- Should expand only the focused panel when singleBranchExpand is `true` on Shift + Alt + Arrow Down key press
 - Should collapse all panels on Shift + Alt + Arrow Up key press
+- Should collapse only the focused panel on Shift + Alt + Arrow Up key press
 - Should navigate to the first panel on Home key press
 - Should navigate to the last panel on End key press
 
