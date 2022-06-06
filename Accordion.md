@@ -127,7 +127,6 @@ Astrea
 - Should update the current expansion state when showAll is invoked.
 - Should be able to expand only one panel when singleBranchExpand is set to `true`
 - Should be able to expand multiple panels when singleBranchExpand is set to `false`
-- Should emit ing and ed events when panel open state is toggled
 - Should preserve expanded panel when singleBranchExpand is changed from `false` to `true`
 - Should preserve expanded panels when singleBranchExpand is changed from `true` to `false`
 
