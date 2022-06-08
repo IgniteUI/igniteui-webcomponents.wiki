@@ -213,13 +213,16 @@ Many locales use the same time period string, irrespective of the format specifi
 
 ### Methods
 
-| Name | Description | Return type |
+| Name | Type | Description |
 |:-----|:------------|:-------|
-| `clear`    | Clears the input element of user input. | `(): void`  |
-| `stepUp`   | Increments the current date/time portion. | `(): void`  |
-| `stepDown` | Decrements the current date/time portion. | `(): void`  |
-| `blur`     | Removes focus from the component. | `(): void` |
-| `focus`    | Focuses the component. | `(options?: FocusOptions \| undefined): void` |
+| `clear`    | `(): void`  | Clears the input element of user input. |
+| `blur`     | `(): void` | Removes focus from the control.   |
+| `focus`    | `(options?: FocusOptions \| undefined): void`  | Sets focus on the control. |
+| `stepUp`   | `(datePart?: DatePart, delta?: number): void`  | Increments the current date/time portion. |
+| `stepDown` | `(datePart?: DatePart, delta?: number): void`  | Decrements the current date/time portion. |
+| `setCustomValidity` | `(message: string): void`             | Sets a custom validation message for the control.<br />As long as `message` is not empty, the control is considered invalid. |
+| `setRangeText`      | `(replacement: string, start: number, end: number, _selectMode?: "select" \| "start" \| "end" \| "preserve"): void` | Replaces the selected text in the control and re-applies the mask                                                  |
+| `setSelectionRange` | `(start: number, end: number, direction?: "none" \| "backward" \| "forward" \| undefined): void`                    | Sets the text selection range of the control                                                                       |
 
 ### Events
 
