@@ -80,7 +80,7 @@ Sometimes, an accordion may appear in the details of an Expansion Panel when mor
 ![](https://i.ibb.co/fS6s26p/Screenshot-2022-06-20-at-10-30-19.png)
 
 Other times, an Accordion may appear in a side panel e.g. to render some elaborate filter options. 
-![](https://i.ibb.co/qBzCBFF/Screenshot-2022-06-20-at-10-32-36.png)
+![](https://i.ibb.co/RTsHCmb/Screenshot-2022-06-20-at-10-32-36.png)
 
 There are two navigation modes that can be seen below
 1. [single expand prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3802&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3802&show-proto-sidebar=1)
