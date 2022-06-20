@@ -70,13 +70,25 @@ Astrea
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+The Accordion supports the exploration of information in a compact way through progressive disclosure of items/panels. It supports mouse and keyboard to facilitate ease of use, navigation and accessibility. 
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+The Accordion component lets the end-user interact with an overview of the data to see its full details for a collection of items/panels. It can be seen as a collection of vertically stacked Expansion Panels supporting simple navigation between them. The paradigm is frequently used to show simple or more complex FAQ sections with primarily textual content, but it is also possible to have actions and other elements in the details part. 
+
+Sometimes, an accordion may appear in the details of an Expansion Panel when more complex structures need to be presented creating some sort of shallow nesting. 
+![](https://i.ibb.co/fS6s26p/Screenshot-2022-06-20-at-10-30-19.png)
+
+Other times, an Accordion may appear in a side panel e.g. to render some elaborate filter options. 
+![](https://i.ibb.co/qBzCBFF/Screenshot-2022-06-20-at-10-32-36.png)
+
+There are two navigation modes that can be seen below
+1. [single expand prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3802&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3802&show-proto-sidebar=1)
+2. [multiple expand prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3329&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3329&show-proto-sidebar=1)
+
+The Accordion comes with the built-in styling from the Expansion Panel. The only extra care that has to be accounted for is that the Accordion size i.e. its width is propagated to each Expansion Panel in it and there is an 8px margin above and below the element in an expanded state.
+
+[Design hand-off in Figma with all themes and a prototype](https://www.figma.com/file/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=0%3A1)
 
 3.2. Developer Experience 
 
