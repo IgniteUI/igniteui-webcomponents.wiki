@@ -22,7 +22,7 @@ Astrea
 - [x] Design Manager: Svilen Dimchevski | Date: 20.06.2022
 
 ### Signed off by
-- [ ] Product Owner: Radoslav Mirchev | Date: 
+- [x] Product Owner: Radoslav Mirchev | Date: 20.06.2022
 - [ ] Platform Architect Damyan Petev | Date: 
 
 ## Revision History
