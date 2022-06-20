@@ -35,8 +35,8 @@ Astrea
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-> Accordion web component combining a collection of `IgcExpansionPanelComponent`s in a vertical layout. It allows the end-user to see an overview of data and dig into the details that come with it in an interactive fashion. The `Accordion` does not overload the user with information, making it compact in size and using progressive disclosure to unveil more of it. Its items are templatable out of the box since each of them is an `IgcExpansionPanelComponent` that comes with built-in templating. The Accordion has two interactive modes:
-* only one `igx-expansion-panel` can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time) [prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3802&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3802&show-proto-sidebar=1)
+The Accordion web component is combining a collection of `IgcExpansionPanelComponent`s in a vertical layout. It allows the end-user to see an overview of data and dig into the details that come with it in an interactive fashion. The `Accordion` does not overload the user with information, making it compact in size and using progressive disclosure to unveil more of it. Its items are customizable out of the box since each of them is an `IgcExpansionPanelComponent` that comes with built-in customization. The Accordion has two interactive modes:
+* only one `igc-expansion-panel` can be expanded at a time (expanding a collapsed panel would collapse the currently expanded one) [prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3802&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3802&show-proto-sidebar=1)
 * multiple `IgcExpansionPanelComponent`s can be expanded together, which means that only explicit user interaction or use of the API affects the state of the `Accordion` [prototype](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3329&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3329&show-proto-sidebar=1)
 
 ### Acceptance criteria 
@@ -45,7 +45,6 @@ Astrea
 - [ ] Sign off 
 - [ ] Available prototypes and Figma designs [ ]
 - [x] Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107)
- 
 
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -64,14 +63,15 @@ Astrea
 **End-user stories:**
  - Story 1: As an end-user, I want to be able to collapse all accordion items/panels at once, so that I can move on to the next section of the webpage.
  - Story 2: As an end-user, I want to be able to navigate the accordion and its items with the keyboard, so that I can navigate faster and take advantage of screen readers.
- - Story 3: As an end-user, I want to be able to expand all or only one branch at the time.
+ - Story 3: As an end-user, I want to be able to expand multiple or only one branch at a time.
 
 ## <a name='functionality'>3. Functionality</a>
 
-The Accordion supports the exploration of information in a compact way through progressive disclosure of items/panels. It supports mouse and keyboard to facilitate ease of use, navigation and accessibility. 
+The Accordion supports the exploration of information in a compact way through progressive disclosure of items/panels. It supports a mouse and keyboard to facilitate ease of use, navigation and accessibility. 
 
 
 3.1. End-User Experience 
+
 The Accordion component lets the end-user interact with an overview of the data to see its full details for a collection of items/panels. It can be seen as a collection of vertically stacked Expansion Panels supporting simple navigation between them. The paradigm is frequently used to show simple or more complex FAQ sections with primarily textual content, but it is also possible to have actions and other elements in the details part. 
 
 Sometimes, an accordion may appear in the details of an Expansion Panel when more complex structures need to be presented creating some sort of shallow nesting. 
@@ -98,8 +98,6 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 |Keys|Description|
 |----|-----------|
-| Tab | Moves the focus to the first(if the focus is before accordion)/next panel |
-| Shift + Tab | Moves the focus to the last(if the focus is after accordion)/previous panel |
 | Arrow Down | Move the focus to the panel below |
 | Arrow Up | Move the focus to the panel above |
 | Alt + Arrow Down | Expand the focused panel in the accordion |
@@ -122,8 +120,8 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| hideAll | Hide all opened expansion panels | `void` | N/A |
-| showAll | Show all closed expansion panels | `void` | N/A |
+| hideAll | Collapse all opened expansion panels | `void` | N/A |
+| showAll | Expand all closed expansion panels | `void` | N/A |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
