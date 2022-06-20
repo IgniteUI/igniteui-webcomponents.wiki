@@ -18,7 +18,7 @@ Astrea
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer: Martin Evtimov | Date: 
+- [x] Peer Developer: Martin Evtimov | Date: 20.06.2022
 - [x] Design Manager: Svilen Dimchevski | Date: 20.06.2022
 
 ### Signed off by
