@@ -13,7 +13,7 @@
 ### Owned by
 Astrea
 
-**Developer Name**: Monika Kirkova, Bozhidara Pachilova
+**Developer Name**: Bozhidara Pachilova
 
 **Designer Name**
 
