@@ -61,7 +61,10 @@ Display some information to the user or collect information using inputs.
 
 **End-user stories:**
 
- - Story 1: 
+ - Story 1: As an end user, I want to get a dialog inside my app, so that I can be notified upon important information that must be presented to me.
+ - Story 2: As an end user, I want to get title in the dialog, so that I can read the dialog.
+ - Story 3: As an end user, I want to get message in the dialog, so that I read more details about the dialog.
+ - Story 4: As an end user, I want to be prompted what actions have to take to dismiss the dialog.
 
 ## <a name='functionality'>3. Functionality</a>
 
