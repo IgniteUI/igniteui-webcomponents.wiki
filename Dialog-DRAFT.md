@@ -31,6 +31,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Dimitar Dimitrov                   | xx-Mar-2021       |                                           |
+| 1.1     | Radoslav Mirchev                   | 21-Jun-2022       | Adding End-user stories                   |
 
 ## <a name='overview'>1. Overview</a>
 
