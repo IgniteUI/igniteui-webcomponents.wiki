@@ -79,7 +79,6 @@ The `<igc-select>` component provides an input with a dropdown list allowing the
  - Story 01: I want to be able to select an item from a list of options, so that I can fill in an input from a list of pre-defined values.
  - Story 02: I want to be able to identify the selected item from the list of options, so that I can know which item is the currently selected one.
  - Story 03: I want to be able to navigate and select the list of options using my keyboard and mouse, so that I can use the best input method for me.
-
 ## <a name='functionality'>3. Functionality</a>
 
 ```html
