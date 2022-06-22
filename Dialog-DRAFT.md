@@ -95,11 +95,10 @@ Display some information to the user or collect information using inputs.
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `closeOnEscape` | Sets whether the dialog should be closed when pressing 'ESC' button. | `boolean` | `true` | `false` |
-| `closeOnOutsideClick` | Sets whether to close when clicking outside of the dialog. | `boolean` | `false` | `false` |
-| `focusTrap` | Sets whether the Tab key focus is trapped within the dialog when opened. | `boolean` | `true` | `false` |
-| `header` | Sets title of the header. | `string` |  | `false` |
-| `modal` | Sets whether the dialog should be shown as modal. | `boolean` | `true` | `false` |
-| `open` | State of the dialog | `boolean` |  | `false` |
+| `closeOnOutsideClick` | Sets whether the dialog should be closed when clicking outside of it. | `boolean` | `false` | `false` |
+| `title` | Sets the title of the dialog. | `string` |  | `false` |
+| `open` | State of the dialog indicating whether the dialog is available for interaction. | `boolean` |  | `true` |
+| `returnValue` | Sets the return value for the dialog. | `string` |  | `false` |
 
 ### Methods
 
@@ -109,23 +108,21 @@ Display some information to the user or collect information using inputs.
 | hide | Closes the dialog. |  |  |
 | toggle | Toggles the dialog between opened and closed. |  |  |
 
-TODO: should we emit events?
-
 ### Events
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | igcClosing | Emitted before the dialog is closed. |  |  |
 | igcClosed | Emitted after the dialog is closed. |  |  |
-<!-- | igcOpening | Emitted before the dialog is opened. |  |  |
-| igcOpened | Emitted after the dialog is opened. |  |  | -->
+| igcOpening | Emitted before the dialog is opened. |  |  |
+| igcOpened | Emitted after the dialog is opened. |  |  |
 
 ### Slots
 
 |Name|Description|
 |--|--|
 | (default) | Renders the content of the dialog. |
-| header | Renders content above the default slot. |
+| title | Renders title above the default slot. |
 | footer | Renders content below the default slot. |
 
 ### CSS Parts
@@ -133,7 +130,7 @@ TODO: should we emit events?
 |Name|Description|
 |--|--|
 | base | The base wrapper of the dialog. |
-| header  | The header container. |
+| title | The title container. |
 | footer  | The footer container. |
 | overlay | The overlay. |
 
