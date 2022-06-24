@@ -138,9 +138,9 @@ Wrapped long label to a second line
     <igc-tab panel="second">Item 2</igc-tab>
     <igc-tab panel="third" disabled>Item 3</igc-tab>
 
-    <igc-tab-panel slot="panel" name="first">Content 1</igc-tab-panel>
-    <igc-tab-panel slot="panel" name="second">Content 2</igc-tab-panel>
-    <igc-tab-panel slot="panel" name="third">Content 3</igc-tab-panel>
+    <igc-tab-panel slot="panel" id="first">Content 1</igc-tab-panel>
+    <igc-tab-panel slot="panel" id="second">Content 2</igc-tab-panel>
+    <igc-tab-panel slot="panel" id="third">Content 3</igc-tab-panel>
 </igc-tabs>
 ```
 
@@ -232,7 +232,7 @@ Wrapped long label to a second line
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `name`| The name used to identify the tab panel and link it to the header. | `string` | `undefined ` | `false` |
+| `id`| The id used to identify the tab panel and link it to the header. | `string` | `undefined ` | `false` |
 
 ### Slots
 
@@ -266,6 +266,7 @@ Wrapped long label to a second line
 
 * the element that contains the tab headers has `role="tablist"`;
 * the tab header has `role="tab"`;
+* the tab header has `aria-controls` linking it to the panel id;
 * the tab panel has  `role="tabpanel"`;
 * `aria-selected` - indicates the tab header is selected and its associated panel is displayed;
 * `aria-disabled` - indicates the tab header is disabled.
