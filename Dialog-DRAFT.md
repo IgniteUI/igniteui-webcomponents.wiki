@@ -20,7 +20,7 @@
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Radoslav Mirchev| Date: 
+- [ ] Radoslav Mirchev | Date: 
 - [ ] Radoslav Karaivanov | Date: 
 
 ### Definitions
@@ -32,14 +32,18 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Dimitar Dimitrov                   | xx-Mar-2021       |                                           |
 | 1.1     | Radoslav Mirchev                   | 21-Jun-2022       | Adding End-user stories                   |
+| 1.2     | Dimitar Dimitrov                   | 24-Jun-2022       | Update multiple sections                  |
 
 ## <a name='overview'>1. Overview</a>
 
-The `<igc-dialog >` supports dialog component that opens centered on top of the app content. With this component you can create custom alerts and dialogs.
+`igc-dialog` component informs users of something or asks for their input.
 
 ```html
-<igc-dialog>
-    ...
+<igc-dialog title="Dialog Title">
+    Dialog content goes here
+    <div slot="footer">
+        <igc-button>OK</igc-button>
+    </div>
 </igc-dialog>
 ```
 
@@ -47,9 +51,13 @@ The `<igc-dialog >` supports dialog component that opens centered on top of the 
 
 Display some information to the user or collect information using inputs.
 
-### Acceptance criteria 
+Provide `igc-dialog` component that supports the following features:
 
-...
+- trap the focus inside
+- separate area for title
+- separate area for content/inputs
+- separate area for actions
+- closing the dialog on submitting a form with attribute `method="dialog"`
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -57,7 +65,11 @@ Display some information to the user or collect information using inputs.
 
 **Developer stories:**
 
- - Story 1: 
+ - Story 1: As a developer, I want to be able to add a dialog to my application, so that I can inform or “ask” for input the end user.
+ - Story 2: As a developer, I want to add a title to the dialog.
+ - Story 3: As a developer, I want to add buttons to the dialog.
+ - Story 4: As a developer, I want to disable the rest of the app when a dialog is shown, so that I would make it mandatory for the end user to take action.
+ - Story 5: As a developer, I want to be able to customize the appearance of the dialog, so that it better fits the design language of my application.
 
 **End-user stories:**
 
@@ -138,10 +150,27 @@ Display some information to the user or collect information using inputs.
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
+- Dialog should have `role="dialog"` and `aria-labelledby`
+- Dialog should have header if `title` is set via attribute
+- Dialog should have header if `title` is set via `title` slot
+- Dialog should display contents from `footer` slot below header and content
+- Dialog should close with the appropriate `returnValue` when submitting a form with attribute `method="dialog"`
+- Dialog should show, hide, toggle and emit the corresponding events
+- Dialog should close on clicking outside of it when `closeOnOutsideClick="true"` and not closed when `closeOnOutsideClick="false"`
+- The `igcOpening` and `igcOpened` events are fired when the dialog is opened.
+- The `igcClosing` and `igcClosed` events are fired when the dialog is closed.
+
+**Manual**
+- Focus is trapped inside the dialog
+- If there is an opened dropdown (or other element that should handle ESC internally) in the dialog, pressing ESC once will close the dropdown and pressing it again will close the dialog
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+
+IgcDialog Content area:
+- `role` defaults to `dialog`.
+- `aria-labelledby` attribute defaults to the dialog title's id. 
 
 > **RTL Support**
 
