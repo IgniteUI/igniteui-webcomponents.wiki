@@ -5,8 +5,9 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [Test Scenarios](#test-scenarios)
-5. [Accessibility](#accessibility)
+4. [Design](#design)
+5. [Test Scenarios](#test-scenarios)
+6. [Accessibility](#accessibility)
 
 ### Owned by
 **Team Name**: CodeX
@@ -146,8 +147,10 @@ Provide `igc-dialog` component that supports the following features:
 | footer  | The footer container. |
 | overlay | The overlay. |
 
+## <a name='design'>4. Design</a>
+[Design Implementation](https://www.figma.com/file/LgTztHpwu79XdpMSJrAJwY/Dialog?node-id=0%3A1)
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+## <a name='test-scenarios'>5. Test Scenarios</a>
 
 **Automation**
 - Dialog should have `role="dialog"` and `aria-labelledby`
@@ -164,7 +167,7 @@ Provide `igc-dialog` component that supports the following features:
 - Focus is trapped inside the dialog
 - If there is an opened dropdown (or other element that should handle ESC internally) in the dialog, pressing ESC once will close the dropdown and pressing it again will close the dialog
 
-## <a name='accessibility'>5. Accessibility</a>
+## <a name='accessibility'>6. Accessibility</a>
 
 > **ARIA Support**
 
@@ -174,7 +177,7 @@ IgcDialog Content area:
 
 > **RTL Support**
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
