@@ -4,7 +4,7 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
+3. [Functionality](#functionality)/
 4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
@@ -205,8 +205,8 @@ The following properties are available on the `<igc-select-group>` component:
 | `select`            | Selects an item by value                                                                             | `value \| index`  |            |
 | `clearSelection`    | Clears current selection                                                                             | `void`            |            |
 | `navigateTo`        | Navigates to the item with specified value                                                           | `value \| index`  |            |
-| `reportValidity`    | Checks for validity and shows a validation message if the component is invalid.                      | `-`               |            |
-| `setCustomValidity` | Sets a custom validation message. If the message is not empty, the field will be considered invalid. | `message: string` |            |
+| `reportValidity`    | Checks for validity marks the component as invalid if no value and required.                         | `-`               |            |
+
 
 ### Events
 The following events are emitted for the `<igc-select>` component:
