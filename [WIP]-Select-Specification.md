@@ -117,7 +117,7 @@ The `<igc-select>` provides all `placement` options present in the `<igc-drop-do
 
 The `<igc-select>` component can be prefixed and/or suffixed by slotting in content via its `prefix` and `suffix` properties.
 
-The `<igc-select-item>` component allows the users to declaratively specify a list of options to be used by the `<igc-select>` control. Each item provides a `value` attribute that represents the data it carries upon selection. Additional content can be placed between the opening and closing brackets of the `<igc-select-item>` component. This content will only be used for visual purposes and will not be used in case the value attribute is not present on the `<igc-select-item>` component; Some or all items can be disabled via the `disabled` attribute. 
+The `<igc-select-item>` component allows the users to declaratively specify a list of options to be used by the `<igc-select>` control. Each item provides a `value` attribute that represents the data it carries upon selection. Additional content can be placed between the opening and closing brackets of the `<igc-select-item>` component. This content will only be used as value in case the value attribute is not present on the `<igc-select-item>` component; Some or all items can be disabled via the `disabled` attribute. 
 
 Multiple `<igc-select-item>`s can be placed between the opening and close brackets of an `<igc-select-group>` component. This component allows the users to visually group items together. The `<igc-select-group>` can be labelled via its `label` slot.
 
@@ -155,8 +155,6 @@ Pressing the `Esc` key closes the list of options without changing the selection
 | `Right`         | Activates the next item from the list of options.      |
 | `Up`            | Activates the previous item from the list of options.  |
 | `Left`          | Activates the previous item from the list of options.  |
-| `Home`          | Activates the first item from the list of options.     |
-| `End`           | Activates the last item from the list of options.      |
 | `Esc`           | Closes the list of options.                            |
 
 **Additional functionality:**
