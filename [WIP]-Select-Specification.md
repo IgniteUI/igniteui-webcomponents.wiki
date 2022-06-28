@@ -24,7 +24,7 @@ Web Development
 
 ### Requires approval from
 - [ ] [Silvia Ivanova](https://github.com/Sisivanova) | Date: 
-- [ ] [Svilen Dimchevski](https://github.com/SDimchevski) | Date: 
+- [ ] [Vasil Tashkov](https://github.com/IGSvt) | Date: 
 
 ### Signed off by
 - [ ] [Radoslav Mirchev](https://github.com/radomirchev) | Date: 
