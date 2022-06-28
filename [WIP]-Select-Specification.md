@@ -4,7 +4,7 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [Functionality](#functionality)/
+3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
