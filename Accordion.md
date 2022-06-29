@@ -23,7 +23,7 @@ Astrea
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 20.06.2022
-- [ ] Platform Architect Damyan Petev | Date: 
+- [x] Platform Architect Damyan Petev | Date: 2022-06-29
 
 ## Revision History
 
@@ -42,7 +42,7 @@ The Accordion web component is combining a collection of `IgcExpansionPanelCompo
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-- [ ] Sign off 
+- [x] Sign off 
 - [x] Available prototypes and Figma designs [[x](https://www.figma.com/proto/lt6YDm7XAej47YwfFXAzYJ/Accordion?node-id=2%3A3329&scaling=min-zoom&page-id=2%3A2955&starting-point-node-id=2%3A3329&show-proto-sidebar=1)]
 - [x] Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107)
 
@@ -56,7 +56,7 @@ The Accordion web component is combining a collection of `IgcExpansionPanelCompo
 - Story 1: As a developer, I want to create a simple accordion in a declarative fashion, showing a title when collapsed and complementing it with a text paragraph when expanded, so that I can display a compact FAQ section.
  - Story 2: As a developer, I want to be able to choose whether single or multiple panels can be expanded at the same time so that I can determine the accordion interactivity.
  - Story 3: As a developer, I expect that each `igc-expansion-panel` within an `igc-accordion` supports the same degree of customizations and styling as they normally do as a standalone component.
- - Story 4: As a developer, I want to be able to remove the default margins added to an expanded panel, so that it does not stand out as much from the rest of the accordion.
+ - Story 4: As a developer, I want to be able to remove the default margins added to an expanded panel, so that it does not stand out as much from the rest of the accordion (via CSS variable).
  - Story 5: As a developer, I expect the accordion is accessible and supports keyboard navigation out of the box.
  - Story 6: As a developer, I want to be able to place an accordion within another component e.g. a side panel, navigation drawer or dock-manager pane, so that I can create elaborate UIs.
 
@@ -96,6 +96,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 3.4. Keyboard Navigation
 
+When a header is focused:
 |Keys|Description|
 |----|-----------|
 | Arrow Down | Move the focus to the panel below |
@@ -113,7 +114,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` | |
+| singleBranchExpand | Allows only one panel to be expanded at a time | `boolean` | `false` | |
 | panels | Get all `IgcExpansionPanel` children of the accordion | `IgcExpansionPanelComponent[]` | |
 
 ### Methods
@@ -156,7 +157,8 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
-[fill from here](https://www.w3.org/TR/wai-aria-practices/#accordion)
+Per https://www.w3.org/WAI/ARIA/apg/patterns/accordion/ This spec covers the optional Arrows and Home/End navigation
+WAI-ARIA Roles, States, and Properties are implemented by the Expansion Panel, along with Space/Enter keyboard interaction and Tab navigation.
 
 > **RTL Support**
 
