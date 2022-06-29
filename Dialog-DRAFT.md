@@ -34,6 +34,7 @@
 | 1       | Dimitar Dimitrov                   | xx-Mar-2021       |                                           |
 | 1.1     | Radoslav Mirchev                   | 21-Jun-2022       | Adding End-user stories                   |
 | 1.2     | Dimitar Dimitrov                   | 24-Jun-2022       | Update multiple sections                  |
+| 1.3     | Stamen Stoychev                    | 29-Jun-2022       | Adding ARIA attributes as props           |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -112,6 +113,12 @@ Provide `igc-dialog` component that supports the following features:
 | `title` | Sets the title of the dialog. | `string` |  | `false` |
 | `open` | State of the dialog indicating whether the dialog is available for interaction. | `boolean` |  | `true` |
 | `returnValue` | Sets the return value for the dialog. | `string` |  | `false` |
+| `role` | Sets the role attribute of the dialog | `string` | | |
+| `aria-describedby` | Sets the `aria-describedby` property of the dialog element | `string` | | |
+| `aria-label | Sets the `aria-label` property of the dialog element | `string` | | |
+| `aria-labelledby | Sets the `aria-labelledby` property of the dialog element | `string` | | |
+
+> **Note:** `role`, `aria-describedby`, `aria-label` and `aria-labelledby` must be assigned to the actual `<dialog>` element and removed from the `<igc-dialog>` element.
 
 ### Methods
 
@@ -171,9 +178,12 @@ Provide `igc-dialog` component that supports the following features:
 
 > **ARIA Support**
 
-IgcDialog Content area:
+The aria attributes below should be exposed as properties so that they can be assigned to the actual `<dialog>` element.
+
 - `role` defaults to `dialog`.
-- `aria-labelledby` attribute defaults to the dialog title's id. 
+- `aria-describedby` attribute is not assigned by default
+- `aria-label` attribute is not assigned by default
+- `aria-labelledby` attribute defaults to the dialog title's id.
 
 > **RTL Support**
 
