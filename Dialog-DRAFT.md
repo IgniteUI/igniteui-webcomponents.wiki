@@ -115,8 +115,8 @@ Provide `igc-dialog` component that supports the following features:
 | `returnValue` | Sets the return value for the dialog. | `string` |  | `false` |
 | `role` | Sets the role attribute of the dialog | `string` | | |
 | `aria-describedby` | Sets the `aria-describedby` property of the dialog element | `string` | | |
-| `aria-label | Sets the `aria-label` property of the dialog element | `string` | | |
-| `aria-labelledby | Sets the `aria-labelledby` property of the dialog element | `string` | | |
+| `aria-label` | Sets the `aria-label` property of the dialog element | `string` | | |
+| `aria-labelledby` | Sets the `aria-labelledby` property of the dialog element | `string` | | |
 
 > **Note:** `role`, `aria-describedby`, `aria-label` and `aria-labelledby` must be assigned to the actual `<dialog>` element and removed from the `<igc-dialog>` element.
 
