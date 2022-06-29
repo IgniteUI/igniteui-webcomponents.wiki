@@ -43,7 +43,7 @@ The Accordion web component is combining a collection of `IgcExpansionPanelCompo
 > **Must-have before we can consider the feature a sprint candidate**
 
 - [ ] Sign off 
-- [ ] Available prototypes and Figma designs [ ]
+- [x] Available prototypes and Figma designs [x]
 - [x] Created file structure in Indigo_Platform [Accordion feature](https://infragistics.visualstudio.com/Indigo_Platform/_workitems/edit/17107)
 
 
