@@ -82,13 +82,11 @@ Provide `igc-dialog` component that supports the following features:
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+Dialogs inform users about a task. They can contain important information and require decisions to be taken. A Dialog is a type of modal window that appears on top of all the content to provide valuable information or ask for a decision. Dialogs disable all app functionality when they appear, and remain on screen until confirmed, dismissed, or a required action has been taken.
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+[Design hand-off in Figma with all themes](https://www.figma.com/file/LgTztHpwu79XdpMSJrAJwY/Dialog?node-id=0%3A1)
 
 3.2. Developer Experience 
 
