@@ -35,6 +35,8 @@
 | 1.1     | Radoslav Mirchev                   | 21-Jun-2022       | Adding End-user stories                   |
 | 1.2     | Dimitar Dimitrov                   | 24-Jun-2022       | Update multiple sections                  |
 | 1.3     | Stamen Stoychev                    | 29-Jun-2022       | Adding ARIA attributes as props           |
+| 1.4     | Svilen Dimchevski                  | 04-Jul-2022       | Update Functionality section              |
+
 
 ## <a name='overview'>1. Overview</a>
 
