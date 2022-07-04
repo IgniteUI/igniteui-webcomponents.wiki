@@ -200,11 +200,11 @@ Many locales use the same time period string, irrespective of the format specifi
 | -------------- | --------------- | -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `dir`          | `dir`           | `"ltr" \| "rtl" \| "auto"`       | "auto"   | The direction attribute of the control.                                                                                                  |
 | `label`        | `label`         | `string`                         |          | The label for the control.                                                                                                               |
-| `inputFormat`  | `input-format`  | `string`                        |          | The mask pattern to apply on the input.                                                                                                  |
+| `inputFormat`  | `input-format`  | `string`                        |          | The date pattern to apply on the input.                                                                                                  |
 | `placeholder`  | `placeholder`   | `string`                         |          | Placeholder for the input.                                                                                                               |
 | `prompt`       | `prompt`        | `string`                         |          | The prompt symbol to use for unfilled parts of the mask.   
 | `locale`       | `locale`        | `string`                         | "en"     | The locale settings used in displayFormat.    
-| `displayFormat`| `display-format`| `string`                         |          | The display value of the editor.                                                                             |
+| `displayFormat`| `display-format`| `string`                         |          | The display date pattern of the editor.                                                                             |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                    |
 | `value`        | `value`         | `Date`                         |          | The value of the input. |
 | `minValue`     | `min-value`      | `Date`                         |          | Sets the minimum value required for the editor to remain valid.
