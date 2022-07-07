@@ -114,7 +114,7 @@ When a header is focused:
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| singleBranchExpand | Allows only one panel to be expanded at a time | `boolean` | `false` | |
+| singleExpand | Allows only one panel to be expanded at a time | `boolean` | `false` | |
 | panels | Get all `IgcExpansionPanel` children of the accordion | `IgcExpansionPanelComponent[]` | |
 
 ### Methods
