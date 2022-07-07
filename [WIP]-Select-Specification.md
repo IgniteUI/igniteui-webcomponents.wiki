@@ -81,6 +81,8 @@ The `<igc-select>` component provides an input with a dropdown list allowing the
  - Story 03: I want to be able to navigate and select the list of options using my keyboard and mouse, so that I can use the best input method for me.
 ## <a name='functionality'>3. Functionality</a>
 
+Design handoff - https://www.figma.com/file/ZGvwW5t9020ZMVC1pLWtg5/Select-All-Themes?node-id=0%3A1
+
 ```html
 <igc-select 
     name="foods"
