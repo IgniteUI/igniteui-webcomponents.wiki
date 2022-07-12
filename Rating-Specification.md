@@ -38,7 +38,7 @@
 
 ### Signed off by
 
-- [x] Product Owner: Radoslav Mirchev | Date: 16-May-2022
+- [ ] Product Owner: Radoslav Mirchev | Date: 
 - [ ] Platform Architect: Damyan Petev | Date:
 
 ## Revision History
