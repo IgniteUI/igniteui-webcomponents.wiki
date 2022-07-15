@@ -193,7 +193,7 @@ The **`igc-rating-symbol`** expects two icons/symbols - one for the full(filled)
 ```html
 <igc-rating-symbol>
     <igc-icon collection="internal" name="star"></igc-icon>
-    <igc-icon collection="internal" name="star_border"></igc-icon>
+    <igc-icon collection="internal" name="star_border" slot="empty"></igc-icon>
 </igc-rating-symbol>
 ```
 
