@@ -172,7 +172,7 @@ and can allow the user to submit a rating of their own
 | Name | Description                               |
 | ---- | ----------------------------------------- |
 |      | Default slot for projected symbols/icons. |
-| value-label | Slot for value-label. |
+| `value-label` | Slot for value-label. |
 
 # igc-rating-symbol
 
@@ -183,7 +183,7 @@ Used when a custom icon/symbol/element needs to be passed to the igc-rating comp
 | Name  | Description                                     |
 | ----- | ----------------------------------------------- |
 |       | Default slot for projected full symbols/icons.  |
-| empty | Default slot for projected empty symbols/icons. |
+| `empty` | Default slot for projected empty symbols/icons. |
 
 ## Assumptions and limitations
 
