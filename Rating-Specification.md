@@ -50,6 +50,7 @@
 |       3 | Radoslav Karaivanov | 21-Dec-2021 | Updated specification   |
 |       4 | Radoslav Karaivanov | 27-Jan-2022 | Updated specification   |
 |       5 | Radoslav Karaivanov | 14-Feb-2022 | Finalized specification |
+|       6 | Simeon Simeonoff    | 15-Jul-2022 | Revised specification   |
 
 ## Overview
 
@@ -62,16 +63,17 @@ the user to submit a rating of their own.
 2. The component should represent a unit of information, like value.
 3. The component should provide a way to specify the maximum value that is possible to set.
 4. The component should provide a way to set a precision modifier to enable fraction values (e.g. 4.5 of 5).
-5. The component should provide a way to customize the visual representation of the elements corresponding to rated states.
-6. The component should provide a way to be disabled.
-7. The component should provide a way to add a corresponding label.
-8. The component should be interacted via mouse/touch.
-9. The component should be interacted via keyboard.
-10. The component should be accessible.
-11. The component should abide by LTR/RTL layouts.
-12. The component should emit an event when its value changes.
-13. The component should emit an event for the currently hovered symbol when hover is enabled.
-14. The component should be able to be set to a "read-only" state, that gives rate information but does not allow interaction.
+5. The component should provide a way to set the visual selection mode to single.
+6. The component should provide a way to customize the visual representation of the elements corresponding to rated states.
+7. The component should provide a way to be disabled.
+8. The component should provide a way to add a corresponding label.
+9. The component should be interacted via mouse/touch.
+10. The component should be interacted via keyboard.
+11. The component should be accessible.
+12. The component should abide by LTR/RTL layouts.
+13. The component should emit an event when its value changes.
+14. The component should emit an event for the currently hovered symbol when hover is enabled.
+15. The component should be able to be set to a "read-only" state, that gives rate information but does not allow interaction.
 
 ## User Stories
 
