@@ -137,7 +137,7 @@ and can allow the user to submit a rating of their own
 | `readonly`     | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component                                                                                                                                                      |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                         |
 | `step`         | `step`          | `number`                         | 1       | The minimum value change allowed.                                                                                                                                                             |
-|  ?`icon`         | `icon`          | `icon`                           | "star icon"    | The symbol which the rating will display.                                                                                                                                                     |
+|  `single`         | `single`          | `boolean`                           | false    | Enables single selection mode and sets the step to 1.                                                                                                                                                     |
 | `value`        | `value`         | `number`                         | 0       | The current value of the component                                                                                                                                                            |
 | `valueFormat`  | `value-format`  | `string`                         |         | A format string which sets aria-valuetext. All instances of '{0}' will be replaced<br />with the current value of the control.<br />Important for screen-readers and useful for localization. |
 
@@ -160,6 +160,19 @@ and can allow the user to submit a rating of their own
 | Part   | Description                                              |
 | ------ | -------------------------------------------------------- |
 | `base` | The main wrapper which holds all of the rating elements. |
+| `symbols` | The main wrapper which holds all individual symbol elements. |
+| `symbol` | The symbol element. |
+| `full` | The full symbol element. |
+| `empty` | The full symbol element. |
+| `label` | The label element. |
+| `value-label` | The value label element. |
+
+## Slots
+
+| Name | Description                               |
+| ---- | ----------------------------------------- |
+|      | Default slot for projected symbols/icons. |
+| value-label | Slot for value-label. |
 
 # igc-rating-symbol
 
@@ -167,13 +180,23 @@ Used when a custom icon/symbol/element needs to be passed to the igc-rating comp
 
 ## Slots
 
-| Name | Description                               |
-| ---- | ----------------------------------------- |
-|      | Default slot for projected symbols/icons. |
+| Name  | Description                                     |
+| ----- | ----------------------------------------------- |
+|       | Default slot for projected full symbols/icons.  |
+| empty | Default slot for projected empty symbols/icons. |
 
 ## Assumptions and limitations
 
 When custom content is provided by projecting it through the **`igc-rating-symbol`**, the **max** property of the rating component is set to follow the number of the declared rating symbols children.
+The **`igc-rating-symbol`** expects two icons/symbols - one for the full(filled) state and one for the empty state.
+
+```html
+<igc-rating-symbol>
+    <igc-icon collection="internal" name="star"></igc-icon>
+    <igc-icon collection="internal" name="star_border"></igc-icon>
+</igc-rating-symbol>
+```
+
 Thus changing it programmatically has not effect.
 
 The **max** property will update automatically
@@ -200,6 +223,7 @@ when **igc-rating-symbols** are added/removed from the DOM.
 - Setting the `hoverPreview` property to true enables preview behavior on mouse over.
 - The `size` property successfully changes icons' sizes and spacing between them.
 - The component supports setting a different symbol at each position.
+- The component supportts single selection mode.
 - The component is included in IgcFormComponent's \_controlsWithValue list.
 - The aria-labelledby, aria-valuemin, aria-valuemax and aria-valuenow aria attributes are properly initialized.
 
