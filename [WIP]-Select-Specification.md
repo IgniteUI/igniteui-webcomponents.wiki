@@ -24,11 +24,12 @@ Web Development
 
 ### Requires approval from
 - [ ] [Silvia Ivanova](https://github.com/Sisivanova) | Date: 
-- [ ] [Vasil Tashkov](https://github.com/IGSvt) | Date: 
+- [x] [Vasil Tashkov](https://github.com/IGSvt) | Date: 18.07.2022
 
 ### Signed off by
 - [ ] [Radoslav Mirchev](https://github.com/radomirchev) | Date: 
 - [ ] [Damyan Petev](https://github.com/damyanpetev) | Date: 
+- [x] [Svilen Dimchevski](https://github.com/sdimchevski) | Date: 18.07.2022
 
 ## Revision History
 
@@ -43,7 +44,6 @@ The `<igc-select>` component represents a control that provides a menu of option
 ### Objectives
 The `<igc-select>` component provides an input with a dropdown list allowing the selection of one or more items.
 
-> **End-to-end user experience [prototype](www.example.com)**
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
