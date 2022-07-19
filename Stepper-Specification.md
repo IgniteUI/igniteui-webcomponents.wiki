@@ -18,12 +18,12 @@ Astrea
 **Designer Name**
 
 ### Requires approval from
-- [] Peer Developer: Monika Kirkova | Date: 
-- [] Design Manager: Svilen Dimchevski | Date: 
+- [ ] Peer Developer: Monika Kirkova | Date: 
+- [ ] Design Manager: Svilen Dimchevski | Date: 
 
 ### Signed off by
-- [] Product Owner: Radoslav Mirchev | Date: 
-- [] Platform Architect Damyan Petev | Date: 
+- [ ] Product Owner: Radoslav Mirchev | Date: 
+- [ ] Platform Architect Damyan Petev | Date: 
 
 ## Revision History
 
@@ -51,9 +51,9 @@ Provide `igc-stepper` component that supports the following features:
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-- [] Sign off 
-- [] Available prototypes and Figma designs 
-- [x] Created file structure in Indigo_Platform
+- [ ] Sign off 
+- [ ] Available prototypes and Figma designs 
+- [ ] Created file structure in Indigo_Platform
 
 ## <a name='user-stories'>2. User Stories</a>
 
