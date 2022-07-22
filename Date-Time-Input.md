@@ -44,6 +44,7 @@
 | Version | Author              | Date        | Notes       |
 | ------: | ------------------- | ----------- | ----------- |
 |       1 | Ivaylo Barakov      | 20-Mar-2022 | First draft |
+|     1.01| Ivaylo Barakov      | 22-Jul-2022 | Edit "Custom display format" section |
 
 
 ## Overview
@@ -138,7 +139,7 @@ Furthermore, users can construct a displayFormat string using the supported symb
 
 Type | Format | Description | Example |
 |:---|:-------:|:-----------|:--------|
-Date | `d` | Minimum digits. | 7, 17 |
+Day of month | `d` | Minimum digits. | 7, 17 |
 || `dd` | Zero padded. | 07, 17 |
 Month | `M` | Minimum digits. | 3, 10 |
 || `MM` | Zero padded. | 03, 10 |
@@ -151,12 +152,12 @@ Year | `y` | Numeric | 2022
 || `yyyy` | Numeric  | 2022
 Hour 1-12 | `h` | Minimum digits | 1, 12
 || `hh` | Zero padded | 01, 12
-Hour 1-24 | `H` | Zero padded | 01, 23
+Hour 1-24 | `H` | Minimum digits | 1, 23
 || `HH` | Zero padded | 01, 23
-Minute | `m` | Minimum digits | 1, 60
-|| `mm` | Zero padded | 01, 60
-Second | `s` | Minimum digits | 1, 60
-|| `ss` | Zero padded | 01, 60
+Minute | `m` | Minimum digits | 1, 59
+|| `mm` | Zero padded | 01, 59
+Second | `s` | Minimum digits | 1, 59
+|| `ss` | Zero padded | 01, 59
 Time Period | `t` | Abbreviated | AM, PM 
 || `tt` | Abbreviated | AM, PM
 || `ttt` | Short | noon
@@ -266,7 +267,7 @@ Many locales use the same time period string, irrespective of the format specifi
 - Should correctly switch between pre-defined display formats
 - Should correctly clear value on clear
 - Should correctly increment/decrement
-- Should initialize new date on stepUp/Down if value is empty
+- Should initialize new date on stepUp/stepDown if value is empty
 - Should correctly set value by providing an ISO string
 - Should correctly increment/decrement different date/time parts based on spinDelta
 - Should correctly increment/decrement different date/time parts based on spinLoop
