@@ -27,7 +27,7 @@ Web Development
 - [x] [Vasil Tashkov](https://github.com/IGSvt) | Date: 18.07.2022
 
 ### Signed off by
-- [ ] [Radoslav Mirchev](https://github.com/radomirchev) | Date: 
+- [x] [Radoslav Mirchev](https://github.com/radomirchev) | Date: 28-Jul-2022
 - [ ] [Damyan Petev](https://github.com/damyanpetev) | Date: 
 - [x] [Svilen Dimchevski](https://github.com/sdimchevski) | Date: 18.07.2022
 
