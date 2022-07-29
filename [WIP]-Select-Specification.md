@@ -160,7 +160,7 @@ Pressing the `Esc` key closes the list of options without changing the selection
 | `Esc`           | Closes the list of options.                            |
 
 **Additional functionality:**
-Typing while the component is in focus will query the list of items and select the one that most closely matches the current user input.
+Typing while the component is in focus will query the list of items and select the one that most closely matches the current user input, unless the select menu is open in which case the matching item is activated.
 
 3.2. API
 
