@@ -81,6 +81,7 @@ Provide `igc-stepper` component that supports the following features:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
+
 The stepper is a collection of step header elements that let you navigate to different pieces of details for each step and the details view itself.
 
 Nesting steppers into each other is frustrating and destroys the UX. 
