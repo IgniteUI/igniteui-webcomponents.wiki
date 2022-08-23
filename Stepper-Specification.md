@@ -171,6 +171,13 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |disabled|Gets/sets whether the step is interactable.|`boolean`|`false`| |
 |complete|Gets/sets whether the step is completed.|`boolean`|`false`| |
 
+#### Slots
+|Name|Description|
+|--|--|
+|default| The content of the step. |
+|indicator| Renders the indicator of the step. By default, it displays the step index + 1. |
+|title| Renders the title of the step. |
+|sub-title| Renders the sub-title of the step. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
