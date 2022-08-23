@@ -68,7 +68,6 @@ Provide `igc-stepper` component that supports the following features:
  - Story 5: As a developer, I want to be able to customize the visual step element, so that I can add a graphic element in it.
  - Story 6: As a developer, I want to be able to choose the type of line that connects the steps. Possible options are dashed, solid and doted.
  - Story 7: As a developer, I want to be able to define the stepper as strictly linear (gated mode vs. ungated mode where you navigate steps freely), so that I don't let users to move to the next step unless everything up to it has been completed.
- - Story 8: As a developer, I want to be able to choose the animations applied to the stepper when the active step is changing.
 
 **End-user stories:**
  - Story 1: As an end-user, I want to have a clear visual indication of what I should expect from each step, so that I know which ones are relevant/important to me.
@@ -139,7 +138,7 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |--|--|--|--|--|
 | steps |Gets the steps that are rendered in the stepper.|`IgcStepComponent[]`| | |
 | orientation |Gets/sets the orientation of the stepper.| `horizontal \| vertical`| `horizontal`| |
-| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `indicator` | |
+| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | |
 | titlePosition |Gets/sets the position of the titles in the stepper.Default value is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| `bottom`| |
 | linear |Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.| `boolean` | `false` | |
 |contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | |
@@ -166,7 +165,7 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |index|Gets the step index inside of the stepper.|`number`| | |
-|isValid|Gets/sets whether the step is valid.|`boolean`|`true`| |
+|valid|Gets/sets whether the step is valid.|`boolean`|`true`| |
 |active|Gets/sets whether the step is activе. |`boolean`|`false`| |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`| |
 |disabled|Gets/sets whether the step is interactable.|`boolean`|`false`| |
