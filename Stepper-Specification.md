@@ -18,7 +18,7 @@ Astrea
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer: Monika Kirkova | Date: 
+- [x] Peer Developer: Monika Kirkova | Date: 23-Aug-22
 - [x] Design Manager: Svilen Dimchevski | Date: 23-Aug-22
 
 ### Signed off by
