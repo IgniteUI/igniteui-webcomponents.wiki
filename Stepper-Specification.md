@@ -139,7 +139,7 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 | steps |Gets the steps that are rendered in the stepper.|`IgcStepComponent[]`| | |
 | orientation |Gets/sets the orientation of the stepper.| `horizontal \| vertical`| `horizontal`| |
 | stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | |
-| titlePosition |Gets/sets the position of the titles in the stepper.Default value is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| `bottom`| |
+| titlePosition |Gets/sets the position of the titles in the stepper. Default behavior is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| N/A| |
 | linear |Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.| `boolean` | `false` | |
 |contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | |
 
