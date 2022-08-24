@@ -134,14 +134,14 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 
 #### Options
 
-|Name|Description|Type|Default value|Valid values|
+|Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| steps |Gets the steps that are rendered in the stepper.|`IgcStepComponent[]`| | |
-| orientation |Gets/sets the orientation of the stepper.| `horizontal \| vertical`| `horizontal`| |
-| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | |
-| titlePosition |Gets/sets the position of the titles in the stepper. Default behavior is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| N/A| |
-| linear |Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.| `boolean` | `false` | |
-|contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | |
+| steps |Gets the steps that are rendered in the stepper.|`IgcStepComponent[]`| | `false` |
+| orientation |Gets/sets the orientation of the stepper.| `horizontal \| vertical`| `horizontal`| `true` |
+| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | `false` |
+| titlePosition |Gets/sets the position of the titles in the stepper. Default behavior is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| N/A| `true` |
+| linear |Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.| `boolean` | `false` | `false` |
+|contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | `false` |
 
 #### Methods
 
@@ -162,14 +162,14 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 
 #### Options
 
-|Name|Description|Type|Default value|Valid values|
+|Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-|index|Gets the step index inside of the stepper.|`number`| | |
-|valid|Gets/sets whether the step is valid.|`boolean`|`true`| |
-|active|Gets/sets whether the step is activе. |`boolean`|`false`| |
-|optional|Gets/sets whether the step is optional.|`boolean`|`false`| |
-|disabled|Gets/sets whether the step is interactable.|`boolean`|`false`| |
-|complete|Gets/sets whether the step is completed.|`boolean`|`false`| |
+|index|Gets the step index inside of the stepper.|`number`| | `false` |
+|valid|Gets/sets whether the step is valid.|`boolean`|`true`| `true` |
+|active|Gets/sets whether the step is activе. |`boolean`|`false`| `true` |
+|optional|Gets/sets whether the step is optional.|`boolean`|`false`| `false` |
+|disabled|Gets/sets whether the step is interactable.|`boolean`|`false`| `true` |
+|complete|Gets/sets whether the step is completed.|`boolean`|`false`| `true` |
 
 #### Slots
 |Name|Description|
