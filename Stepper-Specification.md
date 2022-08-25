@@ -23,7 +23,7 @@ Astrea
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 22-Aug-22
-- [ ] Platform Architect Damyan Petev | Date: 
+- [x] Platform Architect Damyan Petev | Date: 25-Aug-22
 
 ## Revision History
 
