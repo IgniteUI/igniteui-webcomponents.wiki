@@ -44,15 +44,6 @@ The `<igc-select>` component represents a control that provides a menu of option
 ### Objectives
 The `<igc-select>` component provides an input with a dropdown list allowing the selection of one or more items.
 
-
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
-
-1.
-2.
-3.
-...
-
 ## <a name='user-stories'>2. User Stories</a>
 
 **Developer stories:**
