@@ -160,7 +160,7 @@ The following properties are available on the `<igc-select>` component:
 
 | Name          | Description                                                                                       | Type                       | Default value | Reflected |
 | ------------- | ------------------------------------------------------------------------------------------------- | -------------------------- | ------------- | --------- |
-| `open`        | Opens the list of items by default.                                                               | Boolean                    | `false`        | `false`   |
+| `open`        | Opens the list of items by default.                                                               | Boolean                    | `false`       | `false`   |
 | `name`        | Sets the name of the component.                                                                   | string                     | `-`           | `false`   |
 | `value`       | Sets the value of the component. Marks the item matching the value as selected.                   | string                     | `-`           | `false`   |
 | `disabled`    | Sets the disabled state of the component.                                                         | Boolean                    | `false`       | `true`    |
@@ -188,17 +188,17 @@ The following properties are available on the `<igc-select-group>` component:
 
 ### Methods
 
-| Name                | Description                                                                                          | Return type       | Parameters |
-| ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- | ---------- |
-| `focus`             | Focuses the component.                                                                               | `-`               |            |
-| `blur`              | Blurs the component.                                                                                 | `-`               |            |
-| `toggle`            | Toggles the list of options                                                                          | `void`            |            |
-| `show`              | Shows the list of options                                                                            | `void`            |            |
-| `hide`              | Hides the list of options                                                                            | `void`            |            |
-| `select`            | Selects an item by value                                                                             | `value \| index`  |            |
-| `clearSelection`    | Clears current selection                                                                             | `void`            |            |
-| `navigateTo`        | Navigates to the item with specified value                                                           | `value \| index`  |            |
-| `reportValidity`    | Checks for validity marks the component as invalid if no value and required.                         | `-`               |            |
+| Name             | Description                                                                  | Return type     | Parameters              |
+| ---------------- | ---------------------------------------------------------------------------- | --------------- | ----------------------- |
+| `focus`          | Focuses the component.                                                       | `-`             | `options: FocusOptions` |
+| `blur`           | Blurs the component.                                                         | `void`          | `-`                     |
+| `toggle`         | Toggles the list of options.                                                 | `void`          | `-`                     |
+| `show`           | Shows the list of options.                                                   | `void`          | `-`                     |
+| `hide`           | Hides the list of options.                                                   | `void`          | `-`                     |
+| `select`         | Selects an item by value.                                                    | `IgcSelectItem` | `value \| index`        |
+| `clearSelection` | Clears current selection.                                                    | `void`          | `-`                     |
+| `navigateTo`     | Navigates to the item with specified value.                                  | `IgcSelectItem` | `value \| index`        |
+| `reportValidity` | Checks for validity marks the component as invalid if no value and required. | `boolean`       | `-`                     |
 
 
 ### Events
