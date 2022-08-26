@@ -102,7 +102,7 @@ Design handoff - https://www.figma.com/file/ZGvwW5t9020ZMVC1pLWtg5/Select-All-Th
 </igc-select>
 ```
 
-The above example shows an optional usage of the `<igc-select>` component. It is given a `name` so that it can be registered and used inside an `<igc-form>`. The `label` attribute labels the input portion of the `<igc-select>` control. The `placeholder` attribute provides a text to be used if no value is selected. The `helper-text` slot provides for additional text to be placed along the bottom edge of the control. The size of the component can be controlled via the `size` attribute, as per usual it can vary between `small`, `medium`, and `large`. If the `outlined` attribute is present the component will be styled differently only in its `material` version. The `value` attribute should be used to select an item from the list of items. The `<igc-select>` control also supports most of the `<igc-input>` attribute, such as `required`, `disabled`, `autofocus`, `autocomplete`, etc.
+The above example shows an optional usage of the `<igc-select>` component. It is given a `name` so that it can be registered and used inside an `<igc-form>`. The `label` attribute labels the input portion of the `<igc-select>` control. The `placeholder` attribute provides a text to be used if no value is selected. The `helper-text` slot provides for additional text to be placed along the bottom edge of the control. The size of the component can be controlled via the `size` attribute, as per usual it can vary between `small`, `medium`, and `large`. If the `outlined` attribute is present the component will be styled differently only in its `material` version. The `value` attribute should be used to select an item from the list of items. The `<igc-select>` control also supports most of the `<igc-input>` attribute, such as `required`, `disabled`, `autofocus`, etc.
 
 The `<igc-select>` component can be padded using a header and/or footer. The `header` and `footer` slots can be used for that.
 
@@ -306,8 +306,8 @@ The `<igc-select-group>` component provides the following slots:
     - `aria-describedby` - `helper-text`???
     - `aria-haspopup` - `true`
     - `aria-expanded` - controlled via the value of the `open` property
-    - `aria-activedescendant` - to be linked to the encapsulated dropdown item
     - `aria-owns` - to be linked to the encapsulated dropdown
+    - `aria-disabled` - set to the disabled attribute of the component
 * `<igc-select-item selected>` item - aria-selected="true" (https://www.w3.org/TR/wai-aria-1.1/#aria-selected) - provided by the `<igc-dropdown-item>` item
 * `<igc-select-item>` - role="option" - provided by the `<igc-dropdown-item>` item
 * `<igc-select-group>` - role="group" - provided by the `<igc-dropdown-item>` item
