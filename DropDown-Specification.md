@@ -143,7 +143,7 @@ The ***igc-dropdown-group*** component can be used inside the ***igc-dropdown***
 
 ### 3.3. Keyboard Navigation
 
-The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER key. Pressing UP and DOWN keys activates the previous/next item but is not changing the selection. Pressing ENTER key is closing the dropdown after changing the selection.
+The default way to select an item from the dropdown is by mouse click. Keyboard selection is done using the ENTER key. Pressing UP and DOWN or LEFT and RIGHT keys activates the previous/next item but is not changing the selection. Pressing ENTER key is closing the dropdown after changing the selection.
 Pressing the Esc key closes the dropdown without changing the selection.
 
 **Note**: The dropdown itself has no tabIndex and is not focusable by default. This way we allow the dropdown's target to keep the focus if necessary.
