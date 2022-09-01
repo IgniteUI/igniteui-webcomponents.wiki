@@ -187,7 +187,6 @@ Represents a Dialog component.
 - Dialog should close with the appropriate `returnValue` when submitting a form with attribute `method="dialog"`
 - Dialog should show, hide, toggle and emit the corresponding events
 - Dialog should close on clicking outside of it when `closeOnOutsideClick="true"` and not closed when `closeOnOutsideClick="false"`
-- The `igcOpening` and `igcOpened` events are fired when the dialog is opened.
 - The `igcClosing` and `igcClosed` events are fired when the dialog is closed.
 
 **Manual**
