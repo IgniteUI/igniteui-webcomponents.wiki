@@ -1,0 +1,149 @@
+# Paginator Specification 
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [Test scenarios](#tests)
+7. [References](#references)
+8. [Dependencies](#dependencies)
+
+### Owned by
+**Team Name**: Design and Web Development
+
+**Developer Name**: 
+
+**Designer Name**:
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Design Manager Name | Date: 
+
+### Signed off by
+- [ ] Radoslav Mirchev| Date: 
+- [ ] Radoslav Karaivanov | Date: 
+
+## Revision History
+
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+|    1    |         Silvia Ivanova             |  16-Sep-2022      |                                           |
+|         |                                    |                   |                                           |
+
+## <a name='overview'>1. Overview</a>
+
+The `igc-paginator` component is used to divide a set of data into a number of similar pages. 
+
+### Objectives
+
+The component enables the users to select a specific page or easily navigate through a range of pages. It should display a dropdown that is used for defining the number of items shown on each page along with action buttons for changing the page.
+
+## <a name='user-stories'>2. User Stories</a>
+
+### Developer Stories
+
+#### As a developer, I want to
+
+* be able to set the number of visible items per page 
+* be notified when the number of visible items per page has changed
+* be able to navigate through the pages
+* be notified when the current page has changed
+* be able to enable/disable or hide the dropdown list
+* be able to enable/disable or hide the navigation buttons
+
+#### As an end user, I want to
+
+* be able to see how many records are currently being displayed per page
+* be able to select the number of visible items per page
+* be able to see on which page I am currently at
+* be able to see the total number of pages
+* be able to navigate to the first/last page through an action button
+* be able to navigate to the previous/next page through an action button
+* be able to change the size of the component
+
+## <a name='functionality'>3. Functionality</a>
+
+### 3.1. End User Experience
+
+
+### 3.2. Developer Experience
+
+
+### 3.3. Keyboard Navigation
+
+
+### 3.4. API
+#### Properties
+
+
+#### Methods
+
+
+| Name   | Description             | Parameters    |
+|--------|-------------------------|---------------|
+|   |  |          |
+|   |  |          |
+|   |  |          |
+|   |  |          |
+|   |  |          |
+|   |  |          |
+ 
+#### Events
+
+
+| Name         | Description                                                             | Cancelable | Parameters |
+|--------------|-------------------------------------------------------------------------|------------|------------|
+| igcPageChange      | Emitted when the current page has changed                    | false   |  |
+| igcPerPageChange   | Emitted when the value of the `perPage` property has changed | false   |  |
+| igcPaging          | Emitted before paging is performed                           | true    |  |
+| igcPagingDone      | Emitted after paging is performed                            | false   |  |
+| igcDensityChanged  | Emitted when the size of the component has changed           | false   |  |
+
+
+#### Slots
+
+| Name | Description |
+|--|--|
+|  |  |
+|  |  |
+
+
+| Name | Description |
+|--|--|
+| |  |
+| |  |
+| |  |
+
+
+## <a name='aria-support'>4. ARIA Support</a>
+
+The following components get the corresponding aria attributes:
+* 
+* 
+* 
+
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+
+* 
+* 
+
+## <a name='tests'>6. Test Scenarios</a>
+### Automated
+* 
+* 
+* 
+* 
+* 
+
+### Manual
+* 
+* 
+* 
+* 
+
+## <a name='references'>7. References</a>
+
+## <a name='dependencies'>8. Dependencies</a>
