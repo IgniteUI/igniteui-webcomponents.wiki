@@ -6,10 +6,9 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test scenarios](#tests)
-7. [References](#references)
-8. [Dependencies](#dependencies)
+5. [Test scenarios](#tests)
+6. [References](#references)
+7. [Dependencies](#dependencies)
 
 ### Owned by
 **Team Name**: Design and Web Development
@@ -30,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-|    1    |         Silvia Ivanova             |  16-Sep-2022      |                                           |
+|    1    |         Silvia Ivanova             |  16-Sep-2022      | Initial Draft                             |
 |         |                                    |                   |                                           |
 
 ## <a name='overview'>1. Overview</a>
@@ -68,9 +67,14 @@ The component enables the users to select a specific page or easily navigate thr
 
 ### 3.1. End User Experience
 
+The paginator component should display a select controlling the number of visible items per page along with buttons for navigating through the pages.
 
 ### 3.2. Developer Experience
 
+```html
+<igc-paginator totalRecord="20" perPage="5">
+</igc-paginator>
+```
 
 ### 3.3. Keyboard Navigation
 
@@ -78,9 +82,13 @@ The component enables the users to select a specific page or easily navigate thr
 ### 3.4. API
 #### Properties
 
+| Name         | Description             | Type    |  Default Value | Reflected |
+|--------------|-------------------------|---------|----------------|-----------|
+| perPage      | Set the number of visible items per page  | number |   | false |
+| totalRecords | Set the total records                     | number |   | false |
+|              |  |          |   |   |
 
 #### Methods
-
 
 | Name   | Description             | Parameters    |
 |--------|-------------------------|---------------|
@@ -92,7 +100,6 @@ The component enables the users to select a specific page or easily navigate thr
 |   |  |          |
  
 #### Events
-
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
@@ -110,6 +117,7 @@ The component enables the users to select a specific page or easily navigate thr
 |  |  |
 |  |  |
 
+#### CSS Parts
 
 | Name | Description |
 |--|--|
@@ -120,30 +128,19 @@ The component enables the users to select a specific page or easily navigate thr
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-The following components get the corresponding aria attributes:
-* 
-* 
-* 
+* `igc-page-nav` - role="navigation"
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-
-* 
-* 
-
-## <a name='tests'>6. Test Scenarios</a>
-### Automated
+## <a name='tests'>5. Test Scenarios</a>
+### Automation
 * 
 * 
 * 
 * 
 * 
 
-### Manual
-* 
-* 
-* 
-* 
 
-## <a name='references'>7. References</a>
+## <a name='references'>6. References</a>
 
-## <a name='dependencies'>8. Dependencies</a>
+* https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Paging-Specification
+
+## <a name='dependencies'>7. Dependencies</a>
