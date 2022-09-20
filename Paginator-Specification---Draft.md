@@ -68,9 +68,21 @@ The component enables the users to easily navigate through a range of pages. It 
 
 ## <a name='functionality'>3. Functionality</a>
 
+*  **Pagination in Grid**
+
+When used inside a Grid component, the paginator should be displayed at the bottom of the grid. If the grid has a summary, the paging row should be placed after the summary. Changing the number of visible grid rows per page may result in a different total number of grid pages. The number of pages depends on the total number of grid rows and the rows displayed per page.
+
+*  **Pagination in Tree Grid**
+
+When the paginator is integrated with a Tree Grid component, the number of displayed items includes all grid rows regardless of their level. If an end user collapse/expands some of the rows that have nested items, that would affect the total number of pages within the grid. 
+
+*  **Pagination in Hierarchical Grid**
+
+When the paginator is integrated with a Hierarchical Grid component, each grid has its own paging. If a grid doesn't have any records, the paginator won't be displayed. The paginator component on the top parent level is indicating the number of items only on its level, without including nested items.
+
 ### 3.1. End User Experience
 
-The paginator component should display a select controlling the number of visible items per page along with buttons for navigating through the pages.
+The paginator component should display a select controlling the number of visible items per page along with buttons for navigating through the pages. By default, the select should be positioned on the left end of the paginator row and the buttons should be on the right one.
 
 ### 3.2. Developer Experience
 
@@ -165,8 +177,8 @@ The paginator component should display a select controlling the number of visibl
 
 ## <a name='tests'>5. Test Scenarios</a>
 ### Automation
-* Should initilize the component properly with default property values.
-* Should initilize the component properly with passed property values.
+* Should initialize the component properly with default property values.
+* Should initialize the component properly with passed property values.
 * Should set the paginator visible records per page correctly.
 * Should set the paginator total records correctly.
 * Should set the paginator select options correctly.
