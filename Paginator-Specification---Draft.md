@@ -38,7 +38,7 @@ The `igc-paginator` component is used to divide a set of data into a number of s
 
 ### Objectives
 
-The component enables the users to select a specific page or easily navigate through a range of pages. It should display a dropdown that is used for defining the number of items shown on each page along with action buttons for changing the page.
+The component enables the users to easily navigate through a range of pages. It should display a select with options for defining the number of items shown on each page along with buttons for changing the page.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -50,8 +50,10 @@ The component enables the users to select a specific page or easily navigate thr
 * be notified when the number of visible items per page has changed
 * be able to navigate through the pages
 * be notified when the current page has changed
-* be able to enable/disable or hide the dropdown list
+* be able to enable/disable or hide the select options
 * be able to enable/disable or hide the navigation buttons
+* be able to set the paginator size
+* be able to customize the paginator giving different combinations of colors for background and foreground elements
 
 #### As an end user, I want to
 
@@ -59,9 +61,10 @@ The component enables the users to select a specific page or easily navigate thr
 * be able to select the number of visible items per page
 * be able to see on which page I am currently at
 * be able to see the total number of pages
-* be able to navigate to the first/last page through an action button
-* be able to navigate to the previous/next page through an action button
+* be able to navigate to the first/last page through icon buttons
+* be able to navigate to the previous/next page through icon buttons
 * be able to change the size of the component
+* be able to define a custom content
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -72,34 +75,37 @@ The paginator component should display a select controlling the number of visibl
 ### 3.2. Developer Experience
 
 ```html
-<igc-paginator totalRecord="20" perPage="5">
+<igc-paginator perPage="5">
 </igc-paginator>
 ```
 
-### 3.3. Keyboard Navigation
+### 3.3. Keyboard Navigation ??
 
 
 ### 3.4. API
 #### Properties
 
+`IgcPaginatorComponent`
+
 | Name         | Description             | Type    |  Default Value | Reflected |
 |--------------|-------------------------|---------|----------------|-----------|
-| perPage      | Set the number of visible items per page  | number |   | false |
+| perPage      | Set the number of visible items per page  | number | 15 | false |
 | totalRecords | Set the total records                     | number |   | false |
-|              |  |          |   |   |
+| selectOptions ? | Sets custom options in the select of the paginator | string |   | false |
 
 #### Methods
 
+`IgcPaginatorComponent`
+
 | Name   | Description             | Parameters    |
 |--------|-------------------------|---------------|
-|   |  |          |
-|   |  |          |
-|   |  |          |
-|   |  |          |
-|   |  |          |
-|   |  |          |
+| nextPage | Navigates to the next page if the paginator is not already at the last one | |
+| previousPage | Navigates to the previous page if the paginator is not already at the first one | |
+| paginate | Navigates to specific page index | `index` |
  
 #### Events
+
+`IgcPaginatorComponent`
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
@@ -109,35 +115,66 @@ The paginator component should display a select controlling the number of visibl
 | igcPagingDone      | Emitted after paging is performed                            | false   |  |
 | igcDensityChanged  | Emitted when the size of the component has changed           | false   |  |
 
-
 #### Slots
+
+`IgcPaginatorComponent`
 
 | Name | Description |
 |--|--|
-|  |  |
-|  |  |
+| (default) | Renders the paginator's content |
+
+`IgcPageSizeComponent`
+
+| Name | Description |
+|--|--|
+| (default) | Renders the page size content |
+| label | Renders the page size label |
+
+`IgcPageNavComponent`
+
+| Name | Description |
+|--|--|
+| (default) | Renders the page navigation content |
+| text | Renders the page navigation text |
+
+`IgcPaginatorContentComponent` ???
 
 #### CSS Parts
 
+`IgcPaginatorComponent`
+
 | Name | Description |
 |--|--|
-| |  |
-| |  |
-| |  |
+| base | The base wrapper of the paginator |
 
+`IgcPageSizeComponent`
+
+| Name | Description |
+|--|--|
+| base | The base wrapper of the page size |
+
+`IgcPageNavComponent`
+
+| Name | Description |
+|--|--|
+| base | The base wrapper of the page navigation |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-* `igc-page-nav` - role="navigation"
+* `IgcPageNavComponent` - role="navigation"
 
 ## <a name='tests'>5. Test Scenarios</a>
 ### Automation
-* 
-* 
-* 
-* 
-* 
-
+* Should initilize the component properly with default property values.
+* Should initilize the component properly with passed property values.
+* Should set the paginator visible records per page correctly.
+* Should set the paginator total records correctly.
+* Should set the paginator select options correctly.
+* Should display custom content placed between the opening and closing tags of the paginator.
+* Should navigate through the pages using navigation buttons.
+* Should fire event when the current page has changed.
+* Should fire event when the value of the `perPage` property has changed.
+* Should fire event when the size of the component has changed.
 
 ## <a name='references'>6. References</a>
 
