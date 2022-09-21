@@ -147,7 +147,8 @@ The paginator component should display a select controlling the number of visibl
 | Name | Description |
 |--|--|
 | (default) | Renders the page navigation content |
-| text | Renders the page navigation text |
+| previous | Renders previous and first page buttons |
+| next | Renders next and last page buttons |
 
 `IgcPaginatorContentComponent` ???
 
