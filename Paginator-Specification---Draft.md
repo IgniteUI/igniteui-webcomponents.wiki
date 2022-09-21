@@ -125,7 +125,7 @@ The paginator component should display a select controlling the number of visibl
 | igcPerPageChange   | Emitted when the value of the `perPage` property has changed | false   |  |
 | igcPaging          | Emitted before paging is performed                           | true    |  |
 | igcPagingDone      | Emitted after paging is performed                            | false   |  |
-| igSizeChanged ??   | Emitted when the size of the component has changed           | false   |  |
+| igcSizeChanged ??   | Emitted when the size of the component has changed           | false   |  |
 
 #### Slots
 
