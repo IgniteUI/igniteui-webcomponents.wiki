@@ -103,7 +103,7 @@ The paginator component should display a select controlling the number of visibl
 |--------------|-------------------------|---------|----------------|-----------|
 | perPage      | Set the number of visible items per page  | number | 15 | false |
 | totalRecords | Set the total records                     | number |   | false |
-| selectOptions ? | Sets custom options in the select of the paginator | string |   | false |
+| selectOptions | Sets custom options in the select of the paginator | string |   | false |
 
 #### Methods
 
@@ -121,11 +121,9 @@ The paginator component should display a select controlling the number of visibl
 
 | Name         | Description                                                             | Cancelable | Parameters |
 |--------------|-------------------------------------------------------------------------|------------|------------|
-| igcPageChange      | Emitted when the current page has changed                    | false   |  |
 | igcPerPageChange   | Emitted when the value of the `perPage` property has changed | false   |  |
 | igcPaging          | Emitted before paging is performed                           | true    |  |
 | igcPagingDone      | Emitted after paging is performed                            | false   |  |
-| igcSizeChanged ??   | Emitted when the size of the component has changed           | false   |  |
 
 #### Slots
 
@@ -142,6 +140,8 @@ The paginator component should display a select controlling the number of visibl
 | (default) | Renders the page size content |
 | label | Renders the page size label |
 
+without slots; label should be property
+
 `IgcPageNavComponent`
 
 | Name | Description |
@@ -149,8 +149,6 @@ The paginator component should display a select controlling the number of visibl
 | (default) | Renders the page navigation content |
 | previous | Renders previous and first page buttons |
 | next | Renders next and last page buttons |
-
-`IgcPaginatorContentComponent` ???
 
 #### CSS Parts
 
@@ -187,7 +185,6 @@ The paginator component should display a select controlling the number of visibl
 * Should navigate through the pages using navigation buttons.
 * Should fire event when the current page has changed.
 * Should fire event when the value of the `perPage` property has changed.
-* Should fire event when the size of the component has changed.
 
 ## <a name='references'>6. References</a>
 
