@@ -138,10 +138,10 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |--|--|--|--|--|
 | steps |Gets the steps that are rendered in the stepper.|`IgcStepComponent[]`| | `false` |
 | orientation |Gets/sets the orientation of the stepper.| `horizontal \| vertical`| `horizontal`| `true` |
-| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | `false` |
-| titlePosition |Gets/sets the position of the titles in the stepper. Default behavior is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| N/A| `true` |
+| stepType |Gets/sets the type of the steps in the stepper.| `indicator \| title \| full`| `full` | `true` |
+| titlePosition |Gets/sets the position of the titles in the stepper. Default behavior is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.| `bottom \| top \| end \| start`| N/A| `false` |
 | linear |Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.| `boolean` | `false` | `false` |
-|contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | `false` |
+|contentTop|Whether the content of the steps should be displayed above the steps header when the stepper orientation is Horizontal.| `boolean` | `false` | `true` |
 
 #### Methods
 
@@ -165,7 +165,7 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 |index|Gets the step index inside of the stepper.|`number`| | `false` |
-|valid|Gets/sets whether the step is valid.|`boolean`|`true`| `true` |
+|invalid|Gets/sets whether the step is invalid.|`boolean`|`false`| `true` |
 |active|Gets/sets whether the step is activе. |`boolean`|`false`| `true` |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`| `false` |
 |disabled|Gets/sets whether the step is interactable.|`boolean`|`false`| `true` |
@@ -177,46 +177,83 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 |default| The content of the step. |
 |indicator| Renders the indicator of the step. By default, it displays the step index + 1. |
 |title| Renders the title of the step. |
-|sub-title| Renders the sub-title of the step. |
+|subtitle| Renders the subtitle of the step. |
+
+#### CSS Parts
+| Part        | Description                                      |
+|-------------|--------------------------------------------------|
+|`header-container`|Wrapper of the step's `header` and its separators.|
+|`disabled`|Indicates a disabled state. Applies to `header-container`.|
+|`complete-start`|Indicates a complete state of the current step. Applies to `header-container`.|
+|`complete-end`|Indicates a complete state of the previous step. Applies to `header-container`.|
+|`optional`|Indicates an optional state. Applies to `header-container`.|
+|`invalid`|Indicates an invalid state. Applies to `header-container`.|
+|`top`|Indicates that the title should be above the indicator. Applies to `header-container`.|
+|`bottom`|Indicates that the title should be below the indicator. Applies to `header-container`.|
+|`start`|Indicates that the title should be before the indicator. Applies to `header-container`.|
+|`end`|Indicates that the title should be after the indicator. Applies to `header-container`.|
+|`header`|Wrapper of the step's `indicator` and `text`.|
+|`indicator`|The indicator of the step.|
+|`text`|Wrapper of the step's `title` and `subtitle`.|
+|`empty`|Indicates that no title and subtitle has been provided to the step. Applies to `text`.|
+|`title`|The title of the step.|
+|`subtitle`|The subtitle of the step.|
+|`body`|Wrapper of the step's `content`.|
+|`content`|The steps `content`.|
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 ### Basic
-- Should render a stepper containing a sequence of steps
-- Should not allow activating a step with the next/prev methods when disabled is set to true
-- Should not allow moving forward to the next step in linear mode if the previous step is invalid
-- Should emit ing and ed events when a step is activated
-- Should be able to cancel the igcActiveStepChanging event
-- Should expand a step through UI by activating it
+- Should render a horizontal stepper containing a sequence of steps
 - Should expand a step through API by activating it
-- Should determine the steps that are marked as visited based on the active step
+- Should expand a step through UI by activating it
+- Should not allow activating a step with the next/prev methods when disabled is set to true
+- Should do nothing when all steps are not accessible and next/prev methods are called
+- Should not allow activating more than one step at a time
+- Should not change the active step when the navigateTo method is called with a mismatched index
+- Should properly set the active state of the steps when the active step is removed dynamically
+- Should activate a step when it is set to be active and disabled initially
+- Should properly set the active step of the stepper when an active step is added dynamically
+- Should emit ing and ed events when a step is activated through UI
+- Should not emit events when a step is activated through API
+- Should be able to cancel the igcActiveStepChanging event
+- Should not mark a step as visited if it has not been activated before
+- Should determine the steps that are marked as visited based on the active step in linear mode
+- Should activate the first accessible step and clear the visited steps collection when the stepper is reset
 - Should determine the steps that are disabled in linear mode based on the validity of the active step
+- Should not allow moving forward to the next step in linear mode if the previous step is invalid
+- Should set a step to be accessible in linear mode if the previous accessible step is being disabled
+- Should set a step to be not accessible in linear mode if before it is inserted a new invalid step
+- Should properly set the linear disabled steps when the active step is removed from the DOM
+- Should set a step to be accessible if the previous one is being removed from the DOM and was accessible before that
+- Should set a newly added step to be accessible if is inserted before the active step
+- Should not set previous steps to be accessible if a linear disabled step's invalid or disabled states are changed through API
+- Should set a step to be accessible in linear mode if the previous one is accessible and optional
 
 ### Appearance
-- Should apply the appropriate class to a stepper in horizontal mode
-- Should indicate the currently active step
+- Should apply the appropriate attribute to a stepper in a horizontal and vertical orientation
+- Should properly render the step's layout
+- Should apply the appropriate part to the header container of a step that is disabled or linear disabled
 - Should indicate that a step is completed
+- Should properly indicate where a completed step starts and ends
+- Should apply the appropriate part to the header container of an optional step
 - Should indicate that a step is invalid
+- Should apply the appropriate part to the header container of an invalid step
+- Should apply the appropriate part to the header container of a step that has no title and subtitle
+- Should indicate which is the currently active step
+- Should place the title in the step element according to the specified titlePosition when stepType is set to "full"
 - Should render the visual step element according to the specified stepType
-- Should place the title in the step element according to the specified title position when stepType is set to “full”
-- Should indicate each step with a corresponding number when igxStepIndicator is not specified in the step template and stepType is either “indicator” or “full”
+- Should indicate each step with a corresponding number when the steps' indicators are not specified and stepType is either “indicator” or “full”
 - Should be able to display the steps' content above the steps headers when the stepper is horizontally orientated
-- Should render step indicator and title when such are defined in the template
-- Should allow overriding the default invalid, completed and active indicators
-- Should render dynamically added step and properly set the linear disabled steps with its addition
-- Should activate the first accessible step and clear the visited steps collection when the stepper is reset
+- Should properly render the step's content in a vertical orientation when contentTop is set to true
 
 ### Keyboard Navigation
-- Should navigate to the stepper (if the focus is before stepper) on TAB key press
-- Should navigate to the stepper (if the focus is after stepper) on SHIFT + TAB key press
-- Should navigate to the next step in vertical orientation on Arrow Down key press
-- Should navigate to the previous step in vertical orientation on Arrow Up key press
-- Should navigate to the next step in horizontal orientation on Arrow Right key press
-- Should navigate to the previous step in horizontal orientation on Arrow Left key press
-- Should navigate to first step on Home key press
-- Should navigate to last step on End key press
+- Should navigate to the first/last step on Home/End key press
 - Should activate the currently focused step on Enter/Space key press
-- Should specify tabIndex=”0” for the active step and tabIndex=”-1” for the other steps
+- Should navigate to the next/previous step in horizontal orientation on Arrow Right/Left key press
+- Should navigate to the next/previous step in a vertical orientation on Arrow Down/Up key press
+- Should not navigate to the next/previous step in horizontal orientation on Arrow Down/Up key press
+- Should specify tabIndex="0" for the active step header and tabIndex="-1" for the other steps
 
 ### Aria
 - Should render proper role and orientation attributes for the stepper
