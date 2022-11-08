@@ -1,4 +1,4 @@
-# Combo Component Specification 
+# Combo Specification 
 
 ### Contents
 
