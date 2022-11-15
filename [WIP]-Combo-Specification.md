@@ -79,6 +79,7 @@ The Combo component is similar to the Select component in that it provides a lis
  - Story 31: I want to be notified when the dropdown of the input is shown, so that I can react to it in the business logic of my app.
  - Story 32: I want to be notified when the user fires keyboard events inside the input's dropdown, so that I can react to it in the business logic of my app.
  - Story 33: I want to show the list of data in a performant way, so that I can present a large set of data for selection to the end-user.
+ - Story 34: I want to validate the validity state of the component, so that I can notify the end-user when a field is required.
 
 **End-user stories:**
  - Story 01: I want to be able to select one or more items from a list of options, so that I can fill in an input from a list of pre-defined values.
@@ -103,29 +104,106 @@ The Combo component is similar to the Select component in that it provides a lis
 
 3.2. Developer Experience 
 
-3.3. Globalization/Localization 
+The following example illustrates how the Combo component can be used in a Lit application.
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+```ts
+import { html, render } from 'lit';
+const cities = [
+    {
+        name: 'London',
+        id: 'UK01',
+        region: 'EMEA'
+    }, { 
+        name: 'Sofia', 
+        id: 'BG01', 
+        region: 'EMEA'
+    }
+];
 
-3.4. Keyboard Navigation
+const combo = document.querySelector('igc-combo');
+const itemTemplate = (prop) => {
+
+} 
+
+const app = html`
+    <igc-combo 
+        .data=${cities}
+        label="Cities"
+        display-key="name"
+        value-key="id"
+        group-key="region"
+        group-sorting-dir="desc"
+        autofocus
+        autofocus-search
+        case-search
+        placeholder-search="Search for a city"
+        placeholder="Pick a city"
+        custom-values
+        outlined
+        unfilterable
+        disabled
+        required
+    ></igc-combo>
+`;
+
+render(app);
+```
+
+3.3. Keyboard Navigation
 
 | Keys | Description |
 | ---- | ----------- |
 |      |             |
 
-3.5. API
+3.4. API
 
-### Options
+### Properties
 
-| Name | Description | Type | Default value | Valid values |
-| ---- | ----------- | ---- | ------------- | ------------ |
-|      |             |      |               |              |
+The following properties are available on the `<igc-combo>` component:
+
+| Name                 | Description                                                                                                           | Type                           | Default value | Reflected |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------- | --------- |
+| `open`               | Opens the list of items by default.                                                                                   | Boolean                        | `false`       | `false`   |
+| `name`               | Sets the name of the component.                                                                                       | string                         | `-`           | `false`   |
+| `disabled`           | Sets the disabled state of the component.                                                                             | Boolean                        | `false`       | `true`    |
+| `required`           | Sets the required state of the component.                                                                             | Boolean                        | `false`       | `true`    |
+| `invalid`            | Sets the validity of the component.                                                                                   | Boolean                        | `false`       | `true`    |
+| `autofocus`          | Automatically focuses the component on page load.                                                                     | Boolean                        | `false`       | `false`   |
+| `autofocus-search`   | Automatically focuses the search input component in the dropdown menu.                                                | Boolean                        | `false`       | `false`   |
+| `label`              | Sets the label of the component.                                                                                      | string                         | `-`           | `false`   |
+| `placeholder`        | Sets the placeholder of the component.                                                                                | string                         | `-`           | `false`   |
+| `placeholder-search` | Sets the placeholder of the input in the dropdown menu.                                                               | string                         | `-`           | `false`   |
+| `outlined`           | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | Boolean                        | `false`       | `true`    |
+| `size`               | Sets the size of the component.                                                                                       | `small \| medium \| large`     | `medium`      | `true`    |
+| `display-key`        | Determines which column in the data source is used as the display value.                                              | `string`                       | `-`           | `false`   |
+| `value-key`          | Determines which column in the data source is used as the value.                                                      | `string`                       | `-`           | `false`   |
+| `group-key`          | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `string`                       | `-`           | `false`   |
+| `filter-key`         | Defines optional key to filter against complex items. Defaults to `displayKey` if provided.                           | `string`                       | `-`           | `false`   |
+| `group-sorting`      | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc`                  | `asc`         | `false`   |
+| `custom-values`      | Allows the users to add own values to the list of data.                                                               | Boolean                        | `false`       | `false`   |
+| `case-sensitive`     | A property that disables the filtering of the list of options.                                                        | `controlled \| always \| both` | `false`       | `false`   |
+| `unfilterable`       | A property that disables the filtering of the list of options.                                                        | Boolean                        | `false`       | `false`   |
 
 ### Methods
 
-| Name | Description | Return type | Parameters |
-| ---- | ----------- | ----------- | ---------- |
-|      |             |             |            |
+| Name                 | Description                                                                                      | Return type      | Parameters                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------- |
+| `focus`              | Focuses the component.                                                                           | `-`              | `options: FocusOptions`                                           |
+| `blur`               | Blurs the component.                                                                             | `void`           | `-`                                                               |
+| `toggle`             | Toggles the list of options.                                                                     | `void`           | `-`                                                               |
+| `show`               | Shows the list of options.                                                                       | `void`           | `-`                                                               |
+| `hide`               | Hides the list of options.                                                                       | `void`           | `-`                                                               |
+| `selection`          | Sets/gets the list of selected items.                                                            | `string[]`       | `string[]`                                                        |
+| `clearSelection`     | Clears current selection.                                                                        | `void`           | `-`                                                               |
+| `navigateTo`         | Navigates to the item with specified value.                                                      | `IgcSelectItem`  | `value \| index`                                                  |
+| `checkValidity`      | Marks the component as invalid if it doesn't satisfy the validation constraints.                 | `boolean`        | `-`                                                               |
+| `reportValidity`     | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                                                               |
+| `itemTemplate`       | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `props<T>`                                                        |
+| `headerItemTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `props<T>`                                                        |
+| `filterFunction`     | Gets/sets the custom filtering function used for the combo.                                      | `<T>[]`          | `collection: <T>[], searchValue: any, options: IFilteringOptions` |
+| `value`              | Gets the text displayed in the combo input.                                                      | `string`         | `-`                                                               |
+| `select`             | Selects the defined items. If items is an empty array, all items are selected.                   | `void`           | `items?: <T>[], options: ISelectOptions`                          |
+| `deselect`           | Deselects the defined items. If items is an empty array, all items are deselected.               | `void`           | `items?: <T>[], options: IDeselectOptions`                        |
 
 ### Events
 | Name | Description | Cancelable | Parameters |
