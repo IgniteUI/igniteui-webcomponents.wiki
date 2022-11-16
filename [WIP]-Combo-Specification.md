@@ -91,6 +91,7 @@ The Combo component is similar to the Select component in that it provides a lis
  - Story 07: I want to be able to easily clear my selection, so that I can quickly restart the selection process.
  - Story 08: I want my browser to quickly load the list of options, so that I can quickly start selecting items.
  - Story 09: I want to be able to change the search case sensitivity, so that I can better identify the items I'm looking for.
+ - Story 10: If clicking the input opens the list (before starting to type), then I want the same behavior when clicking the clear button - to open the list
 
 ## <a name='functionality'>3. Functionality</a>
 
