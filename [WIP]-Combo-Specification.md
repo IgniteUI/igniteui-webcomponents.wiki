@@ -102,6 +102,9 @@ A future release will implement the following Developer Story:
 
 
 3.1. End-User Experience 
+
+[Design Handoff](https://www.figma.com/file/kJxlQPb78W2C4S2g0gDjbs/Combo-Design-Handoff?node-id=97%3A2157&t=yuCAZ9GzeuDDtmdS-1)
+
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
