@@ -127,12 +127,12 @@ The mask pattern required flags participate in the component validation - i.e. t
 - By default, the mask string is applied in the input field when there is a value regardless of the focus state.
 - For empty inputs a **placeholder** is applied - by default using the mask pattern if the same attribute isn't set. The mask string is shown only in focused state or when dragging text over the input.
 - Inputting a character will advance the current caret position as long as the
-  character matches the underlying mask rule (it is valid). Otherwise the caret will remain at its current position.
-- Pressing <kbd>Backspace</kbd> will delete a character from the string, moving the caret to the previous index and replacing the deleted character with the mask placeholder symbol.
-- Pressing <kbd>Delete</kbd> will delete a character from the string, moving the caret to the next index and replacing the deleted character with the mask placeholder symbol.
+  character matches the underlying mask rule (it is valid). Otherwise, the caret will remain at its current position.
+- Pressing <kbd>Backspace</kbd> will delete a character from the string, moving the caret to the previous non-literal index and replacing the deleted character with the mask placeholder symbol.
+- Pressing <kbd>Delete</kbd> will delete a character from the string, moving the caret to the next non-literal index and replacing the deleted character with the mask placeholder symbol.
 - Users can copy and paste text into the mask input field. When the texts are pasted, they take on the format defined for the mask. Copying from a mask input field, always returns the formatted string.
 - Users can drag and drop text into the mask input field. When the texts are dropped, they take on the format defined for the mask.
-- The mask supports entering text through an input method editor (IME). While in composition mode, the pattern is not enforced and it is applied upon exiting composition mode when the user commits the value.
+- The mask supports entering text through an input method editor (IME). While in composition mode, the pattern is not enforced, and it is applied upon exiting composition mode when the user commits the value.
 - Text selection behaviors:
   - focusing the mask control with <kbd>Tab</kbd> will select the text inside the input field
   - clicking inside an empty mask will select the text in the input field
