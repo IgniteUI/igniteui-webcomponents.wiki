@@ -276,7 +276,7 @@ Scheduled for implementation:
 | `igcOpened`  | Emitted after the list of options is opened.                             | `false`    |                                            |
 | `igcClosing` | Emitted before the dropdown is closing.                                  | `true`     |                                            |
 | `igcClosed`  | Emitted after the list of options is closed.                             | `false`    |                                            |
-| `igcSelect`  | Emitted when item selection is changing, before the selection completes. | `true`     | `{value<T>, change: 'added' \| 'removed'}` |
+| `igcSelect`  | Emitted when item selection is changing, before the selection completes. | `true`     | `{T[], change: 'added' \| 'removed'}` |
 | `igcChange`  | Emitted after selection is done on blur.                                 | `false`    | `-`                                        |
 
 Scheduled for implementation:
