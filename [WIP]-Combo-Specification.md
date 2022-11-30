@@ -234,8 +234,8 @@ Typing while the component is in focus will filter the list of items for those t
 | `group-key`             | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `string`      | `-`           | `false`   |
 | `filtering-options`     | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `Object`      | `-`           | `false`   |
 | `group-sorting`         | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc` | `asc`         | `false`   |
-| `case-sensitivity-icon` | A property that turns on the case-sensitive icon so that case-sensitivity can be controlled by the end-user.          | Boolean       | `false`       | `true`    |
-| `disable-filter`        | A property that disables the filtering of the list of options.                                                        | Boolean       | `false`       | `false`   |
+| `case-sensitive-icon`   | Turns on the case-sensitive icon so that case-sensitive search can be controlled by the end-user.                     | Boolean       | `false`       | `true`    |
+| `disable-filtering`     | Disables the filtering of the list of options.                                                                        | Boolean       | `false`       | `false`   |
 
 Scheduled for implementation:
 
