@@ -187,7 +187,6 @@ While an item is active, pressing the `Space` keys will select/deselect the acti
 
 | Keys                | Description                                             |
 | ------------------- | ------------------------------------------------------- |
-| `Character Key`     | Opens the list of options and focuses the search input. |
 | `Down / Alt + Down` | Opens the list of options.                              |
 
 #### Keyboard navigation when the list of options is visible:
@@ -217,49 +216,58 @@ Typing while the component is in focus will filter the list of items for those t
 
 ### Properties
 
-| Name                        | Description                                                                                                           | Type          | Default value | Reflected |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------- | ------------- | --------- |
-| `open`                      | Opens the list of items by default.                                                                                   | Boolean       | `false`       | `false`   |
-| `name`                      | Sets the name of the component.                                                                                       | string        | `-`           | `false`   |
-| `disabled`                  | Sets the disabled state of the component.                                                                             | Boolean       | `false`       | `true`    |
-| `required`                  | Sets the required state of the component.                                                                             | Boolean       | `false`       | `true`    |
-| `invalid`                   | Sets the validity of the component.                                                                                   | Boolean       | `false`       | `true`    |
-| `autofocus`                 | Automatically focuses the component on page load.                                                                     | Boolean       | `false`       | `false`   |
-| `disable-autofocus-search`* | The search input is not focused by default. Instead, the default focus moves to list of options.                      | Boolean       | `false`       | `false`   |
-| `label`                     | Sets the label of the component.                                                                                      | string        | `-`           | `false`   |
-| `placeholder`               | Sets the placeholder of the component.                                                                                | string        | `-`           | `false`   |
-| `placeholder-search`        | Sets the placeholder of the input in the dropdown menu.                                                               | string        | `-`           | `false`   |
-| `outlined`                  | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | Boolean       | `false`       | `true`    |
-| `display-key`               | Determines which column in the data source is used as the display value.                                              | `string`      | `-`           | `false`   |
-| `value-key`                 | Determines which column in the data source is used as the value.                                                      | `string`      | `-`           | `false`   |
-| `group-key`                 | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `string`      | `-`           | `false`   |
-| `filtering-options`         | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `Object`      | `-`           | `false`   |
-| `group-sorting`             | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc` | `asc`         | `false`   |
-| `custom-values`             | Allows the users to add own values to the list of data.                                                               | Boolean       | `false`       | `false`   |
-| `case-sensitivity-icon`     | A property that turns on the case-sensitive icon so that case-sensitivity can be controlled by the end-user.          | Boolean       | `false`       | `true`    |
-| `disable-filter`            | A property that disables the filtering of the list of options.                                                        | Boolean       | `false`       | `false`   |
+| Name                    | Description                                                                                                           | Type          | Default value | Reflected |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------- | ------------- | --------- |
+| `open`                  | Opens the list of items by default.                                                                                   | Boolean       | `false`       | `false`   |
+| `name`                  | Sets the name of the component.                                                                                       | string        | `-`           | `false`   |
+| `disabled`              | Sets the disabled state of the component.                                                                             | Boolean       | `false`       | `true`    |
+| `required`              | Sets the required state of the component.                                                                             | Boolean       | `false`       | `true`    |
+| `invalid`               | Sets the validity of the component.                                                                                   | Boolean       | `false`       | `true`    |
+| `autofocus`             | Automatically focuses the component on page load.                                                                     | Boolean       | `false`       | `false`   |
+| `autofocus-options`     | The search input is not focused upon opening. Instead, the default focus moves to list of options.                    | Boolean       | `false`       | `false`   |
+| `label`                 | Sets the label of the component.                                                                                      | string        | `-`           | `false`   |
+| `placeholder`           | Sets the placeholder of the component.                                                                                | string        | `-`           | `false`   |
+| `placeholder-search`    | Sets the placeholder of the input in the dropdown menu.                                                               | string        | `-`           | `false`   |
+| `outlined`              | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | Boolean       | `false`       | `true`    |
+| `display-key`           | Determines which column in the data source is used as the display value.                                              | `string`      | `-`           | `false`   |
+| `value-key`             | Determines which column in the data source is used as the value.                                                      | `string`      | `-`           | `false`   |
+| `group-key`             | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `string`      | `-`           | `false`   |
+| `filtering-options`     | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `Object`      | `-`           | `false`   |
+| `group-sorting`         | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc` | `asc`         | `false`   |
+| `case-sensitivity-icon` | A property that turns on the case-sensitive icon so that case-sensitivity can be controlled by the end-user.          | Boolean       | `false`       | `true`    |
+| `disable-filter`        | A property that disables the filtering of the list of options.                                                        | Boolean       | `false`       | `false`   |
+
+Scheduled for implementation:
+
+| Name            | Description                                             | Type    | Default value | Reflected |
+| --------------- | ------------------------------------------------------- | ------- | ------------- | --------- |
+| `custom-values` | Allows the users to add own values to the list of data. | Boolean | `false`       | `false`   |
 
 ### Methods
 
-| Name                 | Description                                                                                      | Return type      | Parameters                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------- |
-| `focus`              | Focuses the component.                                                                           | `-`              | `options: FocusOptions`                                           |
-| `blur`               | Blurs the component.                                                                             | `void`           | `-`                                                               |
-| `toggle`             | Toggles the list of options.                                                                     | `void`           | `-`                                                               |
-| `show`               | Shows the list of options.                                                                       | `void`           | `-`                                                               |
-| `hide`               | Hides the list of options.                                                                       | `void`           | `-`                                                               |
-| `valueAsArray`*      | Gets the current value as array of objects.                                                      | `Object[]`       | `-`                                                               |
-| `clearSelection`     | Clears current selection.                                                                        | `void`           | `-`                                                               |
-| `navigateTo`         | Navigates to the item with specified value.                                                      | `IgcSelectItem`  | `value \| index`                                                  |
-| `checkValidity`      | Marks the component as invalid if it doesn't satisfy the validation constraints.                 | `boolean`        | `-`                                                               |
-| `reportValidity`     | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                                                               |
-| `itemTemplate`       | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `props<T>`                                                        |
-| `headerItemTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `props<T>`                                                        |
-| `filterFunction`     | Gets/sets the custom filtering function used for the combo. The passed function can be `async`.  | `Function`       | `collection: <T>[], searchValue: any, options: IFilteringOptions` |
-| `value`              | Gets the text displayed in the combo input.                                                      | `string`         | `-`                                                               |
-| `select`             | Selects the defined items. If items is an empty array, all items are selected.                   | `void`           | `items?: <T>[]`                                                   |
-| `deselect`           | Deselects the defined items. If items is an empty array, all items are deselected.               | `void`           | `items?: <T>[]`                                                   |
-| `dataState`*         | Gets the data collection after filtering.                                                        | `<T>[]`          | `-`                                                               |
+| Name                 | Description                                                                                      | Return type      | Parameters              |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------- |
+| `focus`              | Focuses the component.                                                                           | `-`              | `options: FocusOptions` |
+| `blur`               | Blurs the component.                                                                             | `void`           | `-`                     |
+| `toggle`             | Toggles the list of options.                                                                     | `void`           | `-`                     |
+| `show`               | Shows the list of options.                                                                       | `void`           | `-`                     |
+| `hide`               | Hides the list of options.                                                                       | `void`           | `-`                     |
+| `valueAsArray`       | Gets the current value as array of objects.                                                      | `Object[]`       | `-`                     |
+| `clearSelection`     | Clears current selection.                                                                        | `void`           | `-`                     |
+| `navigateTo`         | Navigates to the item with specified value.                                                      | `IgcSelectItem`  | `value \| index`        |
+| `checkValidity`      | Marks the component as invalid if it doesn't satisfy the validation constraints.                 | `boolean`        | `-`                     |
+| `reportValidity`     | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                     |
+| `itemTemplate`       | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `props<T>`              |
+| `headerItemTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `props<T>`              |
+| `value`              | Gets the text displayed in the combo input.                                                      | `string`         | `-`                     |
+| `select`             | Selects the defined items. If items is an empty array, all items are selected.                   | `void`           | `items?: <T>[]`         |
+| `deselect`           | Deselects the defined items. If items is an empty array, all items are deselected.               | `void`           | `items?: <T>[]`         |
+| `dataState`          | Gets the data collection after filtering.                                                        | `<T>[]`          | `-`                     |
+
+Scheduled for implementation:
+| Name             | Description                                                                                     | Return type | Parameters                                                        |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
+| `filterFunction` | Gets/sets the custom filtering function used for the combo. The passed function can be `async`. | `Function`  | `collection: <T>[], searchValue: any, options: IFilteringOptions` |
 
 ### Events
 
@@ -290,7 +298,12 @@ Typing while the component is in focus will filter the list of items for those t
 | `clear-icon`  | Renders the clear-icon element.                  |
 | `add-item`    | Renders the `Add Button` UI in the dropdown.     |
 | `empty`       | Renders when no items are shown in the dropdown. |
-| `loading`     | Renders the loading container.                   |
+
+Scheduled for implementation:
+
+| Name      | Description                    |
+| --------- | ------------------------------ |
+| `loading` | Renders the loading container. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
