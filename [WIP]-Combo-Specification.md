@@ -131,7 +131,7 @@ const cities = [
 const combo = document.querySelector('igc-combo');
 
 // Get the item and the visual index(filter-bound);
-const itemTemplate = (item, index) => {
+const itemTemplate = (item) => {
     return html`
         <div>
             <span>${item.name} (${item.id})</span>
@@ -140,7 +140,7 @@ const itemTemplate = (item, index) => {
 } 
 
 // Get the item and the visual index(filter-bound);
-const headerItemTemplate = (item, index) => {
+const groupHeaderTemplate = (item) => {
     return html`
         <div>
             <span>${item.region}</span>
@@ -149,7 +149,7 @@ const headerItemTemplate = (item, index) => {
 } 
 
 combo.itemTemplate = itemTemplate;
-combo.headerItemTemplate = headerItemTemplate;
+combo.groupHeaderTemplate = groupHeaderTemplate;
 
 const app = html`
     <igc-combo 
@@ -160,7 +160,7 @@ const app = html`
         group-key="region"
         group-sorting="desc"
         autofocus
-        autofocus-options
+        autofocus-list
         placeholder="Pick a city"
         placeholder-search="Search for a city"
         case-sensitive-icon
@@ -217,6 +217,7 @@ Typing while the component is in focus will filter the list of items for those t
 | Name                  | Description                                                                                                           | Type               | Default value | Reflected |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------- | --------- |
 | `data`                | The data source used to render items.                                                                                 | `T[]`              | `-`           | `false`   |
+| `value`               | _ReadOnly_ Gets the text displayed in the combo input.                                                                | `string`           | `-`           | `-`       |
 | `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`          | `-`           | `false`   |
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`          | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`          | `-`           | `false`   |
@@ -226,7 +227,7 @@ Typing while the component is in focus will filter the list of items for those t
 | `case-sensitive-icon` | Turns on the case-sensitive icon so that case-sensitive search can be controlled by the end-user.                     | `Boolean`          | `false`       | `true`    |
 | `open`                | Opens the list of items by default.                                                                                   | `Boolean`          | `false`       | `false`   |
 | `autofocus`           | Automatically focuses the component on page load.                                                                     | `Boolean`          | `false`       | `false`   |
-| `autofocus-options`   | The search input is not focused upon opening. Instead, the default focus moves to list of options.                    | `Boolean`          | `false`       | `false`   |
+| `autofocus-list`      | The search input is not focused upon opening. Instead, the default focus moves to list of options.                    | `Boolean`          | `false`       | `false`   |
 | `name`                | Sets the name of the component.                                                                                       | `string`           | `-`           | `false`   |
 | `label`               | Sets the label of the component.                                                                                      | `string`           | `-`           | `false`   |
 | `placeholder`         | Sets the placeholder of the component.                                                                                | `string`           | `-`           | `false`   |
@@ -244,52 +245,51 @@ Scheduled for implementation:
 
 ### Methods
 
-| Name                 | Description                                                                                      | Return type      | Parameters              |
-| -------------------- | ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------- |
-| `toggle`             | Toggles the list of options.                                                                     | `void`           | `-`                     |
-| `show`               | Shows the list of options.                                                                       | `void`           | `-`                     |
-| `hide`               | Hides the list of options.                                                                       | `void`           | `-`                     |
-| `focus`              | Focuses the component.                                                                           | `-`              | `options: FocusOptions` |
-| `blur`               | Blurs the component.                                                                             | `void`           | `-`                     |
-| `value`              | Gets the text displayed in the combo input.                                                      | `string`         | `-`                     |
-| `select`             | Selects the defined items. If items is an empty array, all items are selected.                   | `void`           | `items?: <T>[]`         |
-| `deselect`           | Deselects the defined items. If items is an empty array, all items are deselected.               | `void`           | `items?: <T>[]`         |
-| `checkValidity`      | Marks the component as invalid if it doesn't satisfy the validation constraints.                 | `boolean`        | `-`                     |
-| `reportValidity`     | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                     |
-| `itemTemplate`       | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `props<T>`              |
-| `headerItemTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `props<T>`              |
-| `navigateTo`         | Navigates to the item with specified value.                                                      | `IgcSelectItem`  | `value \| index`        |
+| Name                  | Description                                                                                      | Return type      | Parameters              |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------- |
+| `toggle`              | Toggles the list of options.                                                                     | `void`           | `-`                     |
+| `show`                | Shows the list of options.                                                                       | `void`           | `-`                     |
+| `hide`                | Hides the list of options.                                                                       | `void`           | `-`                     |
+| `focus`               | Focuses the component.                                                                           | `-`              | `options: FocusOptions` |
+| `blur`                | Blurs the component.                                                                             | `void`           | `-`                     |
+| `select`              | Selects the defined items. If items is an empty array, all items are selected.                   | `void`           | `items?: <T>[]`         |
+| `deselect`            | Deselects the defined items. If items is an empty array, all items are deselected.               | `void`           | `items?: <T>[]`         |
+| `checkValidity`       | Marks the component as invalid if it doesn't satisfy the validation constraints.                 | `boolean`        | `-`                     |
+| `reportValidity`      | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                     |
+| `itemTemplate`        | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `value<T>`              |
+| `groupHeaderTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `value<T>`              |
 
 Scheduled for implementation:
-| Name             | Description                                                                                     | Return type | Parameters                                                        |
-| ---------------- | ----------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------- |
-| `filterFunction` | Gets/sets the custom filtering function used for the combo. The passed function can be `async`. | `Function`  | `collection: <T>[], searchValue: any, options: IFilteringOptions` |
-| `valueAsArray`   | Gets the current value as array of objects.                                                     | `Object[]`  | `-`                                                               |
+| Name             | Description                                                                                     | Return type     | Parameters                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------- |
+| `filterFunction` | Gets/sets the custom filtering function used for the combo. The passed function can be `async`. | `Function`      | `collection: T[], searchValue: any, options: FilteringOptions` |
+| `valueAsArray`   | Gets the current value as array of objects.                                                     | `Object[]`      | `-`                                                            |
+| `navigateTo`     | Navigates to the item with specified value.                                                     | `IgcSelectItem` | `value<T>`                                                     |
 
 ### Events
 
-| Name           | Description                                                              | Cancelable | Parameters                   |
-| -------------- | ------------------------------------------------------------------------ | ---------- | ---------------------------- |
-| `igcFocus`     | Emitted when the component gains focus.                                  | `false`    |                              |
-| `igcBlur`      | Emitted when the component loses focus.                                  | `false`    |                              |
-| `igcOpening`   | Emitted before the list of options is opening.                           | `true`     |                              |
-| `igcOpened`    | Emitted after the list of options is opened.                             | `false`    |                              |
-| `igcClosing`   | Emitted before the dropdown is closing.                                  | `true`     |                              |
-| `igcClosed`    | Emitted after the list of options is closed.                             | `false`    |                              |
-| `igcChange`    | Emitted when item selection is changing, before the selection completes. | `false`    | {newValue}                   |
-| `igcFiltering` | Emitted when the list is being filtered.                                 | `true`     | {searchText}                 |
-| `igcFiltered`  | Emitted when the list is filtered.                                       | `true`     | {searchText, newCollection*} |
+| Name         | Description                                                              | Cancelable | Parameters |
+| ------------ | ------------------------------------------------------------------------ | ---------- | ---------- |
+| `igcFocus`   | Emitted when the component gains focus.                                  | `false`    |            |
+| `igcBlur`    | Emitted when the component loses focus.                                  | `false`    |            |
+| `igcOpening` | Emitted before the list of options is opening.                           | `true`     |            |
+| `igcOpened`  | Emitted after the list of options is opened.                             | `false`    |            |
+| `igcClosing` | Emitted before the dropdown is closing.                                  | `true`     |            |
+| `igcClosed`  | Emitted after the list of options is closed.                             | `false`    |            |
+| `igcSelect`  | Emitted when item selection is changing, before the selection completes. | `true`     | T[]        |
+| `igcChange`  | Emitted after selection is done on blur.                                 | `false`    | `-`        |
 
 Scheduled for implementation:
-
 | Name                | Description                                                 | Cancelable | Parameters                                |
 | ------------------- | ----------------------------------------------------------- | ---------- | ----------------------------------------- |
 | `igcNewCustomValue` | Emitted when an item is being added to the data collection. | `true`     | {oldCollection, itemAdded, newCollection} |
+| `igcFiltering`      | Emitted when the list is being filtered.                    | `true`     | {searchTerm}                              |
+| `igcFiltered`       | Emitted when the list is filtered.                          | `false`    | {searchTerm, newCollection}               |
+
 ### Slots
 
 | Name          | Description                                      |
 | ------------- | ------------------------------------------------ |
-| `(default)`   | Renders the list of options.                     |
 | `header`      | Renders the header element.                      |
 | `footer`      | Renders the footer element.                      |
 | `prefix`      | Renders the prefix element.                      |
