@@ -268,16 +268,15 @@ Scheduled for implementation:
 
 ### Events
 
-| Name         | Description                                                              | Cancelable | Parameters                                 |
-| ------------ | ------------------------------------------------------------------------ | ---------- | ------------------------------------------ |
-| `igcFocus`   | Emitted when the component gains focus.                                  | `false`    |                                            |
-| `igcBlur`    | Emitted when the component loses focus.                                  | `false`    |                                            |
-| `igcOpening` | Emitted before the list of options is opening.                           | `true`     |                                            |
-| `igcOpened`  | Emitted after the list of options is opened.                             | `false`    |                                            |
-| `igcClosing` | Emitted before the dropdown is closing.                                  | `true`     |                                            |
-| `igcClosed`  | Emitted after the list of options is closed.                             | `false`    |                                            |
-| `igcSelect`  | Emitted when item selection is changing, before the selection completes. | `true`     | `{T[], change: 'added' \| 'removed'}` |
-| `igcChange`  | Emitted after selection is done on blur.                                 | `false`    | `-`                                        |
+| Name         | Description                                    | Cancelable | Parameters                                                                            |
+| ------------ | ---------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                       |
+| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                       |
+| `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                       |
+| `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                       |
+| `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                       |
+| `igcClosed`  | Emitted after the list of options is closed.   | `false`    |                                                                                       |
+| `igcChange`  | Emitted after selection is done on blur.       | `true`     | `{newValue: string, items: T[], type: `'selection' \| 'deselection' \| 'addition'` }` |
 
 Scheduled for implementation:
 | Name                | Description                                                 | Cancelable | Parameters                                |
