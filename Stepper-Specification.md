@@ -96,9 +96,9 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 ```html
 <igc-stepper>
     <igc-step>
-       <div part="indicator"></div>
-       <p part="title">Home</p>
-       <p part="sub-title">Home Sub Title</p>
+       <div slot="indicator"></div>
+       <p slot="title">Home</p>
+       <p slot="subtitle">Home Sub Title</p>
        <div>
           ...
        </div
