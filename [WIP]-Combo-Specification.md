@@ -289,22 +289,28 @@ Scheduled for implementation:
 
 The `<igc-combo>` component provides the following CSS parts:
 
-| Name          | Description                                                                    |
-| ------------- | ------------------------------------------------------------------------------ |
-| `target`      | The encapsulated igc-input that holds the list of selected options.            |
-| `clear-icon`  | A clear-icon wrapper that renders content inside the suffix wrapper.           |
-| `toggle-icon` | A toggle-icon wrapper that renders content inside the suffix wrapper.          |
-| `helper-text` | A helper-text wrapper that renders content below the target input.             |
-| `list-wrapper`| A list-wrapper that holds the filter-input and the `igc-combo-list` component. |
-| `filter-input`| A wrapper that holds the igc-input used for filtering.                         |
-| `search-input`| The encapsulated igc-input that holds the filter value.                        |
-| `case-icon`   | A case-icon wrapper that renders content inside the suffix of the filter-input.|
-| `empty`       | A wrapper that holds the content of the empty list.                            |
-| `group-header`| A wrapper that holds the text content of the group headers.                    |
-| `list`        | A wrapper that holds the list of combo options.                                |
-| `item`        | An item-wrapper that holds the content of the combo items.                     |
-| `selected`    | A wrapper that holds the content of the combo selected items.                  |
-| `active`      | A wrapper that holds the content of the combo active items.                    |
+| Name                 | Description                                                                     |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `label`              | The encapsulated text label.                                                    |
+| `input`              | The main input field.                                                           |
+| `native-input`       | The native input of the main input field.                                       |
+| `prefix`             | The prefix wrapper.                                                             |
+| `suffix`             | The suffix wrapper.                                                             |
+| `toggle-icon`        | A toggle icon wrapper.                                                          |
+| `clear-icon`         | A clear icon wrapper.                                                           |
+| `case-icon`          | A case-icon wrapper that renders content inside the suffix of the filter-input. |
+| `helper-text`        | A helper-text wrapper that renders content below the target input.              |
+| `search-input`       | The search input field.                                                         |
+| `list-wrapper`       | A list-wrapper that holds the filter-input and the `igc-combo-list` component.  |
+| `list`               | The list of options (igc-combo-list).                                           |
+| `item`               | An item-wrapper that holds the content of the combo items.                      |
+| `group-header`       | A wrapper that holds the text content of the group headers.                     |
+| `active`             | A wrapper that holds the content of the combo active items.                     |
+| `selected`           | A wrapper that holds the content of the combo selected items.                   |
+| `checkbox`           | Represents each checkbox of each list item.                                     |
+| `checkbox-indicator` | Represents the checkbox indicator of each list item.                            |
+| `checked`            | Appended to checkbox parts list when checkbox is checked.                       |
+| `empty`              | The container holding the empty template.                                       |
 
 ### Slots
 
@@ -330,15 +336,15 @@ Scheduled for implementation:
 
 The `<igc-combo-item>` component provides the following slots:
 
-| Name       | Description                 |
-| ---------- | ----------------------------|
-| (default)  | Renders the item's content. |
+| Name      | Description                 |
+| --------- | --------------------------- |
+| (default) | Renders the item's content. |
 
 The `<igc-combo-header>` component provides the following slots:
 
-| Name       | Description                   |
-| ---------- | ------------------------------|
-| (default)  | Renders the header's content. |
+| Name      | Description                   |
+| --------- | ----------------------------- |
+| (default) | Renders the header's content. |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
