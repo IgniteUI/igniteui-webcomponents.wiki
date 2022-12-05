@@ -24,7 +24,7 @@ Web Development Team
 - [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
+- [x] Radoslav Mirchev | Date: 05-Dec-2022
 - [ ] Radoslav Karaivanov | Date: 
 
 ## Revision History
