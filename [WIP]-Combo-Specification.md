@@ -25,7 +25,7 @@ Web Development Team
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 05-Dec-2022
-- [ ] Radoslav Karaivanov | Date: 
+- [x] Radoslav Karaivanov | Date: 06-Dec-2022
 
 ## Revision History
 
