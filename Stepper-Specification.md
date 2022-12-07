@@ -155,8 +155,8 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|igcActiveStepChanging|Emitted when the active step is about to change.|true|`{ oldIndex: number, newIndex: number, owner: IgcStepperComponent}`|
-|igcActiveStepChanged|Emitted when the active step is changed.|false|`{ index: number, owner: IgcStepperComponent}`|
+|igcActiveStepChanging|Emitted when the active step is about to change.|true|`{ oldIndex: number, newIndex: number }`|
+|igcActiveStepChanged|Emitted when the active step is changed.|false|`{ index: number }`|
 
 ### IgcStepComponent
 
