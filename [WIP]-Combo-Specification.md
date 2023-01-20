@@ -223,17 +223,17 @@ Typing while the component is in focus will filter the list of items for those t
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`          | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`          | `-`           | `false`   |
 | `group-sorting`       | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc`      | `asc`         | `false`   |
-| `simplified`          | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`          | `false`       | `true`    |
+| `single-select`       | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`          | `false`       | `true`    |
 | `filtering-options`   | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `FilteringOptions` | `-`           | `false`   |
-| `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `simplified` mode is enabled.                       | `Boolean`          | `false`       | `false`   |
-| `case-sensitive-icon` | Allows case-sensitive search to be controlled by the end-user. Has no effect when `simplified` mode is enabled.       | `Boolean`          | `false`       | `true`    |
+| `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `single-select` is set.                             | `Boolean`          | `false`       | `false`   |
+| `case-sensitive-icon` | Allows case-sensitive search to be controlled by the end-user. Has no effect when `single-select` is set.             | `Boolean`          | `false`       | `true`    |
 | `open`                | Opens the list of items by default.                                                                                   | `Boolean`          | `false`       | `false`   |
 | `autofocus`           | Automatically focuses the component on page load.                                                                     | `Boolean`          | `false`       | `false`   |
-| `autofocus-list`      | The list of options gets focused upon opening. Has no effect when `simplified` mode is enabled.                       | `Boolean`          | `false`       | `false`   |
+| `autofocus-list`      | The list of options gets focused upon opening. Has no effect when `single-select` is set.                             | `Boolean`          | `false`       | `false`   |
 | `name`                | Sets the name of the component.                                                                                       | `string`           | `-`           | `false`   |
 | `label`               | Sets the label of the component.                                                                                      | `string`           | `-`           | `false`   |
 | `placeholder`         | Sets the placeholder of the component.                                                                                | `string`           | `-`           | `false`   |
-| `placeholder-search`  | Sets the placeholder of the input in the dropdown menu. Has no effect when `simplified` mode is enabled.              | `string`           | `-`           | `false`   |
+| `placeholder-search`  | Sets the placeholder of the input in the dropdown menu. Has no effect when `single-select` is set.                    | `string`           | `-`           | `false`   |
 | `outlined`            | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | `Boolean`          | `false`       | `true`    |
 | `disabled`            | Sets the disabled state of the component.                                                                             | `Boolean`          | `false`       | `true`    |
 | `required`            | Sets the required state of the component.                                                                             | `Boolean`          | `false`       | `true`    |
