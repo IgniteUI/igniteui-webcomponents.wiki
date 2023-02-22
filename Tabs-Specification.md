@@ -31,11 +31,12 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maria Tsvyatkova  | 5-Mar-2022              |                                           |
 | 1.01| Radoslav Mirchev | 20-May-2022 | Update of the User Stories |
+| 1.02| Teodosia Hristodorova | 22-Feb-2023 | Refactor the Tabs Spec |
 
 
 ## <a name='overview'>1. Overview</a>
 
-The `igc-tabs` component is used to organize or switch between similar data sets. It is a wrapper for the content slot named `panel` and the default slot. These slots will represent the containers for the content and the tab headers respectively. `igc-tab-panel` components are used for the panel. `igc-tab` components are set for the default slot to show the tab headers. The `igc-tab` may contain a label and/or icon or other custom content.
+The `igc-tabs` component is used to organize or switch between similar data sets. It has a default slot that wraps `igc-tab` components.  The `igc-tab` component exposes label, prefix, suffix and a default slot that represents the tab's content. The label slot may contain text and/or icon or other custom content. 
 
 Tabs are ordered in a single row above their associated content.
 
@@ -61,9 +62,9 @@ The tabs component provides tab selection and viewing of its content, differenti
     * Start - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to start.
     * End - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to end.
     * Center - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to center.
-    * Justify - all tab headers are equal in size and fit the width of the tabs component.
+    * Justify - all tab headers are equal in size and fit the width of the tabs component ?.
     
-    If the alignment is not justify and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons) to show the tabs that are not in view.
+    If the alignment is not justify ? and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons) to show the tabs that are not in view.
  - Story 5: As a developer, I want to disable certain tabs, so that the end user cannot interact with them.
  - Story 6: As a developer, I want to wrap long labels in the tab header to a second line so that text is fully visible. In case the text is too long it will be truncated and three periods will be displayed at the end.
  
@@ -106,7 +107,7 @@ As the tab headers overflow the tabs container, a designated area appears at the
 
 In case of a selection of a partially visible tab, the tabs pre-scroll so that the latter is seen fully visible. 
 
-The scroll's range is done in pixels.
+The scroll's range is done based on the next/prev tab which end/start is not within the visible container.
 
 Icons
 
@@ -134,13 +135,9 @@ Wrapped long label to a second line
 
 ```html
 <igc-tabs>    
-    <igc-tab panel="first">Item 1</igc-tab>
-    <igc-tab panel="second">Item 2</igc-tab>
-    <igc-tab panel="third" disabled>Item 3</igc-tab>
-
-    <igc-tab-panel slot="panel" id="first">Content 1</igc-tab-panel>
-    <igc-tab-panel slot="panel" id="second">Content 2</igc-tab-panel>
-    <igc-tab-panel slot="panel" id="third">Content 3</igc-tab-panel>
+    <igc-tab .label="Item 1">Content 1</igc-tab>
+    <igc-tab .label="Item 2">Content 2</igc-tab>
+    <igc-tab .label="Item 3" disabled>Content 3</igc-tab>
 </igc-tabs>
 ```
 
@@ -184,8 +181,7 @@ Wrapped long label to a second line
 
 | Name | Description |
 |--|--|
-| `(default)`| Renders the tab's header. |
-| `panel` | Renders the tab's content. |
+| `(default)`| Renders the tab's components. |
 
 ### CSS Parts
 
@@ -206,15 +202,16 @@ Wrapped long label to a second line
 
 | Name | Description | Type | Default value | Reflected |
 |--|--|--|--|--|
-| `panel`| The name used to identify the tab header. | `string` | `undefined` | `false` |
 | `selected`| Gets/sets whether the tab is selected. | `boolean` | `false` | `true` |
 | `disabled` | Gets/sets whether the tab is disabled. | `boolean` | `false` | `true` |
+| `label`| Gets/sets whether the tab header label. | `string` | `undefined` | `true` |
 
 ### Slots
 
 | Name | Description |
 |--|--|
-| `(default)`| Renders the tab header's content. |
+| `(default)`| Renders the tab's content. |
+| `label` | Renders the tab header's label.|
 | `prefix`| Renders the tab header's prefix. |
 | `suffix`| Renders the tab header's suffix. |
 
@@ -226,19 +223,6 @@ Wrapped long label to a second line
 | `prefix` | The prefix wrapper. |
 | `suffix` | The suffix wrapper. |
 
-## IgcTabPanelComponent
-
-### Properties
-
-| Name | Description | Type | Default value | Reflected |
-|--|--|--|--|--|
-| `id`| The id used to identify the tab panel and link it to the header. | `string` | `undefined ` | `false` |
-
-### Slots
-
-| Name | Description |
-|--|--|
-| `(default)`| Renders the tab's panel content. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
