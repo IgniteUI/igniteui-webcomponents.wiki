@@ -187,11 +187,6 @@ Wrapped long label to a second line
 
 | Name | Description |
 |--|--|
-| `header` | Is the header of a single tab |
-| `prefix` | Holds the content prefix |
-| `suffix` | Holds the content suffix |
-| `content` | Holds the label and/or the custom content if such exist. |
-| `body` | Holds the body content of a single tab, only the body of the selected tab is visible. |
 | `start-scroll-button` | The start scroll button is displayed when the tabs overflow. |
 | `end-scroll-button` | The end scroll button is displayed when the tabs overflow. |
 | `selected-indicator` | The indicator that shows which tab is selected, it's visible for all themes except bootstrap |
@@ -220,9 +215,10 @@ Wrapped long label to a second line
 
 |Name|Description|
 |--|--|
-| `base` | The base wrapper of the tab header. |
-| `prefix` | The prefix wrapper. |
-| `suffix` | The suffix wrapper. |
+| `header` | Is the header of a single tab |
+| `prefix` | Holds the content prefix |
+| `suffix` | Holds the content suffix |
+| `body` | Holds the body content of a single tab, only the body of the selected tab is visible. |
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
