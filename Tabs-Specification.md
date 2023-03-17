@@ -62,9 +62,9 @@ The tabs component provides tab selection and viewing of its content, differenti
     * Start - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to start.
     * End - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to end.
     * Center - the size of the tab headers depends on their content, all tabs have equal padding and are aligned to center.
-    * Justify - all tab headers are equal in size and fit the width of the tabs component ?.
+    * Justify - all tab headers are equal in size.
     
-    If the alignment is not justify ? and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons) to show the tabs that are not in view.
+    If the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons) to show the tabs that are not in view.
  - Story 5: As a developer, I want to disable certain tabs, so that the end user cannot interact with them.
  - Story 6: As a developer, I want to wrap long labels in the tab header to a second line so that text is fully visible. In case the text is too long it will be truncated and three periods will be displayed at the end.
  
@@ -149,11 +149,11 @@ Wrapped long label to a second line
 
 |Keys|Description|
 |----|-----------|
-|Tab|When the focus moves to the tabs component, places focus on the active tab element. When the tabs component contains the focus, moves focus to the next element in the tab sequence, which is the tab panel element or navigation button|
-|Right Arrow|Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value)|
-|Left Arrow|Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value)|
-|Home|Moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value)|
-|End|Moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value)|
+|Tab|When the focus moves to the tabs component, places focus on the active tab element. When the tabs component contains the focus, moves focus to the next element in the tab sequence, which is the tab panel element or navigation button.|
+|Right Arrow|Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value).|
+|Left Arrow|Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value).|
+|Home|Moves focus to the first tab. Selects the newly focused tab if `activation` is set to select (default value).|
+|End|Moves focus to the last tab. Selects the newly focused tab if `activation` is set to select (default value).|
 
 3.5. API
 
@@ -189,7 +189,7 @@ Wrapped long label to a second line
 |--|--|
 | `start-scroll-button` | The start scroll button is displayed when the tabs overflow. |
 | `end-scroll-button` | The end scroll button is displayed when the tabs overflow. |
-| `selected-indicator` | The indicator that shows which tab is selected, it's visible for all themes except bootstrap |
+| `selected-indicator` | The indicator that shows which tab is selected, it's visible for all themes except bootstrap. |
 
 
 ## IgcTabComponent
@@ -215,9 +215,10 @@ Wrapped long label to a second line
 
 |Name|Description|
 |--|--|
-| `header` | Is the header of a single tab |
-| `prefix` | Holds the content prefix |
-| `suffix` | Holds the content suffix |
+| `header` | The header of a single tab. |
+| `prefix` | Holds the header's label prefix. |
+| `content` | Holds the header's label. |
+| `suffix` | Holds the header's label suffix. |
 | `body` | Holds the body content of a single tab, only the body of the selected tab is visible. |
 
 
