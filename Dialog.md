@@ -61,6 +61,7 @@
 |     1.3 | Stamen Stoychev     | 29-Jun-2022 | Adding ARIA attributes as props |
 |     1.4 | Svilen Dimchevski   | 04-Jul-2022 | Updated Functionality section   |
 |     1.5 | Radoslav Karaivanov | 31-Aug-2022 | Finalized specification         |
+|     1.6 | Dimitar Dimitrov    | 11-Apr-2023 | Replaced `closeOnEscape` with `keepOpenOnEscape` |
 
 ## Overview
 
@@ -132,7 +133,7 @@ Represents a Dialog component.
 
 | Property              | Attribute                | Type      | Default | Description                                      |
 |-----------------------|--------------------------|-----------|---------|--------------------------------------------------|
-| `closeOnEscape`       | `close-on-escape`        | `boolean` | true    | Whether the dialog should be closed when pressing the 'ESCAPE' button. |
+| ~~`closeOnEscape`~~ `keepOpenOnEscape` | ~~`close-on-escape`~~ `keep-open-on-escape` | `boolean` | false | Whether the dialog should be kept open when pressing the 'ESCAPE' button. |
 | `closeOnOutsideClick` | `close-on-outside-click` | `boolean` | false   | Whether the dialog should be closed when clicking outside of it. |
 | `hideDefaultAction`   | `hide-default-action`    | `boolean` | false   | Whether to hide the default action button for the dialog.<br /><br />When there is projected content in the `footer` slot this property<br />has no effect. |
 | `open`                | `open`                   | `boolean` | false   | Whether the dialog is opened.                    |
