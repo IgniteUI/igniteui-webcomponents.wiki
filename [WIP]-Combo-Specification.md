@@ -155,15 +155,16 @@ combo.groupHeaderTemplate = groupHeaderTemplate;
 const app = html`
     <igc-combo 
         .data=${cities}
-        label="Cities"
-        display-key="name"
-        value-key="id"
-        group-key="region"
-        group-sorting="desc"
+        label='Cities'
+        display-key='name'
+        value-key='id'
+        value='["BG01", "BG02"]'
+        group-key='region'
+        group-sorting='desc'
         autofocus
         autofocus-list
-        placeholder="Pick a city"
-        placeholder-search="Search for a city"
+        placeholder='Pick a city'
+        placeholder-search='Search for a city'
         case-sensitive-icon
         disable-filtering
         outlined
@@ -218,7 +219,7 @@ Typing while the component is in focus will filter the list of items for those t
 | Name                  | Description                                                                                                           | Type               | Default value | Reflected |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------- | --------- |
 | `data`                | The data source used to render items.                                                                                 | `T[]`              | `-`           | `false`   |
-| `value`               | _ReadOnly_ Gets the text displayed in the combo input.                                                                | `string`           | `-`           | `-`       |
+| `value`               | Gets/sets the selected items in the combo input.                                                                      | `string`           | `-`           | `-`       |
 | `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`          | `-`           | `false`   |
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`          | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`          | `-`           | `false`   |
@@ -260,12 +261,12 @@ Scheduled for implementation:
 | `reportValidity`      | Returns true if the component satisfies the validation constraints.                              | `boolean`        | `-`                     |
 | `itemTemplate`        | The custom template, if any, that should be used when rendering items in list of options.        | `TemplateResult` | `value<T>`              |
 | `groupHeaderTemplate` | The custom template, if any, that should be used when rendering header items in list of options. | `TemplateResult` | `value<T>`              |
+| `selection`           | Gets the current value/selection as array of objects.                                            | `<T>[]`          | `-`                     |
 
 Scheduled for implementation:
 | Name             | Description                                                                                     | Return type     | Parameters                                                     |
 | ---------------- | ----------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------- |
 | `filterFunction` | Gets/sets the custom filtering function used for the combo. The passed function can be `async`. | `Function`      | `collection: T[], searchValue: any, options: FilteringOptions` |
-| `valueAsArray`   | Gets the current value as array of objects.                                                     | `Object[]`      | `-`                                                            |
 | `navigateTo`     | Navigates to the item with specified value.                                                     | `IgcSelectItem` | `value<T>`                                                     |
 
 ### Events
