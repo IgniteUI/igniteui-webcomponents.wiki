@@ -219,7 +219,7 @@ Typing while the component is in focus will filter the list of items for those t
 | Name                  | Description                                                                                                           | Type               | Default value | Reflected |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------- | --------- |
 | `data`                | The data source used to render items.                                                                                 | `T[]`              | `-`           | `false`   |
-| `value`               | Gets/sets the selected items in the combo input.                                                                      | `string`           | `-`           | `-`       |
+| `value`               | Gets/sets the selected items in the combo input.                                                                      | `Values<T>[]`      | `-`           | `-`       |
 | `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`          | `-`           | `false`   |
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`          | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`          | `-`           | `false`   |
