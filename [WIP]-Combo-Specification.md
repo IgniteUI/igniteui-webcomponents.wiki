@@ -37,9 +37,10 @@ Web Development Team
 
 | Version | Users                           | Date       | Notes                  |
 | ------: | ------------------------------- | ---------- | ---------------------- |
-|       1 | Simeon Simeonoff, Vasil Tashkov | Date       | 05/12/2022             |
-|       2 | Simeon Simeonoff                | Date       | 18/01/2023             |
+|       1 | Simeon Simeonoff, Vasil Tashkov | 05/12/2022 | Initial spec           |
+|       2 | Simeon Simeonoff                | 18/01/2023 | Minor updates          |
 |       3 | Radoslav Karaivanov             | 08/06/2023 | Updated filter options |
+|       4 | Simeon Simeonoff                | 20/06/2023 | Updated event details  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -256,8 +257,6 @@ Typing while the component is in focus will filter the list of items for those t
 | `disabled`            | Sets the disabled state of the component.                                                                             | `Boolean`           | `false`       | `true`    |
 | `required`            | Sets the required state of the component.                                                                             | `Boolean`           | `false`       | `true`    |
 | `invalid`             | Sets the validity of the component.                                                                                   | `Boolean`           | `false`       | `true`    |
-| `position-strategy`   | Sets how the dropdown is positioned relative to the input.                                                            | `absolute \| fixed` | `absolute`    | `false`   |
-| `same-width`          | Makes the dropdown list the same width as the input. Useful when the `fixed` position strategy is used.               | `Boolean`           | `false`       | `false`   |
 
 Scheduled for implementation:
 
@@ -290,15 +289,15 @@ Scheduled for implementation:
 
 ### Events
 
-| Name         | Description                                    | Cancelable | Parameters                                                                            |
-| ------------ | ---------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
-| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                       |
-| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                       |
-| `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                       |
-| `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                       |
-| `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                       |
-| `igcClosed`  | Emitted after the list of options is closed.   | `false`    |                                                                                       |
-| `igcChange`  | Emitted after selection is done on blur.       | `true`     | `{newValue: string, items: T[], type: `'selection' \| 'deselection' \| 'addition'` }` |
+| Name         | Description                                    | Cancelable | Parameters                                                                             |
+| ------------ | ---------------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
+| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                        |
+| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                        |
+| `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                        |
+| `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                        |
+| `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                        |
+| `igcClosed`  | Emitted after the list of options is closed.   | `false`    |                                                                                        |
+| `igcChange`  | Emitted after selection is done on blur.       | `true`     | `{newValue: string[], items: T[], type: `'selection' \| 'deselection' \| 'addition'` }` |
 
 Scheduled for implementation:
 | Name | Description | Cancelable | Parameters |
