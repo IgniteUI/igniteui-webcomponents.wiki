@@ -12,7 +12,6 @@ The button group should have the following features out-of-the-box
 * Multiple - multiple buttons of the group could be selected
 3. Changing the size of the component
 4. Changing the disabled state of the component
-5. Define customized buttons in the button group
 4. WAI-ARIA compatibility
 
 ## 2. User Stories 
@@ -29,21 +28,12 @@ As a developer, I want to add a button group to my application that supports:
 ### End-user stories:
 1. Story 1: As an end-user, I want to have buttons in the same context grouped together to minimize the used area and inform the users that the actions of the buttons refer to a single logical area.
 2. Story 2: As an end-user, I want to have button groups that support:
-* Dropdown
 * Horizontal/vertical alignment
 * Toggling
 * Single/Multiple selection
-* large/medium/small size
 
 ## 3. Functionality
 The users must be able to click on buttons from the group, select multiple buttons, and toggle on/off buttons. The component comes with a Material design out of the box.
-
-The IgcbuttonGroup is a native ng2 component that could have any number of buttons and supports:
-* igc-icon
-* igc-ripple 
-* CSS styling (Material by default)
-* text
-
 
 3.1. End-User Experience 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
@@ -68,12 +58,10 @@ The IgcbuttonGroup is a native ng2 component that could have any number of butto
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| multiSelection | Enables selecting multiple buttons. | `boolean` | `false` | `true` |
+| multiple| Enables selecting multiple buttons. | `boolean` | `false` | `true` |
 | disabled | Determines whether the button group is disabled. | `boolean` | `false` | `true` |
-| size | The size of the button. | `small \| medium \| large` | `large` | `true` |
-| alignment | Set the button group alignment. | `horizontal\| vertical` | `horizontal` | `true` |
-| values | Set the buttons in the button group | `IgcButtonComponent[]` | 'N/A' | `false` |
-| selectedButtons | Gets the selected button/buttons. | `IgcButtonComponent[]` | 'N/A' | `false` |
+| alignment?? | Set the button group alignment. | `horizontal\| vertical` | `horizontal` | `true` |
+| selectedButtons?? | Gets the selected button/buttons. | `IgcButtonComponent[]` | 'N/A' | `false` |
 
 ### Methods
 
@@ -108,4 +96,4 @@ The IgcbuttonGroup is a native ng2 component that could have any number of butto
 
 ## 5. ARIA support
 * `Roles`: 
- * role="button" https://www.w3.org/TR/wai-aria/#button
+ * role="group" https://www.w3.org/TR/wai-aria/#button
