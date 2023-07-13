@@ -22,8 +22,7 @@ As a developer, I want to add a button group to my application that supports:
 3. Story 3: As a developer, I want to be able to enable/disable the selection of multiple buttons in the group
 4. Story 4: As a developer, I want to be able to ensure accessibility e.g. via proper aria roles in different cases.
 5. Story 5: As a developer, I want to be able to mark the button group as disabled, so it is ignored in user interaction.
-6. Story 6: As a developer, I want to be able to add customized buttons to the button group.
-7. Story 7: As a developer, I want to be able to change the button group size.
+6. Story 6: As a developer, I want to be able to change the button group size.
 
 ### End-user stories:
 1. Story 1: As an end-user, I want to have buttons in the same context grouped together to minimize the used area and inform the users that the actions of the buttons refer to a single logical area.
