@@ -1,5 +1,5 @@
 ## 1. Overview
-The **IgcButtonGroup** component aims at providing a button group functionality to developers that also allow horizontal/vertical alignment and single/multiple selection with toggling. [The IgcButtounGroup component makes use of the IgcButton.]?
+The **IgcButtonGroup** component aims at providing a button group functionality to developers that also allow horizontal/vertical alignment and single/multiple selection with toggling. The IgcButtounGroup component makes use of the IgcActionButton.
 
 ### Objectives
 Provide means for the developers to implement a simple button group with minimal effort.
@@ -59,22 +59,14 @@ The users must be able to click on buttons from the group, select multiple butto
 |--|--|--|--|--|
 | multiple| Enables selecting multiple buttons. | `boolean` | `false` | `true` |
 | disabled | Determines whether the button group is disabled. | `boolean` | `false` | `true` |
-| alignment?? | Set the button group alignment. | `horizontal\| vertical` | `horizontal` | `true` |
-| selectedButtons?? | Gets the selected button/buttons. | `IgcButtonComponent[]` | 'N/A' | `false` |
-
-### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-| selectButton | Selects a button by its index.  | `void` | `index: number` |
-| deselectButton | Deselects a button by its index.  | `void` | `index: number` |
+| alignment | Set the button group alignment. | `horizontal\| vertical` | `horizontal` | `true` |
+| selection | Gets/Sets the selected button/buttons. | `IgcActionButtonComponent[]` | 'N/A' | `false` |
 
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| igcSelected | Emitted when a button is selected. |  |  |
-| igcDeselected| Emitted when a button is deselected. |  |  |
+| igcChange | Emitted when a button is selected/deselected. |  |  |
 
 ### Slots
 |Name|Description|
