@@ -1,5 +1,20 @@
 # Button group specification
 
+### Owned by
+**Team Name**: Astrea
+
+**Developer Name**: Riva Ivanova
+
+**Designer Name**: Marin Popov
+
+### Requires approval from
+- [ ] Peer Developer Name | Date:
+- [ ] Design Manager Svilen Dimchevski| Date: 
+
+### Signed off by
+- [ ] Radoslav Mirchev| Date:
+- [ ] Damyan Petev  | Date: 
+
 ## Overview
 
 The `igc-button-group` groups a series of buttons together, exposing
