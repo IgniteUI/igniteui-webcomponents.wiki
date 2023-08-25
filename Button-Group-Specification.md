@@ -209,6 +209,8 @@ class IgcToggleButtonComponent {
 - should not be able to interact through UI when the group is disabled
 - event is correctly emitted on user interaction
 - passes automated WAI-ARIA tests
+- should set the selection to be the last selected button if multiple buttons are selected (single mode)
+- should clear the selection when changing the selection mode
 
 ## Accessibility
 
