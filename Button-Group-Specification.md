@@ -176,13 +176,11 @@ class IgcToggleButtonComponent {
 | `alignment` | `alignment` | Yes       | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the orientation of the buttons in the group            |
 | `selection?` | `selection` | No       | `string[]`                   | `[]`           | Gets/Sets the currently selected buttons (their **values**) |
 
-   | ⚠️ T.H.: In scenarios when the user should be able (or not) to deselect all buttons in the group - should we exposed new property or include it as selection type?
-   | ---- |
 ### Events
 
 | Name                  | Description                                                                                        | Cancelable | Parameters                         |
 | --------------------- | -------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------- |
-| `igcChange/igcSelect` | Emitted when the selection state of the underlying buttons is changed through **user interaction** | No         | The current selection of the group |
+| `igcChange/igcSelect` | Emitted when the selection state of the underlying buttons is changed through **user interaction** | `true`     | `{ button: IgcToggleButtonComponent, value: string \| undefined }` |
 
 | ⚠️ R.K.: The event is emitted when a user interacts with `igc-toggle-button`s only |
 | ---------------------------------------------------------------------------------- |
