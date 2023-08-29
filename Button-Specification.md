@@ -1,16 +1,37 @@
-# Button Specification 
+# Button Specification
 
-### Contents
+- [Button Specification](#button-specification)
+  - [Owned by](#owned-by)
+    - [Requires approval from](#requires-approval-from)
+    - [Signed off by](#signed-off-by)
+  - [Revision History](#revision-history)
+  - [Overview](#overview)
+    - [Acceptance criteria](#acceptance-criteria)
+  - [User stories](#user-stories)
+  - [Functionality](#functionality)
+    - [End-user experience](#end-user-experience)
+    - [Developer experience](#developer-experience)
+      - [Form integration](#form-integration)
+      - [Initialization](#initialization)
+      - [With attributes](#with-attributes)
+      - [User slotted content](#user-slotted-content)
+    - [Localization](#localization)
+    - [Keyboard navigation](#keyboard-navigation)
+  - [API](#api)
+    - [Properties](#properties)
+    - [Methods](#methods)
+    - [Events](#events)
+    - [Slots](#slots)
+    - [CSS Shadow Parts](#css-shadow-parts)
+  - [Test scenarios](#test-scenarios)
+  - [Accessibility](#accessibility)
+    - [ARIA](#aria)
+    - [RTL](#rtl)
+  - [Assumptions and Limitations](#assumptions-and-limitations)
+  - [References](#references)
 
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [Test Scenarios](#test-scenarios)
-5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+## Owned by
 
-### Owned by
 **Team Name**: CodeX
 
 **Developer Name**: Diyan Dimitrov
@@ -18,159 +39,207 @@
 **Designer Name**:
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+
+- [ ] Peer Developer Name | Date:
+- [ ] Design Manager Name | Date:
 
 ### Signed off by
-- [ ] Radoslav Mirchev| Date: 
-- [ ] Radoslav Karaivanov | Date: 
+
+- [ ] Radoslav Mirchev| Date:
+- [ ] Radoslav Karaivanov | Date:
 
 ## Revision History
 
-| Version | Users                              | Date              | Notes                                     |
-|--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Diyan Dimitrov                     | 12-Jul-2021       |                                           |
+| Version | Users               | Date       | Notes |
+| ------: | ------------------- | ---------- | ----- |
+|       1 | Diyan Dimitrov      | 2021-07-12 |       |
+|       2 | Radoslav Karaivanov | 2023-08-28 |       |
 
-## <a name='overview'>1. Overview</a>
+## Overview
 
-The `<igc-button>` and `<igc-link-button>` are elements which provide functionality of a button by wrapping `<button>` and `<a>` element respectively.
+The `igc-button` is an interactive component that wraps a native `<button>` or an `<a>` element depending on the its configuration.
 
-```html
-<igc-button type="raised">Click me</igc-button>
+### Acceptance criteria
 
-<igc-link-button type="raised" href="https://www.infragistics.com">Click me</igc-link-button>
-```
+1. The component should act as either a button or an anchor element depending on the passed configuration.
+2. It must support different visual variants according to the guidelines
+   of Material, Fluent, etc.
+3. It must support sizing through a CSS variable.
+4. It must support projecting user provided content.
+5. It must support distinct visual styles based on its state (focused, disabled, etc.) and the guidelines set by the active theme.
+6. It must follow the WAI-ARIA guidelines as closely as possible and be accessible with both keyboard and mouse devices.
 
-### Objectives
-- Click the button to perform an action.
-- Click the button to navigate to a URL.
-- Differentiation between states (enabled/disabled, focused, pressed)
-
-### Acceptance criteria 
-
-1. The button component should support different types according to the material spec such as flat, outlined, raised, etc.
-2. The button component should have configurations specific for `<button>` and `<a>` elements.
-3. The button component should support a set of sizing options such as small, medium and large.
-4. The button component should have customizable content, prefix and suffix.
-
-## <a name='user-stories'>2. User Stories</a>
-
-> **Elaborate more on the multi-facetted use cases**
+## User stories
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to specify a type of the button - flat, raised, outlined, icon, fab.
- - Story 2: As a developer, I want to be able to disable the button.
- - Story 3: As a developer, I want to specify the size of the button - small, medium, large.
- - Story 4: As a developer, I want to set `<button>` specific properties like type (submit, reset, button).
- - Story 5: As a developer, I want to set `<a>` specific properties like href, download, target, rel.
- - Story 6: As a developer, I want to specify a text label or custom content of the button.
- - Story 7: As a developer, I want to specify a prefix/suffix element of the button.
+As a developer I expect to be able to:
+
+- initialize an `igc-button` as a button
+- initialize an `igc-button` as an anchor
+- set a **variant** to control the visual appearance of the element
+- control the **disabled** state of the component
+- set a button **type** (_reset_, _submit_) when using the component as a button
+- set various anchor attributes (**href**, **download**, **target**, **rel**) when using the component as an anchor element
+- slot content in the exposed component slots so I can achieve customization in scenarios where additional visual indication is needed or certain design guidelines are required
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to click a button which performs an action.
- - Story 2: As an end-user, I want to click a button which navigates to a URL.
+As an end-user I expect to be able to:
 
-## <a name='functionality'>3. Functionality</a>
+- click a button which performs an action
+- click a button which navigates to a URL
+- have distinct visual indication reflecting the different states the component is in (disabled, focused, etc.)
+- interact with the element with keyboard and with a pointer device
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+## Functionality
 
+End-users must be able to interact with the component through pointer device and/or keyboard.
 
-3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+Developers must be able to configure the component to act as either a button or an anchor element.
 
-3.2. Developer Experience 
+### End-user experience
 
-3.3. Globalization/Localization 
+> Design hand-off
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+### Developer experience
 
-3.4. Keyboard Navigation
+By default, the `igc-button` wraps and renders a native `<button>` element. In order to emulate
+an anchor button that wraps a native `<a>` underneath, one has to set the **href** property of the component.
 
-|Keys|Description|
-|----|-----------|
-|    |           |
+#### Form integration
 
-3.5. API
+When an `igc-button` is rendered as a button inside a form element and its type is set to either **submit** or **reset**, interacting with it will perform the relevant form action, i.e. submit or reset.
 
-### `IgcButtonComponent` Properties
+If the component is rendered as an anchor the **type** attributes and its default behavior are ignored.
 
-|Name|Description|Type|Default value|Reflected|
-|--|--|--|--|--|
-| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` | `true` |
-| disabled | Determines whether the button is disabled. | `boolean` | `false` | `true` |
-| size | The size of the button. | `small \| medium \| large` | `large` | `true` |
-| type | Specifies the type of the `<button>` element. | `button \| reset \| submit` | `button` | `false` |
+#### Initialization
 
-### `IgcLinkButtonComponent` Properties
+```html
+<!-- Button -->
+<igc-button>OK</igc-button>
 
-|Name|Description|Type|Default value|Reflected|
-|--|--|--|--|--|
-| variant | The variant of the button. | `flat \| raised \| outlined \| icon \| fab` | `flat` | `true` |
-| disabled | Determines whether the button is disabled. | `boolean` | `false` | `true` |
-| size | The size of the button. | `small \| medium \| large` | `large` | `true` |
-| href | The URL of the hyperlink. | `string` | `undefined` | `false` |
-| download | Prompts the user to save the linked URL instead of navigating to it. | `string` | `undefined` | `false` |
-| target | Specifies where to open the linked URL. | `_blank \| _parent \| _self \| _top` | `undefined` | `false` |
-| rel | Specifies the relationship between the current document and the linked one. | `string` | `undefined` | `false` |
+<!-- Anchor button -->
+<igc-button href="...">Follow</igc-button>
+```
+
+#### With attributes
+
+```html
+<form>
+  ...
+  <!-- A raised submit button -->
+  <igc-button variant="raised" type="submit">Submit form</igc-button>
+</form>
+<igc-button variant="flat">Button</igc-button>
+
+<!-- An anchor that opens the passed `href` in a new window/tab -->
+<igc-button variant="outlined" href="..." target="_blank"
+  >Open in new tab</igc-button
+>
+
+<!-- An anchor that initiates a download of the passed `href` as 'report.pdf' -->
+<igc-button variant="outlined" href="..." download="report.pdf"
+  >Get report</igc-button
+>
+```
+
+#### User slotted content
+
+```html
+<igc-button>
+  <igc-icon slot="prefix" name="github"></igc-icon>
+  Clone
+</igc-button>
+
+<igc-button href="...">
+  <igc-icon slot="suffix" name="open-in-new"></igc-icon>
+</igc-button>
+```
+
+### Localization
+
+No specific points are applicable for localization.
+
+### Keyboard navigation
+
+No additional implementation is required.
+
+## API
+
+### Properties
+
+| Property   | Attribute  | Modifiers | Type                                                      | Default     | Description                                                                                               |
+| ---------- | ---------- | --------- | --------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `disabled` | `disabled` |           | `boolean`                                                 | false       | The disabled state of the component                                                                       |
+| `download` | `download` |           | `string`                                                  |             | Prompts to save the linked URL instead of navigating to it.                                               |
+| `form`     |            | readonly  |                                                           |             | Returns the HTMLFormElement associated with this element.                                                 |
+| `href`     | `href`     |           | `string`                                                  |             | The URL the button points to.                                                                             |
+| `rel`      | `rel`      |           | `string`                                                  |             | The relationship of the linked URL.<br />See https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types |
+| `size`     | `size`     |           | `"small" \| "medium" \| "large"`                          | "medium"    | Determines the size of the component.                                                                     |
+| `target`   | `target`   |           | `"_blank" \| "_parent" \| "_self" \| "_top" \| undefined` |             | Where to display the linked URL, as the name for a browsing context.                                      |
+| `type`     | `type`     |           | `"button" \| "reset" \| "submit"`                         |             | The type of the button. Defaults to undefined.                                                            |
+| `variant`  | `variant`  |           | `"flat" \| "contained" \| "outlined" \| "fab"`            | "contained" | Sets the variant of the button.                                                                           |
 
 ### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-| focus | Sets focus on the native element. |  | `options?: FocusOptions` |
-| blur | Removes focus from the native element. |  |  |
+| Method  | Type                                          | Description                            |
+| ------- | --------------------------------------------- | -------------------------------------- |
+| `blur`  | `(): void`                                    | Removes focus from the button.         |
+| `click` | `(): void`                                    | Simulates a mouse click on the element |
+| `focus` | `(options?: FocusOptions \| undefined): void` | Sets focus in the button.              |
 
 ### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| igcFocus | Emitted when the button gets focus. |  |  |
-| igcBlur | Emitted when the button loses focus. |  |  |
+
+| Event      | Description                          |
+| ---------- | ------------------------------------ |
+| `igcBlur`  | Emitted when the button loses focus. |
+| `igcFocus` | Emitted when the button gains focus. |
 
 ### Slots
-|Name|Description|
-|--|--|
-| (default) | Renders the label of the button. |
-| prefix | Renders content before the default slot. |
-| suffix | Renders content after the default slot. |
 
-### CSS Parts
-|Name|Description|
-|--|--|
-| base | The native `<button>`/`<a>` element. |
-| prefix | The prefix container. |
-| suffix | The suffix container. |
+| Name     | Description                                     |
+| -------- | ----------------------------------------------- |
+|          | Renders the label of the button.                |
+| `prefix` | Renders content before the label of the button. |
+| `suffix` | Renders content after the label of the button.  |
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+### CSS Shadow Parts
 
-**Automation**
-* Should render `<igc-button>` with `<button>`/`<a>` element inside
-* Should render the content, prefix and suffix in the correct slots
-* Should apply correct CSS classes to the native element for all variants (flat, raised, outlined, icon, fab)
-* Should apply correct CSS classes to the native element for all sizes (small, medium, large)
-* Should apply correct CSS classes and attributes to the native element when the button is disabled
-* Should apply all `<button>` specific properties to the wrapped native element
-* Should apply all `<a>` specific properties to the wrapped native element
-* Should focus/blur the native element when focus/blur methods are called
-* Should emit igcFocus/igcBlur events
+| Part     | Description                |
+| -------- | -------------------------- |
+| `base`   | The native button element. |
+| `prefix` | The prefix container.      |
+| `suffix` | The suffix container.      |
 
-## <a name='accessibility'>5. Accessibility</a>
+## Test scenarios
 
-> **ARIA Support**
-* `<igc-button>` and `<igc-link-button>` transfer the `aria-label` attribute to the wrapped native element
-* `<igc-link-button>` sets `role="button"` to the `<a>` element
-* `<igc-link-button>` sets `aria-disabled="true"` to the `<a>` element when the button is disabled
+- Should render `<igc-button>` with `<button>`/`<a>` element inside
+- Should render the content, prefix and suffix in the correct slots
+- Should apply correct CSS classes to the native element for all variants (flat, raised, outlined, icon, fab)
+- Should apply correct CSS classes to the native element for all sizes (small, medium, large)
+- Should apply correct CSS classes and attributes to the native element when the button is disabled
+- Should apply all `<button>` specific properties to the wrapped native element
+- Should apply all `<a>` specific properties to the wrapped native element
+- Should focus/blur the native element when focus/blur methods are called
+- Should emit igcFocus/igcBlur events
 
-> **RTL Support**
+## Accessibility
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
+### ARIA
 
-## <a name='references'>7. References</a>
+- if `aria-label` is present on the `igc-button`, it is copied to the underlying `button`/`a` element.
+- when the `igc-button` is rendered as an anchor button the underlying anchor element has its role set to button: `role="button"`
+- when the `igc-button` is rendered as an anchor button and it is disabled,
+  the underlying anchor element has `aria-disabled="true"`
+
+### RTL
+
+The component should work in a Right-To-Left context without additional setup or configuration.
+
+## Assumptions and Limitations
+
+## References
+
 - https://material.io/go/design-buttons
 - https://www.infragistics.com/products/ignite-ui-angular/angular/components/button
