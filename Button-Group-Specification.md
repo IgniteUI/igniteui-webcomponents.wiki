@@ -189,6 +189,7 @@ class IgcToggleButtonComponent {
 
 | Name | Description |
 | ---- | ----------- |
+|(default)|Renders igc-toggle-button component.|
 
 ### CSS parts
 
