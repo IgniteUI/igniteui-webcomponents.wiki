@@ -184,9 +184,9 @@ No additional implementation is required.
 
 #### Slots
 
-| Name | Description                              |
-| ---- | ---------------------------------------- |
-|      | Renders the label/content of the button. |
+| Name        | Description                              |
+| ----------- | ---------------------------------------- |
+| `(default)` | Renders the label/content of the button. |
 
 #### CSS Shadow Parts
 
@@ -361,8 +361,9 @@ No additional implementation is required.
 
 #### Slots
 
-| Name | Description |
-| ---- | ----------- |
+| Name        | Description                            |
+| ----------- | -------------------------------------- |
+| `(default)` | Renders `igc-toggle-button` component. |
 
 #### CSS parts
 
