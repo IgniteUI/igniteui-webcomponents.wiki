@@ -265,7 +265,7 @@ active theme.
 
 #### End-user experience
 
-> Design hand-off
+> [Design hand-off](https://www.figma.com/file/0iCinYLqmAN5sbv305sw0C/Button-Group?type=design&node-id=0%3A1&mode=design&t=OrGA5waIsxFqL76N-1)
 
 #### Developer experience
 
