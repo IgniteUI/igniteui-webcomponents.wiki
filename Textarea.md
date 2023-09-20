@@ -1,5 +1,34 @@
 # Textarea Specification
 
+- [Textarea Specification](#textarea-specification)
+    - [Owned by](#owned-by)
+    - [Requires approval from](#requires-approval-from)
+    - [Signed off by](#signed-off-by)
+  - [Revision History](#revision-history)
+  - [Overview](#overview)
+    - [Acceptance criteria](#acceptance-criteria)
+  - [User stories](#user-stories)
+  - [Functionality](#functionality)
+    - [End-User Experience](#end-user-experience)
+    - [Developer Experience](#developer-experience)
+      - [Initialization](#initialization)
+      - [Value binding through attribute](#value-binding-through-attribute)
+      - [Value binding through content projection](#value-binding-through-content-projection)
+      - [Form integration with prefix content](#form-integration-with-prefix-content)
+    - [Localization](#localization)
+    - [Keyboard navigation](#keyboard-navigation)
+  - [API](#api)
+    - [Properties](#properties)
+    - [Methods](#methods)
+    - [Events](#events)
+    - [Slots](#slots)
+    - [CSS Shadow Parts](#css-shadow-parts)
+  - [Test scenarios](#test-scenarios)
+  - [Accessibility](#accessibility)
+    - [ARIA](#aria)
+    - [RTL Support](#rtl-support)
+  - [Assumptions and Limitations](#assumptions-and-limitations)
+
 ### Owned by
 
 Web Development Team
@@ -10,7 +39,7 @@ Web Development Team
 
 **Designer Name**
 
-1. ...
+1. Silvia Ivanova
 
 ### Requires approval from
 
@@ -24,9 +53,9 @@ Web Development Team
 
 ## Revision History
 
-| Version | Users                                | Date | Notes |
-| ------: | ------------------------------------ | ---- | ----- |
-|       1 | Initial version of the specification | Date |       |
+| Version | Users               | Date       | Notes |
+| ------: | ------------------- | ---------- | ----- |
+|       1 | Radoslav Karaivanov | 2023-09-20 |       |
 
 ## Overview
 
@@ -56,6 +85,7 @@ As a developer I expect to be able to:
 - slot content as a **prefix**/**suffix** so I can make more involved scenarios where icons/text/etc. are used as additional visual indication
 - slot content as a **helper text** part so I can provide the end-user with additional guidance, validation state, etc.
 - alter between **filled** and **outlined** styles in the context of Material styled view
+- use the control in a native form
 
 **End-user stories:**
 
@@ -71,60 +101,102 @@ As an end-user I expect to be able to:
 
 ## Functionality
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
 ### End-User Experience
 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com) > ** End-to-end user experience[prototype](www.example.com) > \*\* Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+> Design hand-off
 
 ### Developer Experience
 
-### Globalization/Localization
+The `igc-textarea` wraps a native textarea element inside its shadow DOM. As such it supports
+most of the attributes exposed by the native **textarea** element.
 
-> No specific points are applicable for localization.
+Binding a value to the `igc-textarea` is achieved either through the **value** attribute, or through slotting text in its default slot (similar to the native element).
 
-### Keyboard Navigation
+If both are used, the slotted value takes precedence over the attribute value.
 
-> No specific keyboard handling is applicable.
+**Form integration**
 
-| ⚠️ R.K.: Bugs in the current PR |
-| ------------------------------- |
+The `igc-textarea` is a form associated custom element. When a **name** attribute is set and the
+component is placed inside a form parent, it will participate in the parent form submission and validation.
 
-- When the textarea is in a disabled form ancestor, fieldset for example, the **disabled** visual styles are not correctly applied.
-- The `rows` attribute currently does not work as expected, since the group has a set of fixed values based on the theme for its height. This should be fixed and setting `rows` should control the height of the component.
-- When `resizing` is set to **auto** (no scrollbar and auto-growing height) there is still a scrollbar shown in the bootstrap theme.
+#### Initialization
+
+```html
+<igc-textarea></igc-textarea>
+```
+
+#### Value binding through attribute
+
+```html
+<igc-textarea value="Hello"></igc-textarea>
+```
+
+#### Value binding through content projection
+
+```html
+<igc-textarea>Hello</igc-textarea>
+```
+
+#### Form integration with prefix content
+
+```html
+<form>
+  <igc-textarea required name="comment" label="Your comment">
+    <igc-icon name="write-comment" aria-hidden="true"></igc-icon>
+  </igc-textarea>
+</form>
+```
+
+### Localization
+
+No specific points are applicable for localization.
+
+### Keyboard navigation
+
+No additional implementation is required.
 
 ## API
 
-**Mixins:** EventEmitterMixin
+### Properties
 
-## Properties
+| Property            | Attribute        | Modifiers | Type                                                                                  | Default    | Description                                                                                                                                                                                                                                                                                                                                          |
+| ------------------- | ---------------- | --------- | ------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autocapitalize`    | `autocapitalize` |           | `"none" \| "off" \| "on" \| "sentences" \| "words" \| "characters"`                   |            | Controls whether and how text input is automatically capitalized as it is entered/edited by the user.<br /><br />[MDN documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autocapitalize).                                                                                                                            |
+| `autocomplete`      | `autocomplete`   |           | `string`                                                                              |            | Specifies what if any permission the browser has to provide for automated assistance in filling out form field values,<br />as well as guidance to the browser as to the type of information expected in the field.<br />Refer to [this page](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for additional information. |
+| `disabled`          | `disabled`       |           | `boolean`                                                                             | false      | The disabled state of the component                                                                                                                                                                                                                                                                                                                  |
+| `form`              |                  | readonly  |                                                                                       |            | Returns the HTMLFormElement associated with this element.                                                                                                                                                                                                                                                                                            |
+| `inputMode`         | `inputmode`      |           | `"numeric" \| "none" \| "decimal" \| "tel" \| "search" \| "email" \| "url" \| "text"` |            | Hints at the type of data that might be entered by the user while editing the element or its contents.<br />This allows a browser to display an appropriate virtual keyboard.<br /><br />[MDN documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode)                                                          |
+| `invalid`           | `invalid`        |           | `boolean`                                                                             | false      | Control the validity of the control.                                                                                                                                                                                                                                                                                                                 |
+| `label`             | `label`          |           | `string`                                                                              |            | The label for the control.                                                                                                                                                                                                                                                                                                                           |
+| `maxLength`         | `maxlength`      |           | `number`                                                                              |            | The maximum number of characters (UTF-16 code units) that the user can enter.<br />If this value isn't specified, the user can enter an unlimited number of characters.                                                                                                                                                                              |
+| `minLength`         | `minlength`      |           | `number`                                                                              |            | The minimum number of characters (UTF-16 code units) required that the user should enter.                                                                                                                                                                                                                                                            |
+| `name`              | `name`           |           | `string`                                                                              |            | The name attribute of the control.                                                                                                                                                                                                                                                                                                                   |
+| `outlined`          | `outlined`       |           | `boolean`                                                                             | false      | Whether the control will have outlined appearance.                                                                                                                                                                                                                                                                                                   |
+| `placeholder`       | `placeholder`    |           | `string`                                                                              |            | The placeholder attribute of the control.                                                                                                                                                                                                                                                                                                            |
+| `readOnly`          | `readonly`       |           | `boolean`                                                                             | false      | Makes the control a readonly field.                                                                                                                                                                                                                                                                                                                  |
+| `required`          | `required`       |           | `boolean`                                                                             | false      | Makes the control a required field in a form context.                                                                                                                                                                                                                                                                                                |
+| `resize`            | `resize`         |           | `"vertical" \| "none" \| "auto"`                                                      | "vertical" | Controls whether the control can be resized.<br />When `auto` is set, the control will try to expand and fit its content.                                                                                                                                                                                                                            |
+| `rows`              | `rows`           |           | `number`                                                                              | 2          | The number of visible text lines for the control. If it is specified, it must be a positive integer.<br />If it is not specified, the default value is 2.                                                                                                                                                                                            |
+| `spellcheck`        | `spellcheck`     |           | `boolean`                                                                             | true       | Controls whether the element may be checked for spelling errors.                                                                                                                                                                                                                                                                                     |
+| `validationMessage` |                  | readonly  |                                                                                       |            | A string containing the validation message of this element.                                                                                                                                                                                                                                                                                          |
+| `validity`          |                  | readonly  |                                                                                       |            | Returns a ValidityState object which represents the different validity states<br />the element can be in, with respect to constraint validation.                                                                                                                                                                                                     |
+| `value`             | `value`          |           | `string`                                                                              | ""         | The value of the component                                                                                                                                                                                                                                                                                                                           |
+| `willValidate`      |                  | readonly  |                                                                                       |            | A boolean value which returns true if the element is a submittable element<br />that is a candidate for constraint validation.                                                                                                                                                                                                                       |
+| `wrap`              | `wrap`           |           | `"off" \| "hard" \| "soft"`                                                           | "soft"     | Indicates how the control should wrap the value for form submission.<br />Refer to [this page on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#attributes)<br />for explanation of the available values.                                                                                                                   |
 
-| Property      | Attribute     | Type                                                       | Default | Description                                                                                                                                                                  |
-| ------------- | ------------- | ---------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cols`        | `cols`        | `number`                                                   | 20      | The visible width of the text control, in average character widths. If it is specified, it must be a positive integer.<br />If it is not specified, the default value is 20. |
-| `maxLength`   | `maxLength`   | `number`                                                   |         | The maximum number of characters (UTF-16 code units) that the user can enter.<br />If this value isn't specified, the user can enter an unlimited number of characters.      |
-| `minLength`   | `minLength`   | `number`                                                   |         | The minimum number of characters (UTF-16 code units) required that the user should enter.                                                                                    |
-| `placeholder` | `placeholder` | `string`                                                   |         | The placeholder attribute of the control.                                                                                                                                    |
-| `resize`      | `resize`      | `"vertical" \| "horizontal" \| "auto" \| "none" \| "both"` | "both"  |                                                                                                                                                                              |
-| `rows`        | `rows`        | `number`                                                   | 2       | The number of visible text lines for the control. If it is specified, it must be a positive integer.<br />If it is not specified, the default value is 2.                    |
-| `value`       | `value`       | `string`                                                   | ""      | The value of the component                                                                                                                                                   |
+### Methods
 
-| ⚠️ R.K.: Since the width of the textarea is controlled by the theme, it may be ok to drop the `cols` property as it does nothing currently. |
-| ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Method              | Type                                                                                                               | Description                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `checkValidity`     | `(): any`                                                                                                          | Checks for validity of the control and emits the invalid event if it invalid.                                                |
+| `reportValidity`    | `(): any`                                                                                                          | Checks for validity of the control and shows the browser message if it invalid.                                              |
+| `scrollTo`          | `{ (options?: ScrollToOptions \| undefined): void; (x: number, y: number): void; }`                                |                                                                                                                              |
+| `select`            | `(): void`                                                                                                         | Selects all text within the control.                                                                                         |
+| `setCustomValidity` | `(message: string): void`                                                                                          | Sets a custom validation message for the control.<br />As long as `message` is not empty, the control is considered invalid. |
+| `setRangeText`      | `(replacement: string, start: number, end: number, selectMode?: "start" \| "end" \| "select" \| "preserve"): void` | Replaces the selected text in the control.                                                                                   |
+| `setSelectionRange` | `(start: number, end: number, direction?: "backward" \| "forward" \| "none"): void`                                | Sets the text selection range of the control                                                                                 |
 
-## Methods
-
-| Method              | Type                                                                                                               | Description                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| `blur`              | `(): void`                                                                                                         | Removes focus from the control.              |
-| `focus`             | `(options?: FocusOptions \| undefined): void`                                                                      | Sets focus on the control.                   |
-| `scrollTo`          | `(_args: unknown): void`                                                                                           | Relevant enough to be exposed??              |
-| `select`            | `(): void`                                                                                                         | Selects all text within the control.         |
-| `setRangeText`      | `(replacement: string, start: number, end: number, selectMode?: "start" \| "end" \| "select" \| "preserve"): void` | Replaces the selected text in the control.   |
-| `setSelectionRange` | `(start: number, end: number, direction?: "backward" \| "forward" \| "none"): void`                                | Sets the text selection range of the control |
-
-## Events
+### Events
 
 | Event       | Description                                                              |
 | ----------- | ------------------------------------------------------------------------ |
@@ -133,24 +205,52 @@ As an end-user I expect to be able to:
 | `igcFocus`  | Emitted when the control gains focus.                                    |
 | `igcInput`  | Emitted when the control receives user input.                            |
 
-## Slots
+### Slots
 
-| Name          | Description                       |
-| ------------- | --------------------------------- |
-| `helper-text` | Renders content below the input.  |
-| `prefix`      | Renders content before the input. |
-| `suffix`      | Renders content after input.      |
+| Name          | Description                                                                    |
+| ------------- | ------------------------------------------------------------------------------ |
+|               | Text content from the default slot will be used as the value of the component. |
+| `helper-text` | Renders content below the input.                                               |
+| `prefix`      | Renders content before the input.                                              |
+| `suffix`      | Renders content after input.                                                   |
+
+### CSS Shadow Parts
+
+| Part          | Description                                          |
+| ------------- | ---------------------------------------------------- |
+| `container`   | The main wrapper that holds all main input elements. |
+| `helper-text` | The helper text wrapper.                             |
+| `input`       | The native input element.                            |
+| `label`       | The native label element.                            |
+| `prefix`      | The prefix wrapper.                                  |
+| `suffix`      | The suffix wrapper.                                  |
 
 ## Test scenarios
 
 **Automation**
 
+- Should initialize and render an `igc-textarea`.
+- Should be able to set the value through an attribute.
+- Should be able to set the value through projected text content in the default slot.
+- Projected text content should take precedence over the value attribute.
+- DOM mutations of the projected content should be reflected in the value of the component.
+- Should emit input event when typing in the component.
+- Should emit change event when an edit of the value is done.
+- Should support the standard API for text-based inputs.
+- Should integrate into form submission and validation.
+
 ## Accessibility
 
 ### ARIA
 
+- the internal textarea should have an `aria-invalid` attribute bound to the validity state
+  of the control.
+
 ### RTL Support
 
-By default, the component should work in RTL environment without additional configuration.
+The component should work in Right to Left context without additional configuration.
 
 ## Assumptions and Limitations
+
+Due to how the shadow DOM is structured, the component **does not** expose a `cols` attribute.
+Horizontal sizing is achieved through CSS.
