@@ -369,8 +369,9 @@ No additional implementation is required.
 
 | Name        | Description                            |
 | ----------- | -------------------------------------- |
-| Group       | button group container                 |
-| Toggle      | Toggle button                          |
+| `group`     | button group container                 |
+| `toggle`    | toggle button                          |
+
 
 ### Test scenarios
 
