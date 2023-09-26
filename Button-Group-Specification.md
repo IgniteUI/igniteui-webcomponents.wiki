@@ -190,9 +190,9 @@ No additional implementation is required.
 
 #### CSS Shadow Parts
 
-| Part   | Description                |
-| ------ | -------------------------- |
-| `base` | The native button element. |
+| Part     | Description                |
+| -------- | -------------------------- |
+| `toggle` | The native button element. |
 
 ### Test scenarios
 
@@ -367,10 +367,9 @@ No additional implementation is required.
 
 #### CSS parts
 
-| Name        | Description                            |
-| ----------- | -------------------------------------- |
-| `group`     | button group container                 |
-| `toggle`    | toggle button                          |
+| Name        | Description                 |
+| ----------- | --------------------------- |
+| `group`     | The button group container. |
 
 
 ### Test scenarios
