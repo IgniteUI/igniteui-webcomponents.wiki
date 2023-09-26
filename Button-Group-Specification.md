@@ -368,7 +368,8 @@ No additional implementation is required.
 #### CSS parts
 
 | Name | Description |
-| ---- | ----------- |
+| Group | button group container |
+| Toggle | Toggle button |
 
 ### Test scenarios
 
