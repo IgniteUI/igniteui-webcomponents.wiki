@@ -61,7 +61,7 @@
 
 ### Requires approval from
 
-- [ ] Radoslav Karaivanov | Date:
+- [x] Radoslav Karaivanov | Date: 2023-09-28
 - [ ] Svilen Dimchevski | Date:
 
 ### Signed off by
