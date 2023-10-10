@@ -5,6 +5,7 @@
 * [Avatar](./Avatar-Specification)
 * [Badge](./Badge-Specification)
 * [Button](./Button-Specification)
+* [Button Group](./Button-Group-Specification)
 * [Calendar](./Calendar-Specification)
 * [Calendar Views](./Calendar-Views-Specification)
 * [Card](./Card-Specification)
