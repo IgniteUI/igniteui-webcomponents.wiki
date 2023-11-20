@@ -356,8 +356,8 @@ No additional implementation is required.
 
 | Name          | Description                                                      | Cancelable | Parameters                  |
 | ------------- | ---------------------------------------------------------------- | ---------- | --------------------------- |
-| `igcSelect`   | Emitted when a button is selected through **user interaction**   | Yes        | The **value** of the button |
-| `igcDeselect` | Emitted when a button is deselected through **user interaction** | Yes        | The **value** of the button |
+| `igcSelect`   | Emitted when a button is selected through **user interaction**   | No         | The **value** of the button |
+| `igcDeselect` | Emitted when a button is deselected through **user interaction** | No         | The **value** of the button |
 
 #### Slots
 
