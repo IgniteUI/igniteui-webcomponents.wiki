@@ -98,6 +98,7 @@ The tree should have the following features out-of-the-box
 - Story 16: As a developer, I want to be able to bind an item's selection state to a data model and ensure consistency between the two.
 - Story 17: As a developer, I want to be able to template the expand/collapse indicators for the tree.
 - Story 18: As a developer, I want to be able to specify how many expanded sibling items there can be (`singleBranchExpand` input).
+- Story 19: As a developer, I want to be able to specify if nodes could be expanded/collapsed when clicking over them (`toggleNodeOnClick` input).
 
 **End-user stories:**
 
@@ -257,6 +258,7 @@ maintaining parent-child relationships, as well as to define static tree-view st
 | `items`              |                        | readonly  | `IgcTreeItemComponent[]`            |         | Returns all of the tree's items.                 |
 | `selection`          | `selection`            |           | `"multiple" \| "none" \| "cascade"` | "none"  | The selection state of the tree.                 |
 | `singleBranchExpand` | `single-branch-expand` |           | `boolean`                           | false   | Whether a single or multiple of a parent's child items can be expanded. |
+| `toggleNodeOnClick`  | `toggle-node-on-click` |           | `boolean`                           | false   | Whether clicking over nodes will change their expanded state or not. |
 | `size`               | `size`                 |           | `"small" \| "medium" \| "large"`    | "large" | Determines the size of the component.            |
 
 ### Methods
@@ -377,6 +379,7 @@ The tree-item component represents a child item of the tree component or another
   - Should collapse items when `item.collapse()` is called
   - Should toggle item state when `item.toggle()` is called
   - Should be able to prevent the expansion through the `ing` events.
+  - Should expand/collapse items when clicking over them if `toggleNodeOnClick === true`
 
 ### singleBranchExpand
   - If `singleBranchExpand === true`, should support only one expanded tree item per level.
