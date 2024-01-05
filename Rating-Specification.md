@@ -9,15 +9,19 @@
     - [Acceptance criteria](#acceptance-criteria)
   - [User Stories](#user-stories)
   - [Functionality](#functionality)
-    - [End-User Experience](#end-user-experience)
+    - [Size](#size)
+    - [Selection](#selection)
+    - [Value Label](#value-label)
     - [Developer Experience](#developer-experience)
   - [API](#api)
 - [igc-rating](#igc-rating)
   - [Properties](#properties)
+  - [Methods](#methods)
   - [Events](#events)
-    - [Methods](#methods)
-    - [Slots](#slots)
-    - [CSS Parts](#css-parts)
+  - [CSS Shadow Parts](#css-shadow-parts)
+  - [Slots](#slots)
+- [igc-rating-symbol](#igc-rating-symbol)
+  - [Slots](#slots-1)
   - [Assumptions and limitations](#assumptions-and-limitations)
   - [Test Scenarios](#test-scenarios)
     - [Automation](#automation)
@@ -43,14 +47,15 @@
 
 ## Revision History
 
-| Version | Users               | Date        | Notes                   |
-| ------: | ------------------- | ----------- | ----------------------- |
-|       1 | Radoslav Karaivanov | 17-Nov-2021 | First draft version     |
-|       2 | Radoslav Karaivanov | 2-Dec-2021  | Updated specification   |
-|       3 | Radoslav Karaivanov | 21-Dec-2021 | Updated specification   |
-|       4 | Radoslav Karaivanov | 27-Jan-2022 | Updated specification   |
-|       5 | Radoslav Karaivanov | 14-Feb-2022 | Finalized specification |
-|       6 | Simeon Simeonoff    | 15-Jul-2022 | Revised specification   |
+| Version | Users               | Date        | Notes                 |
+| ------: | ------------------- | ----------- | --------------------- |
+|       1 | Radoslav Karaivanov | 17-Nov-2021 | First draft version   |
+|       2 | Radoslav Karaivanov | 2-Dec-2021  | Updated specification |
+|       3 | Radoslav Karaivanov | 21-Dec-2021 | Updated specification |
+|       4 | Radoslav Karaivanov | 27-Jan-2022 | Updated specification |
+|       5 | Radoslav Karaivanov | 14-Feb-2022 | Revised specification |
+|       6 | Simeon Simeonoff    | 15-Jul-2022 | Revised specification |
+|       7 | Radoslav Karaivanov | 06-Jan-2024 | Revised specification |
 
 ## Overview
 
@@ -91,6 +96,7 @@ the user to submit a rating of their own.
 - Story 4: As an end-user, I want to hit the up/right or down/left arrows on my keyboard (directions are LTR), so that I can respectively increase or decrease the value.
 
 ## Functionality
+
 [Figma file](https://www.figma.com/file/vdbiB2kQxQ19MFrcVmvbyt/Rating-All-Themes?node-id=0%3A1)
 
 ### Size
@@ -107,6 +113,10 @@ In this scenario, the component should react as a radio group, where only one of
 **Continuous Selection**
 
 The end-user can select all icons/elements (1 to 5) and by that provide insight about the experience. In case the user selects icon/element 4, that should set all the previous icons/elements (1 to 3) to the selected mode as well. "Continuous Selection" allows the end-user to select a fraction of the icon/element.
+
+**allow-reset behavior**
+
+When `allow-reset` is set on the component, clicking on the same value will reset the current selection (i.e. set `value` to 0).
 
 ### Value Label
 
@@ -129,19 +139,20 @@ and can allow the user to submit a rating of their own
 
 ## Properties
 
-| Property       | Attribute       | Type                             | Default | Description                                                                                                                                                                                   |
-| -------------- | --------------- | -------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `disabled`     | `disabled`      | `boolean`                        | false   | Sets the disabled state of the component                                                                                                                                                      |
-| `hoverPreview` | `hover-preview` | `boolean`                        | false   | Sets hover preview behavior for the component                                                                                                                                                 |
-| `label`        | `label`         | `string`                         |         | The label of the control.                                                                                                                                                                     |
-| `max`          | `max`           | `number`                         | 5       | The maximum value for the rating                                                                                                                                                              |
-| `name`         | `name`          | `string`                         |         | The name attribute of the control                                                                                                                                                             |
-| `readonly`     | `readonly`      | `boolean`                        | false   | Sets the readonly state of the component                                                                                                                                                      |
+| Property       | Attribute       | Type                             | Default  | Description                                                                                                                                                                                   |
+| -------------- | --------------- | -------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `allowReset`   | `allow-reset`   | `boolean`                        | false    | Whether to reset the rating when the user selects the same value.                                                                                                                             |
+| `disabled`     | `disabled`      | `boolean`                        | false    | Sets the disabled state of the component                                                                                                                                                      |
+| `hoverPreview` | `hover-preview` | `boolean`                        | false    | Sets hover preview behavior for the component                                                                                                                                                 |
+| `label`        | `label`         | `string`                         |          | The label of the control.                                                                                                                                                                     |
+| `max`          | `max`           | `number`                         | 5        | The maximum value for the rating                                                                                                                                                              |
+| `name`         | `name`          | `string`                         |          | The name attribute of the control                                                                                                                                                             |
+| `readonly`     | `readonly`      | `boolean`                        | false    | Sets the readonly state of the component                                                                                                                                                      |
 | `size`         | `size`          | `"small" \| "medium" \| "large"` | "medium" | Determines the size of the component.                                                                                                                                                         |
-| `step`         | `step`          | `number`                         | 1       | The minimum value change allowed.                                                                                                                                                             |
-|  `single`         | `single`          | `boolean`                           | false    | Enables single selection mode and sets the step to 1.                                                                                                                                                     |
-| `value`        | `value`         | `number`                         | 0       | The current value of the component                                                                                                                                                            |
-| `valueFormat`  | `value-format`  | `string`                         |         | A format string which sets aria-valuetext. All instances of '{0}' will be replaced<br />with the current value of the control.<br />Important for screen-readers and useful for localization. |
+| `step`         | `step`          | `number`                         | 1        | The minimum value change allowed.                                                                                                                                                             |
+| `single`       | `single`        | `boolean`                        | false    | Enables single selection mode and sets the step to 1.                                                                                                                                         |
+| `value`        | `value`         | `number`                         | 0        | The current value of the component                                                                                                                                                            |
+| `valueFormat`  | `value-format`  | `string`                         |          | A format string which sets aria-valuetext. All instances of '{0}' will be replaced<br />with the current value of the control.<br />Important for screen-readers and useful for localization. |
 
 ## Methods
 
@@ -159,22 +170,22 @@ and can allow the user to submit a rating of their own
 
 ## CSS Shadow Parts
 
-| Part   | Description                                              |
-| ------ | -------------------------------------------------------- |
-| `base` | The main wrapper which holds all of the rating elements. |
-| `symbols` | The main wrapper which holds all individual symbol elements. |
-| `symbol` | The symbol element. |
-| `full` | The full symbol element. |
-| `empty` | The full symbol element. |
-| `label` | The label element. |
-| `value-label` | The value label element. |
+| Part          | Description                                                  |
+| ------------- | ------------------------------------------------------------ |
+| `base`        | The main wrapper which holds all of the rating elements.     |
+| `symbols`     | The main wrapper which holds all individual symbol elements. |
+| `symbol`      | The symbol element.                                          |
+| `full`        | The full symbol element.                                     |
+| `empty`       | The full symbol element.                                     |
+| `label`       | The label element.                                           |
+| `value-label` | The value label element.                                     |
 
 ## Slots
 
-| Name | Description                               |
-| ---- | ----------------------------------------- |
-|      | Default slot for projected symbols/icons. |
-| `value-label` | Slot for value-label. |
+| Name          | Description                               |
+| ------------- | ----------------------------------------- |
+|               | Default slot for projected symbols/icons. |
+| `value-label` | Slot for value-label.                     |
 
 # igc-rating-symbol
 
@@ -182,9 +193,9 @@ Used when a custom icon/symbol/element needs to be passed to the igc-rating comp
 
 ## Slots
 
-| Name  | Description                                     |
-| ----- | ----------------------------------------------- |
-|       | Default slot for projected full symbols/icons.  |
+| Name    | Description                                     |
+| ------- | ----------------------------------------------- |
+|         | Default slot for projected full symbols/icons.  |
 | `empty` | Default slot for projected empty symbols/icons. |
 
 ## Assumptions and limitations
@@ -194,8 +205,8 @@ The **`igc-rating-symbol`** expects two icons/symbols - one for the full(filled)
 
 ```html
 <igc-rating-symbol>
-    <igc-icon collection="internal" name="star"></igc-icon>
-    <igc-icon collection="internal" name="star_border" slot="empty"></igc-icon>
+  <igc-icon collection="internal" name="star"></igc-icon>
+  <igc-icon collection="internal" name="star_border" slot="empty"></igc-icon>
 </igc-rating-symbol>
 ```
 
@@ -225,7 +236,7 @@ when **igc-rating-symbols** are added/removed from the DOM.
 - Setting the `hoverPreview` property to true enables preview behavior on mouse over.
 - The `size` property successfully changes icons' sizes and spacing between them.
 - The component supports setting a different symbol at each position.
-- The component supportts single selection mode.
+- The component supports single selection mode.
 - The component is included in IgcFormComponent's \_controlsWithValue list.
 - The aria-labelledby, aria-valuemin, aria-valuemax and aria-valuenow aria attributes are properly initialized.
 
