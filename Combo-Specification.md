@@ -41,6 +41,7 @@ Web Development Team
 |       2 | Simeon Simeonoff                | 18/01/2023 | Minor updates          |
 |       3 | Radoslav Karaivanov             | 08/06/2023 | Updated filter options |
 |       4 | Simeon Simeonoff                | 20/06/2023 | Updated event details  |
+|       5 | Radoslav Karaivanov             | 09/01/2024 | Added grouping section |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -222,7 +223,14 @@ render(app);
 **Additional functionality:**
 Typing while the component is in focus will filter the list of items for those that most closely match the current user input.
 
-3.4. API
+3.4. Grouping
+
+- When a group key is set, the igc-combo will group its items based on that key.
+- Items which cannot be resolved based on the passed group key (that is `T[groupKey]` returning `null` or `undefined`) will be aggregated into a group named "Other".
+- When grouping is enabled, developers may control the sorting directions of both the groups and the items through the `groupSorting` property. Defaults to `'asc'` (ascending).
+- The sorting is locale aware.
+
+## API
 
 ### FilteringOptions
 
@@ -234,29 +242,29 @@ Typing while the component is in focus will filter the list of items for those t
 
 ### Properties
 
-| Name                  | Description                                                                                                           | Type                | Default value | Reflected |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------- | --------- |
-| `data`                | The data source used to render items.                                                                                 | `T[]`               | `-`           | `false`   |
-| `value`               | Gets/sets the selected items in the combo input.                                                                      | `Values<T>[]`       | `-`           | `-`       |
-| `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`           | `-`           | `false`   |
-| `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`           | `-`           | `false`   |
-| `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`           | `-`           | `false`   |
-| `group-sorting`       | Sets the sorting direction for items in all groups.                                                                   | `asc \| desc`       | `asc`         | `false`   |
-| `single-select`       | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`           | `false`       | `true`    |
-| `filtering-options`   | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `FilteringOptions`  | `-`           | `false`   |
-| `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `single-select` is set.                             | `Boolean`           | `false`       | `false`   |
-| `case-sensitive-icon` | Allows case-sensitive search to be controlled by the end-user. Has no effect when `single-select` is set.             | `Boolean`           | `false`       | `true`    |
-| `open`                | Opens the list of items by default.                                                                                   | `Boolean`           | `false`       | `false`   |
-| `autofocus`           | Automatically focuses the component on page load.                                                                     | `Boolean`           | `false`       | `false`   |
-| `autofocus-list`      | The list of options gets focused upon opening. Has no effect when `single-select` is set.                             | `Boolean`           | `false`       | `false`   |
-| `name`                | Sets the name of the component.                                                                                       | `string`            | `-`           | `false`   |
-| `label`               | Sets the label of the component.                                                                                      | `string`            | `-`           | `false`   |
-| `placeholder`         | Sets the placeholder of the component.                                                                                | `string`            | `-`           | `false`   |
-| `placeholder-search`  | Sets the placeholder of the input in the dropdown menu. Has no effect when `single-select` is set.                    | `string`            | `-`           | `false`   |
-| `outlined`            | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | `Boolean`           | `false`       | `true`    |
-| `disabled`            | Sets the disabled state of the component.                                                                             | `Boolean`           | `false`       | `true`    |
-| `required`            | Sets the required state of the component.                                                                             | `Boolean`           | `false`       | `true`    |
-| `invalid`             | Sets the validity of the component.                                                                                   | `Boolean`           | `false`       | `true`    |
+| Name                  | Description                                                                                                           | Type                  | Default value | Reflected |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------- | --------- |
+| `data`                | The data source used to render items.                                                                                 | `T[]`                 | `-`           | `false`   |
+| `value`               | Gets/sets the selected items in the combo input.                                                                      | `Values<T>[]`         | `-`           | `-`       |
+| `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`             | `-`           | `false`   |
+| `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`             | `-`           | `false`   |
+| `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`             | `-`           | `false`   |
+| `group-sorting`       | Sets the sorting direction for groups and group items.                                                                | `asc \| desc \| none` | `asc`         | `false`   |
+| `single-select`       | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`             | `false`       | `true`    |
+| `filtering-options`   | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `FilteringOptions`    | `-`           | `false`   |
+| `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `single-select` is set.                             | `Boolean`             | `false`       | `false`   |
+| `case-sensitive-icon` | Allows case-sensitive search to be controlled by the end-user. Has no effect when `single-select` is set.             | `Boolean`             | `false`       | `true`    |
+| `open`                | Opens the list of items by default.                                                                                   | `Boolean`             | `false`       | `false`   |
+| `autofocus`           | Automatically focuses the component on page load.                                                                     | `Boolean`             | `false`       | `false`   |
+| `autofocus-list`      | The list of options gets focused upon opening. Has no effect when `single-select` is set.                             | `Boolean`             | `false`       | `false`   |
+| `name`                | Sets the name of the component.                                                                                       | `string`              | `-`           | `false`   |
+| `label`               | Sets the label of the component.                                                                                      | `string`              | `-`           | `false`   |
+| `placeholder`         | Sets the placeholder of the component.                                                                                | `string`              | `-`           | `false`   |
+| `placeholder-search`  | Sets the placeholder of the input in the dropdown menu. Has no effect when `single-select` is set.                    | `string`              | `-`           | `false`   |
+| `outlined`            | Sets [material-themed inputs](https://material.io/components/text-fields) to outlined style mode.                     | `Boolean`             | `false`       | `true`    |
+| `disabled`            | Sets the disabled state of the component.                                                                             | `Boolean`             | `false`       | `true`    |
+| `required`            | Sets the required state of the component.                                                                             | `Boolean`             | `false`       | `true`    |
+| `invalid`             | Sets the validity of the component.                                                                                   | `Boolean`             | `false`       | `true`    |
 
 Scheduled for implementation:
 
@@ -289,14 +297,14 @@ Scheduled for implementation:
 
 ### Events
 
-| Name         | Description                                    | Cancelable | Parameters                                                                             |
-| ------------ | ---------------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
-| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                        |
-| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                        |
-| `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                        |
-| `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                        |
-| `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                        |
-| `igcClosed`  | Emitted after the list of options is closed.   | `false`    |                                                                                        |
+| Name         | Description                                    | Cancelable | Parameters                                                                              |
+| ------------ | ---------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |
+| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                         |
+| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                         |
+| `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                         |
+| `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                         |
+| `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                         |
+| `igcClosed`  | Emitted after the list of options is closed.   | `false`    |                                                                                         |
 | `igcChange`  | Emitted after selection is done on blur.       | `true`     | `{newValue: string[], items: T[], type: `'selection' \| 'deselection' \| 'addition'` }` |
 
 Scheduled for implementation:
