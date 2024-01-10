@@ -42,6 +42,7 @@ Web Development Team
 |       3 | Radoslav Karaivanov             | 08/06/2023 | Updated filter options |
 |       4 | Simeon Simeonoff                | 20/06/2023 | Updated event details  |
 |       5 | Radoslav Karaivanov             | 09/01/2024 | Added grouping section |
+| 6 | Radoslav Karaivanov | 10/01/2024 | Dropped items sort when grouping |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -227,7 +228,7 @@ Typing while the component is in focus will filter the list of items for those t
 
 - When a group key is set, the igc-combo will group its items based on that key.
 - Items which cannot be resolved based on the passed group key (that is `T[groupKey]` returning `null` or `undefined`) will be aggregated into a group named "Other".
-- When grouping is enabled, developers may control the sorting directions of both the groups and the items through the `groupSorting` property. Defaults to `'asc'` (ascending).
+- When grouping is enabled, developers may control the sorting directions of the groups through the `groupSorting` property. Defaults to `'asc'` (ascending).
 - The sorting is locale aware.
 
 ## API
@@ -249,7 +250,7 @@ Typing while the component is in focus will filter the list of items for those t
 | `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`             | `-`           | `false`   |
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`             | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`             | `-`           | `false`   |
-| `group-sorting`       | Sets the sorting direction for groups and group items.                                                                | `asc \| desc \| none` | `asc`         | `false`   |
+| `group-sorting`       | Sets the sorting direction for the groups.                                                                | `asc \| desc \| none` | `asc`         | `false`   |
 | `single-select`       | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`             | `false`       | `true`    |
 | `filtering-options`   | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `FilteringOptions`    | `-`           | `false`   |
 | `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `single-select` is set.                             | `Boolean`             | `false`       | `false`   |
