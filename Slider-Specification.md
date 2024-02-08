@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maria Tsvyatkova  | 19-Aug-2021 | Initial version |
+| 2 | Radoslav Karaivanov | 2024-02-08 | Deprecated range slider aria-label attributes |
 
 ## <a name='overview'>1. Overview</a>
 `igc-slider` component allows users to select values within a range. The users can select a single value, or a sub-range. 
@@ -220,8 +221,8 @@ Slider should support one or two thumbs i.e. 20x20 ovals on material theme and c
 |--|--|--|--|--|
 | `lower` | The current value of the lower thumb. | `number` | `0` | `false` |
 | `upper` | The current value of the upper thumb. | `number` | `0` | `false` |
-| `ariaLabelUpper`| The aria label of the lower thumb. | `string` | `undefined` | `false` |
-| `ariaLabelLower`| The aria label of the upper thumb. | `string` | `undefined` | `false` |
+| `thumbLabelUpper`| The aria label of the lower thumb. | `string` | `undefined` | `false` |
+| `thumbLabelLower`| The aria label of the upper thumb. | `string` | `undefined` | `false` |
 
 #### Events
 
