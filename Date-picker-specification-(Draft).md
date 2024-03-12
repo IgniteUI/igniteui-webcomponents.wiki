@@ -113,7 +113,7 @@ As a developer I expect to be able to:
 
 ### End-user experience
 
-> Design hand-off
+> [Design Handoff](https://www.figma.com/file/6M8cbmxScEGL2pje8lVQgR/Calendar%2C-Date-Picker%2C-Time-Picker?type=design&node-id=2535-1988&mode=design)
 
 ### Developer experience
 
