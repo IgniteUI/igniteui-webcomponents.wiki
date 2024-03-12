@@ -86,7 +86,7 @@ As an end-user I expect to be able to:
 
 - type in a date value inside the component
 - select a date from the calendar picker of the component
-- identify and distinguish the current date, selected date, weekends, special and disabled dates
+- identify and distinguish the current date, selected date, special and disabled dates
 - navigate and make edits in the input part of the component using a keyboard
 - navigate and make selection in the calendar picker part of the component using a keyboard
 - navigate in and out of the component using only a keyboard
