@@ -15,6 +15,7 @@
     - [Developer experience](#developer-experience)
       - [Default initialization](#default-initialization)
       - [With initial value through attribute](#with-initial-value-through-attribute)
+      - [Slots](#slots)
     - [Behaviors](#behaviors)
     - [Localization](#localization)
       - [Input format](#input-format)
@@ -24,7 +25,7 @@
     - [Properties](#properties)
     - [Methods](#methods)
     - [Events](#events)
-    - [Slots](#slots)
+    - [Slots](#slots-1)
     - [CSS Shadow Parts](#css-shadow-parts)
   - [Test scenarios](#test-scenarios)
     - [Automation](#automation)
@@ -61,6 +62,7 @@
 | ------: | ------------------- | ---------- | ----------------------------------------------- |
 |       - | Radoslav Karaivanov | 2024-02-16 | Initial draft                                   |
 |       - | Radoslav Karaivanov | 2024-02-21 | Updated behaviors, ARIA and automation sections |
+|     1.0 | Radoslav Karaivanov | 2024-03-15 | Finalized specification                         |
 
 ## Overview
 
@@ -129,6 +131,15 @@ As a developer I expect to be able to:
 <igc-datepicker label="..." value="2024-01-01"></igc-datepicker>
 ```
 
+#### Slots
+
+```html
+<igc-datepicker label="..." mode="dialog" displayFormat="yyyy/MM/dd">
+  <p slot="title">...</p>
+  <button slot="actions" @click="${...}">Set today</button>
+</igc-datepicker>
+```
+
 ### Behaviors
 
 1. When the `non-editable` attribute is set, the input part of the component is transformed into a read-only field.
@@ -140,15 +151,15 @@ As a developer I expect to be able to:
 3. When there are `disabledDates` set and the component input is editable, typing in a disabled date must invalidate
    the component.
 
-   > [!NOTE]
-   > This is more of a fringe scenario as in that case making the input non-editable and allowing the user
-   > to make a selection through the calendar widget is a better UX.
+> [!NOTE]
+> This is more of a fringe scenario as in that case making the input non-editable and allowing the user
+> to make a selection through the calendar widget is a better UX.
 
 4. Once focus is inside the calendar subsequent keyboard navigation should trap focus inside the calendar widget until
    the user selects a date, presses <kbd>Escape</kbd> or clicks outside of the component.
 
-5. ?? When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
-   this is controlled through the `hide-header` attribute. ??
+5. When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
+   this is controlled through the `hide-header` attribute.
 
 ### Localization
 
@@ -230,8 +241,8 @@ When the input part of the component is focused:
 | <kbd>Home</kbd>                              | Moves the caret at the beginning of the mask                                                                                          |
 | <kbd>End</kbd>                               | Moves the caret at the end of the mask                                                                                                |
 | <kbd>Ctrl + ;</kbd>                          | Sets the current date as the value of the component                                                                                   |
-| <kbd>Alt + ArrowDown</kbd>                   | Opens the calendar dropdown ?? _Clashes with date-time-editor_                                                                        |
-| <kbd>Alt + ArrowUp</kbd>                     | Closes the calendar dropdown ?? _Clashes with date-time-editor_                                                                       |
+| <kbd>Alt + ArrowDown</kbd>                   | Opens the calendar dropdown                                                                                                           |
+| <kbd>Alt + ArrowUp</kbd>                     | Closes the calendar dropdown                                                                                                          |
 
 **When focus is within the calendar picker, the keyboard navigation follows the behaviors
 described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#behaviors) of the calendar specification.**
@@ -240,38 +251,38 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### Properties
 
-| Property                 | Attribute                    | Reflected | Property Type                | Default                     | Description                                                                                         |
-| ------------------------ | ---------------------------- | --------- | ---------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
-| `open`                   | `open`                       | Yes       | `boolean`                    | `false`                     | Whether the calendar picker is open                                                                 |
-| `mode`                   | `mode`                       | No        | `'dropdown' \| 'dialog'`     | `dropdown`                  | Whether to display the calendar picker in a dropdown or a modal dialog                              |
-| `keepOpenOnSelect`       | `keep-open-on-select`        | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open on selection                                        |
-| `keepOpenOnOutsideClick` | `keep-open-on-outside-click` | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open when clicking outside of it                         |
-| `value`                  | `value`                      | No        | `Date`                       | -                           | The value of the component                                                                          |
-| `name`                   | `name`                       | No        | `string`                     | -                           | The name of the component                                                                           |
-| `min`                    | `min`                        | No        | `Date`                       | -                           | The minimum value required for the component to remain valid                                        |
-| `max`                    | `max`                        | No        | `Date`                       | -                           | The maximum value allowed for the component to remain valid                                         |
-| `required`               | `required`                   | Yes       | `boolean`                    | `false`                     | Makes the component required in a form context                                                      |
-| `disabled`               | `disabled`                   | Yes       | `boolean`                    | `false`                     | Disables the component                                                                              |
-| `readOnly`               | `readonly`                   | Yes       | `boolean`                    | `false`                     | Makes the component readonly                                                                        |
-| `nonEditable`            | `non-editable`               | Yes       | `boolean`                    | `false`                     | Whether to allow typing in the input                                                                |
-| `placeholder`            | `placeholder`                | No        | `string`                     | -                           | The placeholder for the input                                                                       |
-| `label`                  | `label`                      | No        | `string`                     | -                           | The label for the component                                                                         |
-| `outlined`               | `outlined`                   | Yes       | `boolean`                    | `false`                     | Whether the input part will have outline appearance in the Material theme                           |
-| `locale`                 | `locale`                     | No        | `string`                     | `en`                        | The locale used to display the value and used for formatting the display of the calendar dates      |
-| `inputFormat`            | `input-format`               | No        | `string`                     | Default for `locale`        | Date mask pattern when editing in the input part of the component [Reference](#input-format)        |
-| `displayFormat`          | `display-format`             | No        | `string`                     | `inputFormat`               | Date pattern to apply to the input value when the input is not focused [Reference](#display-format) |
-| `prompt`                 | `prompt`                     | No        | `string`                     | `_`                         | The prompt character used for unfilled parts of the input mask                                      |
-| `weekStart`              | `week-start`                 | No        | `typed string`               | `sunday`                    | Sets the start day of the week                                                                      |
-| `showWeekNumbers`        | `show-week-numbers`          | Yes       | `boolean`                    | `false`                     | Whether to show the number of the week in the calendar days view                                    |
-| `hideOutsideDays`        | `hide-outside-days`          | Yes       | `boolean`                    | `false`                     | Whether to show dates that do not belong to the current month                                       |
-| ?`hideHeader`?           | `hide-header`                | No?       | `boolean`                    | `false`                     | Whether to show the calendar header                                                                 |
-| ?`headerOrientation`?    | `header-orientation`         | Yes       | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align the calendar header vertically or horizontally                                     |
-| `orientation`            | `orientation`                | No        | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align multiple months horizontally or vertically                                         |
-| `visibleMonths`          | `visible-months`             | No        | `number`                     | `1`                         | The number of months to show in the calendar days view                                              |
-| `disabledDates`          | -                            | No        | `DateRangeDescriptor[]`      | -                           | The disabled dates for the calendar picker                                                          |
-| `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                           |
-| `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                             |
-| `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings` | -                           | Resource strings for localization of the calendar picker                                            |
+| Property                 | Attribute                    | Reflected | Property Type                | Default                     | Description                                                                                          |
+| ------------------------ | ---------------------------- | --------- | ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `open`                   | `open`                       | Yes       | `boolean`                    | `false`                     | Whether the calendar picker is open                                                                  |
+| `mode`                   | `mode`                       | No        | `'dropdown' \| 'dialog'`     | `dropdown`                  | Whether to display the calendar picker in a dropdown or a modal dialog                               |
+| `keepOpenOnSelect`       | `keep-open-on-select`        | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open on selection                                         |
+| `keepOpenOnOutsideClick` | `keep-open-on-outside-click` | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open when clicking outside of it                          |
+| `value`                  | `value`                      | No        | `Date`                       | -                           | The value of the component                                                                           |
+| `name`                   | `name`                       | No        | `string`                     | -                           | The name of the component                                                                            |
+| `min`                    | `min`                        | No        | `Date`                       | -                           | The minimum value required for the component to remain valid                                         |
+| `max`                    | `max`                        | No        | `Date`                       | -                           | The maximum value allowed for the component to remain valid                                          |
+| `required`               | `required`                   | Yes       | `boolean`                    | `false`                     | Makes the component required in a form context                                                       |
+| `disabled`               | `disabled`                   | Yes       | `boolean`                    | `false`                     | Disables the component                                                                               |
+| `readOnly`               | `readonly`                   | Yes       | `boolean`                    | `false`                     | Makes the component readonly                                                                         |
+| `nonEditable`            | `non-editable`               | Yes       | `boolean`                    | `false`                     | Whether to allow typing in the input                                                                 |
+| `placeholder`            | `placeholder`                | No        | `string`                     | -                           | The placeholder for the input                                                                        |
+| `label`                  | `label`                      | No        | `string`                     | -                           | The label for the component                                                                          |
+| `outlined`               | `outlined`                   | Yes       | `boolean`                    | `false`                     | Whether the input part will have outline appearance in the Material theme                            |
+| `locale`                 | `locale`                     | No        | `string`                     | `en`                        | The locale used to display the value and used for formatting the display of the calendar dates       |
+| `inputFormat`            | `input-format`               | No        | `string`                     | Default for `locale`        | Date mask pattern when editing in the input part of the component [Reference](#input-format)         |
+| `displayFormat`          | `display-format`             | No        | `string`                     | `inputFormat`               | Date pattern to apply to the input value when the input is not focused [Reference](#display-format)  |
+| `prompt`                 | `prompt`                     | No        | `string`                     | `_`                         | The prompt character used for unfilled parts of the input mask                                       |
+| `weekStart`              | `week-start`                 | No        | `typed string`               | `sunday`                    | Sets the start day of the week                                                                       |
+| `showWeekNumbers`        | `show-week-numbers`          | Yes       | `boolean`                    | `false`                     | Whether to show the number of the week in the calendar days view                                     |
+| `hideOutsideDays`        | `hide-outside-days`          | Yes       | `boolean`                    | `false`                     | Whether to show dates that do not belong to the current month                                        |
+| `hideHeader`             | `hide-header`                | No?       | `boolean`                    | `false`                     | Whether to show the calendar header. Applicable only in **dialog** mode                              |
+| `headerOrientation`      | `header-orientation`         | Yes       | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align the calendar header vertically or horizontally. Applicable only in **dialog** mode. |
+| `orientation`            | `orientation`                | No        | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align multiple months horizontally or vertically                                          |
+| `visibleMonths`          | `visible-months`             | No        | `number`                     | `1`                         | The number of months to show in the calendar days view                                               |
+| `disabledDates`          | -                            | No        | `DateRangeDescriptor[]`      | -                           | The disabled dates for the calendar picker                                                           |
+| `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                            |
+| `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                              |
+| `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings` | -                           | Resource strings for localization of the calendar picker                                             |
 
 ### Methods
 
@@ -297,19 +308,20 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | igcClosing | Yes         | Emitted when the calendar picker is closing            |
 | igcClosed  | No          | Emitted when the calendar picker is closed             |
 | igcChange  | No          | Emitted when the value of the component is changed     |
-| ?igcInput? | No          | Emitted when typing in the input part of the component |
+| igcInput   | No          | Emitted when typing in the input part of the component |
 
 ### Slots
 
-| Name                 | Description                                           |
-| -------------------- | ----------------------------------------------------- |
-| prefix               | Renders content before the input                      |
-| clear-icon           | Renders a clear icon template                         |
-| calendar-icon        | Renders the icon/content for the calendar picker      |
-| ?calendar-icon-open? | Renders the icon/content for the picker in open state |
-| suffix               | Renders content after the input                       |
-| helper-text          | Renders content below the input                       |
-| title?               | Renders content for the calendar title                |
+| Name               | Description                                                                |
+| ------------------ | -------------------------------------------------------------------------- |
+| prefix             | Renders content before the input                                           |
+| clear-icon         | Renders a clear icon template                                              |
+| calendar-icon      | Renders the icon/content for the calendar picker                           |
+| calendar-icon-open | Renders the icon/content for the picker in open state                      |
+| suffix             | Renders content after the input                                            |
+| helper-text        | Renders content below the input                                            |
+| title              | Renders content for the calendar title. Applicable only in **dialog** mode |
+| actions            | Renders content in the action part of the picker in open state             |
 
 ### CSS Shadow Parts
 
@@ -326,7 +338,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 2. should be successfully initialized with an initial value
 3. should be successfully initialized in open state in dropdown mode
 4. should be successfully initialized in open state in dialog mode
-5. should render slotted elements - prefix, suffix, clear-icon, calendar-icon, helper-text, title?
+5. should render slotted elements - prefix, suffix, clear-icon, calendar-icon, helper-text, title, actions
 6. should pass automated WAI-ARIA tests in closed state
 7. should pass automated WAI-ARIA tests in open state in dropdown mode
 8. should pass automated WAI-ARIA tests in open state in dialog mode
@@ -349,8 +361,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 #### Interactions
 
-1. ?should open the calendar picker on <kbd>Alt + ArrowDown</kbd>?
-2. ?should close the calendar picker on <kbd>Alt + ArrowUp</kbd>?
+1. should open the calendar picker on <kbd>Alt + ArrowDown</kbd>
+2. should close the calendar picker on <kbd>Alt + ArrowUp</kbd>
 3. should close the picker when in open state on pressing <kbd>Escape</kbd>
 4. should correctly trap keyboard navigation focus once focus is inside the calendar
 
@@ -371,7 +383,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### ARIA
 
-- the underlying igc-calendar should have `role="dialog"`
+- when the component is in **dropdown** mode, the underlying igc-calendar should have `role="dialog"`
+- the calendar should be labelled by the input part of the component
 
 #### References
 
@@ -382,3 +395,5 @@ https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog
 The component should work in a Right-To-Left context without additional setup or configuration.
 
 ## Assumptions and limitations
+
+> None applicable
