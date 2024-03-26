@@ -29,8 +29,9 @@ Astrea
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Teodosia Hristodorova  | Date    19-July-2022          | Names of Developers and Designers         |
+| 1       | Teodosia Hristodorova | Date    19-July-2022          | Names of Developers and Designers         |
 | 1.01    | Teodosia Hristodorova | Date  19-July-2022 | Initial specification version   |
+| 2       | Bozhidara Pachilova   | Date  26-March-2024 | Update according to issue  [#1112](https://github.com/IgniteUI/igniteui-webcomponents/issues/1112)  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -164,7 +165,6 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-|index|Gets the step index inside of the stepper.|`number`| | `false` |
 |invalid|Gets/sets whether the step is invalid.|`boolean`|`false`| `true` |
 |active|Gets/sets whether the step is activе. |`boolean`|`false`| `true` |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`| `false` |
