@@ -4,6 +4,7 @@
 * [Accordion](./Accordion)
 * [Avatar](./Avatar-Specification)
 * [Badge](./Badge-Specification)
+* [Banner [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Banner-specification-(draft))
 * [Button](./Button-Specification)
 * [Button Group](./Button-Group-Specification)
 * [Calendar](./Calendar-Specification)
