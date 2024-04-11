@@ -325,8 +325,18 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### CSS Shadow Parts
 
-| Part | Description |
-| ---- | ----------- |
+| Part                 | Description                                                                     |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `label`              | The label wrapper that renders content above the target input.                  |
+| `container`          | The main wrapper that holds all main input elements.                            |
+| `input`              | The native input element.                                                       |
+| `prefix`             | The prefix wrapper.                                                             |
+| `suffix`             | The suffix wrapper.                                                             |
+| `calendar-icon`      | The calendar icon wrapper for closed state.                                     |
+| `calendar-icon-open` | The calendar icon wrapper for opened state.                                     |
+| `clear-icon`         | The clear icon wrapper.                                                         |
+| `actions`            | The actions wrapper.                                                            |
+| `helper-text`        | A helper-text wrapper that renders content below the target input.              |
 
 ## Test scenarios
 
