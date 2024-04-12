@@ -338,6 +338,9 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `actions`            | The actions wrapper.                                                            |
 | `helper-text`        | A helper-text wrapper that renders content below the target input.              |
 
+> [!NOTE]
+> All [CSS Parts](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#css-parts) of the Calendar component can also be used to style the `igc-date-picker`. Keep in mind that the `content` and the `label` parts of the calendar component are renamed respectively to `calendar-content` and `calendar-label` in the `igc-date-picker` scope.
+
 ## Test scenarios
 
 ### Automation
