@@ -43,7 +43,9 @@
 ## Owned By
 
 **Team Name**: Astrea + Design and Web Development
+
 **Developer name**: Bozhidara Pachilova
+
 **Designer name**: Dilyana Dimova
 
 ### Requires approval from:
@@ -63,6 +65,7 @@
 |       - | Radoslav Karaivanov | 2024-02-16 | Initial draft                                   |
 |       - | Radoslav Karaivanov | 2024-02-21 | Updated behaviors, ARIA and automation sections |
 |     1.0 | Radoslav Karaivanov | 2024-03-15 | Finalized specification                         |
+|     1.1 | Radoslav Karaivanov | 2024-04-22 | Added **min**, **max** constraint behavior      |
 
 ## Overview
 
@@ -155,10 +158,13 @@ As a developer I expect to be able to:
 > This is more of a fringe scenario as in that case making the input non-editable and allowing the user
 > to make a selection through the calendar widget is a better UX.
 
-4. Once focus is inside the calendar subsequent keyboard navigation should trap focus inside the calendar widget until
+4. When the `min` or `max` attributes are set, the calendar widget will display dates outside of those constraint ranges
+   as disabled, meaning the end-user won't be able to select them.
+
+5. Once focus is inside the calendar subsequent keyboard navigation should trap focus inside the calendar widget until
    the user selects a date, presses <kbd>Escape</kbd> or clicks outside of the component.
 
-5. When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
+6. When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
    this is controlled through the `hide-header` attribute.
 
 ### Localization
@@ -325,18 +331,18 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### CSS Shadow Parts
 
-| Part                 | Description                                                                     |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `label`              | The label wrapper that renders content above the target input.                  |
-| `container`          | The main wrapper that holds all main input elements.                            |
-| `input`              | The native input element.                                                       |
-| `prefix`             | The prefix wrapper.                                                             |
-| `suffix`             | The suffix wrapper.                                                             |
-| `calendar-icon`      | The calendar icon wrapper for closed state.                                     |
-| `calendar-icon-open` | The calendar icon wrapper for opened state.                                     |
-| `clear-icon`         | The clear icon wrapper.                                                         |
-| `actions`            | The actions wrapper.                                                            |
-| `helper-text`        | A helper-text wrapper that renders content below the target input.              |
+| Part                 | Description                                                        |
+| -------------------- | ------------------------------------------------------------------ |
+| `label`              | The label wrapper that renders content above the target input.     |
+| `container`          | The main wrapper that holds all main input elements.               |
+| `input`              | The native input element.                                          |
+| `prefix`             | The prefix wrapper.                                                |
+| `suffix`             | The suffix wrapper.                                                |
+| `calendar-icon`      | The calendar icon wrapper for closed state.                        |
+| `calendar-icon-open` | The calendar icon wrapper for opened state.                        |
+| `clear-icon`         | The clear icon wrapper.                                            |
+| `actions`            | The actions wrapper.                                               |
+| `helper-text`        | A helper-text wrapper that renders content below the target input. |
 
 > [!NOTE]
 > All [CSS Parts](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#css-parts) of the Calendar component can also be used to style the `igc-date-picker`. Keep in mind that the `content` and the `label` parts of the calendar component are renamed respectively to `calendar-content` and `calendar-label` in the `igc-date-picker` scope.
