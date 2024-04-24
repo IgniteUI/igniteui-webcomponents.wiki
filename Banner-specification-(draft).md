@@ -31,9 +31,9 @@
 
 **Team name:** Astrea
 
-**Developer name:** _TBD_
+**Developer name:** Riva Ivanova
 
-**Designer name:** _TBD_
+**Designer name:** Silvia Ivanova
 
 ### Requires approval from
 
@@ -47,9 +47,10 @@
 
 ### Revision history
 
-| Version | Author              | Date       | Notes         |
-| ------: | ------------------- | ---------- | ------------- |
-|       1 | Radoslav Karaivanov | 2024-04-08 | Initial draft |
+| Version | Author              | Date       | Notes                       |
+| ------: | ------------------- | ---------- | --------------------------- |
+|       1 | Radoslav Karaivanov | 2024-04-08 | Initial draft               |
+|     1.1 | Radoslav Karaivanov | 2024-04-24 | Updated draft specification |
 
 ## Overview
 
@@ -62,7 +63,6 @@ dismissed by the user or if the state that caused the banner is resolved.
 The `igc-banner`:
 
 - must support slotting content for the main message
-- must support slotting content as a heading
 - must support slotting additional "leading" content such as icons, badges, avatars, etc.
 - must support slotting action elements
 - must be WAI-ARIA compliant
@@ -74,7 +74,7 @@ The `igc-banner`:
 As a developer I expect to be able to:
 
 - provide a message informing users about certain state of functionality.
-- provide additional information and aid through headings, icons, badges, etc.
+- provide additional information and aid through icons, badges, etc.
 - have a default action with which users can confirm that they have been notified.
 - provide more actions for users.
 - customize the look and feel of the banner component.
@@ -94,6 +94,8 @@ As an end-user I expect to be able to:
 
 ### Developer experience
 
+- The banner features a default action that acknowledges user notifications. The `igcClosing/igcClosed` events are triggered exclusively by interacting with this default action. Inserting actions into the **action** slot will replace the default action, leaving the developer responsible for closing the component as per the specific use case.
+
 ### Basic usage
 
 ```html
@@ -106,7 +108,6 @@ As an end-user I expect to be able to:
 
 ```html
 <igc-banner>
-  <p slot="heading">Build successful</p>
   <igc-icon name="success" slot="prefix"></igc-icon>
 
   Build <strong>f58a1815-c069-429d-ab20-860849e96a59</strong> completed!
@@ -130,11 +131,9 @@ No additional implementation is required.
 
 ### Properties
 
-| Property    | Attribute | Reflected | Type      | Default | Description                                                             |
-| ----------- | --------- | --------- | --------- | ------- | ----------------------------------------------------------------------- |
-| `open`      | `open`    | Yes       | `boolean` | `false` | Whether the banner is being shown/hidden.                               |
-| ?`sticky`?  | `sticky`  | Yes       | `boolean` | `false` | Whether the banner should be pinned to the top of the parent container. |
-| ?`variant`? | `variant` | No        | `--`      | `--`    | The default look of the banner component.                               |
+| Property | Attribute | Reflected | Type      | Default | Description                               |
+| -------- | --------- | --------- | --------- | ------- | ----------------------------------------- |
+| `open`   | `open`    | Yes       | `boolean` | `false` | Whether the banner is being shown/hidden. |
 
 ### Methods
 
@@ -149,15 +148,15 @@ No additional implementation is required.
 | Name        | Description                                                   |
 | ----------- | ------------------------------------------------------------- |
 | `(default)` | Renders the text content of the banner message.               |
-| `heading`   | Renders text content as a heading before the banner message.  |
 | `prefix`    | Renders additional content at the start of the message block. |
 | `actions`   | Renders any action elements.                                  |
 
 ### Events
 
-| Name         | Cancellable | Description                                                                  |
-| ------------ | ----------- | ---------------------------------------------------------------------------- |
-| ?igcDismiss? | No          | Emitted when a user interacts (click) with an element in the `actions` slot. |
+| Name       | Cancellable | Description                                                                  |
+| ---------- | ----------- | ---------------------------------------------------------------------------- |
+| igcClosing | Yes         | Emitted when a user interacts (click) with the default action of the banner. |
+| igcClosed  | No          | Emitted when a user interacts (click) with the default action of the banner. |
 
 ### CSS Shadow Parts
 
@@ -173,9 +172,9 @@ No additional implementation is required.
 **Automation**
 
 1. The banner is correctly initialized and rendered both in shown/hidden states.
-2. The banner correctly renders slotted content.
-3. The banner passes automated WAI-ARIA tests.
-4. ?`igcDismiss` event is emitted when interacting with elements in the `actions` slot.?
+2. The banner passes automated WAI-ARIA tests.
+3. The banner correctly renders slotted content.
+4. Correct event sequence is fired for the default action of the banner component.
 
 ## Accessibility
 
