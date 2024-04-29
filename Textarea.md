@@ -53,9 +53,10 @@ Web Development Team
 
 ## Revision History
 
-| Version | Users               | Date       | Notes |
-| ------: | ------------------- | ---------- | ----- |
-|       1 | Radoslav Karaivanov | 2023-09-20 |       |
+| Version | Users               | Date       | Notes                |
+| ------: | ------------------- | ---------- | -------------------- |
+|       1 | Radoslav Karaivanov | 2023-09-20 |                      |
+|     1.1 | Radoslav Karaivanov | 2024-04-29 | Added `validateOnly` |
 
 ## Overview
 
@@ -183,6 +184,7 @@ No additional implementation is required.
 | `value`             | `value`          |           | `string`                                                                              | ""         | The value of the component                                                                                                                                                                                                                                                                                                                           |
 | `willValidate`      |                  | readonly  |                                                                                       |            | A boolean value which returns true if the element is a submittable element<br />that is a candidate for constraint validation.                                                                                                                                                                                                                       |
 | `wrap`              | `wrap`           |           | `"off" \| "hard" \| "soft"`                                                           | "soft"     | Indicates how the control should wrap the value for form submission.<br />Refer to [this page on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea#attributes)<br />for explanation of the available values.                                                                                                                   |
+| `validateOnly`      | `validate-only`  |           | `boolean`                                                                             | false      | Enables validation rules to be evaluated without restricting user input. This applies to the `maxLength` property when it is defined.                                                                                                                                                                                                                |
 
 ### Methods
 
