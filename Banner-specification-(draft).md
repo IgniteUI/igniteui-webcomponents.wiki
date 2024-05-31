@@ -160,9 +160,15 @@ No additional implementation is required.
 
 ### CSS Shadow Parts
 
-| Part | Description |
-| ---- | ----------- |
-|      |             |
+### CSS Parts
+|Name|Description|
+|--|--|
+| base | The base wrapper of the banner. |
+| spacer | The inner wrapper that sets the space around the banner. |
+| message | The part that holds the text and the illustration. |
+| illustration | the part that holds the banner icon/illustration. |
+| content | the part that holds the banner text content. |
+| actions | the part that holds the banner action buttons. |
 
 > [!NOTE]
 > TBD
