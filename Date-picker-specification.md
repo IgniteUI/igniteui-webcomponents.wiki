@@ -70,12 +70,12 @@
 
 ## Overview
 
-The `igc-datepicker` lets users select a date by either typing it in its input field or by
+The `igc-date-picker` lets users select a date by either typing it in its input field or by
 selecting it through a dropdown/dialog popup calendar view.
 
 ### Acceptance criteria
 
-The `igc-datepicker` must:
+The `igc-date-picker` must:
 
 - let users input a date by either typing it in or picking one through its calendar component.
 - be form associated and when configured as part of a form, participate in form submission and validation.
@@ -126,22 +126,22 @@ As a developer I expect to be able to:
 #### Default initialization
 
 ```html
-<igc-datepicker label="Start date"></igc-datepicker>
+<igc-date-picker label="Start date"></igc-date-picker>
 ```
 
 #### With initial value through attribute
 
 ```html
-<igc-datepicker label="..." value="2024-01-01"></igc-datepicker>
+<igc-date-picker label="..." value="2024-01-01"></igc-date-picker>
 ```
 
 #### Slots
 
 ```html
-<igc-datepicker label="..." mode="dialog" displayFormat="yyyy/MM/dd">
+<igc-date-picker label="..." mode="dialog" displayFormat="yyyy/MM/dd">
   <p slot="title">...</p>
   <button slot="actions" @click="${...}">Set today</button>
-</igc-datepicker>
+</igc-date-picker>
 ```
 
 ### Behaviors
@@ -178,7 +178,7 @@ As a developer I expect to be able to:
 
 #### Input format
 
-The `igc-datepicker` supports specifying an input mask pattern to customize and guide the end-user typing in the
+The `igc-date-picker` supports specifying an input mask pattern to customize and guide the end-user typing in the
 input part of the component.
 
 **Mask tokens**
@@ -377,7 +377,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 > [!NOTE]
 > The rest of the properties/attributes should already be covered by the respective unit tests of the components
-> used in the igc-datepicker.
+> used in the igc-date-picker.
 
 #### Methods
 
