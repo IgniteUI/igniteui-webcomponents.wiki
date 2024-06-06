@@ -60,12 +60,13 @@
 
 ### Revision history
 
-| Version | Author              | Date       | Notes                                           |
-| ------: | ------------------- | ---------- | ----------------------------------------------- |
-|       - | Radoslav Karaivanov | 2024-02-16 | Initial draft                                   |
-|       - | Radoslav Karaivanov | 2024-02-21 | Updated behaviors, ARIA and automation sections |
-|     1.0 | Radoslav Karaivanov | 2024-03-15 | Finalized specification                         |
-|     1.1 | Radoslav Karaivanov | 2024-04-22 | Added **min**, **max** constraint behavior      |
+| Version | Author              | Date       | Notes                                                        |
+| ------: | ------------------- | ---------- | ------------------------------------------------------------ |
+|       - | Radoslav Karaivanov | 2024-02-16 | Initial draft                                                |
+|       - | Radoslav Karaivanov | 2024-02-21 | Updated behaviors, ARIA and automation sections              |
+|     1.0 | Radoslav Karaivanov | 2024-03-15 | Finalized specification                                      |
+|     1.1 | Radoslav Karaivanov | 2024-04-22 | Added **min**, **max** constraint behavior                   |
+|     1.2 | Radoslav Karaivanov | 2024-06-06 | Aligned dialog mode and focus behaviors with Angular version |
 
 ## Overview
 
@@ -145,26 +146,32 @@ As a developer I expect to be able to:
 
 ### Behaviors
 
-1. When the `non-editable` attribute is set, the input part of the component is transformed into a read-only field.
+1. In **dialog mode** the input part will always be read-only and clicking anywhere on it will open the dialog.
+
+2. When the `non-editable` attribute is set, the input part of the component is transformed into a read-only field.
    Selection is still available through the calendar picker.
 
-2. When the `readonly` attribute is set, the input part of the component is transformed into a read-only field.
+3. When the `readonly` attribute is set, the input part of the component is transformed into a read-only field.
    The picker part allows navigation but no selection.
 
-3. When there are `disabledDates` set and the component input is editable, typing in a disabled date must invalidate
+4. When there are `disabledDates` set and the component input is editable, typing in a disabled date must invalidate
    the component.
 
 > [!NOTE]
 > This is more of a fringe scenario as in that case making the input non-editable and allowing the user
 > to make a selection through the calendar widget is a better UX.
 
-4. When the `min` or `max` attributes are set, the calendar widget will display dates outside of those constraint ranges
+5. When the `min` or `max` attributes are set, the calendar widget will display dates outside of those constraint ranges
    as disabled, meaning the end-user won't be able to select them.
 
-5. Once focus is inside the calendar subsequent keyboard navigation should trap focus inside the calendar widget until
+6. When the picker is opened, regardless of the mode type, focus will be moved inside the calendar widget. If there is
+   a selected value the, its corresponding calendar element will be focused. Otherwise the current active date of the
+   calendar widget will be focused.
+
+7. Once focus is inside the calendar subsequent keyboard navigation should trap focus inside the calendar widget until
    the user selects a date, presses <kbd>Escape</kbd> or clicks outside of the component.
 
-6. When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
+8. When the component is configured in **dropdown** mode, no calendar header is rendered while in **dialog** mode
    this is controlled through the `hide-header` attribute.
 
 ### Localization
