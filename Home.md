@@ -12,6 +12,7 @@
 * [Card](./Card-Specification)
 * [Checkbox](./Checkbox-Specification)
 * [Circular Progress Indicator](./Circular-Progress-Indicator-Specification)
+* [Divier [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Divider-%5BDraft%5D)
 * [Dropdown](./DropDown-Specification)
 * [Expansion Panel](./Expansion-Panel)
 * [Form](./Form-Specification)
