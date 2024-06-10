@@ -1,6 +1,6 @@
-# Banner specification (draft)
+# Banner specification
 
-- [Banner specification (draft)](#banner-specification-draft)
+- [Banner specification](#banner-specification)
   - [Owned by](#owned-by)
     - [Requires approval from](#requires-approval-from)
     - [Signed off by](#signed-off-by)
@@ -20,7 +20,7 @@
     - [Methods](#methods)
     - [Slots](#slots)
     - [Events](#events)
-    - [CSS Shadow Parts](#css-shadow-parts)
+    - [CSS Parts](#css-parts)
   - [Test scenarios](#test-scenarios)
   - [Accessibility](#accessibility)
     - [ARIA](#aria)
@@ -51,6 +51,7 @@
 | ------: | ------------------- | ---------- | --------------------------- |
 |       1 | Radoslav Karaivanov | 2024-04-08 | Initial draft               |
 |     1.1 | Radoslav Karaivanov | 2024-04-24 | Updated draft specification |
+|     1.2 | Radoslav Karaivanov | 2024-06-10 | Finalized specification     |
 
 ## Overview
 
@@ -121,11 +122,11 @@ As an end-user I expect to be able to:
 
 ## Localization
 
-No specific points are applicable for localization.
+> No specific points are applicable for localization.
 
 ### Keyboard navigation
 
-No additional implementation is required.
+> No additional implementation is required.
 
 ## API
 
@@ -137,11 +138,11 @@ No additional implementation is required.
 
 ### Methods
 
-| Method   | Type       | Description                             |
-| -------- | ---------- | --------------------------------------- |
-| `show`   | `(): void` | Shows the banner if not already shown.  |
-| `hide`   | `(): void` | Hides the banner if not already hidden. |
-| `toggle` | `(): void` | Toggles between shown/hidden state.     |
+| Method   | Type                   | Description                             |
+| -------- | ---------------------- | --------------------------------------- |
+| `show`   | `(): Promise<boolean>` | Shows the banner if not already shown.  |
+| `hide`   | `(): Promise<boolean>` | Hides the banner if not already hidden. |
+| `toggle` | `(): Promise<boolean>` | Toggles between shown/hidden state.     |
 
 ### Slots
 
@@ -158,20 +159,16 @@ No additional implementation is required.
 | igcClosing | Yes         | Emitted when a user interacts (click) with the default action of the banner. |
 | igcClosed  | No          | Emitted when a user interacts (click) with the default action of the banner. |
 
-### CSS Shadow Parts
-
 ### CSS Parts
-|Name|Description|
-|--|--|
-| base | The base wrapper of the banner. |
-| spacer | The inner wrapper that sets the space around the banner. |
-| message | The part that holds the text and the illustration. |
-| illustration | the part that holds the banner icon/illustration. |
-| content | the part that holds the banner text content. |
-| actions | the part that holds the banner action buttons. |
 
-> [!NOTE]
-> TBD
+| Name         | Description                                              |
+| ------------ | -------------------------------------------------------- |
+| base         | The base wrapper of the banner.                          |
+| spacer       | The inner wrapper that sets the space around the banner. |
+| message      | The part that holds the text and the illustration.       |
+| illustration | the part that holds the banner icon/illustration.        |
+| content      | the part that holds the banner text content.             |
+| actions      | the part that holds the banner action buttons.           |
 
 ## Test scenarios
 
@@ -186,7 +183,10 @@ No additional implementation is required.
 
 ### ARIA
 
-While there is a defined [`banner`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/banner_role) role, it is usually reserved for a global site header. One of the **landmark**, **alert** or **status** roles should be picked after testing with an accessibility tool such as NVDA.
+- While there is a defined [`banner`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/banner_role) role, it is usually reserved for a global site header. One of the **landmark**, **alert** or **status** roles should be picked after testing with an accessibility tool such as NVDA.
+
+- The banner show/hide animations respect the **prefers-reduced-motion** query. If the end-user has requested from their
+  OS to minimize the amount of animation or motion, the banner animations will finish immediately.
 
 ### RTL support
 
@@ -194,4 +194,4 @@ The component should work in a Right-To-Left context without additional setup or
 
 ## Assumptions and limitations
 
-None applicable.
+> None applicable.
