@@ -24,6 +24,7 @@
     - [Events](#events)
     - [Slots](#slots)
     - [CSS Shadow Parts](#css-shadow-parts)
+    - [CSS Variables](#css-variables)
   - [Test scenarios](#test-scenarios)
     - [Automation](#automation)
       - [Rendering and initialization](#rendering-and-initialization)
@@ -38,9 +39,9 @@
 
 **Team Name**: Astrea + Design and Web Development
 
-**Developer name**: **TBD**
+**Developer name**: Ivan Kitanov
 
-**Designer name**: **TBD**
+**Designer name**: Silvia Ivanova
 
 ### Requires approval from:
 
@@ -56,7 +57,8 @@
 
 | Version | Author              | Date       | Notes         |
 | ------: | ------------------- | ---------- | ------------- |
-|       - | Radoslav Karaivanov | 2024-06-06 | Initial draft |
+|       1 | Radoslav Karaivanov | 2024-06-06 | Initial draft |
+|       2 | Radoslav Karaivanov | 2024-06-12 | Minor updates |
 
 ## Overview
 
@@ -151,6 +153,9 @@ None applicable since by default the component is non-focusable.
 | type     | type      | Yes       | 'solid' \| 'dashed' | solid   | Whether to render a solid or a dashed divider line.                                                        |
 | vertical | vertical  | Yes       | Boolean             | false   | Whether to render a vertical divider line.                                                                 |
 
+> [!NOTE]
+> The `inset` property should be removed from the table above and exposed as a CSS variable with a descriptive name.
+
 ### Methods
 
 None applicable.
@@ -166,6 +171,11 @@ None applicable.
 ### CSS Shadow Parts
 
 | Part | Description |
+| ---- | ----------- |
+
+### CSS Variables
+
+| Name | Description |
 | ---- | ----------- |
 
 ## Test scenarios
