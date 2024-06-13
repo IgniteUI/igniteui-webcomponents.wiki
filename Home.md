@@ -16,6 +16,7 @@
 * [Divier [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Divider-%5BDraft%5D)
 * [Dropdown](./DropDown-Specification)
 * [Expansion Panel](./Expansion-Panel)
+* [Form Associated Custom Elements validation slots](https://github.com/IgniteUI/igniteui-webcomponents/wiki/FACE-invalidation-slots-%5BDraft%5D)
 * [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
