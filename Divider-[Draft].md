@@ -55,10 +55,11 @@
 
 ### Revision history
 
-| Version | Author              | Date       | Notes         |
-| ------: | ------------------- | ---------- | ------------- |
-|       1 | Radoslav Karaivanov | 2024-06-06 | Initial draft |
-|       2 | Radoslav Karaivanov | 2024-06-12 | Minor updates |
+| Version | Author              | Date       | Notes                                      |
+| ------: | ------------------- | ---------- | ------------------------------------------ |
+|       1 | Radoslav Karaivanov | 2024-06-06 | Initial draft                              |
+|       2 | Radoslav Karaivanov | 2024-06-12 | Minor updates                              |
+|       3 | Ivan Kitanov        | 2024-06-14 | Moving inset from property to CSS variable |
 
 ## Overview
 
@@ -148,13 +149,9 @@ None applicable since by default the component is non-focusable.
 
 | Property | Attribute | Reflected | Property Type       | Default | Description                                                                                                |
 | -------- | --------- | --------- | ------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| inset    | inset     | Yes       | string              | -       | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides. |
 | middle   | middle    | Yes       | Boolean             | false   | When set and `inset` is provided, it will shrink the divider line from both sides.                         |
 | type     | type      | Yes       | 'solid' \| 'dashed' | solid   | Whether to render a solid or a dashed divider line.                                                        |
-| vertical | vertical  | Yes       | Boolean             | false   | Whether to render a vertical divider line.                                                                 |
-
-> [!NOTE]
-> The `inset` property should be removed from the table above and exposed as a CSS variable with a descriptive name.
+| vertical | vertical  | Yes       | Boolean             | false   | Whether to render a vertical divider line. 
 
 ### Methods
 
@@ -175,8 +172,9 @@ None applicable.
 
 ### CSS Variables
 
-| Name | Description |
-| ---- | ----------- |
+| Name            | Description                                                                                                |
+| --------------: | ---------------------------------------------------------------------------------------------------------- |
+| --divider-inset | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides. |
 
 ## Test scenarios
 
