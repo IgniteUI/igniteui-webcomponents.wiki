@@ -174,7 +174,8 @@ None applicable.
 
 | Name            | Description                                                                                                |
 | --------------: | ---------------------------------------------------------------------------------------------------------- |
-| --divider-inset | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides. |
+| --inset | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides.         |
+| --color | Sets the color of the divider.                                                                                     |
 
 ## Test scenarios
 
