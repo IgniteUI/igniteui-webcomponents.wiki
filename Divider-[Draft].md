@@ -60,6 +60,7 @@
 |       1 | Radoslav Karaivanov | 2024-06-06 | Initial draft                              |
 |       2 | Radoslav Karaivanov | 2024-06-12 | Minor updates                              |
 |       3 | Ivan Kitanov        | 2024-06-14 | Moving inset from property to CSS variable |
+|       4 | Ivan Kitanov        | 2024-06-18 | Minor updates to the CSS variables         |
 
 ## Overview
 
