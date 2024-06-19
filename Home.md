@@ -13,7 +13,7 @@
 * [Carousel [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Carousel-specification-%5BDraft%5D)
 * [Checkbox](./Checkbox-Specification)
 * [Circular Progress Indicator](./Circular-Progress-Indicator-Specification)
-* [Divier [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Divider-%5BDraft%5D)
+* [Divider](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Divider)
 * [Dropdown](./DropDown-Specification)
 * [Expansion Panel](./Expansion-Panel)
 * [Form Associated Custom Elements validation slots](https://github.com/IgniteUI/igniteui-webcomponents/wiki/FACE-invalidation-slots-%5BDraft%5D)
