@@ -28,7 +28,6 @@
   - [Test scenarios](#test-scenarios)
     - [Automation](#automation)
       - [Rendering and initialization](#rendering-and-initialization)
-      - [Attributes and properties](#attributes-and-properties)
   - [Accessibility](#accessibility)
     - [ARIA](#aria)
       - [References](#references)
@@ -61,6 +60,7 @@
 |       2 | Radoslav Karaivanov | 2024-06-12 | Minor updates                              |
 |       3 | Ivan Kitanov        | 2024-06-14 | Moving inset from property to CSS variable |
 |       4 | Ivan Kitanov        | 2024-06-18 | Minor updates to the CSS variables         |
+|       5 | Radoslav Karaivanov | 2024-06-19 | Finalized specification                    |
 
 ## Overview
 
@@ -148,11 +148,11 @@ None applicable since by default the component is non-focusable.
 
 ### Properties
 
-| Property | Attribute | Reflected | Property Type       | Default | Description                                                                                                |
-| -------- | --------- | --------- | ------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| middle   | middle    | Yes       | Boolean             | false   | When set and `inset` is provided, it will shrink the divider line from both sides.                         |
-| type     | type      | Yes       | 'solid' \| 'dashed' | solid   | Whether to render a solid or a dashed divider line.                                                        |
-| vertical | vertical  | Yes       | Boolean             | false   | Whether to render a vertical divider line. 
+| Property | Attribute | Reflected | Property Type       | Default | Description                                                                        |
+| -------- | --------- | --------- | ------------------- | ------- | ---------------------------------------------------------------------------------- |
+| middle   | middle    | Yes       | Boolean             | false   | When set and `inset` is provided, it will shrink the divider line from both sides. |
+| type     | type      | Yes       | 'solid' \| 'dashed' | solid   | Whether to render a solid or a dashed divider line.                                |
+| vertical | vertical  | Yes       | Boolean             | false   | Whether to render a vertical divider line.                                         |
 
 ### Methods
 
@@ -168,15 +168,14 @@ None applicable.
 
 ### CSS Shadow Parts
 
-| Part | Description |
-| ---- | ----------- |
+None applicable.
 
 ### CSS Variables
 
-| Name            | Description                                                                                                |
-| --------------: | ---------------------------------------------------------------------------------------------------------- |
-| --inset | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides.         |
-| --color | Sets the color of the divider.                                                                                     |
+|    Name | Description                                                                                                |
+| ------: | ---------------------------------------------------------------------------------------------------------- |
+| --inset | Shrinks the divider by the given amount from the start. If `middle` is set it will shrink from both sides. |
+| --color | Sets the color of the divider.                                                                             |
 
 ## Test scenarios
 
@@ -187,8 +186,6 @@ None applicable.
 1. should be successfully initialized in the DOM (defined and rendered).
 2. should be successfully initialized with default values.
 3. should pass automated WAI-ARIA tests.
-
-#### Attributes and properties
 
 ## Accessibility
 
