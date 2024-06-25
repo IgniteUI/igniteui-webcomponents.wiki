@@ -35,14 +35,15 @@ Web Development Team
 
 ## Revision History
 
-| Version | Users                           | Date       | Notes                  |
-| ------: | ------------------------------- | ---------- | ---------------------- |
-|       1 | Simeon Simeonoff, Vasil Tashkov | 05/12/2022 | Initial spec           |
-|       2 | Simeon Simeonoff                | 18/01/2023 | Minor updates          |
-|       3 | Radoslav Karaivanov             | 08/06/2023 | Updated filter options |
-|       4 | Simeon Simeonoff                | 20/06/2023 | Updated event details  |
-|       5 | Radoslav Karaivanov             | 09/01/2024 | Added grouping section |
-| 6 | Radoslav Karaivanov | 10/01/2024 | Dropped items sort when grouping |
+| Version | Users                           | Date       | Notes                                                     |
+| ------: | ------------------------------: | ---------: | --------------------------------------------------------: |
+| 1       | Simeon Simeonoff, Vasil Tashkov | 05/12/2022 | Initial spec                                              |
+| 2       | Simeon Simeonoff                | 18/01/2023 | Minor updates                                             |
+| 3       | Radoslav Karaivanov             | 08/06/2023 | Updated filter options                                    |
+| 4       | Simeon Simeonoff                | 20/06/2023 | Updated event details                                     |
+| 5       | Radoslav Karaivanov             | 09/01/2024 | Added grouping section                                    |
+| 6       | Radoslav Karaivanov             | 10/01/2024 | Dropped items sort when grouping                          |
+| 7       | Simeon Simeonoff                | 25/06/2024 | Updated keyboard navigation related to Enter key behavior |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -191,7 +192,7 @@ render(app);
 
 - To trigger any keyboard navigation event, the `<igc-combo>` must be in focus. The list of options can be opened by pressing on any character key, the `Down` key, or the `Alt + Down` keys, as well as with a mouse click. Using the `Down` arrow key will focus(activate) the next item in the list until the end of the list of options is reached, in which case the keyboard navigation will do nothing upon pressing the aforementioned key. The `Up` arrow key will focus(activate) the previous item in the list of options until the beginning of the list is reached. If the user continues pressing on the up key when in the beginning of the list of options, the dropdown closes and the focus returns to the combo input.
 - While the dropdown menu is open, pressing the `Home` key focuses(activates) the first item in the list of options. Conversely, the `End` key focuses(activates) the last item in the list of options.
-  While an item is active, pressing the `Space` keys will select/deselect the active item. The `Enter` key behaves similarly, but will also close the dropdown menu upon selection/deselection.
+  While an item is active, pressing the `Space` keys will select/deselect the active item. The `Enter` key selects an item when the combo is single selection mode, but will also close the dropdown menu in all modes.
 - Pressing the `Esc` key closes the list of options without changing the selection.
 - When adding custom values is allowed, a new item can be added while the `Add Item` button is on focus by pressing the `Enter` key.
 
@@ -204,11 +205,11 @@ render(app);
 #### Keyboard navigation when the list of options is visible:
 
 | Keys                | Description                                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ------------------- | -----------------------------------------------------------------------------------------------------------------  |
 | `Down`              | Activates the next item from the list of options.                                                                  |
 | `Up`                | Activates the previous item from the list of options. If the first item is already active it will focus the input. |
 | `Space`             | Selects the active item.                                                                                           |
-| `Enter`             | Selects the active item and closes the list of options.                                                            |
+| `Enter`             | Selects the active item in single selection mode and closes the list of options in all modes.                      |
 | `Home`              | Activates the first item from the list of options.                                                                 |
 | `End`               | Activates the last item from the list of options.                                                                  |
 | `Esc`               | Closes the list of options.                                                                                        |
