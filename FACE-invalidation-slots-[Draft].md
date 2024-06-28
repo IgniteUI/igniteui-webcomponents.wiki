@@ -12,6 +12,7 @@
     - [User stories](#user-stories-1)
   - [Functionality](#functionality)
     - [Overview](#overview-1)
+      - [The invalid slot](#the-invalid-slot)
     - [Examples](#examples)
       - [No slotted errors and no slotted description (helper text).](#no-slotted-errors-and-no-slotted-description-helper-text)
       - [Description (helper text) with no slotted errors](#description-helper-text-with-no-slotted-errors)
@@ -19,6 +20,7 @@
       - [Multiple error slots](#multiple-error-slots)
       - [Multiple error slots with required](#multiple-error-slots-with-required)
       - [Custom error slot](#custom-error-slot)
+      - [Invalid error slot](#invalid-error-slot)
   - [Validation mapping table](#validation-mapping-table)
 
 ## Owned by
@@ -30,7 +32,7 @@
 ### Requires approval from
 
 - [ ] Damyan Petev
-- [ ] Svilen Dimchevski
+- [ ] Svilen Dimchevksi
 
 ### Signed off by
 
@@ -39,9 +41,10 @@
 
 ### Revision history
 
-| Version | Author              | Date       | Notes         |
-| ------: | ------------------- | ---------- | ------------- |
-|   Draft | Radoslav Karaivanov | 2024-06-20 | Initial draft |
+| Version | Author              | Date       | Notes                       |
+| ------: | ------------------- | ---------- | --------------------------- |
+|   Draft | Radoslav Karaivanov | 2024-06-20 | Initial draft               |
+|   Draft | Radoslav Karaivanov | 2024-06-28 | Updated draft specification |
 
 ## Overview
 
@@ -53,11 +56,11 @@ form-associated component.
 - Provide a **declarative way** for users of the product to define and customize validation messages based
   on the set validation constraints.
 - Give a distinct slot for each category of validation errors state for granular control.
+- Give a "catch-all" slot to display validation error messages based on the invalid state of the control.
 - Automatically replace any slotted helper text with slotted error message(s) if the host component in in invalid state.
   Once the host is valid switch back to showing the helper-text. This **does not trigger** if there are no slotted error messages.
 - Integrate the behavior in the established validation pipeline for form-associated components of the library
   so that it works with user interaction, form submit and form reset patterns.
-- Use the exposed behavior to render any server-side validation errors.
 - Integrate the behavior with the default look and feel of the product while giving opportunities for customization of presentation.
 - Try to make it as accessible as possible by default and without additional configuration from the user.
 
@@ -69,6 +72,7 @@ As a developer I expect to be able to:
 
 - slot different error messages based on the active invalid flags of a given component in order to guide end-users
   and prevent the submission of invalid data.
+- slot error message(s) based on the invalid state of the control regardless of what kind of invalid flag is set.
 - do that **declaratively**
 - have both description (helper-text) and error slotted content in the same component. While the component
   is in invalid state, I expect the end-user to see the current error context message(s). Once the component is in
@@ -83,9 +87,6 @@ As an end-user of the product I expect to be able to:
   from me to make it valid and submit the form.
 
 ## Functionality
-### End-user experience
-
-> [Design Handoff](https://www.figma.com/design/IZce3C3yRofmIqPzq634uQ/Input-Group%2C-Checkbox%2C-Radio%3A-validation-proposal?node-id=2043-3&t=ElJNOFWTJAATtnKc-0])
 
 ### Overview
 
@@ -137,6 +138,13 @@ for each category of error.
 Note, that error slots will be rendered only if the host component is in invalid state
 and the appropriate validation constraint is applied. For example a message slotted into a **value-missing** slot inside an **igc-input**
 will not show unless the **igc-input** has the **required** attribute present and is in invalid state.
+
+#### The invalid slot
+
+Additionally, each form-associated custom element that has an **IgcValidatorComponent**, exposes an `invalid` slot. This slot
+is a "catch-all" mechanism for the invalid state of the component, triggering when the component is in invalid state regardless
+of the type of validation flag that failed to validate. This can be used by developers that don't want granular error messages
+and want to show just a generic message to the end-user.
 
 Refer to the default [mapping](#validation-mapping-table) between validation error states and the matching error slots.
 
@@ -211,28 +219,34 @@ the **valueMissing** validation is satisfied.
 Again, following the standard browser behavior, when a **customError** is set (by calling `setCustomValidity(message)`),
 the state and the slot will persist until the developer calls `setCustomValidity('')`.
 
+#### Invalid error slot
+
+```html
+<igc-input label="Input" type="email" minlength="8" required>
+  <p slot="invalid">
+    The provided value does not satisfy the input constraints!
+  </p>
+</igc-input>
+```
+
+Similar to the code snippet above, but in this case the **invalid slot** is used as a single container for the
+validation error message regardless of which validator fails.
+
 ## Validation mapping table
 
 The following table summarizes the mapping of validity state keys to slot names which will render any error message
 when the associated key is present in the component validity state.
 
-- The **Validator** column shows any attributes/properties which when set.
-- The **Library** column shows the components in the library which support the listed validator, thus the respective
-  slot for an error message.
-
-| ValidityState key | Slot name        | Validator | Library components                                                                                                                        |
-| ----------------- | ---------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| badInput          | bad-input        | -         | igc-mask-input, igc-date-picker                                                                                                           |
-| customError       | custom-error     | -         | All form-associated components in the library                                                                                             |
-| patternMismatch   | pattern-mismatch | pattern   | igc-input[type="text \| email \| url \| password \| tel \| search"]                                                                       |
-| rangeOverflow     | range-overflow   | max       | igc-input[type="number"], igc-date-time-input, igc-date-picker                                                                            |
-| rangeUnderflow    | range-underflow  | min       | igc-input[type="number"], igc-date-time-input, igc-date-picker                                                                            |
-| stepMismatch      | step-mismatch    | step      | igc-input[type="number"]                                                                                                                  |
-| tooLong           | too-long         | maxlength | igc-input[type="text \| email \| url \| password \| tel \| search"]                                                                       |
-| tooShort          | too-short        | minlength | igc-input[type="text \| email \| url \| password \| tel \| search"]                                                                       |
-| typeMismatch      | type-mismatch    | -         | igc-input[type="email"], igc-input[type="url"]                                                                                            |
-| valueMissing      | value-missing    | required  | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
-
-> [!NOTE]
-> At the time of writing of this document, the **valid** property is not supported and is ignored while
-> constructing the slots for the error messages.
+| ValidityState key | Slot name        | Validator attribute/property | Library components                                                                                                                        |
+| ----------------- | ---------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| badInput          | bad-input        | -                            | igc-mask-input, igc-date-picker                                                                                                           |
+| customError       | custom-error     | -                            | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
+| patternMismatch   | pattern-mismatch | pattern                      | All text-based igc-input types.                                                                                                           |
+| rangeOverflow     | range-overflow   | max                          | igc-input[type="number"], igc-date-time-input, igc-date-picker                                                                            |
+| rangeUnderflow    | range-underflow  | min                          | igc-input[type="number"], igc-date-time-input, igc-date-picker                                                                            |
+| stepMismatch      | step-mismatch    | step                         | igc-input[type="number"]                                                                                                                  |
+| tooLong           | too-long         | maxlength                    | All text-based igc-input types, igc-textarea                                                                                              |
+| tooShort          | too-short        | minlength                    | All text-based igc-input types, igc-textarea                                                                                              |
+| typeMismatch      | type-mismatch    | -                            | igc-input[type="email"], igc-input[type="url"]                                                                                            |
+| valueMissing      | value-missing    | required                     | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
+| !valid            | invalid          | -                            | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
