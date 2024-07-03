@@ -132,7 +132,7 @@ As a developer I expect to be able to:
 
 ### End-user experience
 
-> [Design Handoff]
+> [Design Handoff](https://www.figma.com/design/dFAHCCwg1Hrf6kB7aR3zZI/Carousel-Handoff?node-id=2091-7901&t=fA8TAoOmULxOHzZD-0)
 
 ### Behaviors
 
