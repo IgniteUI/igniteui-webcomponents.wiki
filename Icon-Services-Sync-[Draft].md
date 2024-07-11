@@ -40,6 +40,7 @@ Using the existing IgcIconRegistry's API to register and change icons for the na
 
 - registerIconFromText
 - registerIcon
+- setIconRef
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -79,6 +80,7 @@ Any user set icons via the WC icon registry will sync to the angular elements se
 Users can register icons via the existing public API:
 - registerIconFromText
 - registerIcon
+- setIconRef
 
 3.2. API
 
@@ -88,7 +90,7 @@ Users can register icons via the existing public API:
 |--|--|--|--|
 | registerIconFromText  | Registers icon from svg. | void | `name` - the name of the icon to assign this to. <br/> `iconText` - svg text if the icon.  <br/> `collection` - the name of the collection this icon belongs to.  |
 |registerIcon | Register icon from url. | void |  `name` - the name of the icon to assign this to. <br/> `url` - url to the icon to register.  <br/> `collection` - the name of the collection this icon belongs to.  
-
+|setIconRef|
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
