@@ -156,19 +156,24 @@ As a developer I expect to be able to:
 
 #### Properties
 
-| Property               | Attribute                 | Reflected | Type                    | Default | Description                                                                             |
-| ---------------------- | ------------------------- | --------- | ----------------------- | ------- | --------------------------------------------------------------------------------------- |
-| skipLoop               | skip-loop                 | Yes       | Boolean                 | false   | Whether the carousel should skip rotating to the first slide after it reaches the last. |
-| skipPauseOnInteraction | skip-pause-on-interaction | Yes       | Boolean                 | false   | Whether the carousel should ignore use interactions and not pause on them.              |
-| interval               | interval                  | No        | number                  | -       | The duration in milliseconds between changing the active slide.                         |
-| skipNavigation ?       | skip-navigation           | Yes       | Boolean                 | false   | Whether the carousel should skip rendering of the default navigation buttons.           |
-| withPicker ?           | with-picker               | Yes       | Boolean                 | false   | Whether the carousel should render the picker controls (dots).                          |
-| total                  | -                         | No        | number                  | -       | The total number of slides.                                                             |
-| current                | -                         | No        | number                  | -       | The index of the current active slide.                                                  |
-| slides                 | -                         | No        | Array<IgcCarouselSlide> | []      | The slides of the carousel.                                                             |
-| isPlaying              | -                         | No        | Boolean                 | false   | Whether the carousel is in playing state.                                               |
-| isPaused               | -                         | No        | Boolean                 | false   | Whether the carousel in in paused state.                                                |
-| isStopped              | -                         | No        | Boolean                 | false   | Whether the carousel is in stopped state.                                               |
+| Property               | Attribute                 | Reflected | Type                          | Default   | Description                                                                             |
+| ---------------------- | ------------------------- | --------- | ----------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| skipLoop               | skip-loop                 | Yes       | Boolean                       | false     | Whether the carousel should skip rotating to the first slide after it reaches the last.  |
+| skipPauseOnInteraction | skip-pause-on-interaction | Yes       | Boolean                       | false     | Whether the carousel should ignore use interactions and not pause on them.         |
+| interval               | interval                  | No        | number                        | -         | The duration in milliseconds between changing the active slide.                  |
+| skipNavigation ?       | skip-navigation           | Yes       | Boolean                       | false     | Whether the carousel should skip rendering of the default navigation buttons.          |
+| withPicker ?           | with-picker               | Yes       | Boolean                       | false     | Whether the carousel should render the picker controls (dots).                     |
+| total                  | -                         | No        | number                        | -         | The total number of slides.                                                             |
+| current                | -                         | No        | number                        | -         | The index of the current active slide.                                                  |
+| slides                 | -                         | No        | Array<IgcCarouselSlide>       | []        | The slides of the carousel.                                                             |
+| isPlaying              | -                         | No        | Boolean                       | false     | Whether the carousel is in playing state.                                               |
+| isPaused               | -                         | No        | Boolean                       | false     | Whether the carousel in in paused state.                                                |
+| vertical               | vertical                  | Yes       | Boolean                       | false     | Whether the carousel has vertical alignment.                                                |
+| indicatorsOrientation  | indicators-orientation    | No        | `"start" \| "end"`            | `"end"`   | Sets the orientation of the picker controls (dots).                                     |
+| maximumIndicatorsCount | maximum-indicators-count  | No        | number                        | 10        | Controls the maximum picker controls (dots) that can be shown.                          |
+| animationType          | animation-type            | No        | `"slide" \| "fade" \| "none"` | `"slide"` | The animation type.                         |
+
+ 
 
 #### Methods
 
@@ -176,7 +181,6 @@ As a developer I expect to be able to:
 | ------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | play    | `(): void`                                                         | Resumes playing of the carousel slides.                                                           |
 | pause   | `(): void`                                                         | Pauses the carousel rotation of slides.                                                           |
-| stop    | `(): void`                                                         | Stops the carousel rotation of slides.                                                            |
 | next    | `(): Promise<boolean>`                                             | Switches to the next slide running any animations and returns if the operation was a success.     |
 | prev    | `(): Promise<boolean>`                                             | Switches to the previous slide running any animations and returns if the operation was a success. |
 | select? | `(slide: IgcCarouselSlide, direction?: unknown): Promise<boolean>` | Switches the passed in slide running any animations and returns if the operation was a success.   |
@@ -188,7 +192,6 @@ As a developer I expect to be able to:
 | igcSlideChanged | No          | Emitted when the current active slide is changed either by user interaction or by the interval callback. |
 | igcPlaying      | No          | Emitted when the carousel enters playing state by a user interaction.                                    |
 | igcPaused       | No          | Emitted when the carousel enters paused state by a user interaction.                                     |
-| igcStopped      | No          | Emitted when the carousel enters stopped state by a user interaction.                                    |
 
 #### Slots
 
