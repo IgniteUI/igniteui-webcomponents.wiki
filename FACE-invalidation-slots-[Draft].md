@@ -88,6 +88,10 @@ As an end-user of the product I expect to be able to:
 
 ## Functionality
 
+### End-user experience
+
+> [Design Handoff](https://www.figma.com/design/IZce3C3yRofmIqPzq634uQ/Input-Group%2C-Checkbox%2C-Radio%3A-validation-proposal?node-id=2043-3&t=ElJNOFWTJAATtnKc-0])
+
 ### Overview
 
 The feature is implemented by a new internal component **igc-validator**(name is subject to change).
