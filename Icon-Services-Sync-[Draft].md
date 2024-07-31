@@ -75,6 +75,33 @@ Any user set icons via the WC icon registry will sync to the angular elements se
 ![model](https://github.com/IgniteUI/igniteui-webcomponents/assets/10397980/9411f100-d9ff-4127-b9bf-208d89268bf3)
 
 
+Message type is `BroadcastIconsChangeMessage` and has the following format:
+
+```
+export interface BroadcastIconsChangeMessage {
+  actionType: ActionType;
+  collections?: Map<string, Map<string, SvgIcon>>;
+  references?: Map<string, Map<string, IconMeta>>;
+}
+
+export enum ActionType {
+  SyncState = 0,
+  RegisterIcon = 1,
+  UpdateIconReference = 2,
+}
+
+export interface IconMeta {
+  name: string;
+  collection: string;
+  external?: boolean;
+}
+
+export type SvgIcon = {
+  svg: string;
+  title?: string;
+};
+```
+
 3.1. Developer Experience 
 
 Users can register icons via the existing public API:
@@ -90,7 +117,7 @@ Users can register icons via the existing public API:
 |--|--|--|--|
 | registerIconFromText  | Registers icon from svg. | void | `name` - the name of the icon to assign this to. <br/> `iconText` - svg text if the icon.  <br/> `collection` - the name of the collection this icon belongs to.  |
 |registerIcon | Register icon from url. | void |  `name` - the name of the icon to assign this to. <br/> `url` - url to the icon to register.  <br/> `collection` - the name of the collection this icon belongs to.  
-|setIconRef|
+|setIconRef| Sets an icon reference meta for an icon in a meta family. | void | `name` -  the name of the icon to set a reference for. <br/> `collection` - the name of the collection this icon belongs to. <br/>  `icon` - new icon metadata.
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
