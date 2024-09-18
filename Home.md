@@ -31,6 +31,8 @@
 * [Ripple](./Ripple-Specification)
 * [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
+* [Tabs](./Tabs-Specification)
+* [Tile Manager [Draft]](./Tile-Manager-Specification)
 * [Toggle](./Toggle-Specification)
 * [Tree](./Tree-Specification)
 
