@@ -45,9 +45,9 @@
 
 **Team Name**: Astrea + Design and Web Development
 
-**Developer name**: **TBD**
+**Developer name**: Riva Ivanova
 
-**Designer name**: **TBD**
+**Designer name**: Silvia Ivanova
 
 ### Requires approval from:
 
@@ -158,11 +158,11 @@ As a developer I expect to be able to:
 
 | Property               | Attribute                 | Reflected | Type                          | Default   | Description                                                                             |
 | ---------------------- | ------------------------- | --------- | ----------------------------- | --------- | --------------------------------------------------------------------------------------- |
-| skipLoop               | skip-loop                 | Yes       | Boolean                       | false     | Whether the carousel should skip rotating to the first slide after it reaches the last.  |
-| skipPauseOnInteraction | skip-pause-on-interaction | Yes       | Boolean                       | false     | Whether the carousel should ignore use interactions and not pause on them.         |
-| interval               | interval                  | No        | number                        | -         | The duration in milliseconds between changing the active slide.                  |
-| skipNavigation ?       | skip-navigation           | Yes       | Boolean                       | false     | Whether the carousel should skip rendering of the default navigation buttons.          |
-| withPicker ?           | with-picker               | Yes       | Boolean                       | false     | Whether the carousel should render the picker controls (dots).                     |
+| skipLoop               | skip-loop                 | Yes       | Boolean                       | false     | Whether the carousel should skip rotating to the first slide after it reaches the last. |
+| skipPauseOnInteraction | skip-pause-on-interaction | Yes       | Boolean                       | false     | Whether the carousel should ignore use interactions and not pause on them.           |
+| interval               | interval                  | No        | number                        | -         | The duration in milliseconds between changing the active slide.                    |
+| skipNavigation         | skip-navigation           | Yes       | Boolean                       | false     | Whether the carousel should skip rendering of the default navigation buttons.            |
+| skipIndicator          | skip-indicator            | Yes       | Boolean                       | false     | Whether the carousel should skip rendering the picker controls (dots).                   |
 | total                  | -                         | No        | number                        | -         | The total number of slides.                                                             |
 | current                | -                         | No        | number                        | -         | The index of the current active slide.                                                  |
 | slides                 | -                         | No        | Array<IgcCarouselSlide>       | []        | The slides of the carousel.                                                             |
@@ -170,7 +170,7 @@ As a developer I expect to be able to:
 | isPaused               | -                         | No        | Boolean                       | false     | Whether the carousel in in paused state.                                                |
 | vertical               | vertical                  | Yes       | Boolean                       | false     | Whether the carousel has vertical alignment.                                                |
 | indicatorsOrientation  | indicators-orientation    | No        | `"start" \| "end"`            | `"end"`   | Sets the orientation of the picker controls (dots).                                     |
-| maximumIndicatorsCount | maximum-indicators-count  | No        | number                        | 10        | Controls the maximum picker controls (dots) that can be shown.                          |
+| maximumIndicatorsCount | maximum-indicators-count  | No        | number                        | 10        | Controls the maximum picker controls (dots) that can be shown.                     |
 | animationType          | animation-type            | No        | `"slide" \| "fade" \| "none"` | `"slide"` | The animation type.                         |
 
  
@@ -187,22 +187,31 @@ As a developer I expect to be able to:
 
 #### Events
 
-| Name            | Cancellable | Description                                                                                              |
-| --------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
-| igcSlideChanged | No          | Emitted when the current active slide is changed either by user interaction or by the interval callback. |
-| igcPlaying      | No          | Emitted when the carousel enters playing state by a user interaction.                                    |
-| igcPaused       | No          | Emitted when the carousel enters paused state by a user interaction.                                     |
+| Name              | Cancellable | Description                                                                                              |
+| ----------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| `igcSlideChanged` | No          | Emitted when the current active slide is changed either by user interaction or by the interval callback. |
+| `igcPlaying`      | No          | Emitted when the carousel enters playing state by a user interaction.                                    |
+| `igcPaused`       | No          | Emitted when the carousel enters paused state by a user interaction.                                     |
 
 #### Slots
 
-| Name    | Description                                                                                            |
-| ------- | ------------------------------------------------------------------------------------------------------ |
-| default | Default slot for the carousel. Any projected `igc-carousel-slide` components should be projected here. |
+| Name              | Description                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `(default)`       | Default slot for the carousel. Any projected `igc-carousel-slide` components should be projected here. |
+| `previous-button` | Renders content inside the previous button.                                                            |
+| `next-button`     | Renders content inside the next button.                                                                |
 
 #### CSS Shadow Parts
 
-| Part | Description |
-| ---- | ----------- |
+| Part         | Description                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `navigation` | The wrapper container of each carousel navigation button.                                          |
+| `previous`   | The wrapper container of the carousel previous navigation button.                                  |
+| `next`       | The wrapper container of the carousel next navigation button.                                      |
+| `dot`        | The carousel dot indicator container.                                                              |
+| `active`     | The carousel active dot indicator container.                                                       |
+| `label`      | The label container of the carousel indicators.                                                    |
+| `start`      | The wrapping container of all carousel indicators when `indicators-orientation` is set to `start`. |
 
 ### IgcCarouselSlide
 
@@ -226,14 +235,15 @@ As a developer I expect to be able to:
 
 #### Slots
 
-| Name    | Description                          |
-| ------- | ------------------------------------ |
-| default | Default slot for the carousel slide. |
+| Name        | Description                          |
+| ----------- | ------------------------------------ |
+| `(default)` | Default slot for the carousel slide. |
 
 #### CSS Shadow Parts
 
-| Part | Description |
-| ---- | ----------- |
+| Part   | Description                             |
+| ------ | --------------------------------------- |
+| `base` | The base wrapper of the carousel slide. |
 
 ## Test scenarios
 
