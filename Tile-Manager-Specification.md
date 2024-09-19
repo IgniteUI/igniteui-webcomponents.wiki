@@ -55,22 +55,21 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 **Developer stories:**
 
  - Story 1: As a developer, I want to define N number of tiles, so that I can display many different types of information in a single layout.
- - Story 2: As a developer, I want to place different components in each tile, so that I can have unique content.
- - Story 3: As a developer, I want to control the tile state with a property, so that I can place a tile in a maximized state by default.
- - Story 4: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to the change in state.
- - Story 5: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
- - Story 6: As a developer, I want to have an event which is emitted when a tile is dropped, so that I can validate its drop location.
- - Story 7: As a developer, I want to have an event which is emitted when a tile is about to close, so that I can notify the end user.
- - ?Story 8: As a developer, I want to configure the panel to use either a Slide or Swap transition when tiles are reordered via drag and drop, so that I can control the user experience of my application. (Should we support both transitions)
- - Story 9: As a developer, I want to reset the tile ordering to its original order, so that I can reset the tile view to its original state.
- - ?Story 10: As a developer I want to define different content each tile should show based on its current state, so that I can define different content for tiles in minimized, maximized and normal states. (Do we need both minimized and minimized-expanded states?)
+ - Story 2: As a developer, I want to define number of rows and columns, so that I can control the maximum number of tiles which can be displayed in a given row/column.
+ - Story 3: As a developer, I want to specify how many rows and columns a tile should span, so that I can display tiles with different sizes.
+ - Story 4: As a developer, I want to control the tile state with a property, so that I can place a tile in a maximized state by default.
+ - Story 5: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to the change in state.
+ - Story 6: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
+ - Story 7: As a developer, I want to have an event which is emitted when a tile is dropped, so that I can validate its drop location.
+ - ?Story 8: As a developer, I want to have an event which is emitted when a tile is about to close, so that I can notify the end user.
+ - ?Story 9: As a developer, I want to configure the panel to use either a Slide or Swap transition when tiles are reordered via drag and drop, so that I can control the user experience of my application. (Should we support both transitions)
+ - Story 10: As a developer, I want to define the content displayed in each tile based on its current state, so that I can customize the appearance of tiles in minimized, minimized-expanded, maximized, and normal states.
  - Story 11: As a developer, I want to be able to save the layout of an end-user’s customizations so that I can reload it when the app starts again.
- - Story 12: As a developer, I want to define the size and position of the maximized tile and minimized tiles list, so that I can control the position of tiles in the panel.
- - Story 13: As a developer, I want to restrict the end user from closing a specific tile or from closing any tile, so that I can ensure the most important information is always visible.
- - Story 14: As a developer, I want to provide different content for the different states of a tile, so that I can define different layouts and styles for tiles in minimized, maximized and normal states.
- - Story 15: As a developer, I want to provide a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
- - Story 16: As a developer, I want to customize the buttons which are closing a tile and changing its state, so that I can provide a better UI for my application.
- - Story 17: As a developer, I want to customize the tile header, so that I can add buttons/menus based on my application logic.
+ - Story 12: As a developer, I want to set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left.
+ - ?Story 13: As a developer, I want to restrict the end user from closing a specific tile or from closing any tile, so that I can ensure the most important information is always visible.
+ - ?Story 14: As a developer, I want to provide a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
+ - ?Story 15: As a developer, I want to customize the buttons which are closing a tile and changing its state, so that I can provide a better UI for my application.
+ - Story 16: As a developer, I want to customize the tile header, so that I can add buttons and menus based on my application logic.
 
 **End-user stories:**
 
@@ -80,7 +79,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
  - ?Story 4: As an end-user, I want to be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)
  - Story 5: As an end-user, I want to be able to resize a tile by dragging its sides and corners, so that I can have a better view of its content.
  - Story 6: As an end-user, I want to be able to scroll, so that I can navigate to tiles which are not currently in view.
- - Story 7: As an end-user, I want to be able to close a tile, so that I can remove a tile which I do not need.
+ - ?Story 7: As an end-user, I want to be able to close a tile, so that I can remove a tile which I do not need.
 
 ## <a name='functionality'>3. Functionality</a>
 
