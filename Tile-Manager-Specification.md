@@ -11,9 +11,9 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**Team Name**: CodeX
 
-**Developer Name**
+**Developer Name**: Maria Tsvyatkova
 
 **Designer Name**
 
@@ -22,37 +22,40 @@
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Radoslav Karaivanov | Date: 
 
 ## Revision History
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| 1       | Maria Tsvyatkova  | 19-Sep-2024 | Initial draft |
 
 ## <a name='overview'>1. Overview</a>
 
+The `igc-tile-manager` component enables the display of content in tiles, offering users the flexibility to rearrange and resize them in the way that best suits their needs.
+
 ### Objectives
-> **Define the high-level goals**
-> **End-to-end user experience [prototype](www.example.com)**
+
+The Tile Manager provides a base tile layout behavior, managing the placement of tiles in the minimized, maximized, and normal states. The tiles can be sized independently of each other and used to form complex layouts. End users can reorder tiles by dragging and dropping. The control also manages the state of each tile, ensuring that the interactions between tiles in different states are synchronized.
+
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
-...
+1. The Tile Manager should allow maximizing a single tile.
+2. The Tile Manager should allow tile resizing by dragging the tile's edges.
+3. The Tile Manager component should allow scrolling when there are multiple tiles which does not fit in view.
+4. The Tile Manager should allow rearranging of tiles by dragging and dropping a tile.
+5. The Tile Manager should support tile's header customization.
+6. The Tile Manager should allow serialization of the tile layout so that it can be saved and loaded.
+7. The Tile Manager should emit events on closing, dragging, dropping and changing the state of a tile.
 
 ## <a name='user-stories'>2. User Stories</a>
-
-> **Elaborate more on the multi-facetted use cases**
 
 **Developer stories:**
 
  - Story 1: As a developer, I want to define N number of tiles, so that I can display many different types of information in a single layout.
- - Story 2: As a developer, I want to place different components in each tile, so that I can have a unique content.
+ - Story 2: As a developer, I want to place different components in each tile, so that I can have unique content.
  - Story 3: As a developer, I want to control the tile state with a property, so that I can place a tile in a maximized state by default.
  - Story 4: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to the change in state.
  - Story 5: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
@@ -65,9 +68,9 @@
  - Story 12: As a developer, I want to define the size and position of the maximized tile and minimized tiles list, so that I can control the position of tiles in the panel.
  - Story 13: As a developer, I want to restrict the end user from closing a specific tile or from closing any tile, so that I can ensure the most important information is always visible.
  - Story 14: As a developer, I want to provide different content for the different states of a tile, so that I can define different layouts and styles for tiles in minimized, maximized and normal states.
- - Story 14: As a developer, I want to provide a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
- - Story 15: As a developer, I want to customize the buttons which are closing a tile and changing its state, so that I can provide a better UI for my application.
- - Story 16: As a developer, I want to customize the tile header, so that I can add buttons/menus based on my application logic.
+ - Story 15: As a developer, I want to provide a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
+ - Story 16: As a developer, I want to customize the buttons which are closing a tile and changing its state, so that I can provide a better UI for my application.
+ - Story 17: As a developer, I want to customize the tile header, so that I can add buttons/menus based on my application logic.
 
 **End-user stories:**
 
