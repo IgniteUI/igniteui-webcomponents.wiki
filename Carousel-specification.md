@@ -14,7 +14,6 @@
   - [Functionality](#functionality)
     - [End-user experience](#end-user-experience)
     - [Behaviors](#behaviors)
-    - [Developer experience](#developer-experience)
     - [Localization](#localization)
     - [Keyboard navigation](#keyboard-navigation)
   - [API](#api)
@@ -45,6 +44,7 @@
     - [ARIA](#aria)
       - [IgcCarouselComponent intrinsic ARIA properties](#igccarouselcomponent-intrinsic-aria-properties)
       - [IgcCarouselSlideComponent intrinsic ARIA properties](#igccarouselslidecomponent-intrinsic-aria-properties)
+      - [IgcCarouselIndicatorComponent intrinsic ARIA properties](#igccarouselindicatorcomponent-intrinsic-aria-properties)
       - [References](#references)
     - [RTL](#rtl)
   - [Assumptions and limitations](#assumptions-and-limitations)
@@ -73,6 +73,7 @@
 | ------: | ------------------- | ---------- | ------------------------------------ |
 |       - | Radoslav Karaivanov | 2024-06-10 | Initial draft - user stories and API |
 |       1 | Radoslav Karaivanov | 2024-09-19 | Finalize v1 specification            |
+|     1.1 | Radoslav Karaivanov | 2024-09-20 | Additional ARIA customizations       |
 
 ## Overview
 
@@ -141,13 +142,11 @@ As a developer I expect to be able to:
 
 ### Behaviors
 
-- Unless `skipPauseOnInteraction` is set, any interaction with the carousel and its content will pause any currently playing
+- Unless `disablePauseOnInteraction` is set, any interaction with the carousel and its content will pause any currently playing
   loop. This includes focus (both keyboard and pointer initiated) and hover.
 - The carousel support swipe gestures interaction - it is enabled on **touch-based devices only**.
-
-### Developer experience
-
-**TBD**
+- If there is no active slide on initial render, the first slide becomes active by default.
+- If there are several active slides on initial render, the last one will become the active slide.
 
 ### Localization
 
@@ -173,22 +172,24 @@ When focus in on the indicators container of the carousel, navigation is done as
 
 #### Properties
 
-| Property                  | Attribute                    | Reflected | Type                    | Default | Description                                                                         |
-| ------------------------- | ---------------------------- | --------- | ----------------------- | ------- | ----------------------------------------------------------------------------------- |
-| disableLoop               | disable-loop                 | Yes       | Boolean                 | false   | Whether the carousel should loop back to the first slide after it reaches the last. |
-| disablePauseOnInteraction | disable-pause-on-interaction | Yes       | Boolean                 | false   | Whether the carousel should ignore user interactions and not pause on them.         |
-| hideNavigation            | hide-navigation              | Yes       | Boolean                 | false   | Whether the carousel should render the navigation buttons.                          |
-| hideIndicators            | hide-indicators              | Yes       | Boolean                 | false   | Whether the carousel should render the indicator controls (dots).                   |
-| vertical                  | vertical                     | Yes       | Boolean                 | false   | Whether the carousel has vertical alignment.                                        |
-| indicatorsOrientation     | indicators-orientation       | No        | start \| end            | end     | Sets the position of the indicator controls (dots).                                 |
-| interval                  | interval                     | No        | number                  | -       | The duration in milliseconds between changing the active slide.                     |
-| maximumIndicatorsCount    | maximum-indicators-count     | No        | number                  | 10      | Controls the maximum indicator controls (dots) that can be shown.                   |
-| animationType             | animation-type               | No        | slide \| fade \| none   | slide   | The type of animation to play when switching between slides.                        |
-| slides                    | -                            | No        | Array<IgcCarouselSlide> | []      | The slides of the carousel.                                                         |
-| total                     | -                            | No        | number                  | -       | The total number of slides.                                                         |
-| current                   | -                            | No        | number                  | -       | The index of the current active slide.                                              |
-| isPlaying                 | -                            | No        | Boolean                 | false   | Whether the carousel is in playing state.                                           |
-| isPaused                  | -                            | No        | Boolean                 | false   | Whether the carousel in in paused state.                                            |
+| Property                  | Attribute                    | Reflected | Type                    | Default    | Description                                                                                                                                                                                                                                                                                                        |
+| ------------------------- | ---------------------------- | --------- | ----------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| disableLoop               | disable-loop                 | Yes       | Boolean                 | false      | Whether the carousel should loop back to the first slide after it reaches the last.                                                                                                                                                                                                                                |
+| disablePauseOnInteraction | disable-pause-on-interaction | Yes       | Boolean                 | false      | Whether the carousel should ignore user interactions and not pause on them.                                                                                                                                                                                                                                        |
+| hideNavigation            | hide-navigation              | Yes       | Boolean                 | false      | Whether the carousel should render the navigation buttons.                                                                                                                                                                                                                                                         |
+| hideIndicators            | hide-indicators              | Yes       | Boolean                 | false      | Whether the carousel should render the indicator controls (dots).                                                                                                                                                                                                                                                  |
+| vertical                  | vertical                     | Yes       | Boolean                 | false      | Whether the carousel has vertical alignment.                                                                                                                                                                                                                                                                       |
+| indicatorsLabelFormat     | indicators-label-format      | No        | string                  | Slide {0}  | The format used to set the aria-label on the carousel indicators. Instances of '{0}' will be replaced with the index of the corresponding slide.                                                                                                                                                                   |
+| slidesLabelFormat         | slides-label-format          | No        | string                  | {0} of {1} | The format used to set the aria-label on the carousel slides and the text displayed when the number of indicators is greater than tha maximum indicator count. Instances of '{0}' will be replaced with the index of the corresponding slide. Instances of '{1}' will be replaced with the total amount of slides. |
+| indicatorsOrientation     | indicators-orientation       | No        | start \| end            | end        | Sets the position of the indicator controls (dots).                                                                                                                                                                                                                                                                |
+| interval                  | interval                     | No        | number                  | -          | The duration in milliseconds between changing the active slide.                                                                                                                                                                                                                                                    |
+| maximumIndicatorsCount    | maximum-indicators-count     | No        | number                  | 10         | Controls the maximum indicator controls (dots) that can be shown.                                                                                                                                                                                                                                                  |
+| animationType             | animation-type               | No        | slide \| fade \| none   | slide      | The type of animation to play when switching between slides.                                                                                                                                                                                                                                                       |
+| slides                    | -                            | No        | Array<IgcCarouselSlide> | []         | The slides of the carousel.                                                                                                                                                                                                                                                                                        |
+| total                     | -                            | No        | number                  | -          | The total number of slides.                                                                                                                                                                                                                                                                                        |
+| current                   | -                            | No        | number                  | -          | The index of the current active slide.                                                                                                                                                                                                                                                                             |
+| isPlaying                 | -                            | No        | Boolean                 | false      | Whether the carousel is in playing state.                                                                                                                                                                                                                                                                          |
+| isPaused                  | -                            | No        | Boolean                 | false      | Whether the carousel in in paused state.                                                                                                                                                                                                                                                                           |
 
 #### Methods
 
@@ -256,10 +257,6 @@ When focus in on the indicators container of the carousel, navigation is done as
 | ---- | --------------------------------------- |
 | base | The base wrapper of the carousel slide. |
 
-> [!NOTE]
-> If there are multiple **active** slides on initial rendering or subsequent updates, only the last one will be
-> taken into account.
-
 ### IgcCarouselIndicatorComponent
 
 #### Properties
@@ -308,10 +305,10 @@ When focus in on the indicators container of the carousel, navigation is done as
 
 #### Attributes and properties
 
-- should not render indicators if `skipIndicator` is set.
-- should not render navigation buttons if `skipNavigation` is set.
+- should not render indicators if `hideIndicators` is set.
+- should not render navigation buttons if `hideNavigation` is set.
 - should render a label in the indicators container if the slide count is greater than `maximumIndicatorsCount`.
-- should not render a label in the indicators container if the slide count is greater than `maximumIndicatorsCount` and `skipIndicator` is set.
+- should not render a label in the indicators container if the slide count is greater than `maximumIndicatorsCount` and `hideIndicators` is set.
 - invoking `prev()` works.
 - invoking `next()` works.
 - invoking `select()` works.
@@ -327,10 +324,10 @@ When focus in on the indicators container of the carousel, navigation is done as
 - it should change the active slide when pressing Home/End on an indicator.
 - it should change the active slide when swiping in the context of a touch-based device, both horizontally and vertically.
 - it should not change the active slide when swiping in the context of a non-touch-based device, both horizontally and vertically.
-- it should pause automatic rotation on a hover when `skipPauseOnInteraction` is not set.
-- it should not pause automatic rotation on a hover when `skipPauseOnInteraction` is set.
-- it should pause automatic rotation on a keyboard interaction when `skipPauseOnInteraction` is not set.
-- it should not pause automatic rotation on a keyboard interaction when `skipPauseOnInteraction` is set.
+- it should pause automatic rotation on a hover when `disablePauseOnInteraction` is not set.
+- it should not pause automatic rotation on a hover when `disablePauseOnInteraction` is set.
+- it should pause automatic rotation on a keyboard interaction when `disablePauseOnInteraction` is not set.
+- it should not pause automatic rotation on a keyboard interaction when `disablePauseOnInteraction` is set.
 
 ## Accessibility
 
@@ -342,8 +339,6 @@ When focus in on the indicators container of the carousel, navigation is done as
 
 **aria-roledescription**: carousel
 
-**aria-label**: _{Slide index}_ of _{Total slides}_
-
 ---
 
 #### IgcCarouselSlideComponent intrinsic ARIA properties
@@ -351,6 +346,16 @@ When focus in on the indicators container of the carousel, navigation is done as
 **role**: tabpanel
 
 **aria-roledescription**: slide
+
+**aria-label**: The formatted value from `slidesLabelFormat`. By default that is: _{Index of slide} of {Total slides}_
+
+---
+
+#### IgcCarouselIndicatorComponent intrinsic ARIA properties
+
+**role**: tab
+
+**aria-label**: The formatted value of `indicatorsLabelFormat`. By default that is: _Slide {index of corresponding slide}_
 
 ---
 
