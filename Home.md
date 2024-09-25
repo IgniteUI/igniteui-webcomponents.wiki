@@ -10,7 +10,7 @@
 * [Calendar](./Calendar-Specification)
 * [Calendar Views](./Calendar-Views-Specification)
 * [Card](./Card-Specification)
-* [Carousel [Draft]](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Carousel-specification-%5BDraft%5D)
+* [Carousel](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Carousel-specification)
 * [Checkbox](./Checkbox-Specification)
 * [Circular Progress Indicator](./Circular-Progress-Indicator-Specification)
 * [Divider](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Divider)
