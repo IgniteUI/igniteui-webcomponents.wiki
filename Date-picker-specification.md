@@ -67,6 +67,7 @@
 |     1.0 | Radoslav Karaivanov | 2024-03-15 | Finalized specification                                      |
 |     1.1 | Radoslav Karaivanov | 2024-04-22 | Added **min**, **max** constraint behavior                   |
 |     1.2 | Radoslav Karaivanov | 2024-06-06 | Aligned dialog mode and focus behaviors with Angular version |
+|     1.3 | Radoslav Karaivanov | 2024-09-25 | Added header-date slot                                       |
 
 ## Overview
 
@@ -325,16 +326,17 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### Slots
 
-| Name               | Description                                                                |
-| ------------------ | -------------------------------------------------------------------------- |
-| prefix             | Renders content before the input                                           |
-| clear-icon         | Renders a clear icon template                                              |
-| calendar-icon      | Renders the icon/content for the calendar picker                           |
-| calendar-icon-open | Renders the icon/content for the picker in open state                      |
-| suffix             | Renders content after the input                                            |
-| helper-text        | Renders content below the input                                            |
-| title              | Renders content for the calendar title. Applicable only in **dialog** mode |
-| actions            | Renders content in the action part of the picker in open state             |
+| Name               | Description                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| prefix             | Renders content before the input                                                                             |
+| clear-icon         | Renders a clear icon template                                                                                |
+| calendar-icon      | Renders the icon/content for the calendar picker                                                             |
+| calendar-icon-open | Renders the icon/content for the picker in open state                                                        |
+| suffix             | Renders content after the input                                                                              |
+| helper-text        | Renders content below the input                                                                              |
+| title              | Renders content for the calendar title. Applicable only in **dialog** mode                                   |
+| header-date        | Renders content instead of the current date/range in the calendar header. Applicable only in **dialog** mode |
+| actions            | Renders content in the action part of the picker in open state                                               |
 
 ### CSS Shadow Parts
 
