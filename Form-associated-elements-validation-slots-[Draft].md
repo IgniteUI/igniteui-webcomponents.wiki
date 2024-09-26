@@ -7,9 +7,8 @@
     - [Revision history](#revision-history)
   - [Overview](#overview)
   - [Acceptance criteria](#acceptance-criteria)
-  - [User stories](#user-stories)
     - [Developer stories](#developer-stories)
-    - [User stories](#user-stories-1)
+    - [User stories](#user-stories)
   - [Functionality](#functionality)
     - [Overview](#overview-1)
       - [The invalid slot](#the-invalid-slot)
@@ -22,6 +21,21 @@
       - [Custom error slot](#custom-error-slot)
       - [Invalid error slot](#invalid-error-slot)
   - [Validation mapping table](#validation-mapping-table)
+  - [IgcValidationContainerComponent](#igcvalidationcontainercomponent)
+    - [Usage](#usage)
+    - [API](#api)
+      - [Properties](#properties)
+      - [Methods](#methods)
+      - [Events](#events)
+      - [Slots](#slots)
+      - [CSS Shadow Parts](#css-shadow-parts)
+    - [Test scenarios](#test-scenarios)
+      - [Automation](#automation)
+    - [Accessibility](#accessibility)
+      - [ARIA](#aria)
+      - [Keyboard navigation](#keyboard-navigation)
+      - [Localization](#localization)
+    - [RTL](#rtl)
 
 ## Owned by
 
@@ -45,6 +59,7 @@
 | ------: | ------------------- | ---------- | --------------------------- |
 |   Draft | Radoslav Karaivanov | 2024-06-20 | Initial draft               |
 |   Draft | Radoslav Karaivanov | 2024-06-28 | Updated draft specification |
+|   Draft | Radoslav Karaivanov | 2024-09-26 | Updated draft specification |
 
 ## Overview
 
@@ -56,15 +71,13 @@ form-associated component.
 - Provide a **declarative way** for users of the product to define and customize validation messages based
   on the set validation constraints.
 - Give a distinct slot for each category of validation errors state for granular control.
-- Give a "catch-all" slot to display validation error messages based on the invalid state of the control.
+- Give a _"catch-all"_ slot to display validation error messages based on the invalid state of the control.
 - Automatically replace any slotted helper text with slotted error message(s) if the host component in in invalid state.
   Once the host is valid switch back to showing the helper-text. This **does not trigger** if there are no slotted error messages.
 - Integrate the behavior in the established validation pipeline for form-associated components of the library
   so that it works with user interaction, form submit and form reset patterns.
 - Integrate the behavior with the default look and feel of the product while giving opportunities for customization of presentation.
 - Try to make it as accessible as possible by default and without additional configuration from the user.
-
-## User stories
 
 ### Developer stories
 
@@ -88,46 +101,15 @@ As an end-user of the product I expect to be able to:
 
 ## Functionality
 
-### End-user experience
-
-> [Design Handoff](https://www.figma.com/design/IZce3C3yRofmIqPzq634uQ/Input-Group%2C-Checkbox%2C-Radio%3A-validation-proposal?node-id=2043-3&t=ElJNOFWTJAATtnKc-0])
-
 ### Overview
 
-The feature is implemented by a new internal component **igc-validator**(name is subject to change).
-Integrating this component in an existing form-associated component of the library is usually done by
-calling the static `create()` method of the validator component in the rendering pipeline of the host component.
+The feature is implemented by a new internal component [**igc-validator**](#igcvalidationcontainercomponent).
 
-For example:
+The **IgcValidationContainerComponent** automatically manages reacting to the host invalid state(s) and the rendering of any
+slotted error messages based on those states and the available validators of the host component.
 
-```ts
-export class IgcSomeFormComponent {
-  ...
-
-  protected override render() {
-    return html`
-      ...
-      ${IgcValidatorComponent.create(this)}
-      ...
-    `;
-  }
-}
-```
-
-The call signature of the `create()` is:
-
-```ts
-IgcValidatorComponent.create(
-  host: LitElement & FormAssociatedElementInterface,
-  hasHelperText: boolean = true
-): TemplateResult
-```
-
-The **IgcValidatorComponent** automatically manages reacting to host invalid state(s) and the rendering of any
-slotted error messages based on those states and available validators of the host component.
-
-In addition, the **IgcValidatorComponent** will also create a **helper-text** slot, which is currently present on the majority
-of form-associated components in the library. When there are both a slotted helper text and error messages, the **IgcValidatorComponent**
+In addition, the **IgcValidationContainerComponent**, dy default, will also create a **helper-text** slot, which is currently present on the majority
+of form-associated components in the library. When there are both a slotted helper text and error messages, the **IgcValidationContainerComponent**
 automatically replaces the helper text with the current set of error messages when the host component is in invalid state. Once
 the component is back into valid state, the validator component will switch to showing the helper text again.
 
@@ -145,8 +127,8 @@ will not show unless the **igc-input** has the **required** attribute present an
 
 #### The invalid slot
 
-Additionally, each form-associated custom element that has an **IgcValidatorComponent**, exposes an `invalid` slot. This slot
-is a "catch-all" mechanism for the invalid state of the component, triggering when the component is in invalid state regardless
+Additionally, each form-associated custom element that has an **IgcValidationContainerComponent**, exposes an `invalid` slot. This slot
+is a _"catch-all"_ mechanism for the invalid state of the component, triggering when the component is in invalid state regardless
 of the type of validation flag that failed to validate. This can be used by developers that don't want granular error messages
 and want to show just a generic message to the end-user.
 
@@ -254,3 +236,84 @@ when the associated key is present in the component validity state.
 | typeMismatch      | type-mismatch    | -                            | igc-input[type="email"], igc-input[type="url"]                                                                                            |
 | valueMissing      | value-missing    | required                     | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
 | !valid            | invalid          | -                            | igc-input, igc-checkbox, igc-switch, igc-radio, igc-mask-input, igc-select, igc-combo, igc-date-time-input, igc-date-picker, igc-textarea |
+
+## IgcValidationContainerComponent
+
+### Usage
+
+The typical usage pattern is to call the static `create` method
+of the **IgcValidationContainerComponent** class inside the DOM
+template of the host component.
+
+```ts
+IgcValidationContainerComponent.create(host, {
+  // The `id` attribute bound to the igc-validator element.
+  id: '...'
+  // Additional part(s) bound to the igc-validator element.
+  part: '...',
+  // Where to slot the igc-validator element in more advanced
+  // DOM structures.
+  slot: '...',
+  // Whether the igc-validator should expose a helper-text slot.
+  hasHelperText: true
+})
+```
+
+The igc-validator element will automatically hook up and handle
+and invalid events from its host as well as dynamic slot changes.
+
+### API
+
+#### Properties
+
+| Property | Attribute | Reflected | Property Type  | Default | Description                                       |
+| -------- | --------- | --------- | -------------- | ------- | ------------------------------------------------- |
+| invalid  | invalid   | No        | Boolean        | false   | Whether the host element is in invalid state.     |
+| target   | -         | No        | IgcFormControl | -       | The host element which provides validation state. |
+
+#### Methods
+
+| Name   | Type signature                                                              | Description                                                                            |
+| ------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| create | `(host: IgcFormControl, config: ValidationContainerConfig): TemplateResult` | Static method to initialize a new igc-validator element on a given host with a config. |
+
+#### Events
+
+None applicable.
+
+#### Slots
+
+#### CSS Shadow Parts
+
+| Part               | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| helper-text        | The base wrapper of the helper-text slot container. |
+| validation-message | The validation error message container.             |
+| validation-icon    | The validation error igc-icon element.              |
+
+### Test scenarios
+
+#### Automation
+
+- TBD
+
+### Accessibility
+
+#### ARIA
+
+No intrinsic roles are applied to the igc-validator element itself.
+
+However, it is recommended to set the **aria-describedby** attribute of the host input to the **id** attribute of the
+igc-validator element.
+
+#### Keyboard navigation
+
+None applicable.
+
+#### Localization
+
+None applicable.
+
+### RTL
+
+The component should work in a Right-To-Left context without additional setup or configuration.
