@@ -10,6 +10,7 @@
     - [Developer stories](#developer-stories)
     - [User stories](#user-stories)
   - [Functionality](#functionality)
+    - [End-user experience](#end-user-experience)
     - [Overview](#overview-1)
       - [The invalid slot](#the-invalid-slot)
     - [Examples](#examples)
@@ -31,6 +32,8 @@
       - [CSS Shadow Parts](#css-shadow-parts)
     - [Test scenarios](#test-scenarios)
       - [Automation](#automation)
+        - [Rendering and initialization](#rendering-and-initialization)
+        - [Behaviors](#behaviors)
     - [Accessibility](#accessibility)
       - [ARIA](#aria)
       - [Keyboard navigation](#keyboard-navigation)
@@ -50,8 +53,8 @@
 
 ### Signed off by
 
-- [ ] -
-- [ ] -
+- [ ] - Damyan Petev
+- [ ] - Radoslav Mirchev
 
 ### Revision history
 
@@ -60,6 +63,7 @@
 |   Draft | Radoslav Karaivanov | 2024-06-20 | Initial draft               |
 |   Draft | Radoslav Karaivanov | 2024-06-28 | Updated draft specification |
 |   Draft | Radoslav Karaivanov | 2024-09-26 | Updated draft specification |
+|       1 | Radoslav Karaivanov | 2024-09-30 | Finalized specification     |
 
 ## Overview
 
@@ -100,6 +104,10 @@ As an end-user of the product I expect to be able to:
   from me to make it valid and submit the form.
 
 ## Functionality
+
+### End-user experience
+
+[Design Handoff](https://www.figma.com/design/IZce3C3yRofmIqPzq634uQ/Input-Group%2C-Checkbox%2C-Radio%3A-validation-proposal?m=auto&node-id=2043-3&t=GExqKFPDIGlTcEs2-1)
 
 ### Overview
 
@@ -295,16 +303,28 @@ None applicable.
 
 #### Automation
 
-- TBD
+##### Rendering and initialization
+
+- is correctly initialized and rendered
+
+##### Behaviors
+
+- should render content slotted in the helper-text slot.
+- should not override slotted content in the helper-text slot when the host is invalid and no validation slot is present.
+- should render validation slot content when the host element is invalid and there are slotted validation slots.
+- should override slotted content in the helper-text slot when the host is invalid and there are slotted validation slots.
+- should render multiple validation slots when the host fails multiple validation constraints.
+
+Additional tests should be added for each form component to test its own validators/validation slots rendering and logic.
 
 ### Accessibility
 
 #### ARIA
 
-No intrinsic roles are applied to the igc-validator element itself.
+No intrinsic roles are applied to the **igc-validator** element itself.
 
-However, it is recommended to set the **aria-describedby** attribute of the host input to the **id** attribute of the
-igc-validator element.
+However, it is **strongly recommended** to set the **aria-describedby** attribute of the host input to the **id** attribute of the
+**igc-validator** element.
 
 #### Keyboard navigation
 
