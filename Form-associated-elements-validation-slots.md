@@ -48,12 +48,12 @@
 
 ### Requires approval from
 
-- [ ] Damyan Petev
+- [x] Damyan Petev
 - [ ] Svilen Dimchevksi
 
 ### Signed off by
 
-- [ ] - Damyan Petev
+- [x] - Damyan Petev 2024-10-04
 - [ ] - Radoslav Mirchev
 
 ### Revision history
