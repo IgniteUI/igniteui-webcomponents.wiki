@@ -34,6 +34,7 @@
 | ------: | ------------------- | ----------- | ------------------------------------------- |
 |       1 | Diyan Dimitrov      | 05-Aug-2021 | Initial version                             |
 |       2 | Radoslav Karaivanov | 08-Mar-2023 | Updated active date with selection behavior |
+| 3 | Radoslav Karaivanov | 2024-09-25 | Added header-date slot |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -223,6 +224,7 @@ _None_
 | Name  | Description                               |
 | ----- | ----------------------------------------- |
 | title | Renders the title of the calendar header. |
+| header-date | Renders content instead of the current date/range in the calendar header. |
 
 ### CSS Parts
 
