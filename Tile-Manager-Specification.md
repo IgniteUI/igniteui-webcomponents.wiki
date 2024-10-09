@@ -13,7 +13,7 @@
 ### Owned by
 **Team Name**: CodeX
 
-**Developer Name**: Maria Tsvyatkova
+**Developer Name**: Maria Tsvyatkova, Ivaylo Barakov
 
 **Designer Name**
 
@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maria Tsvyatkova  | 19-Sep-2024 | Initial draft |
+| 1.1     | Maria Tsvyatkova  | 09-Oct-2024 | Update User Stories |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -37,8 +38,7 @@ The `igc-tile-manager` component enables the display of content in tiles, offeri
 
 ### Objectives
 
-The Tile Manager provides a base tile layout behavior, managing the placement of tiles in the minimized, maximized, and normal states. The tiles can be sized independently of each other and used to form complex layouts. End users can reorder tiles by dragging and dropping. The control also manages the state of each tile, ensuring that the interactions between tiles in different states are synchronized.
-
+The Tile Manager provides a base tile layout behavior, managing the placement of tiles in maximized or normal state. The tiles can be sized independently of each other and used to form complex layouts. End users can reorder tiles by dragging and dropping.
 
 ### Acceptance criteria 
 
@@ -48,7 +48,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 4. The Tile Manager should allow rearranging of tiles by dragging and dropping a tile.
 5. The Tile Manager should support tile's header customization.
 6. The Tile Manager should allow serialization of the tile layout so that it can be saved and loaded.
-7. The Tile Manager should emit events on closing, dragging, dropping and changing the state of a tile.
+7. The Tile Manager should emit events on resizing, dragging, dropping and changing the state of a tile.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -57,29 +57,32 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
  - Story 1: As a developer, I want to define N number of tiles, so that I can display many different types of information in a single layout.
  - Story 2: As a developer, I want to define number of rows and columns, so that I can control the maximum number of tiles which can be displayed in a given row/column.
  - Story 3: As a developer, I want to specify how many rows and columns a tile should span, so that I can display tiles with different sizes.
- - Story 4: As a developer, I want to control the tile state with a property, so that I can place a tile in a maximized state by default.
- - Story 5: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to the change in state.
- - Story 6: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
- - Story 7: As a developer, I want to have an event which is emitted when a tile is dropped, so that I can validate its drop location.
- - ?Story 8: As a developer, I want to have an event which is emitted when a tile is about to close, so that I can notify the end user.
- - ?Story 9: As a developer, I want to configure the panel to use either a Slide or Swap transition when tiles are reordered via drag and drop, so that I can control the user experience of my application. (Should we support both transitions)
- - Story 10: As a developer, I want to define the content displayed in each tile based on its current state, so that I can customize the appearance of tiles in minimized, minimized-expanded, maximized, and normal states.
- - Story 11: As a developer, I want to be able to save the layout of an end-user’s customizations so that I can reload it when the app starts again.
- - Story 12: As a developer, I want to set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left.
- - ?Story 13: As a developer, I want to restrict the end user from closing a specific tile or from closing any tile, so that I can ensure the most important information is always visible.
- - ?Story 14: As a developer, I want to provide a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
- - ?Story 15: As a developer, I want to customize the buttons which are closing a tile and changing its state, so that I can provide a better UI for my application.
- - Story 16: As a developer, I want to customize the tile header, so that I can add buttons and menus based on my application logic.
+ - Story 4: As a developer, I want to have an option to allow tiles' dragging only by their header, so that I can let users interact with the tile's content.
+ - Story 5: As a developer, I want to provide an option to drag and drop by clicking on the tile's content, so that I can restrict triggering any interactions with the content itself.
+ - Story 6: As a developer, I want to control the tile's state with a property, so that I can place a tile in a maximized state.
+ - Story 7: As a developer, I want to have an event which is emitted when a tile changes its size, so that I can easily track the size of each tile.
+ - Story 8: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to that change.
+ - Story 9: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
+ - Story 10: As a developer, I want to have an event which is emitted when a tile is dropped, so that I can validate its drop location. 
+ - Story 11: As a developer, I want to configure the layout to use either a Slide or Swap transition when tiles are reordered via drag and drop, so that I can control the user experience of my application.
+ - Story 12: As a developer, I want to be able to add/remove tile with different sizes dynamically and the tiles should rearrange minimizing the empty space between them so that I can have a compact layout.
+ - Story 13: As a developer, I want to be able to save the layout of an end-user’s customizations so that I can reload it when the app starts again. 
+ - Story 14: As a developer, I want to restrict the end user from resizing or dragging a specific tile, so that I can ensure it is always displayed as I intended. 
+ - Story 15: As a developer, I want to have a completely customizable tile header, so that I can modify its content based on my application logic.
+ - Story 16: As a developer, I want to configure a certain threshold up to which the tiles are automatically resized to fill the available space and once the threshold is reached, a scrollbar should appear to prevent further resizing, so that I have a layout that remains usable and content that remains accessible.
+ - _Story 17: As a developer, I want to set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left._
+ - _Story 18: As a developer, I want to define the content displayed in each tile based on its current state, so that I can customize the appearance of tiles in minimized, minimized-expanded, maximized, and normal states._
+ - _Story 19: As a developer, I want to use a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged._
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to easily designate one tile as maximized, so that I can view its full content.
+ - Story 1: As an end-user, I want to be able to resize a tile by dragging its sides and corners, so that I can have a better view of its content. 
  - Story 2: As an end-user, I want to reorder tiles via drag and drop, so that I can place the information in the order I desire.
  - Story 3: As an end-user, I want to see a preview of a new tile position before dropping, so that I can understand the impact of placing the tile.
- - ?Story 4: As an end-user, I want to be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)
- - Story 5: As an end-user, I want to be able to resize a tile by dragging its sides and corners, so that I can have a better view of its content.
- - Story 6: As an end-user, I want to be able to scroll, so that I can navigate to tiles which are not currently in view.
- - ?Story 7: As an end-user, I want to be able to close a tile, so that I can remove a tile which I do not need.
+ - Story 4: As an end-user, I want to be able to maximize a tile with ease, so that I can better focus on its content.
+ - Story 5: As an end-user, I want to be able to scroll, so that I can navigate to tiles which are not currently in view.
+ - Story 6: As an end-user, I want to have the tiles rearrange themselves in new rows, rather then shrink in size when I reduce the size of the layout, so that I can keep a clear view of their content. 
+ - _Story 7: As an end-user, I want to be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)_
 
 ## <a name='functionality'>3. Functionality</a>
 
