@@ -94,7 +94,27 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
-3.2. Developer Experience 
+3.2. Developer Experience
+
+```html
+<igc-tile-manager dragMode="slide">
+    <igc-tile>
+        <igc-tile-header slot="header">
+            <h3 slot="title">Title 1</h3>
+            <igc-icon name="home" slot="actions"></igc-icon>
+        </igc-tile-header>
+
+        <igc-tile-content slot="content">
+            <p>Tile 1 content</p>
+        </igc-tile-content>
+    </igc-tile>
+    <igc-tile maximized>
+        <igc-tile-content slot="content">
+            <p>Tile 2 content</p>
+        </igc-tile-content>
+    </igc-tile>
+</igc-tile-manager>
+```
 
 3.3. Globalization/Localization 
 
@@ -108,22 +128,84 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 3.5. API
 
-### Options
+## IgcTileManagerComponent
+
+### Properties
+
+|Name|Description|Type|Default value|Reflected|
+|--|--|--|--|--|
+| `dragMode` | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |  |
+
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)`| Default slot for the tile manager. Any `igc-tile` controls should be projected here. |
+
+### CSS Parts
+
+| Name | Description |
+|--|--|
+| `base` | The base wrapper of the tile manager. |
+
+## IgcTileComponent
+
+### Properties
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
 
-### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+### Slots
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+| Name | Description |
+|--|--|
+| `header`| A slot for the tile's header. Any `igc-tile-header` control should be projected here. |
+| ?`content`| A slot for the tile's content. Any `igc-tile-content` control should be projected here. (Maybe this should be just a default slot) | 
+
+### CSS Parts
+
+| Name | Description |
+|--|--|
+| `header` | The header wrapper of a tile. |
+| `content-container` | The content wrapper of a tile. |
+
+
+## IgcTileHeaderComponent
+
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)` | Default slot for the tile header. Any custom content for the header should be projected here.  |
+| `title`| A slot for header's title. |
+| ?`subtitle`| A slot for header's subtitle. |
+| `actions` | A slot for actionable items such as close, maximized buttons, menus, etc. |
+
+### CSS Parts
+
+| Name | Description |
+|--|--|
+| `header` | The header wrapper. Wrapping the title, subtitle and actions. |
+| `title` | The title of a header. |
+| `subtitle` | The subtitle of a header. |
+| `actions` | The actions that could be added to the header. |
+
+## ??IgcTileContentComponent
+
+
+### Slots
+
+| Name | Description |
+|--|--|
+| `(default)` | Default slot for the tile content. Any custom content for the tile should be projected here.  |
+
+### CSS Parts
+
+| Name | Description |
+|--|--|
+| `content` | The content wrapper. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
