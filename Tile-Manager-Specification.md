@@ -15,7 +15,7 @@
 
 **Developer Name**: Maria Tsvyatkova, Ivaylo Barakov
 
-**Designer Name**
+**Designer Name**: Silvia Ivanova
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
