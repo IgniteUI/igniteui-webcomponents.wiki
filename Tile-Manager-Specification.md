@@ -135,6 +135,26 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
 | `dragMode` | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |  |
+| `columnCount` | Determines the number of columns used to arrange the tiles. | `number` | `100` |  |
+| `rowCount` | Determines the number of rows used to arrange the tiles. | `number` | `100` |  |
+| `tiles` | The tiles that are displayed in the tile manager. |`IgcTileComponent[]`| `[]` |  |
+| `readOnly` | Determines whether the tiles can be interacted with. | `boolean` | `false` |  |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+| `saveLayout` | Saves the current state of the tile manager. | `string` |  |
+| `loadLayout` | Loads the previously saved state of the tile manager. | `any` |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| `igcResizeStart` | Emitted when tile size started changing. | `true` | `{ tile: IgcTileComponent }` |
+| `igcResizeEnd` | Emitted when tile size is changed. | `false` | `{ tile: IgcTileComponent }` |
+| `igcTileDragStart` | Emitted when a tile starts being dragged. | `true` | `{ tile: IgcTileComponent }` |
+| `igcTileDragOver` | Emitted when a tile is dragged over another tile. | `true` | `{ draggedTile: IgcTileComponent, hoveredTile: IgcTileComponent }` |
+| `igcTileDragEnd` | Emitted when a tile drag ends. | `false` | `{ tile: IgcTileComponent }` |
 
 ### Slots
 
@@ -152,17 +172,31 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 ### Properties
 
-|Name|Description|Type|Default value|Valid values|
+|Name|Description|Type|Default value|Reflected|
 |--|--|--|--|--|
-| `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
+|  |  |  |  |  |
+| ?`slotId` | An identifier of the tile. | `string` | N/A |  |
+| ?`fullscreen` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
+| `colStart` | Specifies the starting column where the tile is placed. | `number` | `1` |  |
+| `colSpan` | Specifies the number of columns the tile spans across in the layout. | `number` | `1` |  |
+| `rowStart` | Specifies the starting row where the tile is placed. | `number` | `1` |  |
+| `rowSpan` | Specifies the number of rows the tile spans across in the layout. | `number` | `1` |  |
+| `disableResize` | Disable tile resizing. | `boolean` | `false` |  |
+| `disableDrag` | Disable tile dragging. | `boolean` | `false` |  |
+| `minWidth` | Specifies the minimum width a tile can be resized to. | `number` | `100` |  |
+| `minHeight` | Specifies the minimum height a tile can be resized to. | `number` | `100` |  |
 
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| `igcStateChange` | Emitted when the state of the tile is changed. | `true` | `{ tile: IgcTileComponent }` |
 
 ### Slots
 
 | Name | Description |
 |--|--|
 | `header`| A slot for the tile's header. Any `igc-tile-header` control should be projected here. |
-| ?`content`| A slot for the tile's content. Any `igc-tile-content` control should be projected here. (Maybe this should be just a default slot) | 
+| `(default)`| A slot for the tile's content. | 
 
 ### CSS Parts
 
@@ -191,21 +225,6 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 | `title` | The title of a header. |
 | `subtitle` | The subtitle of a header. |
 | `actions` | The actions that could be added to the header. |
-
-## ??IgcTileContentComponent
-
-
-### Slots
-
-| Name | Description |
-|--|--|
-| `(default)` | Default slot for the tile content. Any custom content for the tile should be projected here.  |
-
-### CSS Parts
-
-| Name | Description |
-|--|--|
-| `content` | The content wrapper. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
