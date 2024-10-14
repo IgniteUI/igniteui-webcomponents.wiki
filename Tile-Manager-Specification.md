@@ -103,15 +103,11 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
             <h3 slot="title">Title 1</h3>
             <igc-icon name="home" slot="actions"></igc-icon>
         </igc-tile-header>
-
-        <igc-tile-content slot="content">
-            <p>Tile 1 content</p>
-        </igc-tile-content>
+        
+        <p>Tile 1 content</p>
     </igc-tile>
     <igc-tile maximized>
-        <igc-tile-content slot="content">
-            <p>Tile 2 content</p>
-        </igc-tile-content>
+        <p>Tile 2 content</p>
     </igc-tile>
 </igc-tile-manager>
 ```
@@ -176,7 +172,8 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|--|--|--|
 |  |  |  |  |  |
 | ?`slotId` | An identifier of the tile. | `string` | N/A |  |
-| ?`fullscreen` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
+| ?`fullscreen` | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |  |
+| `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
 | `colStart` | Specifies the starting column where the tile is placed. | `number` | `1` |  |
 | `colSpan` | Specifies the number of columns the tile spans across in the layout. | `number` | `1` |  |
 | `rowStart` | Specifies the starting row where the tile is placed. | `number` | `1` |  |
