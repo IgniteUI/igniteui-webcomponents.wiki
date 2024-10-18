@@ -120,7 +120,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+| `Esc` | Cancel the drag operation and restore the tile to its original position. |
 
 3.5. API
 
@@ -148,7 +148,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|--|--|
 | `igcResizeStart` | Emitted when tile size started changing. | `true` | `{ tile: IgcTileComponent }` |
 | `igcResizeEnd` | Emitted when tile size is changed. | `false` | `{ tile: IgcTileComponent }` |
-| `igcTileDragStart` | Emitted when a tile starts being dragged. | `true` | `{ tile: IgcTileComponent }` |
+| `igcTileDragStarted` | Emitted when an owning tile begins a drag operation. | `true` | `{ tile: IgcTileComponent }` |
 | `igcTileDragOver` | Emitted when a tile is dragged over another tile. | `true` | `{ draggedTile: IgcTileComponent, hoveredTile: IgcTileComponent }` |
 | `igcTileDragEnd` | Emitted when a tile drag ends. | `false` | `{ tile: IgcTileComponent }` |
 
@@ -211,23 +211,35 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|
 | `(default)` | Default slot for the tile header. Any custom content for the header should be projected here.  |
 | `title`| A slot for header's title. |
-| ?`subtitle`| A slot for header's subtitle. |
 | `actions` | A slot for actionable items such as close, maximized buttons, menus, etc. |
 
 ### CSS Parts
 
 | Name | Description |
 |--|--|
-| `header` | The header wrapper. Wrapping the title, subtitle and actions. |
+| `header` | The header wrapper. Wrapping the title and the actions. |
 | `title` | The title of a header. |
-| `subtitle` | The subtitle of a header. |
 | `actions` | The actions that could be added to the header. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+## Automation
+
+#### Rendering and initialization
+
+- passes the default WAI-ARIA automation
+- is initialized with proper default state
+- renders properly
+- slots user provided content in the tile
+- slots user provided content for tile header
+- only accepts `igc-tile` element
+
+#### Drag and drop
+
+- move the dragged tile before the drop target in slide mode
+- keep the same order if dropped on the same tile in slide mode
+- swap the dragged tile with the drop target in swap mode
+- keep the same order if dropped on the same tile in swap mode
 
 ## <a name='accessibility'>5. Accessibility</a>
 
