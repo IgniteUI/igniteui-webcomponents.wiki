@@ -128,20 +128,20 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 ### Properties
 
-|Name|Description|Type|Default value|Reflected|
+|Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
-| `dragMode` | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |  |
-| `columnCount` | Determines the number of columns used to arrange the tiles. | `number` | `100` |  |
-| `rowCount` | Determines the number of rows used to arrange the tiles. | `number` | `100` |  |
-| `tiles` | The tiles that are displayed in the tile manager. |`IgcTileComponent[]`| `[]` |  |
-| `readOnly` | Determines whether the tiles can be interacted with. | `boolean` | `false` |  |
+| `dragMode`| - | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |
+| `columnCount`| - | Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `0` |
+| `rowCount` | - | Determines the number of rows used to arrange the tiles. If it is less than one, as many rows as can fit will be created, with each row being at least 20px tall and able to grow to take up an equal share of the remaining space. | `number` | `0` |
+| `tiles` | - | The tiles that are displayed in the tile manager. |`IgcTileComponent[]`| `[]` |
+| `readOnly` | - | Determines whether the tiles can be interacted with. | `boolean` | `false` |
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `saveLayout` | Saves the current state of the tile manager. | `string` |  |
-| `loadLayout` | Loads the previously saved state of the tile manager. | `any` |  |
+| `saveLayout` | Saves the current state of the tile manager. | `string` | - |
+| `loadLayout` | Loads the previously saved state of the tile manager. | - | `data: string` |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -168,20 +168,20 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 ### Properties
 
-|Name|Description|Type|Default value|Reflected|
+|Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
 |  |  |  |  |  |
-| ?`slotId` | An identifier of the tile. | `string` | N/A |  |
-| ?`fullscreen` | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |  |
-| `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |  |
-| `colStart` | Specifies the starting column where the tile is placed. | `number` | `1` |  |
-| `colSpan` | Specifies the number of columns the tile spans across in the layout. | `number` | `1` |  |
-| `rowStart` | Specifies the starting row where the tile is placed. | `number` | `1` |  |
-| `rowSpan` | Specifies the number of rows the tile spans across in the layout. | `number` | `1` |  |
-| `disableResize` | Disable tile resizing. | `boolean` | `false` |  |
-| `disableDrag` | Disable tile dragging. | `boolean` | `false` |  |
-| `minWidth` | Specifies the minimum width a tile can be resized to. | `number` | `100` |  |
-| `minHeight` | Specifies the minimum height a tile can be resized to. | `number` | `100` |  |
+| ?`slotId` | - | An identifier of the tile. | `string` | N/A |
+| ?`fullscreen` | - | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |
+| `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |
+| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `3` |
+| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `3` |
+| `colStart` | - | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
+| `rowStart` | - | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
+| `disableResize` | - | Disable tile resizing. | `boolean` | `false` |
+| `disableDrag` | - | Disable tile dragging. | `boolean` | `false` |
+| `minWidth` | - | Specifies the minimum width a tile can be resized to. | `number` | `100` |
+| `minHeight` | - | Specifies the minimum height a tile can be resized to. | `number` | `100` |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -232,14 +232,39 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 - renders properly
 - slots user provided content in the tile
 - slots user provided content for tile header
+
+#### Column spans
+
+- render tile manager with correct number of children
+- each tile has correct grid area (column and row span)
+- row and column template style properties are properly set
+- respect tile row and column start properties
+
+#### Manual slot assignment
+
 - only accepts `igc-tile` element
+- initialize with the correct tiles in the tiles collection and light DOM
+- update the light DOM when a tile is added to the tiles collection
+- update the light DOM when a tile is removed from the tiles collection
+- update the tiles collection when a tile is added to the light DOM
+- update the tiles collection when a tile is removed from the light DOM
+- update the slot when tile is added to the tiles collection
+- update the slot when a tile is removed from tiles collection
 
 #### Drag and drop
 
+- fire the `igcTileDragStarted` when drag operation is started
 - move the dragged tile before the drop target in slide mode
 - keep the same order if dropped on the same tile in slide mode
 - swap the dragged tile with the drop target in swap mode
 - keep the same order if dropped on the same tile in swap mode
+
+#### Serialization
+
+- serialize tiles to JSON string
+- deserialize tiles from JSON string, restoring them to their positions
+- save a tile with custom `rowSpan`, `columnSpan`, `rowStart` and `columnStart`
+- load a tile with custom `rowSpan`, `columnSpan`, `rowStart` and `columnStart`
 
 ## <a name='accessibility'>5. Accessibility</a>
 
