@@ -120,7 +120,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 |Keys|Description|
 |----|-----------|
-| `Esc` | Cancel the drag operation and restore the tile to its original position. |
+| `Esc` | Cancel the drag/resize operation and restore the tile to its original position/size. |
 
 3.5. API
 
@@ -171,7 +171,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
 |  |  |  |  |  |
-| ?`slotId` | - | An identifier of the tile. | `string` | N/A |
+| `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string` | N/A |
 | ?`fullscreen` | - | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |
 | `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |
 | `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `3` |
@@ -251,6 +251,13 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 - update the slot when tile is added to the tiles collection
 - update the slot when a tile is removed from tiles collection
 
+#### Resize
+- create a ghost element on resize start
+- update ghost element's size during pointer move
+- set proper size on the tile and remove the ghost element on resize end
+- cancel resize by pressing ESC key
+- prevent resizing when `disableResize` is true
+
 #### Drag and drop
 
 - fire the `igcTileDragStarted` when drag operation is started
@@ -258,13 +265,18 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 - keep the same order if dropped on the same tile in slide mode
 - swap the dragged tile with the drop target in swap mode
 - keep the same order if dropped on the same tile in swap mode
+- prevent dragging when `disableDrag` is true
+
+#### State change behavior
+- correctly fire `igcTileFullscreen` event
+- `igcTileFullscreen` event is cancelable
+- correctly fire `igcTileMaximize` event
+- `igcTileMaximize` event is cancelable
 
 #### Serialization
 
 - serialize tiles to JSON string
-- deserialize tiles from JSON string, restoring them to their positions
-- save a tile with custom `rowSpan`, `columnSpan`, `rowStart` and `columnStart`
-- load a tile with custom `rowSpan`, `columnSpan`, `rowStart` and `columnStart`
+- deserialize tiles from JSON string, applying all their settings
 
 ## <a name='accessibility'>5. Accessibility</a>
 
