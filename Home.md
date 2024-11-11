@@ -17,7 +17,6 @@
 * [Dropdown](./DropDown-Specification)
 * [Expansion Panel](./Expansion-Panel)
 * [Form Associated Custom Elements validation slots](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Form-associated-elements-validation-slots)
-* [Form](./Form-Specification)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
 * [Linear Progress Indicator](./Linear-Progress-Indicator-Specification)
