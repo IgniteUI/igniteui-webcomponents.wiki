@@ -42,7 +42,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 ### Acceptance criteria 
 
-1. The Tile Manager should allow maximizing a single tile.
+1. The Tile Manager should allow maximizing a single tile. Dragging and resizing interactions are not allowed when a tile is maximized.
 2. The Tile Manager should allow tile resizing by dragging the tile's edges.
 3. The Tile Manager should allow rearranging of tiles by dragging and dropping a tile.
 4. The Tile Manager should support tile's header customization.
@@ -170,9 +170,9 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |  |  |  |  |  |
 | `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string` | N/A |
 | ?`fullscreen` | - | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |
-| `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. | `boolean` | `false` |
-| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `3` |
-| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `3` |
+| `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
+| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `undefined` |
+| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `undefined` |
 | `colStart` | - | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
 | `rowStart` | - | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
 | `disableResize` | `disable-resize` | Disable tile resizing. | `boolean` | `false` |
@@ -196,7 +196,9 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 | Name | Description |
 |--|--|
 | `base` | The wrapper of a tile. |
-| `drag-over` | Added to the wrapper when a tile is dragged over the current tile. |
+| `drag-over` | Added when a tile is dragged over the current tile. |
+| `dragging` | Added when the tile is dragged. |
+| `resizing` | Added when the tile is resized. |
 | `draggable` | Added when `disableDrag` is false. |
 | `resizable` | Added when `disableResize` is false. |
 | `fullscreen` | Added to the wrapper when a tile is in fullscreen state. |
