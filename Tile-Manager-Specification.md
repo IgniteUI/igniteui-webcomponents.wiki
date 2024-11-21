@@ -102,7 +102,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 <igc-tile-manager dragMode="slide">
     <igc-tile>
         <igc-tile-header slot="header">
-            <h3>Title 1</h3>
+            <h3 slot="title">Title 1</h3>
             <igc-icon name="home" slot="actions"></igc-icon>
         </igc-tile-header>
         
@@ -173,7 +173,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|--|--|--|
 |  |  |  |  |  |
 | `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string` | N/A |
-| ?`fullscreen` | - | Indicates whether the tile occupies all available space of the screen. | `boolean` | `false` |
+| `fullscreen` | `fullscreen` | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
 | `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
 | `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `undefined` |
 | `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `undefined` |
@@ -267,7 +267,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 #### Drag and drop
 
 - fire the `igcTileDragStarted` when drag operation is started
-- move the dragged tile before the drop target in slide mode
+- adjust reflected tiles positions in slide mode
 - keep the same order if dropped on the same tile in slide mode
 - swap the dragged tile with the drop target in swap mode
 - keep the same order if dropped on the same tile in swap mode
