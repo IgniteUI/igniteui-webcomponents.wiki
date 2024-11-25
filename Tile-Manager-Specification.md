@@ -76,6 +76,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
  - Story 3: As an end-user, I want to see a preview of a new tile position before dropping, so that I can understand the impact of placing the tile.
  - Story 4: As an end-user, I want to be able to maximize a tile with ease, so that I can better focus on its content.
  - Story 5: As an end-user, I want to have the tiles rearrange themselves in new rows when I reduce the size of the layout, so that I can keep a clear view of their content.
+ - Story 6: As an end-user, I want to have an option between `immediate` and `deferred` resizing so that I can choose the experience that best fits my needs.
 
  **Stories to consider for future implementation:**
  - Story 1: As a developer, I want to set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left.
