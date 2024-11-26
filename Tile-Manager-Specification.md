@@ -134,7 +134,8 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|--|--|--|
 | `columnCount`| - | Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `10` |
 | `dragMode`| - | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |
-| `readOnly` | - | Determines whether the tiles can be interacted with. | `boolean` | `false` |
+| `minColumnWidth` | - | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `number` | `150` |
+| `minRowHeight` | - | Defines the minimum height, in pixels, that a row in the CSS Grid layout can occupy. | `number` | `200` |
 | `tiles` | - | Gets the tiles sorted by their position in the layout. |`IgcTileComponent[]`| `[]` |
 
 ### Methods
@@ -175,8 +176,8 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 | `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string` | N/A |
 | `fullscreen` | `fullscreen` | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
 | `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
-| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `undefined` |
-| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `undefined` |
+| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `1` |
+| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `1` |
 | `colStart` | - | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
 | `rowStart` | - | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
 | `disableResize` | `disable-resize` | Disable tile resizing. | `boolean` | `false` |
