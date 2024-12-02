@@ -90,7 +90,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 3.1. End-User Experience 
 
-> [Design Handoff](https://www.figma.com/design/aMomp13hi0ZSmwtPCqS0Wn/Tile-Manager-Design?m=auto&node-id=2473-2&t=A9xXyQU0f3b8ZAYo-1)
+> [Design Handoff](https://www.figma.com/design/aMomp13hi0ZSmwtPCqS0Wn/Tile-Manager-Handoff?m=auto&node-id=0-1&t=A9xXyQU0f3b8ZAYo-1)
 
 3.2. Developer Experience
 
