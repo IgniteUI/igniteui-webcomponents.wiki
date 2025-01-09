@@ -130,8 +130,8 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 |--|--|--|--|--|
 | `columnCount`| - | Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `10` |
 | `dragMode`| - | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |
-| `minColumnWidth` | - | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `number` | `150` |
-| `minRowHeight` | - | Defines the minimum height, in pixels, that a row in the CSS Grid layout can occupy. | `number` | `200` |
+| `minColumnWidth` | - | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
+| `minRowHeight` | - | Defines the minimum height, in pixels, that a row in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
 | `tiles` | - | Gets the tiles sorted by their position in the layout. |`IgcTileComponent[]`| `[]` |
 
 ### Methods
@@ -290,7 +290,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
-|  |  |
+| Fullscreen mode could not be set on initial render | The `requestFullscreen` method requires transient user activation, meaning it must follow recent user interaction. |
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
