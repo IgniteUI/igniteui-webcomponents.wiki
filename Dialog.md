@@ -69,6 +69,7 @@
 
 ```html
 <igc-dialog title="Dialog Title">
+  <span slot="message">Dialog text message</span>
   Dialog content goes here
   <div slot="footer">
     <igc-button>OK</igc-button>
@@ -84,6 +85,7 @@ Provide `igc-dialog` component that supports the following features:
 
 - trap the focus inside
 - separate area for title
+- separate area for message
 - separate area for content/inputs
 - separate area for actions
 - closing the dialog on submitting a form with attribute `method="dialog"`
@@ -94,9 +96,10 @@ Provide `igc-dialog` component that supports the following features:
 
 - Story 1: As a developer, I want to be able to add a dialog to my application, so that I can inform or “ask” for input the end user.
 - Story 2: As a developer, I want to add a title to the dialog.
-- Story 3: As a developer, I want to add buttons to the dialog.
-- Story 4: As a developer, I want to disable the rest of the app when a dialog is shown, so that I would make it mandatory for the end user to take action.
-- Story 5: As a developer, I want to be able to customize the appearance of the dialog, so that it better fits the design language of my application.
+- Story 3: As a developer, I want to add a text message to the dialog.
+- Story 4: As a developer, I want to add buttons to the dialog.
+- Story 5: As a developer, I want to disable the rest of the app when a dialog is shown, so that I would make it mandatory for the end user to take action.
+- Story 6: As a developer, I want to be able to customize the appearance of the dialog, so that it better fits the design language of my application.
 
 **End-user stories:**
 
@@ -162,6 +165,7 @@ Represents a Dialog component.
 |          | Renders content inside the default slot. |
 | `footer` | Renders the dialog footer.               |
 | `title`  | Renders the title of the dialog header.  |
+| `message`| Renders the message content of the dialog.|
 
 ### CSS Shadow Parts
 
