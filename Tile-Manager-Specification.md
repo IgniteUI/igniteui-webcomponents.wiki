@@ -31,6 +31,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maria Tsvyatkova  | 19-Sep-2024 | Initial draft |
 | 1.1     | Maria Tsvyatkova  | 09-Oct-2024 | Update User Stories |
+| 1.2     | Ivaylo Barakov    | 03-Feb-2025 | Update Functionality with resizing draft |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -84,9 +85,52 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
  - Story 4: As an end-user, I want to be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)
 
 ## <a name='functionality'>3. Functionality</a>
-
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
+### <a name='resizing'>Resizing</a>
+
+#### Types of resizing
+Resizing in the tile manager is a functionality that allows tiles to be resized using three different resize adorners.
+
+- Side Adorner - Adjusts width by modifying the column span.
+- Bottom Adorner - Adjusts height by modifying the row span.
+- Corner Adorner - Adjusts both width and height simultaneously.
+
+####  Deferred resizing using a ghost element
+
+To achieve smooth resizing, a ghost element is used instead of directly modifying the tile's dimensions. It appears on top of the original tile with it's current dimensions when resizing starts and updates in real time as the user drags any of the resize handles. This approach is known as deferred resizing, meaning that no changes are applied to the actual tile until resizing is complete.
+
+####  Snapping behavior
+
+Tiles always resize in alignment with the CSS grid, meaning they can only expand or shrink in full grid units. When resizing horizontally or vertically, the ghost will snap to the next column or row once it reaches the halfway point of that unit. If the resize remains below the halfway threshold when resizing is completed, the tile maintains its current span. This prevents partial resizing and ensures that tiles conform to the grid's structure.
+
+Additionally, grid gaps (grid-gap values) are taken into account during resizing, ensuring that the spacing between tiles remains consistent.
+
+####  Applying new size
+
+Once the user releases the resize handle, the final grid-row and grid-column spans are calculated based on the ghost's position and size. At this point, the ghost element is removed, and the actual tile is updated to reflect its new size. 
+
+ **Note:** If the ghost exceeds the available grid space, it will be resized to the largest possible span within the grid's limits.
+
+The CSS grid automatically rearranges itself when a tile changes size, ensuring that there is minimal empty space. Thats why expanding a tile may push adjacent tiles into new positions, while shrinking creates gaps that other tiles may fill dynamically.  This ensures that the tile manager remains as compact as possible without any overlapping tiles and all movements remain within the defined grid structure.
+
+####  Events
+
+The resize process emits three key events corresponding to pointer interactions:
+
+- igcResizeStart - fired on `pointerdown` when the user initiates resizing by clicking any of the resize handles
+- igcResize - fired on `pointermove`, continuously updating the ghost element’s size as the user resizes
+- igcResizeEnd - fired on `lostpointercapture` when resizing ends, applying the new dimensions to the tile and removing the ghost element
+
+####  Limitations
+
+There are several constraints and limitations in the resizing process:
+
+- A tile cannot be resized smaller than its defined minimum width or height (minColWidth, minRowHeight)
+
+- A tile cannot be resized beyond the maximum available space in the grid. If a tile starts at a certain column/row and the user attempts to resize it beyond the visible grid area, it will only expand up to the maximum available columns/rows from its starting position. 
+
+> E.g. if there are 7 columns and a tile starts at column 4, resizing it to 2000px width will not extend beyond column 7, as that is the maximum available space.
 
 3.1. End-User Experience 
 
