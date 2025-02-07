@@ -175,7 +175,7 @@ There are several constraints and limitations in the resizing process:
 | `columnCount`| `column-count`| Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `0` |
 | `dragMode`| `drag-mode` | Determines whether drag and drop operations are enabled. | `TileManagerDragMode` = `none \| tile-header \| tile` | `none` |
 | `dragAction` | `drag-action` | Determines whether the tiles will slide or swap on drop during a drag and drop operation. | `TileManagerDragAction` = `slide` \| `swap` | `slide` |
-| `minColumnWidth` | `min-column-width` | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
+| `minColumnWidth` | `min-column-width` | Defines the minimum width for a column unit in the tile manager. | `string \| undefined` | `undefined` |
 | `minRowHeight` | `min-row-height` | Defines the minimum height for a row unit in the tile manager. | `string \| undefined` | `undefined` |
 | `gap` | `gap` | Defines the gap size of the tile manager. | `string \| undefined` | `undefined` |
 | `resizeMode` | `resize-mode` | Determines whether resize operations are enabled. | `TileManagerResizeMode` = `none \| hover \| always` | `none` |
@@ -216,13 +216,13 @@ There are several constraints and limitations in the resizing process:
 |Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
 |  |  |  |  |  |
-| `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string` | N/A |
+| `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string \| null` | null |
 | `fullscreen` | `fullscreen` | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
 | `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
-| `colSpan` | - | Specifies the number of columns the tile spans across in the layout. | `number` | `1` |
-| `rowSpan` | - | Specifies the number of rows the tile spans across in the layout. | `number` | `1` |
-| `colStart` | - | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
-| `rowStart` | - | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
+| `colSpan` | `col-span` | Specifies the number of columns the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
+| `rowSpan` | `row-span` | Specifies the number of rows the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
+| `colStart` | `col-start` | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
+| `rowStart` | `row-start` | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
 | `disableResize` | `disable-resize` | Disable tile resizing. | `boolean` | `false` |
 | `disableDrag` | `disable-drag` | Disable tile dragging. | `boolean` | `false` |
 | `position` | - | Gets/sets the tile's visual position in the layout. Corresponds to the CSS order property. | `number` | `-1` |
