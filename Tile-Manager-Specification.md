@@ -173,11 +173,11 @@ There are several constraints and limitations in the resizing process:
 |Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
 | `columnCount`| - | Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `10` |
-| `dragMode`| 'drag-mode' | Determines whether drag and drop operations are enabled. | `TileManagerDragMode` | `none` |
-| `dragAction` | 'drag-action' | Determines whether the tiles will slide or swap on drop during a drag and drop operation. | `TileManagerDragAction` = `slide` \| `swap` | `slide` |
+| `dragMode`| `drag-mode` | Determines whether drag and drop operations are enabled. | `TileManagerDragMode` | `none` |
+| `dragAction` | `drag-action` | Determines whether the tiles will slide or swap on drop during a drag and drop operation. | `TileManagerDragAction` = `slide` \| `swap` | `slide` |
 | `minColumnWidth` | - | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
 | `minRowHeight` | - | Defines the minimum height, in pixels, that a row in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
-| `resizeMode` | 'resize-mode' | Determines whether resize operations are enabled. | `TileManagerResizeMode` | `none` |
+| `resizeMode` | `resize-mode` | Determines whether resize operations are enabled. | `TileManagerResizeMode` = 'none' \| 'hover' \| 'always'| `none` |
 | `tiles` | - | Gets the tiles sorted by their position in the layout. |`IgcTileComponent[]`| `[]` |
 
 ### Methods
