@@ -32,6 +32,7 @@
 | 1       | Maria Tsvyatkova  | 19-Sep-2024 | Initial draft |
 | 1.1     | Maria Tsvyatkova  | 09-Oct-2024 | Update User Stories |
 | 1.2     | Ivaylo Barakov    | 03-Feb-2025 | Update Functionality with resizing draft |
+| 1.3     | Galina Edinakova  | 07-Feb-2025 | IgcTileManagerComponent API update |
 
 ## <a name='overview'>1. Overview</a>
 
