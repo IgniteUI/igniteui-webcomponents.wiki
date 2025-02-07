@@ -72,7 +72,7 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to be able to resize a tile by dragging its corner, so that I can have a better view of the content. 
+ - Story 1: As an end-user, I want to be able to resize a tile by dragging its corner, bottom or right edge, so that I can have a better view of the content. 
  - Story 2: As an end-user, I want to reorder tiles via drag and drop, so that I can place the information in the order I desire.
  - Story 3: As an end-user, I want to see a preview of a new tile position before dropping, so that I can understand the impact of placing the tile.
  - Story 4: As an end-user, I want to be able to maximize a tile with ease, so that I can better focus on its content.
@@ -173,9 +173,11 @@ There are several constraints and limitations in the resizing process:
 |Name|Attribute|Description|Type|Default value|
 |--|--|--|--|--|
 | `columnCount`| - | Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `10` |
-| `dragMode`| - | Determines whether the tiles slide or swap on drop. | `slide` \| `swap` | `slide` |
+| `dragMode`| 'drag-mode' | Determines whether drag and drop operations are enabled. | `TileManagerDragMode` | `none` |
+| `dragAction` | 'drag-action' | Determines whether the tiles will slide or swap on drop during a drag and drop operation. | `TileManagerDragAction` = `slide` \| `swap` | `slide` |
 | `minColumnWidth` | - | Defines the minimum width, in pixels, that a column in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
 | `minRowHeight` | - | Defines the minimum height, in pixels, that a row in the CSS Grid layout can occupy. | `string \| undefined` | `undefined` |
+| `resizeMode` | 'resize-mode' | Determines whether resize operations are enabled. | `TileManagerResizeMode` | `none` |
 | `tiles` | - | Gets the tiles sorted by their position in the layout. |`IgcTileComponent[]`| `[]` |
 
 ### Methods
