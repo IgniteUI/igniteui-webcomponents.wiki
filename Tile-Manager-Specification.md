@@ -45,11 +45,11 @@ The Tile Manager provides a base tile layout behavior, managing the placement of
 ### Acceptance criteria 
 
 1. The Tile Manager should allow maximizing a single tile. Dragging and resizing interactions are not allowed when a tile is maximized.
-2. The Tile Manager should allow tile resizing by dragging the tile's edges.
+2. The Tile Manager should allow tile resizing by dragging the resize adorners.
 3. The Tile Manager should allow rearranging of tiles by dragging and dropping a tile.
 4. The Tile Manager should support tile's header customization.
 5. The Tile Manager should allow serialization of the tile layout so that it can be saved and loaded.
-6. The Tile Manager should emit events on resizing, dragging, dropping and changing the state of a tile.
+6. The Tile Manager should emit events on resizing, dragging, dropping a tile.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -140,12 +140,10 @@ There are several constraints and limitations in the resizing process:
 3.2. Developer Experience
 
 ```html
-<igc-tile-manager dragMode="slide">
+<igc-tile-manager>
     <igc-tile>
-        <igc-tile-header slot="header">
-            <h3 slot="title">Title 1</h3>
-            <igc-icon name="home" slot="actions"></igc-icon>
-        </igc-tile-header>
+        <h3 slot="title">Title 1</h3>
+        <igc-icon name="home" slot="actions"></igc-icon>
         
         <p>Tile 1 content</p>
     </igc-tile>
@@ -195,8 +193,7 @@ There are several constraints and limitations in the resizing process:
 | `igcResizeStart` | Emitted when tile size started changing. | `true` | `{ tile: IgcTileComponent }` |
 | `igcResizeEnd` | Emitted when tile size is changed. | `false` | `{ tile: IgcTileComponent }` |
 | `igcTileDragStarted` | Emitted when an owning tile begins a drag operation. | `true` | `{ tile: IgcTileComponent }` |
-| `igcTileDragOver` | Emitted when a tile is dragged over another tile. | `true` | `{ draggedTile: IgcTileComponent, hoveredTile: IgcTileComponent }` |
-| `igcTileDragEnd` | Emitted when a tile drag ends. | `false` | `{ tile: IgcTileComponent }` |
+| `igcTileDragEnded` | Emitted when a tile drag ends. | `false` | `{ tile: IgcTileComponent }` |
 
 ### Slots
 
@@ -209,6 +206,7 @@ There are several constraints and limitations in the resizing process:
 | Name | Description |
 |--|--|
 | `base` | The base wrapper of the tile manager. |
+| `maximized-tile` | Added when there is a maximized tile. |
 
 ## IgcTileComponent
 
@@ -218,7 +216,7 @@ There are several constraints and limitations in the resizing process:
 |--|--|--|--|--|
 |  |  |  |  |  |
 | `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string \| null` | null |
-| `fullscreen` | `fullscreen` | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
+| `fullscreen` | - | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
 | `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
 | `colSpan` | `col-span` | Specifies the number of columns the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
 | `rowSpan` | `row-span` | Specifies the number of rows the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
@@ -228,16 +226,15 @@ There are several constraints and limitations in the resizing process:
 | `disableDrag` | `disable-drag` | Disable tile dragging. | `boolean` | `false` |
 | `position` | - | Gets/sets the tile's visual position in the layout. Corresponds to the CSS order property. | `number` | `-1` |
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| `igcStateChange` | Emitted when the state of the tile is changed. | `true` | `{ tile: IgcTileComponent }` |
-
 ### Slots
 
 | Name | Description |
 |--|--|
-| `header`| A slot for the tile's header. Any `igc-tile-header` control should be projected here. |
+| `title`| A slot for the title in the header. |
+| `default-actions`| Unites the slots for the default actions - maximize and fullscreen. |
+| `maximize-action`| A slot for the maximize action. An icon button is projected by default. |
+| `fullscreen-action`| A slot for the fullscreen action. An icon button is projected by default. |
+| `actions`| Any custom actions are projected here, after the default ones. |
 | `(default)`| A slot for the tile's content. | 
 
 ### CSS Parts
@@ -252,25 +249,9 @@ There are several constraints and limitations in the resizing process:
 | `resizable` | Added when `disableResize` is false. |
 | `fullscreen` | Added to the wrapper when a tile is in fullscreen state. |
 | `header` | The header wrapper of a tile. |
+| `title` | The title of a tile. |
+| `actions` | A section where action buttons are added. |
 | `content-container` | The content wrapper of a tile. |
-
-
-## IgcTileHeaderComponent
-
-### Slots
-
-| Name | Description |
-|--|--|
-| `(default)`| A slot for header's title. |
-| `actions` | A slot for actionable items such as maximize buttons, menus, etc. |
-
-### CSS Parts
-
-| Name | Description |
-|--|--|
-| `header` | The header wrapper. Wrapping the title and the actions. |
-| `title` | The title of a header. |
-| `actions` | The actions that could be added to the header. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -282,7 +263,9 @@ There are several constraints and limitations in the resizing process:
 - is initialized with proper default state
 - renders properly
 - slots user provided content in the tile
-- slots user provided content for tile header
+- slots user provided title in tile's header
+- project custom default actions
+- slots user provided actions in tile's header
 
 #### Column spans
 
