@@ -277,29 +277,38 @@ There are several constraints and limitations in the resizing process:
 #### Manual slot assignment
 
 - only accepts `igc-tile` element
-- initialize with the correct tiles in the tiles collection and light DOM
-- update the light DOM when a tile is added to the tiles collection
-- update the light DOM when a tile is removed from the tiles collection
+- initialize with the correct tiles in the tiles collection
 - update the tiles collection when a tile is added to the light DOM
 - update the tiles collection when a tile is removed from the light DOM
-- update the slot when tile is added to the tiles collection
-- update the slot when a tile is removed from tiles collection
+- update the slot when tile is added
+- update the slot when a tile is removed
 
 #### Resize
 - create a ghost element on resize start
 - update ghost element's size during pointer move
 - set proper size on the tile and remove the ghost element on resize end
+- update ghost element styles during pointer move
+- correctly resize column with auto grid
+- correctly create/remove implicit rows and resize row with auto grid
+- initialize tile span as columnCount if it is greater than columnCount
+- maintain column position on resize when colStart is set
+- maintain row position on resize when rowStart is set
 - cancel resize by pressing ESC key
 - prevent resizing when `disableResize` is true
+- update tile parts on resizing
 
 #### Drag and drop
 
 - fire the `igcTileDragStarted` when drag operation is started
-- adjust reflected tiles positions in slide mode
-- keep the same order if dropped on the same tile in slide mode
-- swap the dragged tile with the drop target in swap mode
-- keep the same order if dropped on the same tile in swap mode
+- fire the `igcTileDragEnded` when drag operation is ended
+- adjust reflected tiles positions with slide action
+- keep the same order if dropped on the same tile with slide action
+- swap the dragged tile with the drop target with swap action
+- keep the same order if dropped on the same tile with swap action
 - prevent dragging when `disableDrag` is true
+- cancel dragging with Escape
+- disable drag and drop when tile is maximized
+- disable drag and drop when tile is in fullscreen mode
 
 #### State change behavior
 - correctly fire `igcTileFullscreen` event
