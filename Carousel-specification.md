@@ -71,9 +71,10 @@
 
 | Version | Author              | Date       | Notes                                |
 | ------: | ------------------- | ---------- | ------------------------------------ |
-|       - | Radoslav Karaivanov | 2024-06-10 | Initial draft - user stories and API |
-|       1 | Radoslav Karaivanov | 2024-09-19 | Finalize v1 specification            |
-|     1.1 | Radoslav Karaivanov | 2024-09-20 | Additional ARIA customizations       |
+| -       | Radoslav Karaivanov | 2024-06-10 | Initial draft - user stories and API |
+| 1       | Radoslav Karaivanov | 2024-09-19 | Finalize v1 specification            |
+| 1.1     | Radoslav Karaivanov | 2024-09-20 | Additional ARIA customizations       |
+| 1.2     | Simeon Simeonoff    | 2025-02-17 | Updated slide props and parts        |
 
 ## Overview
 
@@ -233,9 +234,10 @@ When focus in on the indicators container of the carousel, navigation is done as
 
 #### Properties
 
-| Property | Attribute | Reflected | Type    | Default | Description                                          |
-| -------- | --------- | --------- | ------- | ------- | ---------------------------------------------------- |
-| active   | active    | Yes       | Boolean | false   | The current active slide for the carousel component. |
+| Property | Attribute | Reflected | Type    | Default | Description                                           |
+| -------- | --------- | --------- | ------- | ------- | ----------------------------------------------------  |
+| active   | active    | Yes       | Boolean | false   | The current active slide for the carousel component.  |
+| previous | previous  | Yes       | Boolean | false   | The previous active slide for the carousel component. |
 
 #### Methods
 
@@ -250,12 +252,6 @@ When focus in on the indicators container of the carousel, navigation is done as
 | Name    | Description                          |
 | ------- | ------------------------------------ |
 | default | Default slot for the carousel slide. |
-
-#### CSS Shadow Parts
-
-| Part | Description                             |
-| ---- | --------------------------------------- |
-| base | The base wrapper of the carousel slide. |
 
 ### IgcCarouselIndicatorComponent
 
