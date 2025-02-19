@@ -224,6 +224,8 @@ There are several constraints and limitations in the resizing process:
 | `rowStart` | `row-start` | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
 | `disableResize` | `disable-resize` | Disable tile resizing. | `boolean` | `false` |
 | `disableDrag` | `disable-drag` | Disable tile dragging. | `boolean` | `false` |
+| `disableFullscreen` | `disable-fullscreen` | Disable setting a tile in fullscreen by removing the corresponding icon button. | `boolean` | `false` |
+| `disableMaximize` | `disable-maximize` | Disable tile maximizing by removing the corresponding icon button. | `boolean` | `false` |
 | `position` | - | Gets/sets the tile's visual position in the layout. Corresponds to the CSS order property. | `number` | `-1` |
 
 ### Slots
@@ -231,7 +233,6 @@ There are several constraints and limitations in the resizing process:
 | Name | Description |
 |--|--|
 | `title`| A slot for the title in the header. |
-| `default-actions`| Unites the slots for the default actions - maximize and fullscreen. |
 | `maximize-action`| A slot for the maximize action. An icon button is projected by default. |
 | `fullscreen-action`| A slot for the fullscreen action. An icon button is projected by default. |
 | `actions`| Any custom actions are projected here, after the default ones. |
@@ -259,13 +260,10 @@ There are several constraints and limitations in the resizing process:
 
 #### Rendering and initialization
 
-- passes the default WAI-ARIA automation
-- is initialized with proper default state
-- renders properly
-- slots user provided content in the tile
-- slots user provided title in tile's header
-- project custom default actions
-- slots user provided actions in tile's header
+- pass the default WAI-ARIA automation
+- initialize with default values
+- render properly
+- project user provided content in the tile
 
 #### Column spans
 
@@ -276,12 +274,21 @@ There are several constraints and limitations in the resizing process:
 
 #### Manual slot assignment
 
-- only accepts `igc-tile` element
+- only accept `igc-tile` element
 - initialize with the correct tiles in the tiles collection
 - update the tiles collection when a tile is added to the light DOM
 - update the tiles collection when a tile is removed from the light DOM
 - update the slot when tile is added
 - update the slot when a tile is removed
+
+#### Header slot assignment
+
+- render only maximize and fullscreen actions by default
+- render provided content inside the title slot
+- render only title when fullscreen and maximize are disabled
+- display no header when maximize and fullscreen actions are disabled
+- replace default maximize and fullscreen actions with user-provided content
+- project custom actions after the default ones
 
 #### Resize
 - create a ghost element on resize start
