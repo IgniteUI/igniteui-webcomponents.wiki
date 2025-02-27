@@ -1,343 +1,438 @@
-# Tile Manager (Tile Layout?) Specification [Draft]
+# Tile Manager Specification
 
-### Contents
+- [Tile Manager Specification](#tile-manager-specification)
+  - [Owned By](#owned-by)
+    - [Requires approval from:](#requires-approval-from)
+    - [Signed off by:](#signed-off-by)
+    - [Revision history](#revision-history)
+  - [Overview](#overview)
+    - [Objectives](#objectives)
+    - [Acceptance criteria](#acceptance-criteria)
+  - [User stories](#user-stories)
+    - [End-user stories](#end-user-stories)
+    - [Developer stories](#developer-stories)
+    - [Stories to consider for future implementation:](#stories-to-consider-for-future-implementation)
+  - [Functionality](#functionality)
+    - [End-user experience](#end-user-experience)
+    - [Developer experience](#developer-experience)
+      - [Basic layout and initialization](#basic-layout-and-initialization)
+      - [Drag rearrangement](#drag-rearrangement)
+        - [Types of drag](#types-of-drag)
+        - [Dragging and rearrangements](#dragging-and-rearrangements)
+        - [Integration with other behaviors](#integration-with-other-behaviors)
+      - [Resizing](#resizing)
+        - [Types of resizing](#types-of-resizing)
+        - [Deferred resizing using a ghost element](#deferred-resizing-using-a-ghost-element)
+        - [Snapping behavior](#snapping-behavior)
+        - [Applying new size](#applying-new-size)
+        - [Events](#events)
+        - [Integration with other behaviors](#integration-with-other-behaviors-1)
+        - [Limitations](#limitations)
+    - [Localization](#localization)
+    - [Keyboard interaction](#keyboard-interaction)
+      - [Behavior](#behavior)
+  - [API](#api)
+    - [IgcTileManagerComponent](#igctilemanagercomponent)
+      - [Properties](#properties)
+      - [Methods](#methods)
+      - [Events](#events-1)
+      - [Slots](#slots)
+      - [CSS parts](#css-parts)
+      - [CSS variables](#css-variables)
+    - [IgcTileComponent](#igctilecomponent)
+      - [Properties](#properties-1)
+      - [Events](#events-2)
+      - [Slots](#slots-1)
+      - [CSS parts](#css-parts-1)
+      - [CSS variables](#css-variables-1)
+  - [Test scenarios](#test-scenarios)
+    - [Automation](#automation)
+      - [Rendering and initialization](#rendering-and-initialization)
+      - [Grid sizing and positions](#grid-sizing-and-positions)
+      - [Serialization](#serialization)
+  - [Accessibility](#accessibility)
+    - [WAI-ARIA](#wai-aria)
+    - [RTL](#rtl)
+  - [Assumptions and limitations](#assumptions-and-limitations)
+    - [Limitations](#limitations-1)
 
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [Test Scenarios](#test-scenarios)
-5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+## Owned By
 
-### Owned by
-**Team Name**: CodeX
+**Team name**: CodeX
 
-**Developer Name**: Maria Tsvyatkova, Ivaylo Barakov
+**Developer names**: Maria Tsvyatkova, Ivaylo Barakov
 
-**Designer Name**: Silvia Ivanova
+**Designer name**: Silvia Ivanova
 
-### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+### Requires approval from:
 
-### Signed off by
-- [ ] Radoslav Mirchev | Date: 
-- [ ] Radoslav Karaivanov | Date: 
+- [ ] Damyan Petev
+- [ ] Svilen Dimchevski
 
-## Revision History
+### Signed off by:
 
-| Version | Users                              | Date              | Notes                                     |
-|--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Maria Tsvyatkova  | 19-Sep-2024 | Initial draft |
-| 1.1     | Maria Tsvyatkova  | 09-Oct-2024 | Update User Stories |
-| 1.2     | Ivaylo Barakov    | 03-Feb-2025 | Update Functionality with resizing draft |
-| 1.3     | Galina Edinakova  | 07-Feb-2025 | IgcTileManagerComponent API update |
+- [ ] Radoslav Karaivanov
+- [ ] Radoslav Mirchev
 
-## <a name='overview'>1. Overview</a>
+### Revision history
 
-The `igc-tile-manager` component enables the display of content in tiles, offering users the flexibility to rearrange and resize them in the way that best suits their needs.
+| Version | Author              | Date       | Notes                                      |
+| ------: | ------------------- | ---------- | ------------------------------------------ |
+|       1 | Maria Tsvyatkova    | 2024-09-19 | Initial draft                              |
+|     1.1 | Maria Tsvyatkova    | 2024-10-09 | Updated user stories                       |
+|     1.2 | Ivaylo Barakov      | 2025-02-03 | Update Functionality with resizing draft   |
+|     1.3 | Galina Edinakova    | 2025-02-07 | IgcTileManagerComponent API update         |
+|     1.4 | Radoslav Karaivanov | 2025-02-27 | Updated with latest implementation changes |
+
+## Overview
+
+The **igc-tile-manager** component enables developers to layout different content inside of tile containers. The tile manager will try to position and arrange those tile
+containers based on either user provided configuration or its default one. Additional features such a tile drag rearrangement, resizing of tiles, maximized and fullscreen states
+can be enabled for users to interact with.
+
+Typical use-cases for the tile manager are product and image galleries, dashboards for reports or metrics and bespoke UI scenarios.
 
 ### Objectives
 
-The Tile Manager provides a base tile layout behavior, managing the placement of tiles in maximized or normal state. The tiles can be sized independently of each other and used to form complex layouts. End users can reorder tiles by dragging and dropping.
+The tile manager provides a base tile layout behavior based on the native CSS Grid specification. Tiles accept slotted content and the manager will arrange them
+based on its and their configuration. Each tile can be configured and sized independently of each other. Features such as rearranging and resizing tiles are also available after configuration.
+Additional states such as maximized and fullscreen mode can be enabled/disabled per tile, with a default UI that can be customized.
 
-### Acceptance criteria 
+### Acceptance criteria
 
-1. The Tile Manager should allow maximizing a single tile. Dragging and resizing interactions are not allowed when a tile is maximized.
-2. The Tile Manager should allow tile resizing by dragging the resize adorners.
-3. The Tile Manager should allow rearranging of tiles by dragging and dropping a tile.
-4. The Tile Manager should support tile's header customization.
-5. The Tile Manager should allow serialization of the tile layout so that it can be saved and loaded.
-6. The Tile Manager should emit events on resizing, dragging, dropping a tile.
+The **`igc-tile-manager`** component **must**:
 
-## <a name='user-stories'>2. User Stories</a>
+- support rendering user-provided tiles and content inside those tiles.
+- expose an API to configure the underlying CSS Grid in order to accommodate specific user scenarios.
+- expose an API to enable dragging and rearrangement of tiles.
+- expose and API to enable resizing of tiles.
+- expose an API to serialize the configuration of its tiles into a standard JSON format, so it can be saved either locally or remotely.
+- expose an API to deserialize a previously exported configuration and apply it to its current tile descendants.
+- follow WAI-ARIA best practices.
 
-**Developer stories:**
+The **`igc-tile`** component **must**:
 
- - Story 1: As a developer, I want to define N number of tiles, so that I can display many different types of information in a single layout.
- - Story 2: As a developer, I want to define number columns, so that I can control the maximum number of tiles which can be displayed in a given row.
- - Story 3: As a developer, I want to specify how many rows and columns a tile should span, so that I can display tiles with different sizes.
- - Story 4: As a developer, I want to have an option to allow tiles' dragging only by their header, so that I can let users interact with the tile's content.
- - Story 5: As a developer, I want to restrict triggering any interactions with the content itself, so that I can  provide an option to drag and drop by clicking on the tile's content.
- - Story 6: As a developer, I want to control the tile's state with a property, so that I can place a tile in a maximized state.
- - Story 7: As a developer, I want to have an event which is emitted when a tile changes its size, so that I can easily track the size of each tile.
- - Story 8: As a developer, I want to have an event which is emitted when a tile changes its state, so that I can add custom logic to react to that change.
- - Story 9: As a developer, I want to have an event which is emitted when a tile is dragged, so that I can provide a custom code to highlight the currently targeted tile.
- - Story 10: As a developer, I want to have an event which is emitted when a tile is dropped, so that I can validate its drop location. 
- - Story 11: As a developer, I want to configure the layout to use either a Slide or Swap transition when tiles are reordered via drag and drop, so that I can control the user experience of my application.
- - Story 12: As a developer, I want to be able to add/remove tile with different sizes dynamically and the tiles should rearrange minimizing the empty space between them, so that I can have a compact layout.
- - Story 13: As a developer, I want to be able to save the current layout, so that I can reload it when needed. 
- - Story 14: As a developer, I want to restrict the end user from resizing or dragging a specific tile, so that I can ensure it is always displayed as I intended. 
- - Story 15: As a developer, I want to have a completely customizable tile header, so that I can modify its content based on my application logic.
+- expose an API to configure its initial position and layout inside the tile manager.
+- support customization of the its content and DOM parts. Users must be able to customize different parts of the tile (header, action buttons, etc) with slots.
+- provide a default UI for maximized and fullscreen states as well as expose API to control those states and modify the default UI associated with them.
+- participate in tile drag rearrangement when configured by the tile manager.
+- participate in tile resizing when configured by the tile manager.
+- expose an API to disable resize behavior per tile.
 
-**End-user stories:**
+## User stories
 
- - Story 1: As an end-user, I want to be able to resize a tile by dragging its corner, bottom or right edge, so that I can have a better view of the content. 
- - Story 2: As an end-user, I want to reorder tiles via drag and drop, so that I can place the information in the order I desire.
- - Story 3: As an end-user, I want to see a preview of a new tile position before dropping, so that I can understand the impact of placing the tile.
- - Story 4: As an end-user, I want to be able to maximize a tile with ease, so that I can better focus on its content.
- - Story 5: As an end-user, I want to have the tiles rearrange themselves in new rows when I reduce the size of the layout, so that I can keep a clear view of their content.
+### End-user stories
 
- **Stories to consider for future implementation:**
- - Story 1: As a developer, I want to set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left.
- - Story 2: As a developer, I want to define the content displayed in each tile based on its current state, so that I can customize the appearance of tiles in minimized, minimized-expanded, maximized, and normal states.
- - Story 3: As a developer, I want to use a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
- - Story 4: As an end-user, I want to be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)
+As an end-user I expect to be able to:
 
-## <a name='functionality'>3. Functionality</a>
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+- resize a tile by dragging its corner, in order to better view its content or highlight the importance of its content.
+- reorder tiles via drag and drop, in order to control the layout and information flow in the tile manager.
+- see a preview of a drag and drop operation, in order to understand the impact of placing the tile at the position.
+- maximize a tile, in order to focus attention on its content.
+- have the tiles inside the tile manager rearrange themselves when the tile manager or the viewport dimensions are changed
+  so I can have a responsive view of the content.
 
-### <a name='resizing'>Resizing</a>
+### Developer stories
 
-#### Types of resizing
+As a developer I expect to be able to:
+
+- declaratively define tiles and their content inside the tile manager.
+- define the number of columns, so that I can control the maximum number of tiles which can be displayed in a given row.
+- specify how many rows and columns a tile should span, so that I can display tiles with different sizes.
+- have an option to allow tile dragging only by their header, so that I can let users interact with the tile's content.
+- have an option to allow tile dragging by initiating a drag operation on the tile itself (header + content).
+- add/remove tile with different sizes dynamically and the tiles should rearrange minimizing the empty space between them, so that I can have a compact layout.
+- save the current layout, so that I can reload it when needed.
+- restrict the end user from resizing a specific tile, so that I can ensure it is always displayed as I intended.
+- have a completely customizable tile header, so that I can modify its content based on my application logic.
+
+### Stories to consider for future implementation:
+
+- expose a mode where the layout has a maximized tile and a list of minimized tiles beside it.
+- set the size and position of the maximized tile and minimized tiles list, so that I can control the arrangement of tiles in the layout. Default maximized left.
+- define the content displayed in each tile based on its current state, so that I can customize the appearance of tiles in minimized, minimized-expanded, maximized, and normal states.
+- use a custom style for the tile drag preview, so that I can provide a customized view of a tile while being dragged.
+- be able to drill into a minimized tile without making it the maximized tile, so that I can see tile's content without changing the currently maximized tile. (This is applicable if we have both minimized and minimized-expanded states)
+
+## Functionality
+
+### End-user experience
+
+[Design Hand-off](https://www.figma.com/design/aMomp13hi0ZSmwtPCqS0Wn/Tile-Manager-Handoff?m=auto&node-id=0-1&t=A9xXyQU0f3b8ZAYo-1)
+
+### Developer experience
+
+#### Basic layout and initialization
+
+The tile manager wraps its projected tile components into an internal
+
+#### Drag rearrangement
+
+##### Types of drag
+
+Dragging behavior in the tile manager is enabled by setting the **dragMode** property ot one of the following values:
+
+- **none** - Dragging of tiles is disabled.
+- **tile-header** - Dragging is initiated by a click inside the **title** slot of the tile header.
+- **tile** - Dragging is initiated by a click inside the tile.
+
+> [!IMPORTANT]
+> Since both drag & resize operations are based on the native PointerEvent API, in order to keep user interaction
+> consistent between resize and drag, when a click is initiated on a resize adorner it will take precedence over the
+> dragging behavior.
+>
+> Dragging is also ignored on pointer interaction with any elements inside the tile **actions** slot which
+> includes the default UI for maximize and fullscreen as well as any user provided content.
+
+##### Dragging and rearrangements
+
+When initiating a drag operation a ghost copy of the dragged tile is created while the original element is transitioned
+into a _drag_ state. While dragging the ghost copy around the tile manager for each pointer enter event into a tile,
+the original copy will switch position and relevant properties (colStart, rowStart) with the _touched_ tile.
+
+This will be valid for all tiles along the path of the drag operation and since the CSS Grid container is set to **dense**
+there **could** be general shift between the a group of tiles if the dragged tile cannot fit into the new position.
+
+Additionllay
+
+> [!IMPORTANT]
+> asdsa
+
+##### Integration with other behaviors
+
+- While the tile is in **maximized** or **fullscreen** states, the tile cannot be dragged.
+
+#### Resizing
+
+##### Types of resizing
+
 Resizing in the tile manager is a functionality that allows tiles to be resized using three different resize adorners.
 
 - Side Adorner - Adjusts width by modifying the column span.
 - Bottom Adorner - Adjusts height by modifying the row span.
 - Corner Adorner - Adjusts both width and height simultaneously.
 
-####  Deferred resizing using a ghost element
+##### Deferred resizing using a ghost element
 
 To achieve smooth resizing, a ghost element is used instead of directly modifying the tile's dimensions. It appears on top of the original tile with it's current dimensions when resizing starts and updates in real time as the user drags any of the resize handles. This approach is known as deferred resizing, meaning that no changes are applied to the actual tile until resizing is complete.
 
-####  Snapping behavior
+##### Snapping behavior
 
 Tiles always resize in alignment with the CSS grid, meaning they can only expand or shrink in full grid units. When resizing horizontally or vertically, the ghost will snap to the next column or row once it reaches the halfway point of that unit. If the resize remains below the halfway threshold when resizing is completed, the tile maintains its current span. This prevents partial resizing and ensures that tiles conform to the grid's structure.
 
 Additionally, grid gaps (grid-gap values) are taken into account during resizing, ensuring that the spacing between tiles remains consistent.
 
-####  Applying new size
+##### Applying new size
 
-Once the user releases the resize handle, the final grid-row and grid-column spans are calculated based on the ghost's position and size. At this point, the ghost element is removed, and the actual tile is updated to reflect its new size. 
+Once the user releases the resize handle, the final grid-row and grid-column spans are calculated based on the ghost's position and size. At this point, the ghost element is removed, and the actual tile is updated to reflect its new size.
 
- **Note:** If the ghost exceeds the available grid space, it will be resized to the largest possible span within the grid's limits.
+> [!NOTE]
+> If the ghost exceeds the available grid space, it will be resized to the largest possible span within the grid's limits.
 
-The CSS grid automatically rearranges itself when a tile changes size, ensuring that there is minimal empty space. Thats why expanding a tile may push adjacent tiles into new positions, while shrinking creates gaps that other tiles may fill dynamically.  This ensures that the tile manager remains as compact as possible without any overlapping tiles and all movements remain within the defined grid structure.
+The CSS grid automatically rearranges itself when a tile changes size, ensuring that there is minimal empty space. Thats why expanding a tile may push adjacent tiles into new positions, while shrinking creates gaps that other tiles may fill dynamically. This ensures that the tile manager remains as compact as possible without any overlapping tiles and all movements remain within the defined grid structure.
 
-####  Events
+##### Events
 
 The resize process emits three key events corresponding to pointer interactions:
 
-- igcResizeStart - fired on `pointerdown` when the user initiates resizing by clicking any of the resize handles
-- igcResize - fired on `pointermove`, continuously updating the ghost element’s size as the user resizes
-- igcResizeEnd - fired on `lostpointercapture` when resizing ends, applying the new dimensions to the tile and removing the ghost element
+- **igcResizeStart** - fired on **pointerdown** when the user initiates resizing by clicking any of the resize handles
+- **igcResize** - fired on **pointermove**, continuously updating the ghost element’s size as the user resizes
+- **igcResizeEnd** - fired on **lostpointercapture** when resizing ends, applying the new dimensions to the tile and removing the ghost element
+- **igcResizeCancel** - fired on pressing <kbd>Escape</kbd> during a resize operation. Doing so will cancel the current resize operation, remove the ghost element and
+  leave the state of the tile as it was before the start of the operation.
 
-####  Limitations
+##### Integration with other behaviors
+
+- Developers can override a tile resize behavior by setting **disableResizing** to true.
+- While the tile is in **maximized** or **fullscreen** states, the tile cannot be resized.
+- The resize adorners of the tile can be customized through their slots. See the API table below for information.
+
+##### Limitations
 
 There are several constraints and limitations in the resizing process:
 
-- A tile cannot be resized smaller than its defined minimum width or height (minColWidth, minRowHeight)
+- A tile cannot be resized smaller than the tile manager's defined minimum column and row values (`minColWidth`, `minRowHeight`)
+- A tile cannot be resized beyond the maximum available space in the CSS grid. If a tile starts at a certain column/row and the user attempts to resize it beyond the visible grid area, it will only expand up to the maximum available columns/rows from its starting position.
 
-- A tile cannot be resized beyond the maximum available space in the grid. If a tile starts at a certain column/row and the user attempts to resize it beyond the visible grid area, it will only expand up to the maximum available columns/rows from its starting position. 
-
+> [!NOTE]
 > E.g. if there are 7 columns and a tile starts at column 4, resizing it to 2000px width will not extend beyond column 7, as that is the maximum available space.
 
-3.1. End-User Experience 
+### Localization
 
-> [Design Handoff](https://www.figma.com/design/aMomp13hi0ZSmwtPCqS0Wn/Tile-Manager-Handoff?m=auto&node-id=0-1&t=A9xXyQU0f3b8ZAYo-1)
+No specific implementation details are required. Tiles and their content are user controlled, so localization handling
+is left to the user as an application scenario.
 
-3.2. Developer Experience
+> [!NOTE]
+> This may not be entirely true, since the tile headers have default icon-buttons which **should** have an aria-label.
 
-```html
-<igc-tile-manager>
-    <igc-tile>
-        <h3 slot="title">Title 1</h3>
-        <igc-icon name="home" slot="actions"></igc-icon>
-        
-        <p>Tile 1 content</p>
-    </igc-tile>
-    <igc-tile maximized>
-        <p>Tile 2 content</p>
-    </igc-tile>
-</igc-tile-manager>
-```
+### Keyboard interaction
 
-3.3. Globalization/Localization 
+| Key               | Description                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| <kbd>Escape</kbd> | Applicable only during drag and resize interactions. Cancels the current interaction. |
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+#### Behavior
 
-3.4. Keyboard Navigation
+- Pressing <kbd>Escape</kbd> during **resize** will cancel the current resize operation, remove the ghost element and
+  leave the state of the tile as it was before the start of the operation.
+- Pressing <kbd>Escape</kbd> during **drag** will _unwind_ all the rearranged tiles during the operation back to their initial
+  state and remove the ghost element.
 
-|Keys|Description|
-|----|-----------|
-| `Esc` | Cancel the drag/resize operation and restore the tile to its original position/size. |
+## API
 
-3.5. API
+### IgcTileManagerComponent
 
-## IgcTileManagerComponent
+#### Properties
 
-### Properties
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                            |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------------------------------------- |
+| columnCount    | column-count     | No        | number                             | 0       | Sets the number of columns in the tile manager. Settings this to 0 or a negative value |
+| minColumnWidth | min-column-width | No        | string                             | -       | Sets the minimum width for a column in the tile manager                                |
+| minRowHeight   | min-row-height   | No        | string                             | -       | Sets the minimum height for a row in the tile manager                                  |
+| gap            | gap              | No        | string                             | -       | Sets the CSS Grid gap size                                                             |
+| tiles          | -                | No        | readonly Array\<IgcTileComponent\> | -       | Get the underlying tiles sorted by their position                                      |
+| dragMode       | drag-mode        | No        | none \| tile-header \| tile        | none    |                                                                                        |
+| resizeMode     | resize-mode      | No        | none \| hover \| always            | none    |                                                                                        |
 
-|Name|Attribute|Description|Type|Default value|
-|--|--|--|--|--|
-| `columnCount`| `column-count`| Determines the number of CSS Grid columns used to arrange the tiles. If it is less than one, as many columns as can fit will be created, with each column being at least 20px wide and able to grow to take up an equal share of the remaining space. | `number` | `0` |
-| `dragMode`| `drag-mode` | Determines whether drag and drop operations are enabled. | `TileManagerDragMode` = `none \| tile-header \| tile` | `none` |
-| `dragAction` | `drag-action` | Determines whether the tiles will slide or swap on drop during a drag and drop operation. | `TileManagerDragAction` = `slide` \| `swap` | `slide` |
-| `minColumnWidth` | `min-column-width` | Defines the minimum width for a column unit in the tile manager. | `string \| undefined` | `undefined` |
-| `minRowHeight` | `min-row-height` | Defines the minimum height for a row unit in the tile manager. | `string \| undefined` | `undefined` |
-| `gap` | `gap` | Defines the gap size of the tile manager. | `string \| undefined` | `undefined` |
-| `resizeMode` | `resize-mode` | Determines whether resize operations are enabled. | `TileManagerResizeMode` = `none \| hover \| always` | `none` |
-| `tiles` | - | Gets the tiles sorted by their position in the layout. |`IgcTileComponent[]`| `[]` |
+#### Methods
 
-### Methods
+| Name              | Type signature                           | Description                                                                                        |
+| ----------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| saveLayout        | (): string                               | Returns the current tiles layout configuration an properties serialized as a JSON string           |
+| loadLayout        | (data: string): void                     | Loads a previously serialized configuration and attempts to restore the state to the current tiles |
+| ? setFullscreen ? | (tile: string \| IgcTileComponent): void |                                                                                                    |
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-| `saveLayout` | Saves the current state of the tile manager. | `string` | - |
-| `loadLayout` | Loads the previously saved state of the tile manager. | - | `data: string` |
+#### Events
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| `igcResizeStart` | Emitted when tile size started changing. | `true` | `{ tile: IgcTileComponent }` |
-| `igcResizeEnd` | Emitted when tile size is changed. | `false` | `{ tile: IgcTileComponent }` |
-| `igcTileDragStarted` | Emitted when an owning tile begins a drag operation. | `true` | `{ tile: IgcTileComponent }` |
-| `igcTileDragEnded` | Emitted when a tile drag ends. | `false` | `{ tile: IgcTileComponent }` |
+| Name                | Cancellable | Parameters                          | Description                                                                              |
+| ------------------- | ----------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| igcTileDragStart    | true        | IgcTileComponent                    | Emitted when a drag operation is initiated                                               |
+| igcTileDragEnd      | false       | IgcTileComponent                    | Emitted when a drag operation is completed                                               |
+| igcTileDragCancel   | false       | IgcTileComponent                    | Emitted when a drag operation is discarded                                               |
+| igcTileResizeStart  | true        | IgcTileComponent                    | Emitted when a resize operation is initiated                                             |
+| igcTileResizeEnd    | false       | IgcTileComponent                    | Emitted when a resize operation is completed                                             |
+| igcTileResizeCancel | false       | IgcTileComponent                    | Emitted when a resize operation is discarded                                             |
+| igcTileFullscreen   | true        | { IgcTileComponent, state: boolean} | Emitted when a tile is entering into fullscreen state through the default tile header UI |
+| igcTileMaximized    | true        | { IgcTileComponent state: boolean } | Emitted a a tile maximized state i toggled through the default tile header UI            |
 
-### Slots
+> [!NOTE]
+> Possibly stop the _internal_ event from propagating up the DOM tree.
 
-| Name | Description |
-|--|--|
-| `(default)`| Default slot for the tile manager. Any `igc-tile` controls should be projected here. |
+#### Slots
 
-### CSS Parts
+| Name      | Description                                                |
+| --------- | ---------------------------------------------------------- |
+| (default) | Default slot for slotting tile components into the manager |
 
-| Name | Description |
-|--|--|
-| `base` | The base wrapper of the tile manager. |
-| `maximized-tile` | Added when there is a maximized tile. |
+#### CSS parts
 
-## IgcTileComponent
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| base | The tile manager internal CSS Grid container |
 
-### Properties
-
-|Name|Attribute|Description|Type|Default value|
-|--|--|--|--|--|
-|  |  |  |  |  |
-| `tileId` | `tile-id` | Identifier of the tile. If not explicitly set, a unique one will be assigned in the format `tile-<number>` | `string \| null` | null |
-| `fullscreen` | - | Indicates whether the tile occupies the whole screen. | `boolean` | `false` |
-| `maximized` | `maximized` | Indicates whether the tile occupies all available space within the layout. Dragging and resizing are not allowed when it is `true`. | `boolean` | `false` |
-| `colSpan` | `col-span` | Specifies the number of columns the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
-| `rowSpan` | `row-span` | Specifies the number of rows the tile spans across in the layout. Values <= 1 will be coerced to 1. | `number` | `1` |
-| `colStart` | `col-start` | Specifies the starting column where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free column. | `number` \| `null` | `null` |
-| `rowStart` | `row-start` | Specifies the starting row where the tile is placed. If it is `null`, the tile will be auto placed starting from the next free row. | `number` \| `null` | `null` |
-| `disableResize` | `disable-resize` | Disable tile resizing. | `boolean` | `false` |
-| `disableDrag` | `disable-drag` | Disable tile dragging. | `boolean` | `false` |
-| `disableFullscreen` | `disable-fullscreen` | Disable setting a tile in fullscreen by removing the corresponding icon button. | `boolean` | `false` |
-| `disableMaximize` | `disable-maximize` | Disable tile maximizing by removing the corresponding icon button. | `boolean` | `false` |
-| `position` | - | Gets/sets the tile's visual position in the layout. Corresponds to the CSS order property. | `number` | `-1` |
-
-### Slots
+#### CSS variables
 
 | Name | Description |
-|--|--|
-| `title`| A slot for the title in the header. |
-| `maximize-action`| A slot for the maximize action. An icon button is projected by default. |
-| `fullscreen-action`| A slot for the fullscreen action. An icon button is projected by default. |
-| `actions`| Any custom actions are projected here, after the default ones. |
-| `(default)`| A slot for the tile's content. | 
+| ---- | ----------- |
 
-### CSS Parts
+### IgcTileComponent
+
+#### Properties
+
+| Property          | Attribute          | Reflected | Property Type    | Default | Description                                                                                                      |
+| ----------------- | ------------------ | --------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| tileId            | tile-id            | Yes       | string           | -       | A unique identifier for the tile. Used for serialization and deserialization. Autogenerated if not set           |
+| colStart          | col-start          | No        | number           | -       | The column in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'    |
+| colSpan           | col-span           | No        | number           | 1       | The number of CSS columns the tile will span. Setting values which are less than 1 are rejected and coerced to 1 |
+| rowStart          | row-start          | No        | number           | -       | The row in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'       |
+| rowSpan           | row-span           | No        | number           | 1       | The number of CSS rows the tile will span. Setting values which are less than 1 are rejected and coerced to 1    |
+| position          | position           | No        | number           | -1      |                                                                                                                  |
+| disableFullscreen | disable-fullscreen | Yes       | boolean          | false   | When set hides the default fullscreen action button                                                              |
+| disableMaximize   | disable-maximize   | Yes       | boolean          | false   | When set hides the default maximize toggle action button                                                         |
+| disableResize     | disable-resize     | Yes       | boolean          | false   | When set, resize behavior is disabled for the tile regardless of the parent tile manager configuration           |
+| fullscreen        | -                  | -         | readonly boolean | false   | Whether the tile current state is fullscreen                                                                     |
+
+#### Events
+
+| Name                | Cancellable | Parameters                          | Description                                                                              |
+| ------------------- | ----------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| igcTileDragStarted  | true        | IgcTileComponent                    | Emitted when a drag operation is initiated                                               |
+| igcTileDragEnded    | false       | IgcTileComponent                    | Emitted when a drag operation is completed                                               |
+| igcTileDragCancel   | false       | IgcTileComponent                    | Emitted when a drag operation is discarded                                               |
+| igcTileResizeStart  | true        | IgcTileComponent                    | Emitted when a resize operation is initiated                                             |
+| igcTileResizeEnd    | false       | IgcTileComponent                    | Emitted when a resize operation is completed                                             |
+| igcTileResizeCancel | false       | IgcTileComponent                    | Emitted when a resize operation is discarded                                             |
+| igcTileFullscreen   | true        | { IgcTileComponent, state: boolean} | Emitted when a tile is entering into fullscreen state through the default tile header UI |
+| igcTileMaximized    | true        | { IgcTileComponent state: boolean } | Emitted a a tile maximized state i toggled through the default tile header UI            |
+
+#### Slots
+
+| Name              | Description                                       |
+| ----------------- | ------------------------------------------------- |
+| (default)         | Default slot for slotting content into the tile   |
+| title             | Content for the tile header                       |
+| fullscreen-action | Overwrite the default fullscreen action content   |
+| maximize-action   | Overwrite the default maximize action content     |
+| actions           | Custom content rendered after the default actions |
+| side-adorner      | Overwrite the default horizontal resize adorner   |
+| corner-adorner    | Overwrite the default diagonal resize adorner     |
+| bottom-adorner    | Overwrite the default vertical resize adorner     |
+
+#### CSS parts
+
+| Name              | Description                                                          |
+| ----------------- | -------------------------------------------------------------------- |
+| base              | The wrapping container of the tile component                         |
+| header            | The header container of the tile, including title and actions parts. |
+| title             | The title container                                                  |
+| actions           | The actions container                                                |
+| content-container | The container wrapping the tile default slot                         |
+| trigger-side      | Horizontal adorner.                                                  |
+| trigger           | Diagonal adorner                                                     |
+| trigger-bottom    | Vertical adorner                                                     |
+
+#### CSS variables
 
 | Name | Description |
-|--|--|
-| `base` | The wrapper of a tile. |
-| `drag-over` | Added when a tile is dragged over the current tile. |
-| `dragging` | Added when the tile is dragged. |
-| `resizing` | Added when the tile is resized. |
-| `draggable` | Added when `disableDrag` is false. |
-| `resizable` | Added when `disableResize` is false. |
-| `fullscreen` | Added to the wrapper when a tile is in fullscreen state. |
-| `header` | The header wrapper of a tile. |
-| `title` | The title of a tile. |
-| `actions` | A section where action buttons are added. |
-| `content-container` | The content wrapper of a tile. |
+| ---- | ----------- |
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+## Test scenarios
 
-## Automation
+### Automation
 
 #### Rendering and initialization
 
-- pass the default WAI-ARIA automation
-- initialize with default values
-- render properly
-- project user provided content in the tile
+- is defined and rendered
+- is initialized with proper default state
+- passes the default WAI-ARIA automated tests
+- accepts and renders only slotted `igc-tile` component(s)
+- correct rendering state of slotted tiles
+- correct rendering state of slotted content inside a tile
+- correct rendering state of slotted content inside the tile header
+- DOM and internal state are correct when a tile is added dynamically
+- DOM and internal state are correct when a tile is removed dynamically
 
-#### Column spans
+#### Grid sizing and positions
 
-- render tile manager with correct number of children
-- each tile has correct grid area (column and row span)
-- row and column template style properties are properly set
-- respect tile row and column start properties
-
-#### Manual slot assignment
-
-- only accept `igc-tile` element
-- initialize with the correct tiles in the tiles collection
-- update the tiles collection when a tile is added to the light DOM
-- update the tiles collection when a tile is removed from the light DOM
-- update the slot when tile is added
-- update the slot when a tile is removed
-
-#### Header slot assignment
-
-- render only maximize and fullscreen actions by default
-- render provided content inside the title slot
-- render only title when fullscreen and maximize are disabled
-- display no header when maximize and fullscreen actions are disabled
-- replace default maximize and fullscreen actions with user-provided content
-- project custom actions after the default ones
-
-#### Resize
-- create a ghost element on resize start
-- update ghost element's size during pointer move
-- set proper size on the tile and remove the ghost element on resize end
-- update ghost element styles during pointer move
-- correctly resize column with auto grid
-- correctly create/remove implicit rows and resize row with auto grid
-- initialize tile span as columnCount if it is greater than columnCount
-- maintain column position on resize when colStart is set
-- maintain row position on resize when rowStart is set
-- cancel resize by pressing ESC key
-- prevent resizing when `disableResize` is true
-- update tile parts on resizing
-
-#### Drag and drop
-
-- fire the `igcTileDragStarted` when drag operation is started
-- fire the `igcTileDragEnded` when drag operation is ended
-- adjust reflected tiles positions with slide action
-- keep the same order if dropped on the same tile with slide action
-- swap the dragged tile with the drop target with swap action
-- keep the same order if dropped on the same tile with swap action
-- prevent dragging when `disableDrag` is true
-- cancel dragging with Escape
-- disable drag and drop when tile is maximized
-- disable drag and drop when tile is in fullscreen mode
-
-#### State change behavior
-- correctly fire `igcTileFullscreen` event
-- `igcTileFullscreen` event is cancelable
-- correctly fire `igcTileMaximize` event
-- `igcTileMaximize` event is cancelable
+-
 
 #### Serialization
 
-- serialize tiles to JSON string
-- deserialize tiles from JSON string, applying all their settings
+- correctly serializes tiles collection properties to a JSON string
+- correctly deserializes a serialized tiles collection and assign back the properties to the tiles
 
-## <a name='accessibility'>5. Accessibility</a>
+## Accessibility
 
-> **ARIA Support**
+In general the tile manager and the tile components do not describe explicit ARIA roles.
 
-> **RTL Support**
+### WAI-ARIA
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-| Fullscreen mode could not be set on initial render | The `requestFullscreen` method requires transient user activation, meaning it must follow recent user interaction. |
+There is a limitation around the use of the CSS **order** property which means that the viewport layout
+may differ from the DOM hierarchy. In that case default keyboard focus behavior may seem weird since
+the position in the viewport _could_ be different from the actual DOM hierarchy position.
 
-## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
+### RTL
+
+## Assumptions and limitations
+
+### Limitations
