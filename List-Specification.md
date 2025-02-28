@@ -14,7 +14,7 @@
 
 **Developer Name**: Ivan Zhostov
 
-**Designer Name**
+**Designer Name**: Simeon Simeonoff
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
@@ -26,9 +26,10 @@
 
 ## Revision History
 
-| Version | Users                              | Date              | Notes                                     |
-|--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| Version | Users            | Date        | Notes                                                                  |
+|--------:|------------------|-------------|------------------------------------------------------------------------|
+|       1 | Ivan Zhostov     | N/A             | Initial draft                                                          |
+|       2 | Simeon Simeonoff | 28-Feb-2025 | Update list item API to reflect the addition of the `selecte property. |
 
 ## <a name='overview'>1. Overview</a>
 The `<igc-list>` should represent vertical container for contextual similar items. List is a building block of any complex UI used in almost every mobile application.
@@ -114,6 +115,7 @@ Provides means for the developers to implement a simple common case, yet customi
  - Story 7: As a developer, I want to be able to set an active item..
  - Story 8: As a developer, I want to be able to focus list items.
  - Story 9: As a developer, I want to be able to specify a display density for the layout of the list and its items.
+ - Story 10: As a developer, I want to be able to have visual feedback when an item is selected.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -141,6 +143,11 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 | (default) | Renders the list item header content. |
 
 ## igc-list-item
+
+### Properties
+| Name     | Description                                 | Type    | Default value |
+|----------|---------------------------------------------|---------|---------------|
+| selected | Provides visual feedback for selected items | boolean | false         |
 
 ### Slots
 |Name|Description|
