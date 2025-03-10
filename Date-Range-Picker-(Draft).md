@@ -103,18 +103,22 @@ As an end-user I expect to be able to:
 #### Default initialization
 - // TODO - determine how to define labels - via single property like below?
 
-`<igc-date-range-picker label="{{ start: 'Start label', end: 'End label' }}"></igc-date-range-picker>`
+```html
+<igc-date-range-picker label="{{ start: 'Start label', end: 'End label' }}"></igc-date-range-picker>
+```
 
 #### With initial value through attribute - //TODO
 
 #### Display and input formats
-`<igc-date-range-picker displayFormat="yyyy-dd-mm" inputFormat="yyyy-dd-mm"></igc-date-range-picker>`
+```html
+<igc-date-range-picker displayFormat="yyyy-dd-mm" inputFormat="yyyy-dd-mm"></igc-date-range-picker>
+```
 Display and input format should be applied for both inputs. (//TODO ?)
 
 For reference of the supported formats - the [Date Time Input spec](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input#custom-input-format).
 
 #### Slots
-```
+```html
 <igc-date-range-picker label="..." mode="dialog" displayFormat="yyyy/MM/dd">
   <p slot="title">...</p>
   <p slot="invalid">Please, select another range</p>
@@ -195,7 +199,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `clear`             | `(): void`                                                                                                   | Clears the input parts of the component of any user input                                                 |
 | `stepUp`            | `(datePart?: DatePart, delta?: number): void`                                                                | Increments the passed in date part // TODO: not sure if to include this - which input is incremented has to be specified; Angular DRP lacks this                                                                      |
 | `stepDown`          | `(datePart?: DatePart, delta?: number): void`                                                                | Decrements the passed in date part   // TODO: not sure if to include this - which input is incremented has to be specified; Angular DRP lacks this                                                                    |
-| `select`            | `(): void`                                                                                                   | Selects the corresponding date range in the component                                                           |
+| `select`            | `(startDate: Date, endDate?: Date): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no endDate is passed, range is 1 day (only startDate)   // TODO?                                                    |
 | `setCustomValidity` | `(message: string): void`                                                                                    | Sets a custom validation message. As long as `message` is not empty, the component is considered invalid |
 
 ### Events
