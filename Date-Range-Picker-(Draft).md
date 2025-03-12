@@ -19,11 +19,11 @@ Bozhidara Pachilova, Ivan Kitanov
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Radoslav Karaivanov | Date: 
+- [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [ ] Radoslav Mirchev | Date: 
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
