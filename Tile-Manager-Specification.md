@@ -35,13 +35,12 @@
     - [IgcTileManagerComponent](#igctilemanagercomponent)
       - [Properties](#properties)
       - [Methods](#methods)
-      - [Events](#events-1)
       - [Slots](#slots)
       - [CSS parts](#css-parts)
       - [CSS variables](#css-variables)
     - [IgcTileComponent](#igctilecomponent)
       - [Properties](#properties-1)
-      - [Events](#events-2)
+      - [Events](#events-1)
       - [Slots](#slots-1)
       - [CSS parts](#css-parts-1)
       - [CSS variables](#css-variables-1)
@@ -164,7 +163,12 @@ As a developer I expect to be able to:
 
 #### Basic layout and initialization
 
-The tile manager wraps its projected tile components into an internal
+The tile manager wraps its projected tile components into an internal CSS grid based container. The tile manager default slot
+**projects only igc-tile** components directly slotted inside it. Any other DOM elements will be ignored and not rendered by
+the tile manager.
+
+Layout in the tile manager is configured by the properties of the component itself combined with the configuration of
+its **igc-tile** children.
 
 #### Drag rearrangement
 
@@ -192,11 +196,6 @@ the original copy will switch position and relevant properties (colStart, rowSta
 
 This will be valid for all tiles along the path of the drag operation and since the CSS Grid container is set to **dense**
 there **could** be general shift between the a group of tiles if the dragged tile cannot fit into the new position.
-
-Additionllay
-
-> [!IMPORTANT]
-> asdsa
 
 ##### Integration with other behaviors
 
@@ -284,23 +283,61 @@ is left to the user as an application scenario.
 
 #### Properties
 
-| Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                            |
-| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| columnCount    | column-count     | No        | number                             | 0       | Sets the number of columns in the tile manager. Settings this to 0 or a negative value |
-| minColumnWidth | min-column-width | No        | string                             | -       | Sets the minimum width for a column in the tile manager                                |
-| minRowHeight   | min-row-height   | No        | string                             | -       | Sets the minimum height for a row in the tile manager                                  |
-| gap            | gap              | No        | string                             | -       | Sets the CSS Grid gap size                                                             |
-| tiles          | -                | No        | readonly Array\<IgcTileComponent\> | -       | Get the underlying tiles sorted by their position                                      |
-| dragMode       | drag-mode        | No        | none \| tile-header \| tile        | none    |                                                                                        |
-| resizeMode     | resize-mode      | No        | none \| hover \| always            | none    |                                                                                        |
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                              |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| columnCount    | column-count     | No        | number                             | 0       | Sets the number of columns in the tile manager. Settings this to 0 or a negative value   |
+| rowCount       | row-count        | No        | number                             | 0       | Sets the number of row in the tile manager. Settings this to 0 or a negative value       |
+| minColumnWidth | min-column-width | No        | string                             | -       | Sets the minimum width for a column in the tile manager                                  |
+| minRowHeight   | min-row-height   | No        | string                             | -       | Sets the minimum height for a row in the tile manager                                    |
+| gap            | gap              | No        | string                             | -       | Sets the CSS Grid gap size                                                               |
+| tiles          | -                | No        | readonly Array\<IgcTileComponent\> | -       | Get the underlying tiles sorted by their position                                        |
+| dragMode       | drag-mode        | No        | none \| tile-header \| tile        | none    | Sets whether drag operations are enabled and the type of drag operations behavior        |
+| resizeMode     | resize-mode      | No        | none \| hover \| always            | none    | Sets whether resize operations are enabled and the behavior of resize adorners for tiles |
 
 #### Methods
 
-| Name              | Type signature                           | Description                                                                                        |
-| ----------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| saveLayout        | (): string                               | Returns the current tiles layout configuration an properties serialized as a JSON string           |
-| loadLayout        | (data: string): void                     | Loads a previously serialized configuration and attempts to restore the state to the current tiles |
-| ? setFullscreen ? | (tile: string \| IgcTileComponent): void |                                                                                                    |
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| saveLayout | (): string           | Returns the current tiles layout configuration an properties serialized as a JSON string           |
+| loadLayout | (data: string): void | Loads a previously serialized configuration and attempts to restore the state to the current tiles |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| (default) | Default slot for the tile manager. Only `igc-tile` elements will be projected inside the CSS grid container |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| base | The tile manager internal CSS Grid container |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| --column-count   | The number of columns for the tile manager. The `column-count` attribute sets this variable              |
+| --row-count      | The number of rows for the tile manager. The `row-count` attribute sets this variable                    |
+| --min-col-width  | The minimum size of the columns in the tile-manager. The `min-column-width` attribute sets this variable |
+| --min-row-height | The minimum size of the rows in the tile-manager. The `min-row-height` attribute sets this variable      |
+| --grid-gap       | The gap size of the underlying CSS grid container. The `gap` attributes sts this variable                |
+
+### IgcTileComponent
+
+#### Properties
+
+| Property          | Attribute          | Reflected | Property Type    | Default | Description                                                                                                      |
+| ----------------- | ------------------ | --------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| colStart          | col-start          | No        | number           | -       | The column in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'    |
+| colSpan           | col-span           | No        | number           | 1       | The number of CSS columns the tile will span. Setting values which are less than 1 are rejected and coerced to 1 |
+| rowStart          | row-start          | No        | number           | -       | The row in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'       |
+| rowSpan           | row-span           | No        | number           | 1       | The number of CSS rows the tile will span. Setting values which are less than 1 are rejected and coerced to 1    |
+| position          | position           | No        | number           | -1      | Controls the visual position of the tile inside the manager layout                                               |
+| disableFullscreen | disable-fullscreen | Yes       | boolean          | false   | When set hides the default fullscreen action button                                                              |
+| disableMaximize   | disable-maximize   | Yes       | boolean          | false   | When set hides the default maximize toggle action button                                                         |
+| disableResize     | disable-resize     | Yes       | boolean          | false   | When set, resize behavior is disabled for the tile regardless of the parent tile manager configuration           |
+| fullscreen        | -                  | -         | readonly boolean | false   | Whether the tile current state is fullscreen                                                                     |
 
 #### Events
 
@@ -313,57 +350,7 @@ is left to the user as an application scenario.
 | igcTileResizeEnd    | false       | IgcTileComponent                    | Emitted when a resize operation is completed                                             |
 | igcTileResizeCancel | false       | IgcTileComponent                    | Emitted when a resize operation is discarded                                             |
 | igcTileFullscreen   | true        | { IgcTileComponent, state: boolean} | Emitted when a tile is entering into fullscreen state through the default tile header UI |
-| igcTileMaximized    | true        | { IgcTileComponent state: boolean } | Emitted a a tile maximized state i toggled through the default tile header UI            |
-
-> [!NOTE]
-> Possibly stop the _internal_ event from propagating up the DOM tree.
-
-#### Slots
-
-| Name      | Description                                                |
-| --------- | ---------------------------------------------------------- |
-| (default) | Default slot for slotting tile components into the manager |
-
-#### CSS parts
-
-| Name | Description                                  |
-| ---- | -------------------------------------------- |
-| base | The tile manager internal CSS Grid container |
-
-#### CSS variables
-
-| Name | Description |
-| ---- | ----------- |
-
-### IgcTileComponent
-
-#### Properties
-
-| Property          | Attribute          | Reflected | Property Type    | Default | Description                                                                                                      |
-| ----------------- | ------------------ | --------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| tileId            | tile-id            | Yes       | string           | -       | A unique identifier for the tile. Used for serialization and deserialization. Autogenerated if not set           |
-| colStart          | col-start          | No        | number           | -       | The column in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'    |
-| colSpan           | col-span           | No        | number           | 1       | The number of CSS columns the tile will span. Setting values which are less than 1 are rejected and coerced to 1 |
-| rowStart          | row-start          | No        | number           | -       | The row in the CSS Grid container where the tile will start. If not set, it implicitly fallbacks to 'auto'       |
-| rowSpan           | row-span           | No        | number           | 1       | The number of CSS rows the tile will span. Setting values which are less than 1 are rejected and coerced to 1    |
-| position          | position           | No        | number           | -1      |                                                                                                                  |
-| disableFullscreen | disable-fullscreen | Yes       | boolean          | false   | When set hides the default fullscreen action button                                                              |
-| disableMaximize   | disable-maximize   | Yes       | boolean          | false   | When set hides the default maximize toggle action button                                                         |
-| disableResize     | disable-resize     | Yes       | boolean          | false   | When set, resize behavior is disabled for the tile regardless of the parent tile manager configuration           |
-| fullscreen        | -                  | -         | readonly boolean | false   | Whether the tile current state is fullscreen                                                                     |
-
-#### Events
-
-| Name                | Cancellable | Parameters                          | Description                                                                              |
-| ------------------- | ----------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| igcTileDragStarted  | true        | IgcTileComponent                    | Emitted when a drag operation is initiated                                               |
-| igcTileDragEnded    | false       | IgcTileComponent                    | Emitted when a drag operation is completed                                               |
-| igcTileDragCancel   | false       | IgcTileComponent                    | Emitted when a drag operation is discarded                                               |
-| igcTileResizeStart  | true        | IgcTileComponent                    | Emitted when a resize operation is initiated                                             |
-| igcTileResizeEnd    | false       | IgcTileComponent                    | Emitted when a resize operation is completed                                             |
-| igcTileResizeCancel | false       | IgcTileComponent                    | Emitted when a resize operation is discarded                                             |
-| igcTileFullscreen   | true        | { IgcTileComponent, state: boolean} | Emitted when a tile is entering into fullscreen state through the default tile header UI |
-| igcTileMaximized    | true        | { IgcTileComponent state: boolean } | Emitted a a tile maximized state i toggled through the default tile header UI            |
+| igcTileMaximized    | true        | { IgcTileComponent state: boolean } | Emitted a a tile maximized state is toggled through the default tile header UI           |
 
 #### Slots
 
@@ -380,16 +367,16 @@ is left to the user as an application scenario.
 
 #### CSS parts
 
-| Name              | Description                                                          |
-| ----------------- | -------------------------------------------------------------------- |
-| base              | The wrapping container of the tile component                         |
-| header            | The header container of the tile, including title and actions parts. |
-| title             | The title container                                                  |
-| actions           | The actions container                                                |
-| content-container | The container wrapping the tile default slot                         |
-| trigger-side      | Horizontal adorner.                                                  |
-| trigger           | Diagonal adorner                                                     |
-| trigger-bottom    | Vertical adorner                                                     |
+| Name              | Description                                                                    |
+| ----------------- | ------------------------------------------------------------------------------ |
+| base              | The wrapper for the entire tile content, header and content                    |
+| header            | The container for the tile header, including title and actions                 |
+| title             | The title container of the tile                                                |
+| actions           | The actions container of the tile header                                       |
+| content-container | The container wrapping the tile’s main content                                 |
+| trigger-side      | The part for the side adorner of the encapsulated resize element in the tile   |
+| trigger           | The part for the corner adorner of the encapsulated resize element in the tile |
+| trigger-bottom    | The part for the bottom adorner of the encapsulated resize element in the tile |
 
 #### CSS variables
 
@@ -429,10 +416,27 @@ In general the tile manager and the tile components do not describe explicit ARI
 
 There is a limitation around the use of the CSS **order** property which means that the viewport layout
 may differ from the DOM hierarchy. In that case default keyboard focus behavior may seem weird since
-the position in the viewport _could_ be different from the actual DOM hierarchy position.
+the position in the viewport _could_ be different from the actual DOM hierarchy position. The same limitation is applicable
+to the default **dense** layout of the underlying CSS grid container, since the algorithm will try to fill any "holes" in
+the grid, leading to items not appearing "in order".
 
 ### RTL
+
+Both the tile manager and its tiles should work in RTL context without additional configuration
+or disruption of behavior.
 
 ## Assumptions and limitations
 
 ### Limitations
+
+1. Drag and resize behaviors are using the [ViewTransition](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) API
+   for added UX value. Currently only Firefox and Firefox derivatives do not implement the feature fully, meaning there will
+   be no transitions in those browsers.
+2. The default behavior of drag operations is to "insert" the dragged tile between the currently targeted tile and any
+   tiles before it. Since the manager tries to keep tiles packed as much as it can, depending on the current size of the dragged tile and the target, one of
+   these scenarios is a possibility:
+   - the tile is moved but shifts a chunk of other tiles with it since this will be the optimal layout for the new state.
+   - no layout rearrangement happens, since the new layout is seen as _invalid_
+
+> [!NOTE]
+> This could be mitigated when another drag operation (e.g. **swap**) is introduced which is in the roadmap for future enhancements.
