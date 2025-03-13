@@ -71,7 +71,7 @@
 ### Signed off by:
 
 - [ ] Radoslav Karaivanov
-- [ ] Radoslav Mirchev
+- [x] Radoslav Mirchev
 
 ### Revision history
 
@@ -82,6 +82,7 @@
 |     1.2 | Ivaylo Barakov      | 2025-02-03 | Update Functionality with resizing draft   |
 |     1.3 | Galina Edinakova    | 2025-02-07 | IgcTileManagerComponent API update         |
 |     1.4 | Radoslav Karaivanov | 2025-02-27 | Updated with latest implementation changes |
+|     1.5 | Radoslav Karaivanov | 2025-03-13 | Dropped explicit grid template rows        |
 
 ## Overview
 
@@ -286,7 +287,6 @@ is left to the user as an application scenario.
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                              |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
 | columnCount    | column-count     | No        | number                             | 0       | Sets the number of columns in the tile manager. Settings this to 0 or a negative value   |
-| rowCount       | row-count        | No        | number                             | 0       | Sets the number of row in the tile manager. Settings this to 0 or a negative value       |
 | minColumnWidth | min-column-width | No        | string                             | -       | Sets the minimum width for a column in the tile manager                                  |
 | minRowHeight   | min-row-height   | No        | string                             | -       | Sets the minimum height for a row in the tile manager                                    |
 | gap            | gap              | No        | string                             | -       | Sets the CSS Grid gap size                                                               |
@@ -318,7 +318,6 @@ is left to the user as an application scenario.
 | Name             | Description                                                                                              |
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | --column-count   | The number of columns for the tile manager. The `column-count` attribute sets this variable              |
-| --row-count      | The number of rows for the tile manager. The `row-count` attribute sets this variable                    |
 | --min-col-width  | The minimum size of the columns in the tile-manager. The `min-column-width` attribute sets this variable |
 | --min-row-height | The minimum size of the rows in the tile-manager. The `min-row-height` attribute sets this variable      |
 | --grid-gap       | The gap size of the underlying CSS grid container. The `gap` attributes sts this variable                |
