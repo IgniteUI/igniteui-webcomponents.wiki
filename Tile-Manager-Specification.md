@@ -53,6 +53,7 @@
     - [WAI-ARIA](#wai-aria)
     - [RTL](#rtl)
   - [Assumptions and limitations](#assumptions-and-limitations)
+    - [Assumptions](#assumptions)
     - [Limitations](#limitations-1)
 
 ## Owned By
@@ -425,6 +426,26 @@ Both the tile manager and its tiles should work in RTL context without additiona
 or disruption of behavior.
 
 ## Assumptions and limitations
+
+### Assumptions
+
+1. Fixed column count constraints
+
+When the tile manager is configured with a specific `columnCount`, each tile’s `columnStart` and `columnSpan` are validated to ensure that tiles fit within the defined columns and do not create empty areas. Any values exceeding the available grid columns are clamped to the maximum allowable range and the tile’s properties always reflect these adjusted values.
+
+- **Example: Excessive `columnSpan`**
+
+    If `columnCount` is 5 and a tile has a `columnSpan` set to 10, the tile is limited to 5 columns. The tile’s `columnSpan` property will return 5 instead of the originally requested 10.
+
+- **Example: Valid `colummnStart` with excessive `columnSpan`**
+
+    When a tile’s `columnStart` is valid (i.e. it is less than the total number of columns), but the specified `columnSpan` extends past the grid’s columns, the tile will again be clamped to fit. For instance, if `columnStart = 3` and `columnSpan = 5`, the tile will occupy a total of 3 columns
+
+- **Example: Excessive `columnStart`**
+
+    If the tile’s `columnStart` exceeds the total number of columns (e.g., `columnStart = 10`), the tile manager resets this value to 0, placing the tile at the start of the next row. Any `columnSpan` specified for that tile is then evaluated and clamped as necessary (up to a maximum of 5 columns in this example). Consequently, the returned `columnStart` will be 0 instead of 10.
+
+These checks guarantee that tiles always fit within the defined layout, preventing gaps, invalid spans or empty columns.
 
 ### Limitations
 
