@@ -37,7 +37,7 @@ The `igc-date-range-picker` lets users select start and end dates by either typi
 
 ### Objectives
 Provide a web component that uses two `igc-date-time-input`s (//TODO?) to edit start and end date values and the `igc-calendar` to select a range value. The `igc-calendar` is opened either in an `igc-popover` for dropdown mode, or in an `igc-dialog` for dialog mode.
-The value of the `igc-date-range-picker` is of type `DateRangeDescriptor` with `DateRangeType.Between`. (// TODO? - this or new type, similar to DateRange in Angular: `const newValue: DateRange = { start: new Date("2/2/2012"), end: new Date("3/3/2013")};`)
+The value of the `igc-date-range-picker` is of type (Date | null)[]`, where the expected length is two and the first date represents a start date, and the second - the end date. (// TODO? - this or new type, similar to DateRange in Angular: `const newValue: DateRange = { start: new Date("2/2/2012"), end: new Date("3/3/2013")};`)
 
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
@@ -47,10 +47,11 @@ Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcom
 The `igc-date-range-picker` must:
 
 - let users specify a date range by either typing it in two inputs - for start and end value (//TODO) or picking a date range through its calendar component
+- display the date-range picker as a single input field, which displays both start and end dates and is readonly // TODO
 - opend the calendar by clicking on an input or a toggle icon (//TODO ?)
 - have dropdown and dialog modes for opening the calendar
 - be form associated and when configured as part of a form, participate in form submission and validation
-- expose CSS parts for styling as well as slots for projecting relevant elements such as prefix, suffix, helper text, etc. (// TODO: not sure about the capabilities to project stuff in the inputs)
+- expose CSS parts for styling as well as slots for projecting relevant elements such as prefix, suffix, helper text, etc. (// TODO: requirements for two/single inputs, two prefixes, suffixes, clear buttons, etc?)
 - provide UI with buttons allowing to quickly select among a predefined set of ranges - last week, last month, etc. (//TODO ?)
 - expose configuration properties for modifying/localizing the inputs and display format of the date values in the inputs
 - expose configuration properties for modifying/localizing the relevant parts of its calendar component
@@ -124,6 +125,18 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
   <p slot="invalid">Please, select another range</p>
 </igc-date-range-picker>
 ```
+
+3.3. Behaviors
+// TODO
+1. Selecting a single date from the calendar - this date becomes both start and end date of the selected range; both inputs are filled with it.
+- igcChange is emitted; start and end are the same date;
+2. Selecting two different dates from the calendar - earlier date becomes start date and later date becomes end; both inputs are filled with them.
+- igcChange is emitted; start and end are different dates;
+3. Clearing the inputs - is there a clear button that clears both, or separate button for each input?
+- igcChange is emitted; start and end are null (detail is [null, null]);
+4. Both inputs are initially empty. One of them - the start date, is filled by typing. 
+- igcInput is emitted; the detail is [dateValue, null]
+- On losing focus of the input igcChange is fired; the detail is [dateValue, null]
 
 3.3. Globalization/Localization 
 
