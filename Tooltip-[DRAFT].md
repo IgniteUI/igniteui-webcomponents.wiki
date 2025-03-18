@@ -12,6 +12,8 @@
     - [Developer stories](#developer-stories)
   - [Functionality](#functionality)
     - [End-user experience](#end-user-experience)
+      - [Plain text tooltip](#plain-text-tooltip)
+      - [Tooltip target](#tooltip-target)
     - [Behaviors](#behaviors)
     - [Localization](#localization)
     - [Keyboard interactions](#keyboard-interactions)
@@ -61,9 +63,9 @@
 
 ### Revision history
 
-| Version | Author       | Date       | Notes                                |
-| ------: | ------------ | ---------- | ------------------------------------ |
-| -       | Riva Ivanova | 2025-03-17 | Initial draft - user stories and API |
+| Version | Author       | Date       | Notes                                             |
+| ------: | ------------ | ---------- | ------------------------------------------------- |
+| -       | Riva Ivanova | 2025-03-17 | Initial draft - user stories, API, test scenarios |
 
 ## Overview
 
@@ -80,6 +82,21 @@ The `igc-tooltip` must:
 The `igc-tooltip-target` must:
 
 - mark the child (?) element as one that has a tooltip.
+```html
+// child element
+<igc-tooltip-target>
+    <igc-button>
+        Process transaction
+    </igc-button>
+</igc-tooltip-target>
+
+// parent element
+<igc-button>
+    Process transaction
+    <igc-tooltip-target></igc-tooltip-target>
+</igc-button>
+
+```
 - expose a way to show/hide the tooltip manually.
 - be WAI-ARIA compliant.
 
@@ -113,9 +130,34 @@ As a developer, I expect to be able to:
 
 > Design Hand-off
 
+#### Plain text tooltip
+
+```html
+<igc-tooltip-target tooltip="Plain text tooltip!">
+    <igc-button>
+        Process transaction
+    </igc-button>
+</igc-tooltip-target>
+```
+#### Tooltip target
+
+```html
+<igc-tooltip-target tooltip="customTooltip">
+    <igc-button>
+        Process transaction
+    </igc-button>
+</igc-tooltip-target>
+
+<igc-tooltip id="customTooltip">
+    <span>Custom Tooltip Content Here</span>
+</igc-tooltip>
+```
+
 ### Behaviors
 
 TODO
+- if the tooltip is invoked when a pointing cursor moves over the target element, then it remains open as long as the cursor is over the target or the tooltip.
+- when focusing the target via <kbd>Tab</kbd> key, the focus stays on the target element while the tooltip is displayed.
 
 ### Localization
 
@@ -153,18 +195,6 @@ No specific implementation is needed.
 | --------------- | ------------------------------------- |
 | default         | Default slot for the tooltip content. |
 
-```html
-<igc-tooltip id="customTooltip">
-    <span>Custom Tooltip Content Here</span>
-</igc-tooltip>
-
-<igc-tooltip-target tooltip="customTooltip">
-    <igc-button>
-        Process transaction
-    </igc-button>
-</igc-tooltip-target>
-```
-
 #### CSS Shadow Parts
 
 | Part       | Description                                                                                    |
@@ -178,7 +208,7 @@ No specific implementation is needed.
 | Property          | Attribute          | Reflected | Type                            | Default | Description                                                                        |
 | ----------------- | ------------------ | --------- | ------------------------------- | ------- | ------------------------------------------------------------------------------------- |
 | `showDelay`       | `show-delay`       | No        | `number`                        | 500     | Specifies the number of milliseconds that should pass before showing the tooltip.  |
-| `hideDelay`       | `hide-delay`       | No        | 'number'                        | 500     | Specifies the number of milliseconds that should pass before hiding the tooltip.      |
+| `hideDelay`       | `hide-delay`       | No        | `number`                        | 500     | Specifies the number of milliseconds that should pass before hiding the tooltip.      |
 | `tooltipDisabled` | `tooltip-disabled` | No        | `boolean`                       | false   | Specifies if the tooltip should not show when interacting with its target.    |
 | `tooltipHidden`   | -                  | No        | `boolean`                       | false   | Indicates if the tooltip is currently hidden.             
 | `tooltip`         | `tooltip`          | No        | `string \| IgcTooltipComponent` | -       | Allows specifying a plain text or the `igc-tooltip` as tooltip content.         
@@ -203,29 +233,38 @@ No specific implementation is needed.
 | ------- | ------------------------------------ |
 | default | Default slot for the target element. |
 
-```html
-<igc-tooltip-target tooltip="Text tooltip!">
-    <igc-button>
-        Process transaction
-    </igc-button>
-</igc-tooltip-target>
-```
-
 ## Test scenarios
 
 ### Automation
 
 #### Rendering and initialization
 
-TODO
+- passes the default WAI-ARIA automation.
+- is initialized without errors.
+- is initialized with the appropriate default state.
+- should correctly slot user-provided content for the tooltip.
+- the tooltip is initially hidden.
 
 #### Attributes and properties
 
-TODO
+- should show/hide the tooltip based on `showDelay` and `hideDelay`.
+- should not show the tooltip if `tooltipDisabled` is set.
+- should set plain text as the tooltip content via the `tooltip` property.
+- should set the `igc-tooltip` as the tooltip content via the `tooltip` property.
+- should determine the tooltip's current state via the `tooltipHidden` property.
+- should respect the `showDelay` when invoking `showTooltip()`.
+- should respect the `hideDelay` when invoking `hideTooltip()`.
 
 #### Behaviors
 
-TODO
+- it should be shown when hovering over its target and hidden when the mouse leaves.
+- it should be shown when focusing its target via <kbd>Tab</kbd> key and hidden when losing focus (on blur).
+- it should be hidden when pressing <kbd>Escape</kbd>.
+- it should not be shown when disabled and interacting with its target.
+- it should close and reopen if it was opened through API and then its target is hovered/focused.
+- it should close and reopen if opening it through API multiple times.
+- events are correctly emitted on user interaction.
+- events can be canceled.
 
 ## Accessibility
 
@@ -234,12 +273,13 @@ TODO
 #### IgcTooltipComponent intrinsic ARIA properties
 
 **role**: tooltip
+**aria-hidden**: updated depending on whether the tooltip is visible or not
 
 ---
 
 #### IgcTooltipTargetComponent intrinsic ARIA properties
 
-**aria-describedby**: the tooltip `id`
+**aria-describedby**: the `igc-tooltip` `id`. By default that is `igc-tooltip-{index}`
 
 ---
 
