@@ -31,7 +31,7 @@
 * [Slider](./Slider-Specification)
 * [Switch](./Switch-Specification)
 * [Tabs](./Tabs-Specification)
-* [Tile Manager [Draft]](./Tile-Manager-Specification)
+* [Tile Manager](./Tile-Manager-Specification)
 * [Toggle](./Toggle-Specification)
 * [Tree](./Tree-Specification)
 
