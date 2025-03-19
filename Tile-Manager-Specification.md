@@ -49,6 +49,7 @@
       - [Rendering and initialization](#rendering-and-initialization)
       - [Grid sizing and positions](#grid-sizing-and-positions)
       - [Serialization](#serialization)
+    - [Manual](#manual)
   - [Accessibility](#accessibility)
     - [WAI-ARIA](#wai-aria)
     - [RTL](#rtl)
@@ -407,6 +408,10 @@ is left to the user as an application scenario.
 
 - correctly serializes tiles collection properties to a JSON string
 - correctly deserializes a serialized tiles collection and assign back the properties to the tiles
+
+### Manual
+
+- when a smaller tile is dragged over a larger tile, the tiles swap positions only once and do not trigger additional swaps as long as the pointer remains over the larger tile and the movement direction does not change
 
 ## Accessibility
 
