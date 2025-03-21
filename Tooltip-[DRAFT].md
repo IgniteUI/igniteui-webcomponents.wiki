@@ -85,10 +85,16 @@ As an end-user, I expect to be able to:
 - hide the tooltip of an element when no longer hovering it with the mouse.
 - interact with the content of the tooltip.
 
-**TODO**: should the tooltip be focused once the target is focused via `Tab` so the user can continue to interact with the content?
+**TODO**:
 
-https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/#keyboardinteraction
-States that the focus stays on the triggering element while the tooltip is displayed.
+- sticky tooltip?
+- interactable tooltip? - should slotting focusable elements inside the tooltip be supported, i.e., should the next tab stop be the focusable element inside the tooltip? 
+
+> [!NOTE]
+> Should not be interactable/focusable according to ARIA
+> https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/#keyboardinteraction
+> States that the focus stays on the triggering element while the tooltip is displayed.
+
 
 ### Developer stories
 
@@ -198,6 +204,13 @@ No specific implementation is needed.
 | `hideDelay`       | `hide-delay`       | No        | `number`                        | 500            | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
 | `message`         | `message`          | No        | `string`                        | -              | Specifies a plain text as tooltip content.                                        |   
 
+
+**TODO**:
+- `tooltipDisabled`? `boolean` - specifies if the tooltip should not show when interacting with its target.
+
+> [!NOTE]
+> If the target is disabled, no events are emitted so the tooltip will not be shown by default.
+
 #### Methods
 
 | Name      | Type signature         | Description                                                                                           |
@@ -208,18 +221,22 @@ No specific implementation is needed.
 
 #### Events
 
-| Name            | Cancellable | Description                           | Parameters                         |
-| --------------- | ----------- | ------------------------------------- | ---------------------------------- |
-| `igcOpening`    | Yes         | Emitted before the tooltip is shown.  | `{ tooltip: IgcTooltipComponent }` |
-| `igcOpened`     | No          | Emitted after the tooltip is shown.   | `{ tooltip: IgcTooltipComponent }` |
-| `igcClosing`    | Yes         | Emitted before the tooltip is hidden. | `{ tooltip: IgcTooltipComponent }` |
-| `igcClosed`     | No          | Emitted after the tooltip is hidden.  | `{ tooltip: IgcTooltipComponent }` |
+| Name            | Cancellable | Description                           | Parameters            |
+| --------------- | ----------- | ------------------------------------- | --------------------- |
+| `igcOpening`    | Yes         | Emitted before the tooltip is shown.  | `{ target: Element }` |
+| `igcOpened`     | No          | Emitted after the tooltip is shown.   | `{ target: Element }` |
+| `igcClosing`    | Yes         | Emitted before the tooltip is hidden. | `{ target: Element }` |
+| `igcClosed`     | No          | Emitted after the tooltip is hidden.  | `{ target: Element }` |
 
 #### Slots
 
-| Name    | Description                           |
-| ------- | ------------------------------------- |
-| default | Default slot for the tooltip content. |
+| Name        | Description                           |
+| ----------- | ------------------------------------- |
+| `(default)` | Default slot for the tooltip content. |
+| `message`?  | Renders tooltip text message.         |
+
+**TODO**:
+- Should a `message` slot be supported since there is already a `message` property?
 
 ## Test scenarios
 
@@ -259,6 +276,9 @@ No specific implementation is needed.
 - events are correctly emitted on user interaction.
 - events can be canceled.
 
+**TODO**:
+On initial open state, should the tooltip be closed after the `hideDelay` or remain open until an interaction is made? In Angular, the initial open state is achieved via the `showTooltip` method. It remains open until interacting with <u>its target</u> which closes the tooltip and reopens it again. Interacting with the tooltip itself has no effect.
+
 ## Accessibility
 
 ### ARIA
@@ -267,10 +287,8 @@ No specific implementation is needed.
 
 **role**: tooltip
 **aria-hidden**: updated depending on whether the tooltip is visible or not
-
-**aria-atomic**
-
-**aria-live**
+**aria-atomic**: true
+**aria-live**: polite
 
 ---
 
@@ -278,6 +296,7 @@ No specific implementation is needed.
 #### References
 
 https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
+https://www.w3.org/TR/wai-aria-1.2/#tooltip
 
 ### RTL
 
