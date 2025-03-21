@@ -174,6 +174,9 @@ If no anchor is provided, the tooltip will consider the first preceding sibling 
 - when focusing the target via <kbd>Tab</kbd> key, the focus stays on the target element while the tooltip is displayed.
 - if the tooltip is invoked when the trigger element receives focus, then it is dismissed when it no longer has focus (onBlur).
 
+**TODO**:
+On initial open state, should the tooltip be closed after the `hideDelay` or remain open until an interaction is made? In Angular, the initial open state is achieved via the `showTooltip` method. It remains open until interacting with <u>its target</u> which closes the tooltip and reopens it again. Interacting with the tooltip itself has no effect.
+
 ### Localization
 
 No specific implementation is needed.
@@ -261,7 +264,7 @@ No specific implementation is needed.
 - should show/hide the arrow via the `disable-arrow` attribute.
 - should respect the `showDelay` when invoking `show()` method.
 - should respect the `hideDelay` when invoking `hide()` method.
-- should respect the `showDelay`.`hideDelay` when invoking `toggle()` method.
+- should respect the `showDelay`/`hideDelay` when invoking `toggle()` method.
 - should change the show/hide trigger via `showTriggers`/`hideTriggers` property.  
 - should change the show/hide trigger via `show-triggers`/`hide-triggers` attribute.  
 - should change the position of the tooltip based on the `placement` property.  
@@ -271,13 +274,8 @@ No specific implementation is needed.
 - it should be shown when hovering over its target and hidden when the mouse leaves.
 - it should be shown when focusing its target via <kbd>Tab</kbd> key and hidden when losing focus (on blur).
 - it should be hidden when pressing <kbd>Escape</kbd>.
-- it should close and reopen if it was opened through API and then its target is hovered/focused.
-- it should close and reopen if opening it through API multiple times.
 - events are correctly emitted on user interaction.
 - events can be canceled.
-
-**TODO**:
-On initial open state, should the tooltip be closed after the `hideDelay` or remain open until an interaction is made? In Angular, the initial open state is achieved via the `showTooltip` method. It remains open until interacting with <u>its target</u> which closes the tooltip and reopens it again. Interacting with the tooltip itself has no effect.
 
 ## Accessibility
 
