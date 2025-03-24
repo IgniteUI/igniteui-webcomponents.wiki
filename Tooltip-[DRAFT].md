@@ -284,8 +284,11 @@ No specific implementation is needed.
 #### IgcTooltipComponent intrinsic ARIA properties
 
 **role**: tooltip
+
 **aria-hidden**: updated depending on whether the tooltip is visible or not
+
 **aria-atomic**: true
+
 **aria-live**: polite
 
 ---
@@ -294,6 +297,7 @@ No specific implementation is needed.
 #### References
 
 https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
+
 https://www.w3.org/TR/wai-aria-1.2/#tooltip
 
 ### RTL
