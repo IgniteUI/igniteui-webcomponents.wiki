@@ -31,13 +31,15 @@ Bozhidara Pachilova, Ivan Kitanov
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Bozhidara Pachilova                | 2025-03-10        | Initial draft                             |
+| 2       | Bozhidara Pachilova                | 2025-03-25        | Edited draft                              |
 
 ## <a name='overview'>1. Overview</a>
-The `igc-date-range-picker` lets users select start and end dates by either typing in its input fields - one for start and one for end (//TODO - they will be editable?; multiple/single input?) or by selecting a date range through a dropdown/dialog popup calendar view.
+The `igc-date-range-picker` lets users select start and end dates by either typing in its input fields - one for start and one for end or by selecting a date range through a dropdown/dialog popup calendar view. The picker has two modes for displaying the date values - single and with two inputs. In single, the input is readonly and the date range cannot be edited by typing. The two inputs mode, on the other hand, allows typing to edit the start and end dates in separate `igc-date-time-input`s.
+(Note: typing in single input mode might be implemented in the future after adding the ability to edit a date range for the `igc-date-time-input`.
 
 ### Objectives
-Provide a web component that uses two `igc-date-time-input`s (//TODO?) to edit start and end date values and the `igc-calendar` to select a range value. The `igc-calendar` is opened either in an `igc-popover` for dropdown mode, or in an `igc-dialog` for dialog mode.
-The value of the `igc-date-range-picker` is of type (Date | null)[]`, where the expected length is two and the first date represents a start date, and the second - the end date. (// TODO? - this or new type, similar to DateRange in Angular: `const newValue: DateRange = { start: new Date("2/2/2012"), end: new Date("3/3/2013")};`)
+Provide a web component that uses the `igc-calendar` to select a range value. The `igc-calendar` is opened either in an `igc-popover` for dropdown mode, or in an `igc-dialog` for dialog mode. The date values are editable by typing when the component uses two inputs as editors. In the single input mode, the values can only be updated through calendar selection.
+The value of the `igc-date-range-picker` is of type (Date | null)[]`, where the expected length is two and the first date represents a start date, and the second - the end date. (// TODO - or { start: Date | null, end: Date | null })
 
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
@@ -46,13 +48,15 @@ Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcom
 ### Acceptance criteria 
 The `igc-date-range-picker` must:
 
-- let users specify a date range by either typing it in two inputs - for start and end value (//TODO) or picking a date range through its calendar component
-- display the date-range picker as a single input field, which displays both start and end dates and is readonly // TODO
-- opend the calendar by clicking on an input or a toggle icon (//TODO ?)
+- let users specify a date range by either typing it in two inputs - for start and end value or picking a date range through its calendar component
+- display the date-range picker as a single input field, which displays both start and end dates and is readonly
 - have dropdown and dialog modes for opening the calendar
+- open the calendar by clicking on a toggle icon in dropdown mode
+- open the calendar by clicking on a toggle icon or on the input in dialog mode
 - be form associated and when configured as part of a form, participate in form submission and validation
-- expose CSS parts for styling as well as slots for projecting relevant elements such as prefix, suffix, helper text, etc. (// TODO: requirements for two/single inputs, two prefixes, suffixes, clear buttons, etc?)
-- provide UI with buttons allowing to quickly select among a predefined set of ranges - last week, last month, etc. (//TODO ?)
+- expose CSS parts for styling as well as slots for projecting relevant elements such as prefix, suffix, helper text, separator etc.  
+- provide UI with buttons allowing to quickly select among a predefined set of ranges - last week, last month, etc.
+- expose slots for defining additional custom actions
 - expose configuration properties for modifying/localizing the inputs and display format of the date values in the inputs
 - expose configuration properties for modifying/localizing the relevant parts of its calendar component
 - have adequate keyboard support for navigation and selection
@@ -69,8 +73,9 @@ As a developer I expect to be able to:
 - set additional properties such as label, placeholder and/or validators in order to enrich and guide the end user experience
 - use the component in a standard form and have the component participate in form submission and validation
 - choose whether the calendar picker would be a dropdown like experience or a dialog like experience
-- control how the date value would be formatted in the inputs (//TODO) both during editing and display, by specifying a custom pattern/mask
-- choose the component to render either single input displaying the date range values separated by a symbol ("-") or two inputs for start and end date (//TODO)
+- control how the date value would be formatted in the inputs both during editing and display, by specifying a custom pattern/mask
+- choose the component to render either single input displaying the date range values separated by a symbol ("-") or two inputs for start and end date 
+- define custom content for the separator between the two inputs
 - hide/show days outside of the current month in the calendar picker
 - set the day that weeks would start in the calendar picker
 - set whether to show/hide week numbers in the calendar picker
@@ -78,20 +83,21 @@ As a developer I expect to be able to:
 - set the number of months rendered in the calendar picker
 - set the formatting and localization of dates and elements in the calendar picker
 - listen and react to user interactions through events on the component
-- opt in to show buttons allowing to choose among a predefined set of ranges, such as last week, last month, etc. (// TODO ?)
+- opt in to show buttons allowing to choose among a predefined set of ranges, such as last week, last month, etc.
+- define additional custom actions
 - be able to style parts of the component according to my prefereces.
 
 **End-user stories:**
 
 As an end-user I expect to be able to:
-- type in and edit a date value inside the start and end inputs in dropdown mode (//TODO)
+- type in and edit a date value inside the start and end inputs in dropdown mode
 - select a date range from the calendar picker of the component and have it automatically filled in the input(s)
 - identify and distinguish the current date, selected date range, special and disabled dates
-- navigate and make edits in the input parts of the component using a keyboard (// TODOS - the current version of the spec assumes the inputs are editable)
+- navigate and make edits in the input parts of the component using a keyboard
 - navigate and make selection in the calendar picker part of the component using a keyboard
 - navigate in and out of the component using only a keyboard
 - be informed if the dates I've entered are valid and within range (if such is specified)
-- select a range by clicking a button among a set of predefined date ranges (//TODO).
+- select a range by clicking a button among a set of predefined date ranges.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -102,25 +108,29 @@ As an end-user I expect to be able to:
 
 3.2. Developer Experience 
 #### Default initialization
-- // TODO - determine how to define labels - via single property like below?
 
 ```html
-<igc-date-range-picker label="{{ start: 'Start label', end: 'End label' }}"></igc-date-range-picker>
+<igc-date-range-picker label-start="Start label" label-end="End label" }}"></igc-date-range-picker>
 ```
 
-#### With initial value through attribute - //TODO
+#### With initial value through attribute
+{"start": "2025-03-25T00:00:00Z", "end": "2025-03-26T00:00:00Z"}
+```html
+<igc-date-range-picker value="{"start": "2025-03-25T00:00:00Z", "end": "2025-03-26T00:00:00Z"}"></igc-date-range-picker>
+```
+
 
 #### Display and input formats
 ```html
-<igc-date-range-picker displayFormat="yyyy-dd-mm" inputFormat="yyyy-dd-mm"></igc-date-range-picker>
+<igc-date-range-picker display-format="yyyy-dd-mm" input-format="yyyy-dd-mm"></igc-date-range-picker>
 ```
-Display and input format should be applied for both inputs. (//TODO ?)
+Display and input format should be applied for both inputs.
 
 For reference of the supported formats - the [Date Time Input spec](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input#custom-input-format).
 
 #### Slots
 ```html
-<igc-date-range-picker label="..." mode="dialog" displayFormat="yyyy/MM/dd">
+<igc-date-range-picker label="..." mode="dialog" display-format="yyyy/MM/dd">
   <p slot="title">...</p>
   <p slot="invalid">Please, select another range</p>
 </igc-date-range-picker>
@@ -132,11 +142,11 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 - igcChange is emitted; start and end are the same date;
 2. Selecting two different dates from the calendar - earlier date becomes start date and later date becomes end; both inputs are filled with them.
 - igcChange is emitted; start and end are different dates;
-3. Clearing the inputs - is there a clear button that clears both, or separate button for each input?
-- igcChange is emitted; start and end are null (detail is [null, null]);
+3. Clearing the inputs
+- igcChange is emitted; start and end are null (detail is [null, null]/{ start: null, end: null });
 4. Both inputs are initially empty. One of them - the start date, is filled by typing. 
-- igcInput is emitted; the detail is [dateValue, null]
-- On losing focus of the input igcChange is fired; the detail is [dateValue, null]
+- igcInput is emitted; the detail is [dateValue, null]/{ start: null, end: null });  (//TODO)
+- On losing focus of the input igcChange is fired
 
 3.3. Globalization/Localization 
 
@@ -167,6 +177,7 @@ When any of the input parts of the component is focused: (//TODO - revise once t
 described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#behaviors) of the calendar specification.**
 
 3.5. API
+// TODO: 
 
 ### Options
 
@@ -183,8 +194,12 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `disabled`               | `disabled`                   | Yes       | `boolean`                    | `false`                     | Disables the component                                                                               |
 | `readOnly`               | `readonly`                   | Yes       | `boolean`                    | `false`                     | Makes the component readonly                                                                         |
 | `nonEditable`            | `non-editable`               | Yes       | `boolean`                    | `false`                     | Whether to allow typing in the input(s)                                                                 |
-| `placeholder`            | `placeholder`                | No        | `string`                     | -                           | The placeholder for the input - //TODO - how to handle this for two inputs?                                                                      |
-| `label`                  | `label`                      | No        | `string`                     | -                           | The label for the component    -  //TODO - how to handle this for two inputs?                                                                       |
+| `placeholder`            | `placeholder`                | No        | `string`                     | -                           | The placeholder for the input (single input)                                                                       |
+| `placeholderStart`       | `placeholder-start`          | No        | `string`                     | -                           | The placeholder for the start input (two inputs)                                                                       |
+| `placeholderEnd`         | `placeholder-end`            | No        | `string`                     | -                           | The placeholder for the end input (two inputs)                                                                       |
+| `label`                  | `label`                      | No        | `string`                     | -                           | The label for the component (single input)                                                                 |
+| `labelStart`             | `label-start`                | No        | `string`                     | -                           | The label for the start input (two inputs)                                                                        |
+| `labelEnd`               | `label-end`                  | No        | `string`                     | -                           | The label for the end input (two inputs)                                                                        |
 | `outlined`               | `outlined`                   | Yes       | `boolean`                    | `false`                     | Whether the input part will have outline appearance in the Material theme                            |
 | `locale`                 | `locale`                     | No        | `string`                     | `en`                        | The locale used to display the value and used for formatting the display of the calendar dates       |
 | `inputFormat`            | `input-format`               | No        | `string`                     | Default for `locale`        | Date mask pattern when editing in the input part of the component [Reference](#input-format)         |
@@ -201,7 +216,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                            |
 | `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                              |
 | `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings` | -                           | Resource strings for localization of the calendar picker                                             |
-| `actions`?        | -                            | No        | //TODO `???` | -                           | API to configure predefined ranges selection                                            |
+
 ### Methods
 
 | Name                | Type signature                                                                                               | Description                                                                                              |
@@ -210,9 +225,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `hide`              | `(): void`                                                                                                   | Hides the component picker                                                                               |
 | `toggle`            | `(): void`                                                                                                   | Toggles between the open state of the picker                                                             |
 | `clear`             | `(): void`                                                                                                   | Clears the input parts of the component of any user input                                                 |
-| `stepUp`            | `(datePart?: DatePart, delta?: number): void`                                                                | Increments the passed in date part // TODO: not sure if to include this - which input is incremented has to be specified; Angular DRP lacks this                                                                      |
-| `stepDown`          | `(datePart?: DatePart, delta?: number): void`                                                                | Decrements the passed in date part   // TODO: not sure if to include this - which input is incremented has to be specified; Angular DRP lacks this                                                                    |
-| `select`            | `(startDate: Date, endDate?: Date): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no endDate is passed, range is 1 day (only startDate)   // TODO?                                                    |
+| `select`            | `(startDate: Date, endDate?: Date): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no endDate is passed, range is 1 day (only startDate)                                                 |
 | `setCustomValidity` | `(message: string): void`                                                                                    | Sets a custom validation message. As long as `message` is not empty, the component is considered invalid |
 
 ### Events
@@ -227,10 +240,24 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### Slots
 
+//TODO
+
 | Name               | Description                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| TODO               | Renders ....                                                                                                 |
-
+| separator          | Renders the separator element between the two inputs                                                         |
+| prefix             | Renders content before the input (single input)                                                              |
+| prefix-start       | Renders content before the start input (two inputs)                                                          |
+| prefix-end         | Renders content before the end input (two inputs)                                                            |
+| clear-icon         | Renders a clear icon template                                                                                |
+| calendar-icon      | Renders the icon/content for the calendar picker (applied to both inputs in two inputs mode) (//TODO?)       |
+| calendar-icon-open | Renders the icon/content for the picker in open state (applied to both inputs in two inputs mode) (//TODO?)  |
+| suffix             | Renders content after the input (single input)                                                               |
+| suffix-start       | Renders content after the start input (two inputs)                                                           |
+| suffix-end         | Renders content after the end input (two inputs)                                                             |
+| helper-text        | Renders content below the input(s)                                                                           |
+| title              | Renders content for the calendar title. Applicable only in **dialog** mode                                   |
+| header-date        | Renders content instead of the current date/range in the calendar header. Applicable only in **dialog** mode |
+| actions            | Renders content in the action part of the picker in open state                                               |
 
 ### CSS Shadow Parts
 
@@ -259,14 +286,14 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 #### Attributes and properties
 
-- should set value through attribute correctly // TODO?
+- should set value through attribute correctly in case the date values are valid ISO 8601 strings
 - should show/hide the picker based on the value of the **open** attribute
 - should keep the picker open when **keepOpenOnOutsideClick** is enabled and a click if fired outside of the component
 - should keep the picker open when **keepOpenOnSelect** is enabled and a selection is made in the calendar picker
 - should not allow to modify the value through selection or typing when readOnly is true
 - should set properties of the calendar correctly
 - should set properties of the input(s) correctly
-- should set and render UI for a predefined set of ranges to select // TODO ?
+- should set and render UI for a predefined set of ranges to select
 - should render slotted elements
 
 #### Methods and events
@@ -306,6 +333,27 @@ When the component is in **dropdown** mode, the underlying igc-calendar should h
 The component should work in a Right-To-Left context without additional setup or configuration.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+
+In the POC phase, the approach to slot the two inputs like:
+```html
+ <igc-date-range-picker>
+      <igc-date-range-input
+        label="Start date"
+        slot="start"
+        name="date-range-start-name"
+      >
+      </igc-date-range-input>
+      <igc-date-range-input
+        label="End date"
+        slot="end"
+        name="date-range-end-name"
+      ></igc-date-range-input>
+    </igc-date-range-picker>
+```
+ was tested, but discarded.
+There are potentially two approaches. First is to create such a wrapper component for the `igc-date-time-input` and pass properties to it. This would allow defining the needed icons, however, comes with the overhead of setting all properties through an additional layer.
+Second might be to slot `igc-date-time-input`s directly and possibly hook into a lifecycle method to "enforce" the toggle and clear icons, which might not be a best practice either.
+
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
