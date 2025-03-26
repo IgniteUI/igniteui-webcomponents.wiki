@@ -19,6 +19,7 @@
 * [Form Associated Custom Elements validation slots](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Form-associated-elements-validation-slots)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
+* [File Input](./File-Input-Specification)
 * [Linear Progress Indicator](./Linear-Progress-Indicator-Specification)
 * [List](./List-Specification)
 * [Masked Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Masked-input)
