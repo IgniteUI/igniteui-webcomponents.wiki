@@ -50,7 +50,7 @@ Developer:
 - As a developer, I want to add a **helper text** so that the user would have more details and updates (hints/errors) about this field.
 - As a developer, I want to have **states** and corresponding design styles (enabled, hover, press, focus, error, disabled, valid/invalid) applied to all file input parts so that the user would know the state of the input and act accordingly.
 - As a developer, I want to be able to customize the browse button text through slotting.
-- As a developer, I want to be able to customize the "no file chosen" text through slotting.
+- As a developer, I want to be able to customize the "No file chosen" text through slotting.
 - As a developer, I want to be able to handle when users cancel the file selection dialog.
 
 End user:
@@ -67,7 +67,7 @@ End user:
 
 ## <a name='functionality'>3. Functionality</a>
 
-A file input allows users to select files from their device and upload them to a web application. It displays the names of selected files and provides customization options for the browse button and "no file chosen" text.
+A file input allows users to select files from their device and upload them to a web application. It displays the names of selected files and provides customization options for the browse button and "No file chosen" text.
 
 3.1 API
 
@@ -75,18 +75,18 @@ A file input allows users to select files from their device and upload them to a
 
 You should be able to configure the `igc-file-input` by setting its properties:
 
-| Name         | Description                                                                                                  | Type            | Default value | Reflected |
-| ------------ | ------------------------------------------------------------------------------------------------------------ | --------------- | ------------- | --------- |
-| `name`       | Sets the name of the file input field.                                                                       | string          | -             | `false`   |
-| `disabled`   | Sets the disabled state of the file input field.                                                             | Boolean         | `false`       | `true`    |
-| `required`   | Sets the required state of the file input field.                                                             | Boolean         | `false`       | `true`    |
-| `invalid`    | Sets the validity of the file input.                                                                         | Boolean         | `false`       | `true`    |
-| `multiple`   | Allows selection of more than one file.                                                                      | Boolean         | `false`       | `false`   |
-| `accept`     | Sets the file types as a list of comma-separated values.                                                     | string          | `-`           | `false`   |
-| `autofocus`  | Automatically focuses the file input on page load.                                                           | Boolean         | `false`       | `false`   |
-| `files`      | Returns the selected files when input type is 'file'.                                                        | FileList / null | `null`        | `false`   |
-| `label`      | Sets the label of the file input field.                                                                      | string          | `-`           | `false`   |
-| `placeholder`| Sets the placeholder text when no file is chosen.                                                            | string          | `No file chosen` | `false`   |
+| Name          | Description                                                                                                  | Type            | Default value | Reflected |
+| ------------  | ------------------------------------------------------------------------------------------------------------ | --------------- | ------------- | --------- |
+| `name`        | Sets the name of the file input field.                                                                       | string          | -             | `false`   |
+| `disabled`    | Sets the disabled state of the file input field.                                                             | Boolean         | `false`       | `true`    |
+| `required`    | Sets the required state of the file input field.                                                             | Boolean         | `false`       | `true`    |
+| `invalid`     | Sets the validity of the file input.                                                                         | Boolean         | `false`       | `true`    |
+| `multiple`    | Allows selection of more than one file.                                                                      | Boolean         | `false`       | `false`   |
+| `accept`      | Sets the file types as a list of comma-separated values.                                                     | string          | `-`           | `false`   |
+| `autofocus`   | Automatically focuses the file input on page load.                                                           | Boolean         | `false`       | `false`   |
+| `files`       | Returns the selected files when input type is 'file'.                                                        | FileList / null | `null`        | `false`   |
+| `label`       | Sets the label of the file input field.                                                                      | string          | `-`           | `false`   |
+| `placeholder` | Sets the placeholder text when no file is chosen.                                                            | string          | `-`           | `false`   |
 
 ##### 3.1.2 Events
 
@@ -153,7 +153,7 @@ The component uses proper ARIA attributes for invalid states and helper text con
 4. Support multiple file selection.
 5. Support file type filtering via the accept attribute.
 6. Provide label, hint text, placeholder.
-7. Allow customization of browse button text and "no file chosen" text.
+7. Allow customization of browse button text and "No file chosen" text.
 8. Corresponding styles, animations and interactions.
 
 ## <a name='references'>5. References</a>
