@@ -77,30 +77,37 @@ You should be able to configure the `igc-file-input` by setting its properties:
 
 | Name          | Description                                                                                                  | Type            | Default value | Reflected |
 | ------------  | ------------------------------------------------------------------------------------------------------------ | --------------- | ------------- | --------- |
-| `name`        | Sets the name of the file input field.                                                                       | string          | -             | `false`   |
+| `name`        | Sets the name of the file input field.                                                                       | string          | `-`           | `false`   |
+| `value`       | Sets the value of the file input field. Can only be set to an empty string (`''`) to reset field value.      | string          | `''`          | `false`   |
 | `disabled`    | Sets the disabled state of the file input field.                                                             | Boolean         | `false`       | `true`    |
 | `required`    | Sets the required state of the file input field.                                                             | Boolean         | `false`       | `true`    |
 | `invalid`     | Sets the validity of the file input.                                                                         | Boolean         | `false`       | `true`    |
 | `multiple`    | Allows selection of more than one file.                                                                      | Boolean         | `false`       | `false`   |
 | `accept`      | Sets the file types as a list of comma-separated values.                                                     | string          | `-`           | `false`   |
 | `autofocus`   | Automatically focuses the file input on page load.                                                           | Boolean         | `false`       | `false`   |
-| `files`       | Returns the selected files when input type is 'file'.                                                        | FileList / null | `null`        | `false`   |
 | `label`       | Sets the label of the file input field.                                                                      | string          | `-`           | `false`   |
 | `placeholder` | Sets the placeholder text when no file is chosen.                                                            | string          | `-`           | `false`   |
 
-##### 3.1.2 Events
+##### 3.1.2 Property accessors
+
+You should be able to configure the `igc-file-input` by setting its properties:
+
+| Name         | Description                                                                                                  | Type            | Default value | Reflected |
+| ------------ | ------------------------------------------------------------------------------------------------------------ | --------------- | ------------- | --------- |
+| `value`      | Returns the name of the first selected file.                                                                 | string          | `''`          | `false`   |
+| `files`      | Returns the selected files when input type is 'file'.                                                        | FileList        | `object`      | `false`   |
+
+##### 3.1.3 Events
 
 The `igc-file-input` emits the following events:
 
 | Name        | Description                                             | Type                                        |
 | ----------- | ------------------------------------------------------- | ------------------------------------------- |
-| `igcFocus`  | Emitted when the file input field gains focus.          | -                                           |
-| `igcBlur`   | Emitted when the file input field loses focus.          | -                                           |
 | `igcChange` | Emitted when the file input field changes its state.    | detail: value                               |
 | `igcInput`  | Emitted when the file input field receives input.       | detail: value                               |
 | `igcCancel` | Emitted when the file picker dialog is canceled.        | detail: { message: string, value: string }  |
 
-##### 3.1.3 Methods
+##### 3.1.4 Methods
 
 The `igc-file-input` inherits methods from the `IgcInputBaseComponent`:
 
@@ -111,7 +118,7 @@ The `igc-file-input` inherits methods from the `IgcInputBaseComponent`:
 | `reportValidity`    | Checks for validity and shows a validation message if the component is invalid.                      | -                                     |
 | `setCustomValidity` | Sets a custom validation message. If the message is not empty, the field will be considered invalid. | message: string                       |
 
-##### 3.1.4 Slots
+##### 3.1.5 Slots
 
 | Name                | Description                                                                 |
 | ------------------- | --------------------------------------------------------------------------- |
@@ -124,7 +131,7 @@ The `igc-file-input` inherits methods from the `IgcInputBaseComponent`:
 | custom-error        | Renders content when setCustomValidity(message) is set.                     |
 | invalid             | Renders content when the component is in invalid state (validity.valid = false). |
 
-##### 3.1.5 CSS Parts
+##### 3.1.6 CSS Parts
 
 | Name                  | Description                                          |
 | --------------------- | ---------------------------------------------------- |
