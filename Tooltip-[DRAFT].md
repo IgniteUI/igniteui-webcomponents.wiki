@@ -117,7 +117,7 @@ As a developer, I expect to be able to:
 
 ### End-user experience
 
-> Design Hand-off
+> [Design Hand-off](https://www.figma.com/design/6HS97pQmX6waDxvUTk6qph/branch/6acQhJ7xxEBXtuF54E2Fry/Tooltip-Handoff?m=auto&node-id=2049-680&t=YD8PHzd8qqh4bLpg-1)
 
 #### Anchor target
 
