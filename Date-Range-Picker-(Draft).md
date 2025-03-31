@@ -43,7 +43,7 @@ The value of the `igc-date-range-picker` is of type (Date | null)[]`, where the 
 
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
-> **End-to-end user experience [prototype](www.example.com)**
+> **End-to-end user experience [prototype](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2110-34626&t=rsl0Nc2sOadLFTnz-1)**
 
 ### Acceptance criteria 
 The `igc-date-range-picker` must:
@@ -102,8 +102,8 @@ As an end-user I expect to be able to:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
+> ** End-to-end user experience [prototype](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2110-34626&t=rsl0Nc2sOadLFTnz-1)
+
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2099-6961&t=rsl0Nc2sOadLFTnz-1)
 
 3.2. Developer Experience 
