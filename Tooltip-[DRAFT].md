@@ -89,6 +89,7 @@ As an end-user, I expect to be able to:
 
 - sticky tooltip?
 - interactable tooltip? - should slotting focusable elements inside the tooltip be supported, i.e., should the next tab stop be the focusable element inside the tooltip? 
+- sticky mode `X` button is not focusable? closing the tooltip via keyboard can be achieved only via `Esc` key?
 
 > [!NOTE]
 > Should not be interactable/focusable according to ARIA
@@ -198,15 +199,15 @@ No specific implementation is needed.
 | `open`            | `open`             | Yes       | `boolean`                       | `false`        | Whether the tooltip is shown.                                              |
 | `disableArrow`    | `disable-arrow`    | Yes       | `boolean`                       | `false`        | Whether to disable the rendering of the arrow indicator for the tooltip.   |
 | `inline`          | `inline`           | Yes       | `boolean`                       | `false`        | Improves positioning for inline based elements, such as links.             |
-| `offset`          | `offset`           | No        | `number`                        | `4`            | The offset of the tooltip from the anchor.                                 |
+| `offset`          | `offset`           | No        | `number`                        | `6`            | The offset of the tooltip from the anchor.                                 |
 | `placement`       | `placement`        | No        | `IgcPlacement`                  | `top`          | Where to place the floating element relative to the parent anchor element. |
 | `anchor`          | `anchor`           | No        | `string \| Element`             | -              | An element instance or an IDREF to use as the anchor for the tooltip.      |
 | `showTriggers`    | `show-triggers`    | No        | `string`                        | `pointerenter` | Which event triggers will show the tooltip. Expects a comma separate string of different event triggers.      |
 | `hideTriggers`    | `hide-triggers`    | No        | `string`                        | `pointerleave` | Which event triggers will hide the tooltip. Expects a comma separate string of different event triggers.      |
-| `showDelay`       | `show-delay`       | No        | `number`                        | 500            | Specifies the number of milliseconds that should pass before showing the tooltip. |
-| `hideDelay`       | `hide-delay`       | No        | `number`                        | 500            | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
+| `showDelay`       | `show-delay`       | No        | `number`                        | 200            | Specifies the number of milliseconds that should pass before showing the tooltip. |
+| `hideDelay`       | `hide-delay`       | No        | `number`                        | 300            | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
 | `message`         | `message`          | No        | `string`                        | -              | Specifies a plain text as tooltip content.                                        |   
-
+| `sticky`(?)       | `sticky`           | No?       | `boolean`                       | `false`        | Specifies if the tooltip remains visible until the user closes it via the close button or `Esc` key.             | 
 
 **TODO**:
 - `tooltipDisabled`? `boolean` - specifies if the tooltip should not show when interacting with its target.
@@ -233,10 +234,11 @@ No specific implementation is needed.
 
 #### Slots
 
-| Name        | Description                           |
-| ----------- | ------------------------------------- |
-| `(default)` | Default slot for the tooltip content. |
-| `message`?  | Renders tooltip text message.         |
+| Name            | Description                                  |
+| --------------- | -------------------------------------------- |
+| `(default)`     | Default slot for the tooltip content.        |
+| `message`?      | Renders tooltip text message.                |
+| `close-button`? | Renders tooltip close button in sticky mode. |
 
 **TODO**:
 - Should a `message` slot be supported since there is already a `message` property?
