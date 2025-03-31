@@ -104,7 +104,7 @@ As an end-user I expect to be able to:
 3.1. End-User Experience 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2099-6961&t=rsl0Nc2sOadLFTnz-1)
 
 3.2. Developer Experience 
 #### Default initialization
