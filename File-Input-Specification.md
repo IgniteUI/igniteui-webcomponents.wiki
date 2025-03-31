@@ -6,7 +6,8 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Accessibility & ARIA Support](#aria-support)
-5. [References](#references)
+5. [Known Limitations](#limitations)
+6. [References](#references)
 
 ### Owned by
 **Team Name**: Product Design Team
@@ -163,7 +164,11 @@ The component uses proper ARIA attributes for invalid states and helper text con
 7. Allow customization of browse button text and "No file chosen" text.
 8. Corresponding styles, animations and interactions.
 
-## <a name='references'>5. References</a>
+## <a name='limitations'>5. Known Limitations</a>
+- The `Browse` button and `No file chosen` text is not localized automatically and should be provided via slots/placeholder binding in the consuming application.
+- Files cannot be set via the value property, only via the file picker dialog.
+
+## <a name='references'>6. References</a>
 
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 - https://material.io/components/text-fields
