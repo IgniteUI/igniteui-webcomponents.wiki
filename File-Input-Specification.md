@@ -106,7 +106,7 @@ The `igc-file-input` emits the following events:
 | ----------- | ------------------------------------------------------- | ------------------------------------------- |
 | `igcChange` | Emitted when the file input field changes its state.    | detail: value                               |
 | `igcInput`  | Emitted when the file input field receives input.       | detail: value                               |
-| `igcCancel` | Emitted when the file picker dialog is canceled.        | detail: { message: string, value: string }  |
+| `igcCancel` | Emitted when the file picker dialog is canceled.        | detail: value                               |
 
 ##### 3.1.4 Methods
 
