@@ -12,8 +12,10 @@
     - [Developer stories](#developer-stories)
   - [Functionality](#functionality)
     - [End-user experience](#end-user-experience)
+    - [Developer experience](#developer-experience)
       - [Anchor target](#anchor-target)
       - [Previous element target](#previous-element-target)
+      - [Text content with _message_ property](#text-content-with-message-property)
     - [Behaviors](#behaviors)
     - [Localization](#localization)
     - [Keyboard interactions](#keyboard-interactions)
@@ -40,7 +42,7 @@
 
 **Team Name**: Astrea + Design and Web Development
 
-**Developer name**: Riva Ivanova, Arkan Ahmedov
+**Developer name**: Arkan Ahmedov, Riva Ivanova
 
 **Designer name**:
 
@@ -60,6 +62,7 @@
 | ------: | ------------ | ---------- | ------------------------------------------------- |
 | 1       | Riva Ivanova | 2025-03-17 | Initial draft - user stories, API, test scenarios |
 | 1.1     | Riva Ivanova | 2025-03-20 | Updated draft specification                       |
+| 1.2     | Riva Ivanova | 2025-04-02 | Finalized specification                           |
 
 ## Overview
 
@@ -85,27 +88,12 @@ As an end-user, I expect to be able to:
 - hide the tooltip of an element when no longer hovering it with the mouse.
 - interact with the content of the tooltip.
 
-**TODO**:
-
-- sticky tooltip?
-- interactable tooltip? - should slotting focusable elements inside the tooltip be supported, i.e., should the next tab stop be the focusable element inside the tooltip? 
-- sticky mode `X` button is not focusable? closing the tooltip via keyboard can be achieved only via `Esc` key?
-
-> [!NOTE]
-> Should not be interactable/focusable according to ARIA
-> https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/#keyboardinteraction
-> States that the focus stays on the triggering element while the tooltip is displayed.
-
-
 ### Developer stories
 
 As a developer, I expect to be able to:
 
 - display a tooltip for a specific element when hovered with the mouse or focused with the <kbd>Tab</kbd> key.
 - hide the tooltip of a specific element when no longer interacting with it.
-
-**TODO**: should other show/hide triggers be supported like `click`/`keydown`/`igcEvent`?
-
 - manually show/hide the tooltip for a specific element without interacting with it.
 - specify the delay time of a tooltip before it is shown.
 - specify the delay time of a tooltip before it is hidden.
@@ -119,6 +107,8 @@ As a developer, I expect to be able to:
 ### End-user experience
 
 > [Design Hand-off](https://www.figma.com/design/6HS97pQmX6waDxvUTk6qph/branch/6acQhJ7xxEBXtuF54E2Fry/Tooltip-Handoff?m=auto&node-id=2049-680&t=YD8PHzd8qqh4bLpg-1)
+
+### Developer experience
 
 #### Anchor target
 
@@ -169,14 +159,35 @@ If no anchor is provided, the tooltip will consider the first preceding sibling 
 </p>
 ```
 
+#### Text content with _message_ property
+
+Text content can be provided via the `message` property.
+
+```html
+<igc-button>Hover me</igc-button>
+<igc-tooltip message="Congrats you've hovered the button!">
+</igc-tooltip>
+```
+
+Slotted content takes priority over the `message` property.
+
+```html
+<igc-button>Hover me</igc-button>
+<igc-tooltip message="I will be hidden.">
+  I will be shown!
+</igc-tooltip>
+```
+
 ### Behaviors
 
-- if the tooltip is invoked when a pointing cursor moves over the target element, then it remains open as long as the cursor is over the target or the tooltip.
-- when focusing the target via <kbd>Tab</kbd> key, the focus stays on the target element while the tooltip is displayed.
-- if the tooltip is invoked when the trigger element receives focus, then it is dismissed when it no longer has focus (onBlur).
-
-**TODO**:
-On initial open state, should the tooltip be closed after the `hideDelay` or remain open until an interaction is made? In Angular, the initial open state is achieved via the `showTooltip` method. It remains open until interacting with <u>its target</u> which closes the tooltip and reopens it again. Interacting with the tooltip itself has no effect.
+- If the tooltip is invoked when a pointing cursor moves over the target element, then it remains open as long as the cursor is over the target or the tooltip.
+- When focusing the target via <kbd>Tab</kbd> key, the focus stays on the target element while the tooltip is displayed.
+- If the tooltip is invoked when the trigger element receives focus, then it is dismissed when it no longer has focus (onBlur).
+- The tooltip cannot be focused. Its elements could not be focused as well. The elements within a tooltip are not focusable but the user can interact with them.
+- On initial open state, the tooltip does not close automatically after the number of milliseconds specified by `hideDelay`. The tooltip will remain open until interacting with it or its target.
+- When the tooltip is set as `sticky`:
+  - It renders a default close button (`X`).
+  - It can be closed only by clicking the close button or pressing the `Esc` key.
 
 ### Localization
 
@@ -207,13 +218,7 @@ No specific implementation is needed.
 | `showDelay`       | `show-delay`       | No        | `number`                        | 200            | Specifies the number of milliseconds that should pass before showing the tooltip. |
 | `hideDelay`       | `hide-delay`       | No        | `number`                        | 300            | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
 | `message`         | `message`          | No        | `string`                        | -              | Specifies a plain text as tooltip content.                                        |   
-| `sticky`(?)       | `sticky`           | No?       | `boolean`                       | `false`        | Specifies if the tooltip remains visible until the user closes it via the close button or `Esc` key.             | 
-
-**TODO**:
-- `tooltipDisabled`? `boolean` - specifies if the tooltip should not show when interacting with its target.
-
-> [!NOTE]
-> If the target is disabled, no events are emitted so the tooltip will not be shown by default.
+| `sticky`          | `sticky`           | No        | `boolean`                       | `false`        | Specifies if the tooltip remains visible until the user closes it via the close button or `Esc` key.             | 
 
 #### Methods
 
@@ -237,11 +242,13 @@ No specific implementation is needed.
 | Name            | Description                                  |
 | --------------- | -------------------------------------------- |
 | `(default)`     | Default slot for the tooltip content.        |
-| `message`?      | Renders tooltip text message.                |
-| `close-button`? | Renders tooltip close button in sticky mode. |
+| `close-button`  | Renders tooltip close button in sticky mode. |
 
-**TODO**:
-- Should a `message` slot be supported since there is already a `message` property?
+#### CSS Shadow Parts
+
+| Part   | Description                |
+| ------ | -------------------------- |
+|        |                            |
 
 ## Test scenarios
 
@@ -268,8 +275,13 @@ No specific implementation is needed.
 - should respect the `hideDelay` when invoking `hide()` method.
 - should respect the `showDelay`/`hideDelay` when invoking `toggle()` method.
 - should change the show/hide trigger via `showTriggers`/`hideTriggers` property.  
-- should change the show/hide trigger via `show-triggers`/`hide-triggers` attribute.  
-- should change the position of the tooltip based on the `placement` property.  
+- should change the show/hide trigger via `show-triggers`/`hide-triggers` attribute.
+- should render a default close button when in `sticky` mode.
+- hide triggers should not close the tooltip when in `sticky` mode.
+- should close the tooltip when in `sticky` mode by clicking the default close button. 
+- should close the tooltip when in `sticky` mode by pressing the `Esc` key.
+- should provide content via the `message` property.
+- slotted content takes priority over the `message` property.
 
 #### Behaviors
 
