@@ -32,15 +32,18 @@ Bozhidara Pachilova, Ivan Kitanov
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Bozhidara Pachilova                | 2025-03-10        | Initial draft                             |
 | 2       | Bozhidara Pachilova                | 2025-03-25        | Edited draft                              |
+| 3       | Bozhidara Pachilova                | 2025-04-02        | Edited draft                              |
 
 ## <a name='overview'>1. Overview</a>
-The `igc-date-range-picker` lets users select start and end dates by either typing in its input fields - one for start and one for end or by selecting a date range through a dropdown/dialog popup calendar view. The picker has two modes for displaying the date values - single and with two inputs. In single, the input is readonly and the date range cannot be edited by typing. The two inputs mode, on the other hand, allows typing to edit the start and end dates in separate `igc-date-time-input`s.
+The `igc-date-range-picker` lets users select start and end dates by either by selecting a date range through a dropdown/dialog popup calendar view or by  typing in its input fields - one for start and one for end. It can be customized to match app requirements with features like range restrictions, formats, data range selection, grouping the start and end values together and many more.
+
+The picker has two modes for displaying the date values - single and with two inputs. In single, the input is readonly and the date range cannot be edited by typing. The two inputs mode, on the other hand, allows typing to edit the start and end dates in separate `igc-date-time-input`s.
 (Note: typing in single input mode might be implemented in the future after adding the ability to edit a date range for the `igc-date-time-input`.
+
 
 ### Objectives
 Provide a web component that uses the `igc-calendar` to select a range value. The `igc-calendar` is opened either in an `igc-popover` for dropdown mode, or in an `igc-dialog` for dialog mode. The date values are editable by typing when the component uses two inputs as editors. In the single input mode, the values can only be updated through calendar selection.
-The value of the `igc-date-range-picker` is of type (Date | null)[]`, where the expected length is two and the first date represents a start date, and the second - the end date. (// TODO - or { start: Date | null, end: Date | null })
-
+The value of the `igc-date-range-picker` is of type { start: Date | null, end: Date | null}.
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
 > **End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?page-id=2002%3A88&node-id=2125-184806&viewport=280%2C-2112%2C0.27&t=Bhr9j0gpLuY46ZGR-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2125%3A184806&show-proto-sidebar=1)**
@@ -107,18 +110,25 @@ As an end-user I expect to be able to:
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2099-6961&t=rsl0Nc2sOadLFTnz-1)
 
 3.2. Developer Experience 
+#### Value type 
+````ts
+interface DateRange {
+  start: Date | null;
+  end: Date | null;
+}
+````
+
 #### Default initialization
 
 ```html
 <igc-date-range-picker label-start="Start label" label-end="End label" }}"></igc-date-range-picker>
 ```
 
-#### With initial value through attribute
+#### With initial value through attribute - // TODO?
 {"start": "2025-03-25T00:00:00Z", "end": "2025-03-26T00:00:00Z"}
 ```html
-<igc-date-range-picker value="{"start": "2025-03-25T00:00:00Z", "end": "2025-03-26T00:00:00Z"}"></igc-date-range-picker>
+<igc-date-range-picker value="2025-03-25T00:00:00Z, 2025-03-26T00:00:00Z"></igc-date-range-picker>
 ```
-
 
 #### Display and input formats
 ```html
@@ -137,18 +147,26 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 ```
 
 3.3. Behaviors
-// TODO
-1. Selecting a single date from the calendar - this date becomes both start and end date of the selected range; both inputs are filled with it.
-- igcChange is emitted; start and end are the same date;
-2. Selecting two different dates from the calendar - earlier date becomes start date and later date becomes end; both inputs are filled with them.
-- igcChange is emitted; start and end are different dates;
-3. Clearing the inputs
-- igcChange is emitted; start and end are null (detail is [null, null]/{ start: null, end: null });
-4. Both inputs are initially empty. One of them - the start date, is filled by typing. 
-- igcInput is emitted; the detail is [dateValue, null]/{ start: null, end: null });  (//TODO)
-- On losing focus of the input igcChange is fired
+1. Clearing the inputs
+- igcChange is emitted; start and end are null (detail is { start: null, end: null });
+2. IgcChange event emitting when selecting
+- In dropdown mode:
+ * on selecting the first date, igcChange is emitted; start and end are the same date; (detail is { start: startDate, end: startDate});
+ * on selecting a second date, igcChange is emitted again; (detail is { start: startDate, end: endDate});
+- In dialog mode:
+ * igcChange is only emitted on pressing the "Done" button.
+ 3. The inputs value updating while selecting:
+ - In dropdown mode, the input(s) start and end value are immediately reflected with selection
+ - In dialog mode, the input(s) start and end value are immediately reflected with selection. If the "Cancel" button is pressed, the values are reverted back.
+4. Both inputs are initially empty. One of them - the start date, is filled by typing (dropdown mode). 
+ - igcInput is emitted; the detail is { start: dateValue, end: null });  
+ - On losing focus of the input igcChange is fired; detail is { start: dateValue, end: null });
+5. In validation scenarios when there are two inputs, both of them should reflect the form state, i.e. if the date-range-picker is invalid, both inputs should be in the invalid state.
 
 3.3. Globalization/Localization 
+The following strings should be exposed for localisation:
+- The "to" separator between two inputs
+- The predefined ranges chips text
 
 3.4. Keyboard Navigation
 
@@ -158,7 +176,7 @@ As long as focus is within parts of the date range picker component:
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | <kbd>Escape</kbd> | If the picker is shown closes the picker and returns focus to the input part. Otherwise it is a no-op |
 
-When any of the input parts of the component is focused: (//TODO - revise once the number and type of inputs is clear)
+When any of the input parts of the component is focused:
 
 | Key combination                              | Description                                                                                                                           |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -177,7 +195,6 @@ When any of the input parts of the component is focused: (//TODO - revise once t
 described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#behaviors) of the calendar specification.**
 
 3.5. API
-// TODO: 
 
 ### Options
 
@@ -187,7 +204,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `mode`                   | `mode`                       | No        | `'dropdown' \| 'dialog'`     | `dropdown`                  | Whether to display the calendar picker in a dropdown or a modal dialog                               |
 | `keepOpenOnSelect`       | `keep-open-on-select`        | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open on selection                                         |
 | `keepOpenOnOutsideClick` | `keep-open-on-outside-click` | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open when clicking outside of it                          |
-| `value`                  | `value`                      | No        | //TODO                       | -                           | The value of the component                                                                           |
+| `value`                  | `value`                      | No        |  `DateRange`                  | The value of the component                                                                       |
 | `min`                    | `min`                        | No        | `Date`                       | -                           | The minimum start value required for the component to remain valid                                         |
 | `max`                    | `max`                        | No        | `Date`                       | -                           | The maximum end value allowed for the component to remain valid                                          |
 | `required`               | `required`                   | Yes       | `boolean`                    | `false`                     | Makes the component required in a form context                                                       |
@@ -216,6 +233,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                            |
 | `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                              |
 | `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings` | -                           | Resource strings for localization of the calendar picker                                             |
+| `usePredefinedRanges`        | -                        | No        | `boolean` | -                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
+
 
 ### Methods
 
@@ -239,9 +258,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | igcInput   | No          | Emitted when typing in the input part(s) of the component |
 
 ### Slots
-
-//TODO
-
+// TODO: which slots should be exposed as separate for the start and end inputs
 | Name               | Description                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------ |
 | separator          | Renders the separator element between the two inputs                                                         |
@@ -249,8 +266,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | prefix-start       | Renders content before the start input (two inputs)                                                          |
 | prefix-end         | Renders content before the end input (two inputs)                                                            |
 | clear-icon         | Renders a clear icon template                                                                                |
-| calendar-icon      | Renders the icon/content for the calendar picker (applied to both inputs in two inputs mode) (//TODO?)       |
-| calendar-icon-open | Renders the icon/content for the picker in open state (applied to both inputs in two inputs mode) (//TODO?)  |
+| calendar-icon      | Renders the icon/content for the calendar picker (applied to both inputs in two inputs mode)                 |
+| calendar-icon-open | Renders the icon/content for the picker in open state (applied to both inputs in two inputs mode)            |
 | suffix             | Renders content after the input (single input)                                                               |
 | suffix-start       | Renders content after the start input (two inputs)                                                           |
 | suffix-end         | Renders content after the end input (two inputs)                                                             |
@@ -277,7 +294,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 - should be successfully initialized in the DOM (defined and rendered).
 - should not set an invalid date range as a value
-- should be successfully initialized with an initial value //TODO?
+- should be successfully initialized with an initial value 
 - should be successfully initialized in open state in dropdown mode
 - should be successfully initialized in open state in dialog mode
 - should pass automated WAI-ARIA tests in closed state
@@ -302,7 +319,13 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 #### Interactions
 - Verify the above listed key combinations work as expected.
-// TODO
+- should select a single date in dropdown mode and emit igcChange 
+- should select a range of dates in dropdown mode and emit igcChange
+- should select a range of dates in dialog mode and emit igcChange when done is clicked
+- should not emit igcChange when cancel is clicked and the value should be the initial value (dialog mode)
+- should emit or not igcInput according to nonEditable property
+- should show/hide the calendar on clicking the toggle icon in dropdown & dialog mode & emit the open/close events
+- should show the calendar on clicking the input in dialog mode and emit the open/close events
 
 #### Form integration
 
@@ -353,6 +376,8 @@ In the POC phase, the approach to slot the two inputs like:
  was tested, but discarded.
 There are potentially two approaches. First is to create such a wrapper component for the `igc-date-time-input` and pass properties to it. This would allow defining the needed icons, however, comes with the overhead of setting all properties through an additional layer.
 Second might be to slot `igc-date-time-input`s directly and possibly hook into a lifecycle method to "enforce" the toggle and clear icons, which might not be a best practice either.
+
+The inputs will be rendered by the component and can be customized through properties - such as labelStart, labelEnd, etc.
 
 |Assumptions | Limitation Notes|
 |--|--|
