@@ -63,6 +63,7 @@
 | 1       | Riva Ivanova | 2025-03-17 | Initial draft - user stories, API, test scenarios |
 | 1.1     | Riva Ivanova | 2025-03-20 | Updated draft specification                       |
 | 1.2     | Riva Ivanova | 2025-04-02 | Finalized specification                           |
+| 1.3     | Riva Ivanova | 2025-04-07 | Updated API, ARIA and test scenarios              |
 
 ## Overview
 
@@ -210,7 +211,7 @@ No specific implementation is needed.
 | `open`            | `open`             | Yes       | `boolean`                       | `false`        | Whether the tooltip is shown.                                              |
 | `disableArrow`    | `disable-arrow`    | Yes       | `boolean`                       | `false`        | Whether to disable the rendering of the arrow indicator for the tooltip.   |
 | `inline`          | `inline`           | Yes       | `boolean`                       | `false`        | Improves positioning for inline based elements, such as links.             |
-| `offset`          | `offset`           | No        | `number`                        | `6`            | The offset of the tooltip from the anchor.                                 |
+| `offset`          | `offset`           | No        | `number`                        | `6`            | The offset of the tooltip from the anchor in pixels.                      |
 | `placement`       | `placement`        | No        | `IgcPlacement`                  | `top`          | Where to place the floating element relative to the parent anchor element. |
 | `anchor`          | `anchor`           | No        | `string \| Element`             | -              | An element instance or an IDREF to use as the anchor for the tooltip.      |
 | `showTriggers`    | `show-triggers`    | No        | `string`                        | `pointerenter` | Which event triggers will show the tooltip. Expects a comma separate string of different event triggers.      |
@@ -222,11 +223,11 @@ No specific implementation is needed.
 
 #### Methods
 
-| Name      | Type signature         | Description                                                                                           |
-| --------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| `show`    | `(): Promise<boolean>` | Shows the tooltip if not already shown after the amount of ms specified by the `showDelay` property.  |
-| `hide`    | `(): Promise<boolean>` | Hides the tooltip if not already hidden after the amount of ms specified by the `hideDelay` property. |
-| `toggle`  | `(): Promise<boolean>` | Toggles between shown/hidden state after the amount of ms specified by `showDelay`/`hideDelay`.       |
+| Name      | Type signature         | Description                              |
+| --------- | ---------------------- | ---------------------------------------- |
+| `show`    | `(): Promise<boolean>` | Shows the tooltip if not already shown.  |
+| `hide`    | `(): Promise<boolean>` | Hides the tooltip if not already hidden. |
+| `toggle`  | `(): Promise<boolean>` | Toggles between shown/hidden state.      |
 
 #### Events
 
@@ -271,9 +272,9 @@ No specific implementation is needed.
 - should set target via `anchor` propety by providing an Element.
 - should show/hide the arrow via the `disableArrow` property.
 - should show/hide the arrow via the `disable-arrow` attribute.
-- should respect the `showDelay` when invoking `show()` method.
-- should respect the `hideDelay` when invoking `hide()` method.
-- should respect the `showDelay`/`hideDelay` when invoking `toggle()` method.
+- should show the tooltip via `show()` method.
+- should hide the tooltip via `hide()` method.
+- should toggle between shown/hidden state via `toggle()` method.
 - should change the show/hide trigger via `showTriggers`/`hideTriggers` property.  
 - should change the show/hide trigger via `show-triggers`/`hide-triggers` attribute.
 - should render a default close button when in `sticky` mode.
@@ -299,7 +300,7 @@ No specific implementation is needed.
 
 **role**: tooltip
 
-**aria-hidden**: updated depending on whether the tooltip is visible or not
+**inert**: updated depending on whether the tooltip is visible or not
 
 **aria-atomic**: true
 
