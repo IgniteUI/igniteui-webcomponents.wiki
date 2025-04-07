@@ -112,7 +112,7 @@ As an end-user I expect to be able to:
 3.2. Developer Experience 
 #### Value type 
 ````ts
-interface DateRange {
+interface DateRangeValue {
   start: Date | null;
   end: Date | null;
 }
@@ -164,9 +164,23 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 5. In validation scenarios when there are two inputs, both of them should reflect the form state, i.e. if the date-range-picker is invalid, both inputs should be in the invalid state.
 
 3.3. Globalization/Localization 
-The following strings should be exposed for localisation:
+The following strings should be exposed for localization:
 - The "to" separator between two inputs
-- The predefined ranges chips text
+- The "Cancel" and "Done" buttons of the calendar dialog.
+- The predefined ranges chips labels
+- The resource strings of the calendar
+
+i.e.
+```ts
+export interface IgcDateRangePickerResourceStrings {
+  separator: string;
+  done: string;
+  cancel: string;
+  last7Days: string;
+  last30Days: string;
+  //..
+}
+```
 
 3.4. Keyboard Navigation
 
@@ -204,7 +218,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `mode`                   | `mode`                       | No        | `'dropdown' \| 'dialog'`     | `dropdown`                  | Whether to display the calendar picker in a dropdown or a modal dialog                               |
 | `keepOpenOnSelect`       | `keep-open-on-select`        | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open on selection                                         |
 | `keepOpenOnOutsideClick` | `keep-open-on-outside-click` | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open when clicking outside of it                          |
-| `value`                  | `value`                      | No        |  `DateRange`                  | The value of the component                                                                       |
+| `value`                  | `value`                      | No        |  `DateRangeValue`                  | The value of the component                                                                       |
 | `min`                    | `min`                        | No        | `Date`                       | -                           | The minimum start value required for the component to remain valid                                         |
 | `max`                    | `max`                        | No        | `Date`                       | -                           | The maximum end value allowed for the component to remain valid                                          |
 | `required`               | `required`                   | Yes       | `boolean`                    | `false`                     | Makes the component required in a form context                                                       |
@@ -225,15 +239,16 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `weekStart`              | `week-start`                 | No        | `typed string`               | `sunday`                    | Sets the start day of the week                                                                       |
 | `showWeekNumbers`        | `show-week-numbers`          | Yes       | `boolean`                    | `false`                     | Whether to show the number of the week in the calendar days view                                     |
 | `hideOutsideDays`        | `hide-outside-days`          | Yes       | `boolean`                    | `false`                     | Whether to show dates that do not belong to the current month                                        |
-| `hideHeader`             | `hide-header`                | No?       | `boolean`                    | `false`                     | Whether to show the calendar header. Applicable only in **dialog** mode                              |
+| `hideHeader`             | `hide-header`                | Yes       | `boolean`                    | `false`                     | Whether to show the calendar header. Applicable only in **dialog** mode                              |
 | `headerOrientation`      | `header-orientation`         | Yes       | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align the calendar header vertically or horizontally. Applicable only in **dialog** mode. |
 | `orientation`            | `orientation`                | No        | `'vertical' \| 'horizontal'` | `horizontal`                | Whether to align multiple months horizontally or vertically                                          |
-| `visibleMonths`          | `visible-months`             | No        | `number`                     | `2`                         | The number of months to show in the calendar days view                                               |
+| `visibleMonths`          | `visible-months`             | No        | `number`                     | `1` \| `2`                         | The number of months to show in the calendar days view                                               |
 | `disabledDates`          | -                            | No        | `DateRangeDescriptor[]`      | -                           | The disabled dates for the calendar picker                                                           |
 | `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                            |
 | `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                              |
-| `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings` | -                           | Resource strings for localization of the calendar picker                                             |
-| `usePredefinedRanges`        | -                        | No        | `boolean` | -                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
+| `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings & IgcDateRangePickerResourceStrings` |                        | Resource strings for localization of the date-range picker and the calendar                                            |
+| `usePredefinedRanges`        | -                        | Yes       | `boolean` | -                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
+| `twoInputs`        | -                                  | Yes     | `boolean` | -                | Indicates whether the picker should use two inputs to display and edit the date range                                             |
 
 
 ### Methods
@@ -258,7 +273,6 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | igcInput   | No          | Emitted when typing in the input part(s) of the component |
 
 ### Slots
-// TODO: which slots should be exposed as separate for the start and end inputs
 | Name               | Description                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------ |
 | separator          | Renders the separator element between the two inputs                                                         |
@@ -266,8 +280,14 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | prefix-start       | Renders content before the start input (two inputs)                                                          |
 | prefix-end         | Renders content before the end input (two inputs)                                                            |
 | clear-icon         | Renders a clear icon template                                                                                |
+| clear-icon-start   | Renders a clear icon template for the start input (two inputs)                                               |
+| clear-icon-end     | Renders a clear icon template for the end input (two inputs)                                                  |
 | calendar-icon      | Renders the icon/content for the calendar picker (applied to both inputs in two inputs mode)                 |
+| calendar-icon-start| Renders the icon/content for the calendar picker for the start input (two inputs)                            |
+| calendar-icon-end  | Renders the icon/content for the calendar picker for the end input (two inputs)                               |
 | calendar-icon-open | Renders the icon/content for the picker in open state (applied to both inputs in two inputs mode)            |
+| calendar-icon-open-start | Renders the icon/content for the picker in open state for the start input (two inputs)                 |
+| calendar-icon-open-end   | Renders the icon/content for the picker in open state for the end input (two inputs)                    |
 | suffix             | Renders content after the input (single input)                                                               |
 | suffix-start       | Renders content after the start input (two inputs)                                                           |
 | suffix-end         | Renders content after the end input (two inputs)                                                             |
