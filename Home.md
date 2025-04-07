@@ -34,6 +34,7 @@
 * [Tabs](./Tabs-Specification)
 * [Tile Manager](./Tile-Manager-Specification)
 * [Toggle](./Toggle-Specification)
+* [Tooltip](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Tooltip)
 * [Tree](./Tree-Specification)
 
 ### Documentation and Tooling
