@@ -2,7 +2,6 @@
 
 - [Tooltip specification](#tooltip-specification)
   - [Owned By](#owned-by)
-    - [Requires approval from](#requires-approval-from)
     - [Signed off by](#signed-off-by)
     - [Revision history](#revision-history)
   - [Overview](#overview)
