@@ -46,15 +46,11 @@
 
 **Designer name**:
 
-### Requires approval from
-
-- [ ] Radoslav Karaivanov | Date:
-- [ ] Svilen Dimchevski | Date:
-
 ### Signed off by
 
+- [ ] Radoslav Karaivanov | Date:
 - [ ] Radoslav Mirchev | Date:
-- [ ] Damyan Petev | Date:
+- [ ] Svilen Dimchevski | Date:
 
 ### Revision history
 
