@@ -44,7 +44,7 @@
 
 **Developer name**: Arkan Ahmedov, Riva Ivanova
 
-**Designer name**:
+**Designer name**: Diana Koleva, Dilyana Yarabanova
 
 ### Signed off by
 
