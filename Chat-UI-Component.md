@@ -11,7 +11,7 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**CodeX Team**
 
 **Developer Name**
 
@@ -22,8 +22,8 @@
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Product Owner Radoslav Mirchev | Date: 
+- [ ] Platform Architect Radoslav Karaivanov| Date: 
 
 ## Revision History
 
