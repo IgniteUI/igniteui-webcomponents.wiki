@@ -102,7 +102,7 @@ As a developer, I expect to be able to:
 
 ### End-user experience
 
-> [Design Hand-off](https://www.figma.com/design/6HS97pQmX6waDxvUTk6qph/branch/6acQhJ7xxEBXtuF54E2Fry/Tooltip-Handoff?m=auto&node-id=2049-680&t=YD8PHzd8qqh4bLpg-1)
+> [Design Hand-off](https://www.figma.com/design/6HS97pQmX6waDxvUTk6qph/Tooltip-Handoff?m=auto&node-id=3023-2&t=T7BncfHz3cqWHxmL-1)
 
 ### Developer experience
 
