@@ -39,7 +39,7 @@
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
-#### Core chatting functionality
+#### Core chatting experience
 1. Message Input & Sending
 - Users can type text in the input field.
 - Pressing “Enter” or clicking “Send” emits a message-send event with the correct payload.
@@ -64,8 +64,30 @@
 - The component supports keyboard navigation (e.g., input focus, emoji picker access).
 - ARIA roles and labels are used where appropriate (e.g., role="log" for the message list).
 
+#### Enhanced chatting experience
+1. File Attachment Support
+- The user can select and attach a file (e.g., image, document, etc.).
+- The selected file appears as a visual preview (e.g., thumbnail or icon).
+- A file-upload event is emitted or file is automatically uploaded depending on implementation.
+2. Message Formatting
+- Supports bold, italic, code, lists, and links.
+- Formatting is preserved in both sent and received messages.
+- Injection attacks (e.g., script tags) are sanitized.
+3. Message Status (Pending, Sent, Delivered, Read)
+- The component visually shows message status (icons or labels).
+- Developers can update message status dynamically (e.g., via setMessageStatus() or similar API).
+4. Avatars
+- Developers can pass user avatar URLs.
+- Messages show avatars alongside usernames (optional for current user).
+5. Emojis
+- Users can open an emoji picker and insert emojis into messages.
+- Emojis are rendered properly inline in the message bubble.
+6. Answer Suggestions
+- Quick reply buttons appear when suggestions are passed via a prop or event.
+- Clicking/tapping a suggestion sends the associated text as a message.
+
 #### General
-1. The component should adapts its layout and appearance to different screen sizes (desktop, tablet, mobile).
+1. The component adapts its layout and appearance to different screen sizes (desktop, tablet, mobile).
 2. The component handles unexpected input gracefully (e.g., empty messages, invalid file types).
 3. No console errors or memory leaks during use.
 4. Unit and/or integration tests are written for each feature.
