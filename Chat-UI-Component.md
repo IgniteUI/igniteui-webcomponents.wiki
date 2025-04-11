@@ -29,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| 1       | Galina Edinakova  | April 11, 2025 | Initial User and Developer Stories |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -39,10 +39,36 @@
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
+#### Core chatting functionality
+1. Message Input & Sending
+- Users can type text in the input field.
+- Pressing “Enter” or clicking “Send” emits a message-send event with the correct payload.
+- The message appears instantly in the chat window once sent.
+2. Message List Rendering
+- Messages are displayed chronologically.
+- The sender's name, avatar (if available), and timestamp are shown.
+- Messages from the current user are styled/aligned differently from others.
+3. Real-Time Messaging
+- New incoming messages from a backend are rendered automatically.
+- The chat scrolls to the latest message when a new message is received.
+4. Typing Indicator
+- A typing indicator appears when another user is typing.
+- The typing indicator disappears after a set timeout or when a message is sent.
+5. Basic Styling Customization
+- Developers can customize colors and fonts using CSS variables or exposed parts.
+- The component respects inherited themes or accepts a theme config object.
+6. Lifecycle & Events
+- The component fires lifecycle events (message-send, message-received, user-typing) for backend integration.
+- All events include sufficient payloads (e.g., sender info, timestamp, content).
+7. Accessibility
+- The component supports keyboard navigation (e.g., input focus, emoji picker access).
+- ARIA roles and labels are used where appropriate (e.g., role="log" for the message list).
 
-1.
-2.
-3.
+#### General
+1. The component should adapts its layout and appearance to different screen sizes (desktop, tablet, mobile).
+2. The component handles unexpected input gracefully (e.g., empty messages, invalid file types).
+3. No console errors or memory leaks during use.
+4. Unit and/or integration tests are written for each feature.
 ...
 
 ## <a name='user-stories'>2. User Stories</a>
