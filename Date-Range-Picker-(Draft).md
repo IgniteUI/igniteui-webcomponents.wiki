@@ -46,7 +46,7 @@ Provide a web component that uses the `igc-calendar` to select a range value. Th
 The value of the `igc-date-range-picker` is of type { start: Date | null, end: Date | null}.
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
-> **End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?page-id=2002%3A88&node-id=2125-184806&viewport=280%2C-2112%2C0.27&t=Bhr9j0gpLuY46ZGR-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2125%3A184806&show-proto-sidebar=1)**
+> **End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?node-id=2110-34626&t=ARtBKtihhvmG85KO-1)**
 
 ### Acceptance criteria 
 The `igc-date-range-picker` must:
@@ -105,7 +105,7 @@ As an end-user I expect to be able to:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
-> ** End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?page-id=2002%3A88&node-id=2125-184806&viewport=280%2C-2112%2C0.27&t=Bhr9j0gpLuY46ZGR-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2125%3A184806&show-proto-sidebar=1)
+> ** End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?node-id=2110-34626&t=ARtBKtihhvmG85KO-1)
 
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2099-6961&t=rsl0Nc2sOadLFTnz-1)
 
