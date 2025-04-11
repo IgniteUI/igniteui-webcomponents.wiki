@@ -82,15 +82,28 @@
 5. Emojis
 - Users can open an emoji picker and insert emojis into messages.
 - Emojis are rendered properly inline in the message bubble.
-6. Answer Suggestions
+6. URL & File Preview
+- When a user pastes a URL, a preview card (title, image, description) is displayed.
+- Uploaded files (e.g., images) are shown as thumbnails.
+- Links in messages open in a new tab securely (target="_blank" rel="noopener").
+7. Answer Suggestions
 - Quick reply buttons appear when suggestions are passed via a prop or event.
 - Clicking/tapping a suggestion sends the associated text as a message.
+8. Notifications
+- The component fires an event (message-notification) when a new message is received and the chat is not focused.
+- If enabled, the component shows browser or in-app notifications.
+9. Group Chat Support
+- Multiple users' messages are distinguishable by name and avatar.
+- The component optionally displays a participants list or active users indicator.
 
 #### General
 1. The component adapts its layout and appearance to different screen sizes (desktop, tablet, mobile).
-2. The component handles unexpected input gracefully (e.g., empty messages, invalid file types).
-3. No console errors or memory leaks during use.
-4. Unit and/or integration tests are written for each feature.
+2. Localization (i18n)
+- All UI strings (e.g., “Send”, “Typing…”, timestamps) are localizable.
+- The component supports both LTR and RTL text directions.
+3. The component handles unexpected input gracefully (e.g., empty messages, invalid file types).
+4. No console errors or memory leaks during use.
+5. Unit and/or integration tests are written for each feature.
 ...
 
 ## <a name='user-stories'>2. User Stories</a>
