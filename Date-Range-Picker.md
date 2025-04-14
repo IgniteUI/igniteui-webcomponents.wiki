@@ -31,8 +31,7 @@ Bozhidara Pachilova, Ivan Kitanov
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Bozhidara Pachilova                | 2025-03-10        | Initial draft                             |
-| 2       | Bozhidara Pachilova                | 2025-03-25        | Edited draft                              |
-| 3       | Bozhidara Pachilova                | 2025-04-02        | Edited draft                              |
+| 2       | Bozhidara Pachilova                | 2025-04-14        | Spec ready for review                     |
 
 ## <a name='overview'>1. Overview</a>
 The `igc-date-range-picker` lets users select start and end dates by either by selecting a date range through a dropdown/dialog popup calendar view or by  typing in its input fields - one for start and one for end. It can be customized to match app requirements with features like range restrictions, formats, data range selection, grouping the start and end values together and many more.
@@ -43,7 +42,8 @@ The picker has two modes for displaying the date values - single and with two in
 
 ### Objectives
 Provide a web component that uses the `igc-calendar` to select a range value. The `igc-calendar` is opened either in an `igc-popover` for dropdown mode, or in an `igc-dialog` for dialog mode. The date values are editable by typing when the component uses two inputs as editors. In the single input mode, the values can only be updated through calendar selection.
-The value of the `igc-date-range-picker` is of type { start: Date | null, end: Date | null}.
+The value of the `igc-date-range-picker` is of type `DateRangeValue` - `{ start: Date | null, end: Date | null}`.
+
 Reference specifications: [Calendar](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification), [Date Time Input](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Date-Time-Input), [Dialog](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Dialog)
 
 > **End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?node-id=2110-34626&t=ARtBKtihhvmG85KO-1)**
@@ -83,7 +83,7 @@ As a developer I expect to be able to:
 - set the day that weeks would start in the calendar picker
 - set whether to show/hide week numbers in the calendar picker
 - set special/disabled dates in the calendar picker
-- set the number of months rendered in the calendar picker
+- show a single or two months in the calendar picker
 - set the formatting and localization of dates and elements in the calendar picker
 - listen and react to user interactions through events on the component
 - opt in to show buttons allowing to choose among a predefined set of ranges, such as last week, last month, etc.
@@ -118,16 +118,23 @@ interface DateRangeValue {
 }
 ````
 
+#### Custom (predefined) date range type
+````ts
+interface CustomDateRange {
+  label: string;
+  dateRange: DateRangeValue;
+}
+````
+
 #### Default initialization
 
 ```html
-<igc-date-range-picker label-start="Start label" label-end="End label" }}"></igc-date-range-picker>
+<igc-date-range-picker label-start="Start label" label-end="End label"></igc-date-range-picker>
 ```
 
-#### With initial value through attribute - // TODO?
-{"start": "2025-03-25T00:00:00Z", "end": "2025-03-26T00:00:00Z"}
+#### With initial value through attribute
 ```html
-<igc-date-range-picker value="2025-03-25T00:00:00Z, 2025-03-26T00:00:00Z"></igc-date-range-picker>
+<igc-date-range-picker value="{"start":"2025-04-13T21:00:00.000Z","end":"2025-04-14T21:00:00.000Z"}"></igc-date-range-picker>
 ```
 
 #### Display and input formats
@@ -148,20 +155,22 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 
 3.3. Behaviors
 1. Clearing the inputs
-- igcChange is emitted; start and end are null (detail is { start: null, end: null });
+- on losing focus, igcChange is emitted; start and end are null (detail is { start: null, end: null }); (for both two and single inputs mode)
+- if the control is readOnly, clicking the clear icon should not clear the value
 2. IgcChange event emitting when selecting
 - In dropdown mode:
  * on selecting the first date, igcChange is emitted; start and end are the same date; (detail is { start: startDate, end: startDate});
  * on selecting a second date, igcChange is emitted again; (detail is { start: startDate, end: endDate});
 - In dialog mode:
  * igcChange is only emitted on pressing the "Done" button.
- 3. The inputs value updating while selecting:
+ 3. The inputs value updating while selecting from the calendar:
  - In dropdown mode, the input(s) start and end value are immediately reflected with selection
  - In dialog mode, the input(s) start and end value are immediately reflected with selection. If the "Cancel" button is pressed, the values are reverted back.
 4. Both inputs are initially empty. One of them - the start date, is filled by typing (dropdown mode). 
  - igcInput is emitted; the detail is { start: dateValue, end: null });  
  - On losing focus of the input igcChange is fired; detail is { start: dateValue, end: null });
 5. In validation scenarios when there are two inputs, both of them should reflect the form state, i.e. if the date-range-picker is invalid, both inputs should be in the invalid state.
+6. When checking for min/max value validation constraints (rangeUnderflow/rangeOverflow), both the start and end dates are checked to be less/greater than the applied min/max value. The control is invalid if any of the start/end values do not satisfy the condition.
 
 3.3. Globalization/Localization 
 The following strings should be exposed for localization:
@@ -218,7 +227,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `mode`                   | `mode`                       | No        | `'dropdown' \| 'dialog'`     | `dropdown`                  | Whether to display the calendar picker in a dropdown or a modal dialog                               |
 | `keepOpenOnSelect`       | `keep-open-on-select`        | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open on selection                                         |
 | `keepOpenOnOutsideClick` | `keep-open-on-outside-click` | Yes       | `boolean`                    | `false`                     | Whether the calendar picker should be kept open when clicking outside of it                          |
-| `value`                  | `value`                      | No        |  `DateRangeValue`                  | The value of the component                                                                       |
+| `value`                  | `value`                      | No        |  `DateRangeValue`            | `{ start: null; end: null }`      | The value of the component                                                                       |
 | `min`                    | `min`                        | No        | `Date`                       | -                           | The minimum start value required for the component to remain valid                                         |
 | `max`                    | `max`                        | No        | `Date`                       | -                           | The maximum end value allowed for the component to remain valid                                          |
 | `required`               | `required`                   | Yes       | `boolean`                    | `false`                     | Makes the component required in a form context                                                       |
@@ -247,9 +256,9 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `specialDates`           | -                            | No        | `DateRangeDescriptor[]`      | -                           | The special dates for the calendar picker                                                            |
 | `activeDate`             | `active-date`                | No        | `Date`                       | The current date if not set | Sets the date which is shown in view and is highlighted                                              |
 | `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings & IgcDateRangePickerResourceStrings` |                        | Resource strings for localization of the date-range picker and the calendar                                            |
-| `usePredefinedRanges`        | -                        | Yes       | `boolean` | -                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
-| `twoInputs`        | -                                  | Yes     | `boolean` | -                | Indicates whether the picker should use two inputs to display and edit the date range                                             |
-
+| `useTwoInputs`        | `use-two-inputs`                               | Yes     | `boolean` | `false`                | Indicates whether the picker should use two inputs to display and edit the date range                                             |
+| `usePredefinedRanges`        | `use-predefined-ranges`                        | Yes       | `boolean` | `false`                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
+| `customRanges`        | `use-predefined-ranges`                        | No   | `CustomDateRange[]` | `[]`                |  Renders chips with custom ranges based on the elements of the array.                                             |
 
 ### Methods
 
@@ -259,7 +268,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `hide`              | `(): void`                                                                                                   | Hides the component picker                                                                               |
 | `toggle`            | `(): void`                                                                                                   | Toggles between the open state of the picker                                                             |
 | `clear`             | `(): void`                                                                                                   | Clears the input parts of the component of any user input                                                 |
-| `select`            | `(startDate: Date, endDate?: Date): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no endDate is passed, range is 1 day (only startDate)                                                 |
+| `select`            | `(value: DateRangeValue | null): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no end value is passed for the DateRangeValue, range is 1 day (only startDate)                                                 |
 | `setCustomValidity` | `(message: string): void`                                                                                    | Sets a custom validation message. As long as `message` is not empty, the component is considered invalid |
 
 ### Events
@@ -325,9 +334,13 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 - should set value through attribute correctly in case the date values are valid ISO 8601 strings
 - should show/hide the picker based on the value of the **open** attribute
+- should keep the calendar selection and input values on changing the mode
+- should keep the calendar selection and input values on changing to two inputs and back to single
+- should set the active date of the calendar to the start of the range
 - should keep the picker open when **keepOpenOnOutsideClick** is enabled and a click if fired outside of the component
 - should keep the picker open when **keepOpenOnSelect** is enabled and a selection is made in the calendar picker
-- should not allow to modify the value through selection or typing when readOnly is true
+- should not allow to modify the value through selection or typing when `readOnly` is true
+- should modify value only through calendar selection and not input when `nonEditable` is true
 - should set properties of the calendar correctly
 - should set properties of the input(s) correctly
 - should set and render UI for a predefined set of ranges to select
@@ -335,7 +348,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 #### Methods and events
 - Verify all API methods are invoked correctly and achieve their purpose.
-- Veridy all events are emitted correctly.
+- Verify all events are emitted correctly.
 
 #### Interactions
 - Verify the above listed key combinations work as expected.
@@ -346,9 +359,15 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 - should emit or not igcInput according to nonEditable property
 - should show/hide the calendar on clicking the toggle icon in dropdown & dialog mode & emit the open/close events
 - should show the calendar on clicking the input in dialog mode and emit the open/close events
+- should swap the selected dates after input & on losing focus if the end is earlier than the start
+
+#### Predefined range values
+- should not render any chips when usePredefinedRanges is false and there are no custom ranges added
+- should render all predefined ranges and content in the actions slot
+- should emit igcChange when the chips are clicked
+- should render only custom chips, when usePredefinedRanges is false
 
 #### Form integration
-
 - should be form associated
 - should not participate in form submission if the value is empty/invalid
 - should participate in form submission if there is a value and the value adheres to the validation constraints
@@ -359,6 +378,14 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 - should enforce max value constraint
 - should invalidate the component if a disabled date is typed it in any of the inputs
 - should enforce custom constraint
+
+#### Localization
+- should use the value of inputFormat for displayFormat, if it is not defined
+- should default inputFormat to whatever Intl.DateTimeFormat returns for the current locale
+- should properly set displayFormat to the set of predefined formats - `'short', 'medium', 'long', 'full'`
+- should expose the default strings for localization
+- should update the masked value with the locale - single input
+- should set the mask of the single input per the display format (like dd/MM/yyyy - dd/MM/yyyy)
 
 #### Validation
 - should render validation slots
