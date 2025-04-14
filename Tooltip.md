@@ -221,7 +221,7 @@ No specific implementation is needed.
 
 | Name      | Type signature         | Description                              |
 | --------- | ---------------------- | ---------------------------------------- |
-| `show`    | `(): Promise<boolean>` | Shows the tooltip if not already shown.  |
+| `show`    | `(target?: Element): Promise<boolean>` | Shows the tooltip if not already shown. If a target is provided, sets it as a transient anchor. |
 | `hide`    | `(): Promise<boolean>` | Hides the tooltip if not already hidden. |
 | `toggle`  | `(): Promise<boolean>` | Toggles between shown/hidden state.      |
 
