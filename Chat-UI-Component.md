@@ -118,9 +118,23 @@
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+#### Core chatting functionality
+- As a user, I want to be able to send text messages so that I can communicate with others in real-time.
+- As a user, I want to see messages from other users appear instantly in the chat, so I can have a fluid, real-time conversation without refreshing the page.
+- As a user, I want to see the sender’s name and the time a message was sent, so I have context on who said what and when.
+- As a user, I want to see when the other person is typing, so I know a response is coming and don’t interrupt or leave prematurely.
+- As a user, I want to have a clear and organized view of the conversation history so that I can easily follow the discussion.
+- As a user, I want to be able to search within the chat history so that I can easily find past information.
+
+#### Enhanced chatting functionality
+- As a user, I want to format my messages with bold, italics, lists, and links, so I can express myself more clearly and professionally.
+- As a user, I want to be able to send and receive images so that I can share visual information.
+- As a user, I want to be able to send and receive files (e.g., PDFs, documents) so that I can share important resources.
+- As a user, I want to see previews of links that are shared so that I can understand what the link is about before clicking.
+- As a user, I want to insert emojis into my messages, so I can better express emotions and reactions in the conversation.
+- As a user, I want to be able to react to messages with emojis so that I can quickly express my feelings.
+- As a user, I want to see the status of my sent messages (e.g., pending, sent, delivered, read) so that I know if my message has reached the recipient.
+- As a user, when I am typing a message, I want to see relevant answer suggestions so that I can respond quickly and efficiently.
 
 ## <a name='functionality'>3. Functionality</a>
 
