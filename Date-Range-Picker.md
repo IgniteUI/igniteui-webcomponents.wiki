@@ -32,6 +32,7 @@ Bozhidara Pachilova, Ivan Kitanov
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Bozhidara Pachilova                | 2025-03-10        | Initial draft                             |
 | 2       | Bozhidara Pachilova                | 2025-04-14        | Spec ready for review                     |
+| 3       | Ivan Kitanov                       | 2025-04-14        | Minor updates to customRanges property    |
 
 ## <a name='overview'>1. Overview</a>
 The `igc-date-range-picker` lets users select start and end dates by either by selecting a date range through a dropdown/dialog popup calendar view or by  typing in its input fields - one for start and one for end. It can be customized to match app requirements with features like range restrictions, formats, data range selection, grouping the start and end values together and many more.
@@ -258,7 +259,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings & IgcDateRangePickerResourceStrings` |                        | Resource strings for localization of the date-range picker and the calendar                                            |
 | `useTwoInputs`        | `use-two-inputs`                               | Yes     | `boolean` | `false`                | Indicates whether the picker should use two inputs to display and edit the date range                                             |
 | `usePredefinedRanges`        | `use-predefined-ranges`                        | Yes       | `boolean` | `false`                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
-| `customRanges`        | `custom-ranges`                        | No   | `CustomDateRange[]` | `[]`                |  Renders chips with custom ranges based on the elements of the array.                                             |
+| `customRanges`        | -                        | No   | `CustomDateRange[]` | `[]`                |  Renders chips with custom ranges based on the elements of the array.                                             |
 
 ### Methods
 
