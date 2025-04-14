@@ -86,7 +86,7 @@ As a developer I expect to be able to:
 - show a single or two months in the calendar picker
 - set the formatting and localization of dates and elements in the calendar picker
 - listen and react to user interactions through events on the component
-- opt in to show buttons allowing to choose among a predefined set of ranges, such as last week, last month, etc.
+- opt in to show chips allowing to choose among a predefined set of ranges, such as last week, last month, etc.
 - define additional custom actions
 - be able to style parts of the component according to my prefereces.
 
@@ -258,7 +258,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `resourceStrings`        | -                            | No        | `IgcCalendarResourceStrings & IgcDateRangePickerResourceStrings` |                        | Resource strings for localization of the date-range picker and the calendar                                            |
 | `useTwoInputs`        | `use-two-inputs`                               | Yes     | `boolean` | `false`                | Indicates whether the picker should use two inputs to display and edit the date range                                             |
 | `usePredefinedRanges`        | `use-predefined-ranges`                        | Yes       | `boolean` | `false`                | Indicates whether an area with chips of predefined date ranges to select from will be rendered                                             |
-| `customRanges`        | `use-predefined-ranges`                        | No   | `CustomDateRange[]` | `[]`                |  Renders chips with custom ranges based on the elements of the array.                                             |
+| `customRanges`        | `custom-ranges`                        | No   | `CustomDateRange[]` | `[]`                |  Renders chips with custom ranges based on the elements of the array.                                             |
 
 ### Methods
 
@@ -267,8 +267,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `show`              | `(): void`                                                                                                   | Shows the component picker                                                                               |
 | `hide`              | `(): void`                                                                                                   | Hides the component picker                                                                               |
 | `toggle`            | `(): void`                                                                                                   | Toggles between the open state of the picker                                                             |
-| `clear`             | `(): void`                                                                                                   | Clears the input parts of the component of any user input                                                 |
-| `select`            | `(value: DateRangeValue | null): void`                                                                                                   |  Selects the corresponding date range from the calendar. If no end value is passed for the DateRangeValue, range is 1 day (only startDate)                                                 |
+| `clear`             | `(): void`                                                                                                   | Clears the input parts of the component of any user input                                                 |                                           
+| `select`            | `(value: DateRangeValue \| null): void`                                                                  | Selects a date range value in the picker                           |  Selects the corresponding date range from the calendar. If no end value is passed for the DateRangeValue, range is 1 day (only startDate)                                                 |
 | `setCustomValidity` | `(message: string): void`                                                                                    | Sets a custom validation message. As long as `message` is not empty, the component is considered invalid |
 
 ### Events
