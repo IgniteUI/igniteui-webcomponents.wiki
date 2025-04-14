@@ -59,6 +59,7 @@
 | 1.1     | Riva Ivanova | 2025-03-20 | Updated draft specification                       |
 | 1.2     | Riva Ivanova | 2025-04-02 | Finalized specification                           |
 | 1.3     | Riva Ivanova | 2025-04-07 | Updated API, ARIA and test scenarios              |
+| 1.4     | Arkan Ahmedov | 2025-04-14 | Updated API and ARIA              |
 
 ## Overview
 
@@ -210,7 +211,7 @@ No specific implementation is needed.
 | `placement`       | `placement`        | No        | `IgcPlacement`                  | `top`          | Where to place the floating element relative to the parent anchor element. |
 | `anchor`          | `anchor`           | No        | `string \| Element`             | -              | An element instance or an IDREF to use as the anchor for the tooltip.      |
 | `showTriggers`    | `show-triggers`    | No        | `string`                        | `pointerenter` | Which event triggers will show the tooltip. Expects a comma separate string of different event triggers.      |
-| `hideTriggers`    | `hide-triggers`    | No        | `string`                        | `pointerleave` | Which event triggers will hide the tooltip. Expects a comma separate string of different event triggers.      |
+| `hideTriggers`    | `hide-triggers`    | No        | `string`                        | `pointerleave` `click` | Which event triggers will hide the tooltip. Expects a comma separate string of different event triggers.      |
 | `showDelay`       | `show-delay`       | No        | `number`                        | 200            | Specifies the number of milliseconds that should pass before showing the tooltip. |
 | `hideDelay`       | `hide-delay`       | No        | `number`                        | 300            | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
 | `message`         | `message`          | No        | `string`                        | -              | Specifies a plain text as tooltip content.                                        |   
@@ -293,7 +294,9 @@ No specific implementation is needed.
 
 #### IgcTooltipComponent intrinsic ARIA properties
 
-**role**: tooltip
+**role**:  
+  - `tooltip` by default  
+  - `status` when the `sticky` property is `true`
 
 **inert**: updated depending on whether the tooltip is visible or not
 
