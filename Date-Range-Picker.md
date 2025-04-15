@@ -106,7 +106,7 @@ As an end-user I expect to be able to:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
-> [Design Handoff] (https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=0-1&t=uWyhd8xkwvOvpyyT-1)
+> [Design Handoff](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=0-1&t=uWyhd8xkwvOvpyyT-1)
 
 3.2. Developer Experience 
 #### Value type 
