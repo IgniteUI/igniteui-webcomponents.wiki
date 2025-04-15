@@ -106,9 +106,7 @@ As an end-user I expect to be able to:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
-> ** End-to-end user experience [prototype](https://www.figma.com/proto/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?node-id=2110-34626&t=ARtBKtihhvmG85KO-1)
-
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=2099-6961&t=rsl0Nc2sOadLFTnz-1)
+> [Design Handoff] (https://www.figma.com/design/yflYezgkYi5MRpslW3TXye/Date-Range-Picker?m=auto&node-id=0-1&t=uWyhd8xkwvOvpyyT-1)
 
 3.2. Developer Experience 
 #### Value type 
