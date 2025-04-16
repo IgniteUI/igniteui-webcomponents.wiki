@@ -56,7 +56,8 @@
 
 **Developer stories:**
 
-#### Message Input & Sending
+#### Core chatting experience 
+1. Message Input & Sending
 - As a developer, I want to implement a multi-line text input field that grows with content so users can compose comfortably.
 - As a developer, I want to create a customizable slot or config for action buttons so features like attachments can be plugged in.
 - As a developer, I want to conditionally render context chips near the input area based on passed props or application state.
@@ -83,7 +84,7 @@
 - As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
 - As a developer, I want to use proper ARIA roles and labels (e.g., role="log") for screen reader support.
 
-#### Enhanced Chatting Experience – Developer Stories
+#### Enhanced Chatting Experience
 1. File Attachment Support
 - As a developer, I want to implement file input and drag-drop support that allows file selection and previews before sending.
 - As a developer, I want to emit a file-upload event with file metadata to allow upload handling externally.
@@ -122,7 +123,7 @@
 
 **End-user stories:**
 
-#### Core Chatting Experience – User Stories
+#### Core Chatting Experience
 1. Message Input & Sending
  - As a user, I want to type multi-line messages in the input field so I can write longer thoughts without interruption.
  - As a user, I want to use action buttons (like attach) to perform additional actions while composing a message.
@@ -151,7 +152,7 @@
 - As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
 - As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
 
-#### Enhanced Chatting Experience – User Stories
+#### Enhanced Chatting Experience
 1. File Attachment Support
 - As a user, I want to attach files like images or documents to my message so I can share more than just text.
 - As a user, I want to see a preview of my attached file before sending so I know I picked the right one.
