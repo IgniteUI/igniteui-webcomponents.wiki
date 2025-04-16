@@ -70,7 +70,6 @@
 - As a developer, I want to listen to incoming messages from a backend and append them to the message list dynamically.
 - As a developer, I want to auto-scroll to the newest message when new content arrives, unless the user has scrolled away from the bottom.
 - As a developer, I want to support custom content render areas for context chips or attachments beneath message bubbles.
-- As a developer, I want to expose a footer slot or component API to allow interaction elements at the end of each message.
 4. Typing Indicator
 - As a developer, I want to show a typing indicator based on backend events or input debounce, and hide it after a timeout or message send.
 - As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system.
