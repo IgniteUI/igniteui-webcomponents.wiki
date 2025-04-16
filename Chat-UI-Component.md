@@ -119,6 +119,8 @@
 10. Contextual Actions
 - As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy, Edit, Delete, Reply.
 - As a developer, I want each contextual action to emit corresponding events or trigger internal handlers.
+11. Time breaks
+- As a user, I want to see time breaks in the chat (e.g., “Yesterday”, “2 hours later”), so that I can easily understand the flow and timing of the conversation.
 
 **End-user stories:**
 
