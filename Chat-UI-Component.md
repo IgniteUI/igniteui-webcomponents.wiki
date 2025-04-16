@@ -39,67 +39,6 @@
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
-#### Core chatting experience
-1. Message Input & Sending
-- Users can type multi-line text in the input field.
-- Customizable action buttons are available with different functionalities (like attach).
-- When applicable, context chips appear next to the action buttons.
-- Pressing “Enter” or clicking “Send” emits a message-send event with the correct payload.
-- The message appears instantly in the chat window once sent.
-2. Message List Rendering
-- Messages are displayed chronologically with the most recent one at the bottom.
-- The sender's name, avatar (if available), and timestamp are shown.
-- Messages from the current user are styled/aligned differently from others.
-- A customizable header area is displayed at the top.
-3. Real-Time Messaging
-- New incoming messages from a backend are rendered automatically.
-- The chat scrolls to the latest message when a new message is received.
-- An area for displaying custom content like context chips, attachments, etc. is displayed at the bottom of the message.
-- The message ends with a footer actions area.
-4. Typing Indicator
-- A typing indicator appears when another user is typing/ some response is being generated.
-- The typing indicator disappears after a set timeout or when a message is sent.
-5. Basic Styling Customization
-- Developers can customize colors and fonts using CSS variables or exposed parts.
-- The component respects inherited themes or accepts a theme config object.
-6. Lifecycle & Events
-- The component fires lifecycle events (message-send, message-received, user-typing) for backend integration.
-- All events include sufficient payloads (e.g., sender info, timestamp, content).
-7. Accessibility
-- The component supports keyboard navigation (e.g., input focus, emoji picker access).
-- ARIA roles and labels are used where appropriate (e.g., role="log" for the message list).
-
-#### Enhanced chatting experience
-1. File Attachment Support
-- The user can select and attach a file (e.g., image, document, etc.).
-- The selected file appears as a visual preview (e.g., thumbnail or icon).
-- A file-upload event is emitted or file is automatically uploaded depending on implementation.
-2. Message Formatting
-- Supports bold, italic, code, lists, and links.
-- Formatting is preserved in both sent and received messages.
-- Injection attacks (e.g., script tags) are sanitized.
-3. Message Status (Pending, Sent, Delivered, Read)
-- The component visually shows message status (icons or labels).
-- Developers can update message status dynamically (e.g., via setMessageStatus() or similar API).
-4. Avatars
-- Developers can pass user avatar URLs.
-- Messages show avatars alongside usernames (optional for current user).
-5. Emojis
-- Users can open an emoji picker and insert emojis into messages.
-- Emojis are rendered properly inline in the message bubble.
-6. URL & File Preview
-- When a user pastes a URL, a preview card (title, image, description) is displayed.
-- Uploaded files (e.g., images) are shown as thumbnails.
-- Links in messages open in a new tab securely (target="_blank" rel="noopener").
-7. Answer Suggestions
-- Quick reply buttons appear when suggestions are passed via a prop or event.
-- Clicking/tapping a suggestion sends the associated text as a message.
-8. Notifications
-- The component fires an event (message-notification) when a new message is received and the chat is not focused.
-- If enabled, the component shows browser or in-app notifications.
-9. Group Chat Support
-- Multiple users' messages are distinguishable by name and avatar.
-- The component optionally displays a participants list or active users indicator.
 
 #### General
 1. The component adapts its layout and appearance to different screen sizes (desktop, tablet, mobile).
@@ -119,11 +58,14 @@
 
 - As a developer, I want to create a web component that can display a list of chat messages, so that users can see the conversation history.
 - As a developer, I want to add a multi-line input field and a send button to the chat component, so that users can type and send new messages.
-- As a developer, I want to add customizable action buttons, so that users can 
+- As a developer, I want to add customizable action buttons, so that users can enable different functionalities.
 - As a developer, I want to be able to easily style and theme the chat component, so that it can match the look and feel of different applications.
 - As a developer, I want the chat component to display the timestamp for each message, so that users can see when each message was sent.
 - As a developer, I want the chat component to optionally display user avatars, so that users can easily identify different participants in the conversation.
 - As a developer, I want the chat component to handle scrolling appropriately and indicate new messages, so that users can easily follow the conversation, especially in long chats.
+- As a developer, I want to implement full-text search on the conversation data so users can find messages using keywords.
+- As a developer, I want to highlight matched terms in the UI to enhance user visibility of search results.
+- As a developer, I want to support case-insensitive and partial matches in search to make it more user-friendly.
 - As a developer, I want the chat component to be able to display different types of messages (e.g., system join/leave messages), so that important non-user messages can be displayed within the chat flow.
 - As a developer, I want the chat component to handle input validation and provide basic error feedback, so that users are informed if their input is invalid (e.g., empty message).
 - As a developer, I want to ensure the chat component is accessible to users with disabilities, so that everyone can effectively use the chat interface.
@@ -131,23 +73,72 @@
 
 **End-user stories:**
 
-### Core chatting functionality
-- As a user, I want to be able to send text messages so that I can communicate with others in real-time.
-- As a user, I want to see messages from other users appear instantly in the chat, so I can have a fluid, real-time conversation without refreshing the page.
-- As a user, I want to see the sender’s name and the time a message was sent, so I have context on who said what and when.
-- As a user, I want to see when the other person is typing, so I know a response is coming and don’t interrupt or leave prematurely.
-- As a user, I want to have a clear and organized view of the conversation history so that I can easily follow the discussion.
-- As a user, I want to be able to search within the chat history so that I can easily find past information.
+Core Chatting Experience – User Stories
+1. Message Input & Sending
+- As a user, I want to type multi-line messages in the input field so I can write longer thoughts without interruption.
+- As a user, I want to use action buttons (like attach) to perform additional actions while composing a message.
+- As a user, I want to see helpful context chips next to action buttons when relevant so I can better understand the current conversation state.
+- As a user, I want to send messages using either the Enter key or a Send button so I can choose my preferred input method.
+- As a user, I want my message to appear instantly in the chat after sending so the interaction feels responsive.
+2. Message List Rendering
+- As a user, I want to see messages displayed in order from oldest to newest, with the most recent at the bottom, so I can follow the conversation easily.
+- As a user, I want to see each sender's name, avatar (if available), and timestamp next to their messages to understand who said what and when.
+- As a user, I want my messages styled differently from others so I can visually distinguish my own contributions.
+3. Real-Time Messaging
+- As a user, I want new messages from others to appear in real-time so I can keep up with the conversation.
+- As a user, I want the chat to scroll to the latest message automatically so I don’t miss any incoming content.
+- As a user, I want to see additional contextual content (like attachments or chips) beneath the message text when relevant.
+- As a user, I want to see footer actions for each message so I can interact with them when needed.
+4. Typing Indicator
+- As a user, I want to see a typing indicator when another person is typing so I know a response is on the way.
+- As a user, I want the typing indicator to disappear when the person stops typing or sends a message to avoid confusion.
+5. Basic Styling Customization
+- As a developer, I want to customize the component’s colors and fonts using CSS variables or exposed parts so I can match our brand.
+- As a developer, I want to pass a theme config object or let the component inherit the global theme so it integrates well with the rest of the app.
+6. Lifecycle & Events
+- As a developer, I want the component to emit events like message-send, message-received, and user-typing so I can connect it to the backend.
+- As a developer, I want each event payload to include relevant data (like sender info, timestamp, and content) for accurate tracking and logging.
+7. Accessibility
+- As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
+- As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
 
-### Enhanced chatting functionality
-- As a user, I want to format my messages with bold, italics, lists, and links, so I can express myself more clearly and professionally.
-- As a user, I want to be able to send and receive images so that I can share visual information.
-- As a user, I want to be able to send and receive files (e.g., PDFs, documents) so that I can share important resources.
-- As a user, I want to see previews of links that are shared so that I can understand what the link is about before clicking.
-- As a user, I want to insert emojis into my messages, so I can better express emotions and reactions in the conversation.
-- As a user, I want to be able to react to messages with emojis so that I can quickly express my feelings.
-- As a user, I want to see the status of my sent messages (e.g., pending, sent, delivered, read) so that I know if my message has reached the recipient.
-- As a user, when I am typing a message, I want to see relevant answer suggestions so that I can respond quickly and efficiently.
+#### Enhanced Chatting Experience – User Stories
+1. File Attachment Support
+- As a user, I want to attach files like images or documents to my message so I can share more than just text.
+- As a user, I want to see a preview of my attached file before sending so I know I picked the right one.
+- As a developer, I want a file-upload event emitted when a file is selected so I can handle uploads on the backend.
+2. Message Formatting
+- As a user, I want to format my messages using bold, italics, code blocks, lists, or links to make them more expressive.
+- As a user, I want to see formatted content correctly rendered on both sent and received messages for consistency.
+- As a developer, I want the component to sanitize message content to prevent script injection and keep users safe.
+3. Message Status (Pending, Sent, Delivered, Read)
+- As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
+- As a developer, I want to programmatically update a message’s status after sending for real-time feedback.
+4. Avatars
+- As a developer, I want to pass avatar URLs to represent users visually.
+- As a user, I want to see avatars next to usernames to better identify participants.
+5. Emojis
+- As a user, I want to open an emoji picker and insert emojis into my message to express myself.
+- As a user, I want emojis to render properly within the message bubble to keep messages visually engaging.
+- As a user, I want to react to messages using emojis for lightweight feedback.
+6. URL & File Preview
+- As a user, I want a preview card to show up when I paste a URL so I can get a quick sense of the content.
+- As a user, I want uploaded images and files to be shown as thumbnails or previews so I can see what was shared at a glance.
+- As a user, I want links in messages to open in a new tab so I don’t lose my chat session.
+7. Answer Suggestions
+- As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
+- As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
+8. Notifications
+- As a developer, I want the component to emit a message-notification event when a new message arrives so I can trigger alerts or UI changes.
+- As a user, I want to receive browser or in-app notifications for new messages when the feature is enabled.
+9. Search & Filtering
+- As a user, I want to search chat history using keywords to quickly find relevant messages.
+- As a user, I want matching search results to be highlighted to help me scan quickly.
+- As a user, I want to navigate through results using "next" and "previous" buttons so I can find the exact message.
+- As a user, I want to filter search results by sender or date to narrow down results.
+10. Contextual Actions
+- As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy, Edit, Delete, and Reply so I can take quick actions on individual messages.
+
 
 ## <a name='functionality'>3. Functionality</a>
 
