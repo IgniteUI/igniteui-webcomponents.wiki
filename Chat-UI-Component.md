@@ -131,6 +131,7 @@
  - As a user, I want to see helpful context chips next to action buttons when relevant so I can better understand the current conversation state.
  - As a user, I want to send messages using either the Enter key or a Send button so I can choose my preferred input method.
  - As a user, I want my message to appear instantly in the chat after sending so the interaction feels responsive.
+ - As a user, I want unsent messages content to be preserved across sessions.
 2. Message List Rendering
 - As a user, I want to see messages displayed in order from oldest to newest, with the most recent at the bottom, so I can follow the conversation easily.
 - As a user, I want to see each sender's name, avatar (if available), and timestamp next to their messages to understand who said what and when.
