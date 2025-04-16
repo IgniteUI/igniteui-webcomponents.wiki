@@ -56,20 +56,69 @@
 
 **Developer stories:**
 
-- As a developer, I want to create a web component that can display a list of chat messages, so that users can see the conversation history.
-- As a developer, I want to add a multi-line input field and a send button to the chat component, so that users can type and send new messages.
-- As a developer, I want to add customizable action buttons, so that users can enable different functionalities.
-- As a developer, I want to be able to easily style and theme the chat component, so that it can match the look and feel of different applications.
-- As a developer, I want the chat component to display the timestamp for each message, so that users can see when each message was sent.
-- As a developer, I want the chat component to optionally display user avatars, so that users can easily identify different participants in the conversation.
-- As a developer, I want the chat component to handle scrolling appropriately and indicate new messages, so that users can easily follow the conversation, especially in long chats.
-- As a developer, I want to implement full-text search on the conversation data so users can find messages using keywords.
-- As a developer, I want to highlight matched terms in the UI to enhance user visibility of search results.
-- As a developer, I want to support case-insensitive and partial matches in search to make it more user-friendly.
-- As a developer, I want the chat component to be able to display different types of messages (e.g., system join/leave messages), so that important non-user messages can be displayed within the chat flow.
-- As a developer, I want the chat component to handle input validation and provide basic error feedback, so that users are informed if their input is invalid (e.g., empty message).
-- As a developer, I want to ensure the chat component is accessible to users with disabilities, so that everyone can effectively use the chat interface.
-- As a developer, I want to ensure the chat component performs well even with a large number of messages, so that the user experience remains smooth.
+#### Message Input & Sending
+- As a developer, I want to implement a multi-line text input field that grows with content so users can compose comfortably.
+- As a developer, I want to create a customizable slot or config for action buttons so features like attachments can be plugged in.
+- As a developer, I want to conditionally render context chips near the input area based on passed props or application state.
+- As a developer, I want to handle both keyboard (Enter) and button-based sends, emitting a message-send event with the message payload.
+- As a developer, I want to optimistically render the message in the list upon send to ensure snappy user experience.
+2. Message List Rendering
+- As a developer, I want to render messages in a scrollable container in chronological order with appropriate metadata (sender, avatar, timestamp).
+- As a developer, I want to differentiate message styling based on the sender (e.g., "self" vs "others") using dynamic class binding or slots.
+3. Real-Time Messaging
+- As a developer, I want to listen to incoming messages from a backend and append them to the message list dynamically.
+- As a developer, I want to auto-scroll to the newest message when new content arrives, unless the user has scrolled away from the bottom.
+- As a developer, I want to support custom content render areas for context chips or attachments beneath message bubbles.
+- As a developer, I want to expose a footer slot or component API to allow interaction elements at the end of each message.
+4. Typing Indicator
+- As a developer, I want to show a typing indicator based on backend events or input debounce, and hide it after a timeout or message send.
+- As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system.
+5. Basic Styling Customization
+- As a developer, I want to expose CSS variables or use ::part selectors for theming support.
+- As a developer, I want to allow passing a theme config object or inherit from global styles for flexible design integration.
+6. Lifecycle & Events
+- As a developer, I want to emit structured lifecycle events (message-send, message-received, user-typing) with full metadata for external service integration.
+- As a developer, I want to validate and sanitize all emitted event payloads to ensure consistency and reliability.
+7. Accessibility
+- As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
+- As a developer, I want to use proper ARIA roles and labels (e.g., role="log") for screen reader support.
+
+#### Enhanced Chatting Experience – Developer Stories
+1. File Attachment Support
+- As a developer, I want to implement file input and drag-drop support that allows file selection and previews before sending.
+- As a developer, I want to emit a file-upload event with file metadata to allow upload handling externally.
+2. Message Formatting
+- As a developer, I want to parse markdown or rich text formats (bold, italic, code, links) in messages.
+- As a developer, I want to preserve formatting across message rendering (sent and received).
+- As a developer, I want to sanitize content using libraries or DOM APIs to prevent script injection.
+3. Message Status (Pending, Sent, Delivered, Read)
+- As a developer, I want to support message states via status flags and update message rendering accordingly.
+- As a developer, I want to expose an API to update message statuses dynamically based on backend responses.
+ 4. Avatars
+- As a developer, I want to allow passing avatar URLs for each user.
+- As a developer, I want to render avatars alongside sender names within each message item using a component or slot.
+5. Emojis
+- As a developer, I want to integrate an emoji picker component that inserts emojis into the input field.
+- As a developer, I want emojis to render inline within message content using Unicode or image fallback.
+- As a developer, I want to support emoji reactions through a contextual reaction menu per message.
+6. URL & File Preview
+- As a developer, I want to detect and parse pasted URLs and generate preview cards (title, description, image) using a metadata fetch API.
+- As a developer, I want to display file thumbnails or icons for supported types in a visually consistent way.
+- As a developer, I want to ensure that URLs open in a new, secure tab using rel="noopener noreferrer".
+7. Answer Suggestions
+- As a developer, I want to support quick-reply suggestions passed as props or received via events.
+- As a developer, I want to send a message immediately when a quick reply is selected, using the same message-send logic.
+8. Notifications
+- As a developer, I want to emit a message-notification event whenever a new message is received.
+- As a developer, I want to conditionally show browser or in-app notifications based on user settings or permissions.
+9. Search & Filtering
+- As a developer, I want to implement a search function over message content using keyword indexing or text filtering.
+- As a developer, I want to highlight matched keywords in the message list for better visibility.
+- As a developer, I want to implement navigation (next/previous) through search results and scroll to the relevant message.
+- As a developer, I want to provide filters by sender and date using dropdowns or filter chips.
+10. Contextual Actions
+- As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy, Edit, Delete, Reply.
+- As a developer, I want each contextual action to emit corresponding events or trigger internal handlers.
 
 **End-user stories:**
 
