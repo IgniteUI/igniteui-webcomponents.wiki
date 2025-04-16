@@ -41,18 +41,23 @@
 > **Must-have before we can consider the feature a sprint candidate**
 #### Core chatting experience
 1. Message Input & Sending
-- Users can type text in the input field.
+- Users can type multi-line text in the input field.
+- Customizable action buttons are available with different functionalities (like attach).
+- When applicable, context chips appear next to the action buttons.
 - Pressing “Enter” or clicking “Send” emits a message-send event with the correct payload.
 - The message appears instantly in the chat window once sent.
 2. Message List Rendering
-- Messages are displayed chronologically.
+- Messages are displayed chronologically with the most recent one at the bottom.
 - The sender's name, avatar (if available), and timestamp are shown.
 - Messages from the current user are styled/aligned differently from others.
+- A customizable header area is displayed at the top.
 3. Real-Time Messaging
 - New incoming messages from a backend are rendered automatically.
 - The chat scrolls to the latest message when a new message is received.
+- An area for displaying custom content like context chips, attachments, etc. is displayed at the bottom of the message.
+- The message ends with a footer actions area.
 4. Typing Indicator
-- A typing indicator appears when another user is typing.
+- A typing indicator appears when another user is typing/ some response is being generated.
 - The typing indicator disappears after a set timeout or when a message is sent.
 5. Basic Styling Customization
 - Developers can customize colors and fonts using CSS variables or exposed parts.
