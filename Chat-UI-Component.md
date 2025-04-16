@@ -157,7 +157,6 @@
 - As a user, I want to see formatted content correctly rendered on both sent and received messages for consistency.
 3. Message Status (Pending, Sent, Delivered, Read)
 - As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
-- As a developer, I want to programmatically update a message’s status after sending for real-time feedback.
 4. Avatars
 - As a user, I want to see avatars next to usernames to better identify participants.
 5. Emojis
