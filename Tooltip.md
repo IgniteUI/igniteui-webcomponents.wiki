@@ -48,8 +48,9 @@
 ### Signed off by
 
 - [ ] Radoslav Karaivanov | Date:
-- [ ] Radoslav Mirchev | Date:
+- [x] Radoslav Mirchev | Date: 2025-04-46
 - [ ] Svilen Dimchevski | Date:
+- [ ] Dev? | Date: 
 
 ### Revision history
 
