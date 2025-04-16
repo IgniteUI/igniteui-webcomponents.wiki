@@ -117,13 +117,21 @@
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+- As a developer, I want to create a web component that can display a list of chat messages, so that users can see the conversation history.
+- As a developer, I want to add a multi-line input field and a send button to the chat component, so that users can type and send new messages.
+- As a developer, I want to add customizable action buttons, so that users can 
+- As a developer, I want to be able to easily style and theme the chat component, so that it can match the look and feel of different applications.
+- As a developer, I want the chat component to display the timestamp for each message, so that users can see when each message was sent.
+- As a developer, I want the chat component to optionally display user avatars, so that users can easily identify different participants in the conversation.
+- As a developer, I want the chat component to handle scrolling appropriately and indicate new messages, so that users can easily follow the conversation, especially in long chats.
+- As a developer, I want the chat component to be able to display different types of messages (e.g., system join/leave messages), so that important non-user messages can be displayed within the chat flow.
+- As a developer, I want the chat component to handle input validation and provide basic error feedback, so that users are informed if their input is invalid (e.g., empty message).
+- As a developer, I want to ensure the chat component is accessible to users with disabilities, so that everyone can effectively use the chat interface.
+- As a developer, I want to ensure the chat component performs well even with a large number of messages, so that the user experience remains smooth.
 
 **End-user stories:**
 
-#### Core chatting functionality
+### Core chatting functionality
 - As a user, I want to be able to send text messages so that I can communicate with others in real-time.
 - As a user, I want to see messages from other users appear instantly in the chat, so I can have a fluid, real-time conversation without refreshing the page.
 - As a user, I want to see the sender’s name and the time a message was sent, so I have context on who said what and when.
@@ -131,7 +139,7 @@
 - As a user, I want to have a clear and organized view of the conversation history so that I can easily follow the discussion.
 - As a user, I want to be able to search within the chat history so that I can easily find past information.
 
-#### Enhanced chatting functionality
+### Enhanced chatting functionality
 - As a user, I want to format my messages with bold, italics, lists, and links, so I can express myself more clearly and professionally.
 - As a user, I want to be able to send and receive images so that I can share visual information.
 - As a user, I want to be able to send and receive files (e.g., PDFs, documents) so that I can share important resources.
