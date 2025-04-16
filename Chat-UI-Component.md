@@ -142,13 +142,7 @@
 4. Typing Indicator
 - As a user, I want to see a typing indicator when another person is typing so I know a response is on the way.
 - As a user, I want the typing indicator to disappear when the person stops typing or sends a message to avoid confusion.
-5. Basic Styling Customization
-- As a developer, I want to customize the component’s colors and fonts using CSS variables or exposed parts so I can match our brand.
-- As a developer, I want to pass a theme config object or let the component inherit the global theme so it integrates well with the rest of the app.
-6. Lifecycle & Events
-- As a developer, I want the component to emit events like message-send, message-received, and user-typing so I can connect it to the backend.
-- As a developer, I want each event payload to include relevant data (like sender info, timestamp, and content) for accurate tracking and logging.
-7. Accessibility
+5. Accessibility
 - As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
 - As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
 
@@ -156,16 +150,13 @@
 1. File Attachment Support
 - As a user, I want to attach files like images or documents to my message so I can share more than just text.
 - As a user, I want to see a preview of my attached file before sending so I know I picked the right one.
-- As a developer, I want a file-upload event emitted when a file is selected so I can handle uploads on the backend.
 2. Message Formatting
 - As a user, I want to format my messages using bold, italics, code blocks, lists, or links to make them more expressive.
 - As a user, I want to see formatted content correctly rendered on both sent and received messages for consistency.
-- As a developer, I want the component to sanitize message content to prevent script injection and keep users safe.
 3. Message Status (Pending, Sent, Delivered, Read)
 - As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
 - As a developer, I want to programmatically update a message’s status after sending for real-time feedback.
 4. Avatars
-- As a developer, I want to pass avatar URLs to represent users visually.
 - As a user, I want to see avatars next to usernames to better identify participants.
 5. Emojis
 - As a user, I want to open an emoji picker and insert emojis into my message to express myself.
@@ -179,7 +170,6 @@
 - As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
 - As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
 8. Notifications
-- As a developer, I want the component to emit a message-notification event when a new message arrives so I can trigger alerts or UI changes.
 - As a user, I want to receive browser or in-app notifications for new messages when the feature is enabled.
 9. Search & Filtering
 - As a user, I want to search chat history using keywords to quickly find relevant messages.
