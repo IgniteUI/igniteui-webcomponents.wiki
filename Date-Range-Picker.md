@@ -23,7 +23,7 @@ Bozhidara Pachilova, Ivan Kitanov
 - [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
+- [x] Radoslav Mirchev | Date: 2025-04-16
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
