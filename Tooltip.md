@@ -13,7 +13,6 @@
     - [End-user experience](#end-user-experience)
     - [Developer experience](#developer-experience)
       - [Anchor target](#anchor-target)
-      - [Previous element target](#previous-element-target)
       - [Text content with _message_ property](#text-content-with-message-property)
     - [Behaviors](#behaviors)
     - [Localization](#localization)
