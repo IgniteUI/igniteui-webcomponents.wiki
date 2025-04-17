@@ -138,25 +138,6 @@ constructor() {
 }
 ```
 
-#### Previous element target
-
-If no anchor is provided, the tooltip will consider the first preceding sibling <u>that is an element</u> as the target. 
-
-```html
-<igc-button>Hover me</igc-button>
-<igc-tooltip>
-  Congrats you've hovered the button!
-</igc-tooltip>
-```
-```html
-<p>
-  Here is some text with a
-  <strong>element</strong>
-  <igc-tooltip>😎</igc-tooltip>
-  that has a tooltip.
-</p>
-```
-
 #### Text content with _message_ property
 
 Text content can be provided via the `message` property.
@@ -183,6 +164,7 @@ Slotted content takes priority over the `message` property.
 - If the tooltip is invoked when the trigger element receives focus, then it is dismissed when it no longer has focus (onBlur).
 - The tooltip cannot be focused. Its elements could not be focused as well. The elements within a tooltip are not focusable but the user can interact with them.
 - On initial open state, the tooltip does not close automatically after the number of milliseconds specified by `hideDelay`. The tooltip will remain open until interacting with it or its target.
+- When the tooltip is shown using a transient anchor (e.g. via calling .show(target) with a different element), it will revert to its initial anchor once it is hidden.
 - When the tooltip is set as `sticky`:
   - It renders a default close button (`X`).
   - It can be closed only by clicking the close button or pressing the `Esc` key.
@@ -222,7 +204,7 @@ No specific implementation is needed.
 
 | Name      | Type signature         | Description                              |
 | --------- | ---------------------- | ---------------------------------------- |
-| `show`    | `(target?: Element): Promise<boolean>` | Shows the tooltip if not already shown. If a target is provided, sets it as a transient anchor. |
+| `show`    | `(target?: Element \| string): Promise<boolean>` | Shows the tooltip if not already shown. If an element or an `IDREF` is provided, sets it as a transient anchor. |
 | `hide`    | `(): Promise<boolean>` | Hides the tooltip if not already hidden. |
 | `toggle`  | `(): Promise<boolean>` | Toggles between shown/hidden state.      |
 
