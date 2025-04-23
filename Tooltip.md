@@ -56,7 +56,7 @@
 
 - [x] Radoslav Karaivanov - 2025-04-23
 - [x] Radoslav Mirchev - 2025-04-16
-- [ ] Svilen Dimchevski
+- [x] Svilen Dimchevski - 2025-04-23
 
 ## Revision history
 
