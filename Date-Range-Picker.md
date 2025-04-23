@@ -162,7 +162,7 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
  * on selecting the first date, igcChange is emitted; start and end are the same date; (detail is { start: startDate, end: startDate});
  * on selecting a second date, igcChange is emitted again; (detail is { start: startDate, end: endDate});
 - In dialog mode:
- * igcChange is only emitted on pressing the "Done" button.
+ * igcChange is emitted on pressing the "Done" button, or when closing the dialog by clicking outside of it. Doing so will confirm the selected dates. 
  3. The inputs value updating while selecting from the calendar:
  - In dropdown mode, the input(s) start and end value are immediately reflected with selection
  - In dialog mode, the input(s) start and end value are immediately reflected with selection. If the "Cancel" button is pressed, the values are reverted back.
