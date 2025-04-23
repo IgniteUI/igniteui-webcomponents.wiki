@@ -17,6 +17,7 @@ Astrea + Design and Web Development
 Bozhidara Pachilova, Ivan Kitanov
 
 **Designer Name**
+Yordanka Petkova-Radoeva
 
 ### Requires approval from
 - [ ] Radoslav Karaivanov | Date: 
