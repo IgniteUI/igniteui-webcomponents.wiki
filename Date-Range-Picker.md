@@ -155,23 +155,42 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 ```
 
 3.3. Behaviors
-1. Clearing the inputs
+#### 1. Clearing the inputs
 - on losing focus, igcChange is emitted; start and end are null (detail is { start: null, end: null }); (for both two and single inputs mode)
 - if the control is readOnly, clicking the clear icon should not clear the value
-2. IgcChange event emitting when selecting
+#### 2. IgcChange event emitting when selecting value from the calendar
 - In dropdown mode:
  * on selecting the first date, igcChange is emitted; start and end are the same date; (detail is { start: startDate, end: startDate});
  * on selecting a second date, igcChange is emitted again; (detail is { start: startDate, end: endDate});
 - In dialog mode:
  * igcChange is emitted on pressing the "Done" button, or when closing the dialog by clicking outside of it. Doing so will confirm the selected dates. 
- 3. The inputs value updating while selecting from the calendar:
+#### 3. The inputs value updating while selecting from the calendar:
  - In dropdown mode, the input(s) start and end value are immediately reflected with selection
  - In dialog mode, the input(s) start and end value are immediately reflected with selection. If the "Cancel" button is pressed, the values are reverted back.
-4. Both inputs are initially empty. One of them - the start date, is filled by typing (dropdown mode). 
+#### 4. Both inputs are initially empty. One of them - the start date, is filled by typing (dropdown mode). 
  - igcInput is emitted; the detail is { start: dateValue, end: null });  
  - On losing focus of the input igcChange is fired; detail is { start: dateValue, end: null });
-5. In validation scenarios when there are two inputs, both of them should reflect the form state, i.e. if the date-range-picker is invalid, both inputs should be in the invalid state.
-6. When checking for min/max value validation constraints (rangeUnderflow/rangeOverflow), both the start and end dates are checked to be less/greater than the applied min/max value. The control is invalid if any of the start/end values do not satisfy the condition.
+ - The typed date should be selected in the calendar.
+#### 5. Validation specifics
+- In scenarios when there are two inputs, both of them should reflect the form state, i.e. if the date-range-picker is invalid, both inputs should be in the invalid state.
+- When checking for min/max value validation constraints (rangeUnderflow/rangeOverflow), both the start and end dates are checked to be less/greater than the applied min/max value. The control is invalid if any of the start/end values do not satisfy the condition.
+
+#### 6. Active date
+- The calendar active date is set to `activeDate` property of the `date-range-picker`, if set.
+- If the above is not set and there is no value (both `start` and `end` are null), the calendar's internal active date is used, which by default is the current date.
+- If a value is assigned to the `date-range-picker`, the first defined date among the `start` or `end` is assigned as active date:
+```
+{ start: *start-date*, end: null } -> // active date is *start-date*
+{ start: *start-date*, end: *end-date*} -> // active date is *start-date*
+{ start: null, end: *end-date*} -> // active date is *end-date*
+```
+- On typing in the inputs, the active date gets assigned to the last modified/typed date.
+- If both values are cleared by typing, the active date remains as the last that was assigned.
+
+#### 7. Custom chips
+- In dropdown mode when selecting a chip value, the dropdown gets closed.
+- In dialog mode when selecting a chip value, the dialog remains opened.
+
 
 3.3. Globalization/Localization 
 The following strings should be exposed for localization:
@@ -337,7 +356,7 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 - should show/hide the picker based on the value of the **open** attribute
 - should keep the calendar selection and input values on changing the mode
 - should keep the calendar selection and input values on changing to two inputs and back to single
-- should set the active date of the calendar to the start of the range
+- should set the active date of the calendar to the start of the range when value is initially set
 - should keep the picker open when **keepOpenOnOutsideClick** is enabled and a click if fired outside of the component
 - should keep the picker open when **keepOpenOnSelect** is enabled and a selection is made in the calendar picker
 - should not allow to modify the value through selection or typing when `readOnly` is true
