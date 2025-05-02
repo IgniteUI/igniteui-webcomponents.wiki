@@ -85,37 +85,29 @@
 1. File Attachment Support
 - As a developer, I want to implement file input and drag-drop support that allows file selection and previews before sending.
 - As a developer, I want to emit a file-upload event with file metadata to allow upload handling externally.
-2. Message Formatting
-- As a developer, I want to parse markdown or rich text formats (bold, italic, code, links) in messages.
-- As a developer, I want to preserve formatting across message rendering (sent and received).
-- As a developer, I want to sanitize content using libraries or DOM APIs to prevent script injection.
-3. Message Status (Pending, Sent, Delivered, Read)
+2. Message Status (Pending, Sent, Delivered, Read)
 - As a developer, I want to support message states via status flags and update message rendering accordingly.
 - As a developer, I want to expose an API to update message statuses dynamically based on backend responses.
- 4. Avatars
+3. Avatars
 - As a developer, I want to allow passing avatar URLs for each user.
 - As a developer, I want to render avatars alongside sender names within each message item using a component or slot.
-5. Emojis
+4. Emojis
 - As a developer, I want to integrate an emoji picker component that inserts emojis into the input field.
 - As a developer, I want emojis to render inline within message content using Unicode or image fallback.
 - As a developer, I want to support emoji reactions through a contextual reaction menu per message.
-6. URL & File Preview
+5. URL & File Preview
 - As a developer, I want to detect and parse pasted URLs and generate preview cards (title, description, image) using a metadata fetch API.
 - As a developer, I want to display file thumbnails or icons for supported types in a visually consistent way.
 - As a developer, I want to ensure that URLs open in a new, secure tab using rel="noopener noreferrer".
-7. Answer Suggestions
+6. Answer Suggestions
 - As a developer, I want to support quick-reply suggestions passed as props or received via events.
 - As a developer, I want to send a message immediately when a quick reply is selected, using the same message-send logic.
-8. Notifications
-- As a developer, I want to emit a message-notification event whenever a new message is received.
-- As a developer, I want to conditionally show browser or in-app notifications based on user settings or permissions.
-9. Search & Filtering
+7. Search
 - As a developer, I want to implement a search function over message content using keyword indexing or text filtering.
 - As a developer, I want to highlight matched keywords in the message list for better visibility.
 - As a developer, I want to implement navigation (next/previous) through search results and scroll to the relevant message.
-- As a developer, I want to provide filters by sender and date using dropdowns or filter chips.
-10. Contextual Actions
-- As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy, Edit, Delete, Reply.
+8. Contextual Actions
+- As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy and Reply.
 - As a developer, I want each contextual action to emit corresponding events or trigger internal handlers.
 
 **End-user stories:**
