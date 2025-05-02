@@ -66,20 +66,18 @@
 2. Message List Rendering
 - As a developer, I want to render messages in a scrollable container in chronological order with appropriate metadata (sender, avatar, timestamp).
 - As a developer, I want to differentiate message styling based on the sender (e.g., "self" vs "others") using dynamic class binding or slots.
-3. Real-Time Messaging
-- As a developer, I want to listen to incoming messages from a backend and append them to the message list dynamically.
 - As a developer, I want to auto-scroll to the newest message when new content arrives, unless the user has scrolled away from the bottom.
 - As a developer, I want to support custom content render areas for context chips or attachments beneath message bubbles.
-4. Typing Indicator
+3. Typing Indicator
 - As a developer, I want to show a typing indicator based on backend events or input debounce, and hide it after a timeout or message send.
 - As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system.
-5. Basic Styling Customization
+4. Basic Styling Customization
 - As a developer, I want to expose CSS variables or use ::part selectors for theming support.
 - As a developer, I want to allow passing a theme config object or inherit from global styles for flexible design integration.
-6. Lifecycle & Events
+5. Lifecycle & Events
 - As a developer, I want to emit structured lifecycle events (message-send, message-received, user-typing) with full metadata for external service integration.
 - As a developer, I want to validate and sanitize all emitted event payloads to ensure consistency and reliability.
-7. Accessibility
+6. Accessibility
 - As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
 - As a developer, I want to use proper ARIA roles and labels (e.g., role="log") for screen reader support.
 
