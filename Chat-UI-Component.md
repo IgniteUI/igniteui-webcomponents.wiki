@@ -124,15 +124,13 @@
 - As a user, I want to see messages displayed in order from oldest to newest, with the most recent at the bottom, so I can follow the conversation easily.
 - As a user, I want to see each sender's name, avatar (if available), and timestamp next to their messages to understand who said what and when.
 - As a user, I want my messages styled differently from others so I can visually distinguish my own contributions.
-3. Real-Time Messaging
-- As a user, I want new messages from others to appear in real-time so I can keep up with the conversation.
 - As a user, I want the chat to scroll to the latest message automatically so I don’t miss any incoming content.
 - As a user, I want to see additional contextual content (like attachments or chips) beneath the message text when relevant.
 - As a user, I want to see footer actions for each message so I can interact with them when needed.
-4. Typing Indicator
+3. Typing Indicator
 - As a user, I want to see a typing indicator when another person is typing so I know a response is on the way.
 - As a user, I want the typing indicator to disappear when the person stops typing or sends a message to avoid confusion.
-5. Accessibility
+4. Accessibility
 - As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
 - As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
 
@@ -158,16 +156,13 @@
 7. Answer Suggestions
 - As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
 - As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
-8. Notifications
-- As a user, I want to receive browser or in-app notifications for new messages when the feature is enabled.
-9. Search & Filtering
+8. Search
 - As a user, I want to search chat history using keywords to quickly find relevant messages.
 - As a user, I want matching search results to be highlighted to help me scan quickly.
 - As a user, I want to navigate through results using "next" and "previous" buttons so I can find the exact message.
-- As a user, I want to filter search results by sender or date to narrow down results.
-10. Contextual Actions
-- As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy, Edit, Delete, and Reply so I can take quick actions on individual messages.
-11. Time breaks
+9. Contextual Actions
+- As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy and Reply so I can take quick actions on individual messages.
+10. Time breaks
 - As a user, I want to see time breaks in the chat (e.g., “Yesterday”, “2 hours later”), so that I can easily understand the flow and timing of the conversation.
 
 ## <a name='functionality'>3. Functionality</a>
