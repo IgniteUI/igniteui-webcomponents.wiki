@@ -492,6 +492,68 @@ export interface IgcMessage {
   pending?: boolean;
 }
 ```
+### IgcMessageAttachment
+```ts
+/**
+ * Represents a file or media attachment associated with a chat message.
+ */
+export interface IgcMessageAttachment {
+  /**
+   * A unique identifier for the attachment.
+   */
+  id: string;
+
+  /**
+   * The type of the attachment (e.g., image, video, file).
+   * Must be a valid `IgcMessageAttachmentType` enum value.
+   */
+  type: IgcMessageAttachmentType;
+
+  /**
+   * The URL or path where the attachment can be accessed or downloaded.
+   */
+  url: string;
+
+  /**
+   * The display name of the attachment, typically the original file name.
+   */
+  name: string;
+
+  /**
+   * The size of the attachment in bytes.
+   * Optional field that may be used for display or upload validation.
+   */
+  size?: number;
+
+  /**
+   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
+   */
+  thumbnail?: string;
+}
+```
+
+### IgcMessageReaction
+```typescript
+/**
+ * Represents a reaction applied to a chat message, such as an emoji response.
+ */
+export interface IgcMessageReaction {
+  /**
+   * The emoji used as the reaction (e.g., "👍", "❤️", "😂").
+   */
+  emoji: string;
+
+  /**
+   * The total number of users who have added this reaction.
+   */
+  count: number;
+
+  /**
+   * An array of user IDs who reacted with this emoji.
+   */
+  users: string[];
+}
+```
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
