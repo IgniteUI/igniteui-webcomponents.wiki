@@ -184,7 +184,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 3.2. Developer Experience 
 
-### Component structure
+##### Component structure
 ```html
   |─────────────────────────────────────────────|
   │             Chat Message Area               │
@@ -193,6 +193,8 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
   │ [ Input Field              ] [ Send Button ]│
   |─────────────────────────────────────────────|
 ```
+
+##### Component declaration
 ```html
 <igc-chat
     .user=${currentUser}
