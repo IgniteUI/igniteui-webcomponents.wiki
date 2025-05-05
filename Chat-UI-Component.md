@@ -44,6 +44,7 @@ The chat component is a reusable web component that provides a chat interface fo
 - Emit events for external interaction (e.g., sending messages).
 
 > **End-to-end user experience [prototype](www.example.com)**
+
 https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ### Acceptance criteria 
