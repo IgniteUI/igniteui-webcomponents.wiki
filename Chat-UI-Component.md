@@ -44,6 +44,7 @@ The chat component is a reusable web component that provides a chat interface fo
 - Emit events for external interaction (e.g., sending messages).
 
 > **End-to-end user experience [prototype](www.example.com)**
+https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -146,31 +147,28 @@ The chat component is a reusable web component that provides a chat interface fo
 1. File Attachment Support
 - As a user, I want to attach files like images or documents to my message so I can share more than just text.
 - As a user, I want to see a preview of my attached file before sending so I know I picked the right one.
-2. Message Formatting
-- As a user, I want to format my messages using bold, italics, code blocks, lists, or links to make them more expressive.
-- As a user, I want to see formatted content correctly rendered on both sent and received messages for consistency.
-3. Message Status (Pending, Sent, Delivered, Read)
+2. Message Status (Pending, Sent, Delivered, Read)
 - As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
-4. Avatars
+3. Avatars
 - As a user, I want to see avatars next to usernames to better identify participants.
-5. Emojis
+4. Emojis
 - As a user, I want to open an emoji picker and insert emojis into my message to express myself.
 - As a user, I want emojis to render properly within the message bubble to keep messages visually engaging.
 - As a user, I want to react to messages using emojis for lightweight feedback.
-6. URL & File Preview
+5. URL & File Preview
 - As a user, I want a preview card to show up when I paste a URL so I can get a quick sense of the content.
 - As a user, I want uploaded images and files to be shown as thumbnails or previews so I can see what was shared at a glance.
 - As a user, I want links in messages to open in a new tab so I don’t lose my chat session.
-7. Answer Suggestions
+6. Answer Suggestions
 - As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
 - As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
-8. Search
+7. Search
 - As a user, I want to search chat history using keywords to quickly find relevant messages.
 - As a user, I want matching search results to be highlighted to help me scan quickly.
 - As a user, I want to navigate through results using "next" and "previous" buttons so I can find the exact message.
-9. Contextual Actions
+8. Contextual Actions
 - As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy and Reply so I can take quick actions on individual messages.
-10. Time breaks
+9. Time breaks
 - As a user, I want to see time breaks in the chat (e.g., “Yesterday”, “2 hours later”), so that I can easily understand the flow and timing of the conversation.
 
 ## <a name='functionality'>3. Functionality</a>
@@ -267,6 +265,28 @@ The chat component is a reusable web component that provides a chat interface fo
 | message | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. | IgcMessage \| undefined | |  |
 | user | The current user viewing the chat. Used to determine message alignment or styling based on ownership. | IgcUser \| undefined | | |
 | disableReactions | Disables reactions (e.g. emoji, likes) for this message. | Boolean | false | 'true' \| 'false'|
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+## IgcChatInputComponent
+ * A chat input component for composing and sending messages in a chat interface.
+ * Includes support for emoji selection and file attachments.
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| disableAttachments | Enables or disables the ability to attach files to a message. | Boolean | false | 'true' \| 'false'|
+| disable(hide)EmojiPicker | Enables or disables the emoji picker in the chat input. | Boolean | false | 'true' \| 'false'|
 
 ### Methods
 
