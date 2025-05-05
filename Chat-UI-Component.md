@@ -45,7 +45,7 @@ The chat component is a reusable web component that provides a chat interface fo
 
 > **End-to-end user experience [prototype](www.example.com)**
 
-https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
+PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
