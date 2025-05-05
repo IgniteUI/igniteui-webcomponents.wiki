@@ -216,6 +216,10 @@ The chat component is a reusable web component that provides a chat interface fo
 | messages | List of message objects | IgcMessage[] | [] |  |
 | typingUsers | A list of users who are currently typing. | IgcUser[] | [] | |
 | scrollBottom | Whether to automatically scroll to the bottom when new messages arrive. | Boolean | true | 'true' \| 'false'|
+| disableReactions | Disables the support for reactions (e.g. emoji, likes) on messages. | Boolean | false | 'true' \| 'false'|
+| disableAttachments | Disables the ability to attach files or images to messages. | Boolean | false | 'true' \| 'false'|
+| hideEmojiPicker | Hides the emoji picker from the input area. | Boolean | false | 'true' \| 'false'|
+| headerText | Text to display in the header section of the chat UI. | String| '' | |
 
 ### Methods
 
@@ -227,6 +231,76 @@ The chat component is a reusable web component that provides a chat interface fo
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+## Types
+
+```ts
+** IgcUser **
+/**
+ * Represents a user in the chat application.
+*/
+export interface IgcUser {
+  /**
+   * Unique identifier for the user.
+   */
+  id: string;
+
+  /**
+   * Display name of the user.
+   */
+  name: string;
+
+  /**
+   * Optional URL or path to the user's avatar image.
+   */
+  avatarUrl?: string;
+}
+
+```
+
+** IgcMessage **
+
+```ts
+/**
+ * Represents a message in the chat.
+ */
+export interface IgcMessage {
+  /**
+   * Unique identifier for the message.
+   */
+  id: string;
+
+  /**
+   * The user who sent the message.
+   */
+  sender: IgcUser;
+
+  /**
+   * The text content of the message.
+   */
+  text: string;
+
+  /**
+   * Optional timestamp in ISO format or localized string.
+   */
+  timestamp?: string;
+
+  /**
+   * Optional array of emoji or text reactions.
+   */
+  reactions?: string[];
+
+  /**
+   * Optional list of file attachments or URLs.
+   */
+  attachments?: string[];
+
+  /**
+   * True if the message is still being sent or is pending.
+   */
+  pending?: boolean;
+}
+```
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
