@@ -234,8 +234,8 @@ The chat component is a reusable web component that provides a chat interface fo
 
 ## Types
 
+**IgcUser**
 ```ts
-** IgcUser **
 /**
  * Represents a user in the chat application.
 */
@@ -258,7 +258,7 @@ export interface IgcUser {
 
 ```
 
-** IgcMessage **
+**IgcMessage**
 
 ```ts
 /**
