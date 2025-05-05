@@ -256,6 +256,29 @@ The chat component is a reusable web component that provides a chat interface fo
 |--|--|--|--|
 |  |  |  |  |
 
+## IgcChatMessageComponent
+ * Represents a single chat message component for use within a chat interface.
+ * This component displays a message, supports user-based styling, and optionally allows reactions.
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| message | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. | IgcMessage \| undefined | |  |
+| user | The current user viewing the chat. Used to determine message alignment or styling based on ownership. | IgcUser \| undefined | | |
+| disableReactions | Disables reactions (e.g. emoji, likes) for this message. | Boolean | false | 'true' \| 'false'|
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 ## Types
 
 **IgcUser**
