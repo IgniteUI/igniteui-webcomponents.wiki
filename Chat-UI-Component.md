@@ -305,8 +305,45 @@ export interface IgcMessage {
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+
+### IgcChatComponent
+
+##### Rendering & Initialization
+- Verify that the component renders without errors.
+- Verify that the header displays the correct headerText.
+- Verify that an empty message list shows appropriate empty state or nothing.
+
+##### Message handling
+
+- Load component with a list of messages and verify they render correctly.
+- Verify messages align based on the sender (left for other user, right for current one).
+- Verify message-send event is emitted with correct payload on clicking the send button.
+- Verify message-send event is emitted with correct payload on pressing "Enter" key.
+- Append a new message and verify the component auto-scrolls if scrollBottom is true.
+
+##### Typing indicator
+- Verify that typingUsers are rendered correctly (e.g., "Alice is typing...").
+- Verify that multiple typing users are handled correctly in display.
+
+##### Emoji and reactions
+- Enable emoji picker and verify that it's visible and functional.
+- Enable reactions and verify that clicking a message displays reaction options.
+- Verify that selecting a reaction emits a reaction-add event.
+
+##### Attachments
+- Enable attachments and verify that an attachment button is visible.
+- Simulate clicking the attachment button and check file selection dialog appears.
+- Upload a mock file and verify it shows in the message preview and/or fires an event.
+
+##### States
+- Set disabled=true and verify input and send button are disabled.
+- Verify send button is disabled while the message input is empty.
+- Rapidly send multiple messages and verify throttling/debouncing works properly.
+
+##### Accessiblity
+- Verify all interactive elements have accessible labels (e.g., aria-label).
+- Navigate using keyboard and ensure focus moves correctly.
+- Screen reader reads the latest message when added.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
