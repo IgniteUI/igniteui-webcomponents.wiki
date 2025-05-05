@@ -232,6 +232,29 @@ The chat component is a reusable web component that provides a chat interface fo
 |--|--|--|--|
 |  |  |  |  |
 
+## IgcChatMessageListComponent
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| messages | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. | IgcMessage[] | [] |  |
+| user | Represents the current user of the chat. Used to determine message ownership, alignment, and typing status. | IgcUser \| undefined | | |
+| typingUsers | A list of users who are currently typing. | IgcUser[] | [] | |
+| scrollBottom | Whether to automatically scroll to the bottom when new messages arrive. | Boolean | true | 'true' \| 'false'|
+| disableReactions | Disables the support for reactions (e.g. emoji, likes) on messages. | Boolean | false | 'true' \| 'false'|
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 ## Types
 
 **IgcUser**
