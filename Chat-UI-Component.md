@@ -33,9 +33,14 @@
 | 2       | Galina Edinakova  | May 2, 2025    | Updated user stories |
 
 ## <a name='overview'>1. Overview</a>
+The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
 
 ### Objectives
-> **Define the high-level goals**
+> Render a user-friendly chat interface.
+Support sending and receiving messages.
+Allow customization of styles and behavior via attributes and slots.
+Emit events for external interaction (e.g., sending messages).
+
 > **End-to-end user experience [prototype](www.example.com)**
 
 ### Acceptance criteria 
