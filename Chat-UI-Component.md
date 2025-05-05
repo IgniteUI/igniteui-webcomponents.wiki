@@ -187,12 +187,12 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 ### Component structure
 
 <igc-chat>
-  ┌─────────────────────────────────────────────┐
+  |─────────────────────────────────────────────|
   │             Chat Message Area               │
   │  [msg1] [msg2] [msg3] ...                   │
   ├─────────────────────────────────────────────┤
   │ [ Input Field              ] [ Send Button ]│
-  └─────────────────────────────────────────────┘
+  |─────────────────────────────────────────────|
 </igc-chat>
 
 3.3. Globalization/Localization 
