@@ -218,17 +218,40 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ## IgcChatComponent
 
-### Options
+#### Properties
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| messages | List of message objects | IgcMessage[] | [] |  |
-| typingUsers | A list of users who are currently typing. | IgcUser[] | [] | |
-| scrollBottom | Whether to automatically scroll to the bottom when new messages arrive. | Boolean | true | 'true' \| 'false'|
-| disableReactions | Disables the support for reactions (e.g. emoji, likes) on messages. | Boolean | false | 'true' \| 'false'|
-| disableAttachments | Disables the ability to attach files or images to messages. | Boolean | false | 'true' \| 'false'|
-| hideEmojiPicker | Hides the emoji picker from the input area. | Boolean | false | 'true' \| 'false'|
-| headerText | Text to display in the header section of the chat UI. | String| '' | |
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                              |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| messages | - | No | IgcMessage[] | [] | List of message objects. |
+| typingUsers | - | No  string | -   A list of users who are currently typing. |
+| scrollBottom | scroll-bottom    | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
+| disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
+| hideEmojiPicker | - | No        | Boolean | - | Hides the emoji picker from the input area. |
+| headerText | header-text | Yes | - | Text to display in the header section of the chat UI. |
+
+#### Methods
+
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| | | |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| | |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| | |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| | |
 
 ### Methods
 
