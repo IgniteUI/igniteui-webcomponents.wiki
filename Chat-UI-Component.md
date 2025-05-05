@@ -31,6 +31,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Galina Edinakova  | April 11, 2025 | Initial User and Developer Stories |
 | 2       | Galina Edinakova  | May 2, 2025    | Updated user stories |
+| 3       | Galina Edinakova | May 5, 2025 | Adding API & automation scenarios |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
