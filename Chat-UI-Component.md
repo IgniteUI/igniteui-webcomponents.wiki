@@ -555,6 +555,28 @@ export interface IgcMessageReaction {
 }
 ```
 
+### IgcMessageStatusType
+```ts
+/**
+ * Defines the status of a chat message in its delivery lifecycle.
+ *
+ * - `'sent'`: The message has been sent by the client.
+ * - `'delivered'`: The message was successfully delivered to the recipient.
+ * - `'read'`: The recipient has seen or opened the message.
+ */
+export type IgcMessageStatusType = 'sent' | 'delivered' | 'read';
+```
+### IgcMessageAttachmentType 
+```ts
+/**
+ * Defines the type of a message attachment.
+ *
+ * - `'image'`: A visual attachment such as a photo or screenshot.
+ * - `'file'`: A general file attachment (e.g., PDF, DOCX, ZIP).
+ */
+export type IgcMessageAttachmentType = 'image' | 'file';
+```
+
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
