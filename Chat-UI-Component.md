@@ -184,6 +184,17 @@ The chat component is a reusable web component that provides a chat interface fo
 
 3.2. Developer Experience 
 
+### Component structure
+
+<igc-chat>
+  ┌─────────────────────────────────────────────┐
+  │             Chat Message Area               │
+  │  [msg1] [msg2] [msg3] ...                   │
+  ├─────────────────────────────────────────────┤
+  │ [ Input Field              ] [ Send Button ]│
+  └─────────────────────────────────────────────┘
+</igc-chat>
+
 3.3. Globalization/Localization 
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
@@ -196,11 +207,15 @@ The chat component is a reusable web component that provides a chat interface fo
 
 3.5. API
 
+## IgcChatComponent
+
 ### Options
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| messages | List of message objects | IgcMessage[] | [] |  |
+| typingUsers | A list of users who are currently typing. | IgcUser[] | [] | |
+| scrollBottom | Whether to automatically scroll to the bottom when new messages arrive. | Boolean | true | 'true' \| 'false'|
 
 ### Methods
 
