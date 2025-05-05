@@ -309,7 +309,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| message | - | No | cMessage \| undefined | - | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. |
+| message | - | No | IgcMessage \| undefined | - | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. |
 | user | - | No | IgcUser \| undefined | | The current user viewing the chat. Used to determine message alignment or styling based on ownership. |                         | disableReactions | disable-reactions | Yes | Boolean | false | Disables reactions (e.g. emoji, likes) for this message. |
 
 #### Methods
