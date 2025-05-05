@@ -223,11 +223,11 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                              |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
 | messages | - | No | IgcMessage[] | [] | List of message objects. |
-| typingUsers | - | No  string | -   A list of users who are currently typing. |
-| scrollBottom | scroll-bottom    | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
+| typingUsers | - | No | string | - | A list of users who are currently typing. |
+| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 | disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
-| hideEmojiPicker | - | No        | Boolean | - | Hides the emoji picker from the input area. |
-| headerText | header-text | Yes | - | Text to display in the header section of the chat UI. |
+| hideEmojiPicker | - | No | Boolean | - | Hides the emoji picker from the input area. |
+| headerText | header-text | Yes | Boolean | - | Text to display in the header section of the chat UI. |
 
 #### Methods
 
