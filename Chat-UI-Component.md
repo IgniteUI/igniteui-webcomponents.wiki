@@ -185,14 +185,14 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 3.2. Developer Experience 
 
 ### Component structure
-
+```html
   |─────────────────────────────────────────────|
   │             Chat Message Area               │
   │  [msg1] [msg2] [msg3] ...                   │
   ├─────────────────────────────────────────────┤
   │ [ Input Field              ] [ Send Button ]│
   |─────────────────────────────────────────────|
-
+```
 ```html
 <igc-chat
     .user=${currentUser}
