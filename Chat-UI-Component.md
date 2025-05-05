@@ -329,12 +329,15 @@ export interface IgcMessage {
 
 **Automation**
 
-### IgcChatComponent
-
 ##### Rendering & Initialization
 - Verify that the component renders without errors.
 - Verify that the header displays the correct headerText.
 - Verify that an empty message list shows appropriate empty state or nothing.
+
+##### User identity
+- Verify sent messages are displayed as current user messages.
+- Verify the user can be changed at runtime & reflected correctly in the UI.
+- Verify the component handles gracefully setting the `user` to undefined.
 
 ##### Message handling
 
@@ -343,6 +346,12 @@ export interface IgcMessage {
 - Verify message-send event is emitted with correct payload on clicking the send button.
 - Verify message-send event is emitted with correct payload on pressing "Enter" key.
 - Append a new message and verify the component auto-scrolls if scrollBottom is true.
+
+##### Message display
+- Verify own messages appear on the right.
+- Verify incoming messages appear on the left.
+- Verify messages with special characters and emojis render correctly.
+- Verify long messages wrap & scroll correctly.
 
 ##### Typing indicator
 - Verify that typingUsers are rendered correctly (e.g., "Alice is typing...").
