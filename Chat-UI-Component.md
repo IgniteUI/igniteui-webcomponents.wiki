@@ -235,6 +235,12 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
 | | | |
 
+#### Events
+
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 #### Slots
 
 | Name      | Description                                                                                                 |
@@ -253,11 +259,6 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | | |
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
 ## IgcChatMessageListComponent
 
 ### Properties
@@ -269,61 +270,118 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
 | scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 
-### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+#### Methods
 
-### Events
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| | | |
+
+#### Events
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| | |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| | |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| | |
 
 ## IgcChatMessageComponent
  * Represents a single chat message component for use within a chat interface.
  * This component displays a message, supports user-based styling, and optionally allows reactions.
 
-### Options
+#### Properties
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| message | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. | IgcMessage \| undefined | |  |
-| user | The current user viewing the chat. Used to determine message alignment or styling based on ownership. | IgcUser \| undefined | | |
-| disableReactions | Disables reactions (e.g. emoji, likes) for this message. | Boolean | false | 'true' \| 'false'|
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| message | - | No | cMessage \| undefined | - | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. |
+| user | - | No | IgcUser \| undefined | | The current user viewing the chat. Used to determine message alignment or styling based on ownership. |                         | disableReactions | disable-reactions | Yes | Boolean | false | Disables reactions (e.g. emoji, likes) for this message. |
 
-### Methods
+#### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| | | |
 
-### Events
+#### Events
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| | |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| | |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| | |
 
 ## IgcChatInputComponent
  * A chat input component for composing and sending messages in a chat interface.
  * Includes support for emoji selection and file attachments.
 
-### Options
+#### Properties
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| disableAttachments | Enables or disables the ability to attach files to a message. | Boolean | false | 'true' \| 'false'|
-| disable(hide)EmojiPicker | Enables or disables the emoji picker in the chat input. | Boolean | false | 'true' \| 'false'|
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| disableAttachments | disable-attachments | Yes | Boolean | | Enables or disables the ability to attach files to a message. |                         
+| disable(hide)EmojiPicker | disable-emojis | Yes | Boolean | false | Enables or disables the emoji picker in the chat input. |
 
-### Methods
+#### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| | | |
 
-### Events
+#### Events
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| | |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| | |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| | |
 
 ## Types
 
