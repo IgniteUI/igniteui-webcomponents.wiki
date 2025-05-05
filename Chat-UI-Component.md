@@ -220,10 +220,10 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 #### Properties
 
-| Property       | Attribute        | Reflected | Property Type                      | Default | Description                                                                              |
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| messages | - | No | IgcMessage[] | [] | List of message objects. |
-| typingUsers | - | No | string | - | A list of users who are currently typing. |
+| messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
+| typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
 | scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 | disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
 | hideEmojiPicker | - | No | Boolean | - | Hides the emoji picker from the input area. |
@@ -253,12 +253,6 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | | |
 
-### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
@@ -266,15 +260,14 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ## IgcChatMessageListComponent
 
-### Options
+### Properties
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| messages | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. | IgcMessage[] | [] |  |
-| user | Represents the current user of the chat. Used to determine message ownership, alignment, and typing status. | IgcUser \| undefined | | |
-| typingUsers | A list of users who are currently typing. | IgcUser[] | [] | |
-| scrollBottom | Whether to automatically scroll to the bottom when new messages arrive. | Boolean | true | 'true' \| 'false'|
-| disableReactions | Disables the support for reactions (e.g. emoji, likes) on messages. | Boolean | false | 'true' \| 'false'|
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
+| user | - | No | IgcUser \| undefined | | Represents the current user of the chat. Used to determine message ownership, alignment, and typing status. |
+| typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
+| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 
 ### Methods
 
