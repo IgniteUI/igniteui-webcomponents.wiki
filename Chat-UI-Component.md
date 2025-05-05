@@ -384,9 +384,48 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | | |
 
+## IgcChatHeaderComponent
+ * A component that displays a header section for a chat interface.
+ * Common use cases include showing the chat title, participant name, or custom labels.
+#### Properties
+
+| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
+| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| text | text | Yes | string | | The text displayed in the header. This can be used to show chat titles, conversation subjects, or participant names. |
+
+#### Methods
+
+| Name       | Type signature       | Description                                                                                        |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| | | |
+
+#### Events
+
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+#### Slots
+
+| Name      | Description                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| | |
+
+#### CSS parts
+
+| Name | Description                                  |
+| ---- | -------------------------------------------- |
+| | |
+
+#### CSS variables
+
+| Name             | Description                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
+| | |
+
 ## Types
 
-**IgcUser**
+### IgcUser
 ```ts
 /**
  * Represents a user in the chat application.
@@ -410,7 +449,7 @@ export interface IgcUser {
 
 ```
 
-**IgcMessage**
+### IgcMessage
 
 ```ts
 /**
