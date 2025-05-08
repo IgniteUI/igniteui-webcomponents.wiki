@@ -241,7 +241,13 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| igcMessageSend | Emitted when a message is sent. |  false | `{ detail: IgcMessage }` |
+| igcTypingStart | Emitted when the user starts typing a message. | false | `{ userId: string }` |
+| igcTypingEnd | Emmited when the user ends typing a message.  | false | `{ userId: string }` |
+| igcAttachmentChange | Emmited when file input checked state changes. | false | `{ detail: string }` |
+| igcReactionChange | Emmited when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
+| igcInputFocus | Emmited when the input is focused. | false |  |
+| igcClipboardChange | Emmited when a message is copied. | false |  |
 
 #### Slots
 
