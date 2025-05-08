@@ -222,12 +222,14 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| user| - | No | IgcUser | undefined | Specifies the current chat user (messages displayed on the right side). |
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
-| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
+| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          
+| disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 | disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
-| hideEmojiPicker | - | No | Boolean | - | Hides the emoji picker from the input area. |
-| headerText | header-text | Yes | Boolean | - | Text to display in the header section of the chat UI. |
+| disableEmojis | - | disable-emojis | Boolean | - | Hides the emoji picker from the input area. |
+| headerText | header-text | Yes | String | - | Text to display in the header section of the chat UI. |
 
 #### Methods
 
@@ -268,7 +270,8 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | user | - | No | IgcUser \| undefined | | Represents the current user of the chat. Used to determine message ownership, alignment, and typing status. |
 | typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
-| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
+| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          
+| disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 
 
 #### Methods
@@ -352,7 +355,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
 | disableAttachments | disable-attachments | Yes | Boolean | | Enables or disables the ability to attach files to a message. |                         
-| disable(hide)EmojiPicker | disable-emojis | Yes | Boolean | false | Enables or disables the emoji picker in the chat input. |
+| disableEmojis | disable-emojis | Yes | Boolean | false | Enables or disables the emoji picker in the chat input. |
 
 #### Methods
 
@@ -445,6 +448,11 @@ export interface IgcUser {
    * Optional URL or path to the user's avatar image.
    */
   avatarUrl?: string;
+
+  /**
+   * Optional status of the user i.e., 'online', 'offline', 'away', etc.
+   */
+  status?: any;
 }
 
 ```
@@ -472,24 +480,24 @@ export interface IgcMessage {
   text: string;
 
   /**
-   * Optional timestamp in ISO format or localized string.
+   * The timestamp of the message.
    */
-  timestamp?: string;
+  timestamp: Date;
 
   /**
-   * Optional array of emoji or text reactions.
+   * Optional array of emoji reactions.
    */
-  reactions?: string[];
+  reactions?: IgcMessageReaction[];
 
   /**
    * Optional list of file attachments or URLs.
    */
-  attachments?: string[];
+  attachments?: IgcMessageAttachment[];
 
   /**
-   * True if the message is still being sent or is pending.
+   * The status of the message.
    */
-  pending?: boolean;
+  status?: IgcMessageStatusType;
 }
 ```
 ### IgcMessageAttachment
@@ -538,6 +546,11 @@ export interface IgcMessageAttachment {
  * Represents a reaction applied to a chat message, such as an emoji response.
  */
 export interface IgcMessageReaction {
+  /**
+   * A unique identifier for the emoji.
+   */
+  id: string;
+
   /**
    * The emoji used as the reaction (e.g., "👍", "❤️", "😂").
    */
