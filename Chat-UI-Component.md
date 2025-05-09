@@ -216,6 +216,170 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 3.5. API
 
+## Model
+
+### IgcUser
+```ts
+/**
+ * Represents a user in the chat application.
+*/
+export interface IgcUser {
+  /**
+   * Unique identifier for the user.
+   */
+  id: string;
+
+  /**
+   * Display name of the user.
+   */
+  name: string;
+
+  /**
+   * Optional URL or path to the user's avatar image.
+   */
+  avatarUrl?: string;
+
+  /**
+   * Optional status of the user i.e., 'online', 'offline', 'away', etc.
+   */
+  status?: any;
+}
+
+```
+
+### IgcMessage
+
+```ts
+/**
+ * Represents a message in the chat.
+ */
+export interface IgcMessage {
+  /**
+   * Unique identifier for the message.
+   */
+  id: string;
+
+  /**
+   * The user who sent the message.
+   */
+  sender: IgcUser;
+
+  /**
+   * The text content of the message.
+   */
+  text: string;
+
+  /**
+   * The timestamp of the message.
+   */
+  timestamp: Date;
+
+  /**
+   * Optional array of emoji reactions.
+   */
+  reactions?: IgcMessageReaction[];
+
+  /**
+   * Optional list of file attachments or URLs.
+   */
+  attachments?: IgcMessageAttachment[];
+
+  /**
+   * The status of the message.
+   */
+  status?: IgcMessageStatusType;
+}
+```
+### IgcMessageAttachment
+```ts
+/**
+ * Represents a file or media attachment associated with a chat message.
+ */
+export interface IgcMessageAttachment {
+  /**
+   * A unique identifier for the attachment.
+   */
+  id: string;
+
+  /**
+   * The type of the attachment (e.g., image, video, file).
+   * Must be a valid `IgcMessageAttachmentType` enum value.
+   */
+  type: IgcMessageAttachmentType;
+
+  /**
+   * The URL or path where the attachment can be accessed or downloaded.
+   */
+  url: string;
+
+  /**
+   * The display name of the attachment, typically the original file name.
+   */
+  name: string;
+
+  /**
+   * The size of the attachment in bytes.
+   * Optional field that may be used for display or upload validation.
+   */
+  size?: number;
+
+  /**
+   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
+   */
+  thumbnail?: string;
+}
+```
+
+### IgcMessageReaction
+```typescript
+/**
+ * Represents a reaction applied to a chat message, such as an emoji response.
+ */
+export interface IgcMessageReaction {
+  /**
+   * A unique identifier for the emoji.
+   */
+  id: string;
+
+  /**
+   * The emoji used as the reaction (e.g., "👍", "❤️", "😂").
+   */
+  emoji: string;
+
+  /**
+   * The total number of users who have added this reaction.
+   */
+  count: number;
+
+  /**
+   * An array of user IDs who reacted with this emoji.
+   */
+  users: string[];
+}
+```
+
+### IgcMessageStatusType
+```ts
+/**
+ * Defines the status of a chat message in its delivery lifecycle.
+ *
+ * - `'sent'`: The message has been sent by the client.
+ * - `'delivered'`: The message was successfully delivered to the recipient.
+ * - `'read'`: The recipient has seen or opened the message.
+ */
+export type IgcMessageStatusType = 'sent' | 'delivered' | 'read';
+```
+### IgcMessageAttachmentType 
+```ts
+/**
+ * Defines the type of a message attachment.
+ *
+ * - `'image'`: A visual attachment such as a photo or screenshot.
+ * - `'file'`: A general file attachment (e.g., PDF, DOCX, ZIP).
+ */
+export type IgcMessageAttachmentType = 'image' | 'file';
+```
+
 ## IgcChatComponent
 
 #### Properties
@@ -432,169 +596,6 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | | |
 
-## Types
-
-### IgcUser
-```ts
-/**
- * Represents a user in the chat application.
-*/
-export interface IgcUser {
-  /**
-   * Unique identifier for the user.
-   */
-  id: string;
-
-  /**
-   * Display name of the user.
-   */
-  name: string;
-
-  /**
-   * Optional URL or path to the user's avatar image.
-   */
-  avatarUrl?: string;
-
-  /**
-   * Optional status of the user i.e., 'online', 'offline', 'away', etc.
-   */
-  status?: any;
-}
-
-```
-
-### IgcMessage
-
-```ts
-/**
- * Represents a message in the chat.
- */
-export interface IgcMessage {
-  /**
-   * Unique identifier for the message.
-   */
-  id: string;
-
-  /**
-   * The user who sent the message.
-   */
-  sender: IgcUser;
-
-  /**
-   * The text content of the message.
-   */
-  text: string;
-
-  /**
-   * The timestamp of the message.
-   */
-  timestamp: Date;
-
-  /**
-   * Optional array of emoji reactions.
-   */
-  reactions?: IgcMessageReaction[];
-
-  /**
-   * Optional list of file attachments or URLs.
-   */
-  attachments?: IgcMessageAttachment[];
-
-  /**
-   * The status of the message.
-   */
-  status?: IgcMessageStatusType;
-}
-```
-### IgcMessageAttachment
-```ts
-/**
- * Represents a file or media attachment associated with a chat message.
- */
-export interface IgcMessageAttachment {
-  /**
-   * A unique identifier for the attachment.
-   */
-  id: string;
-
-  /**
-   * The type of the attachment (e.g., image, video, file).
-   * Must be a valid `IgcMessageAttachmentType` enum value.
-   */
-  type: IgcMessageAttachmentType;
-
-  /**
-   * The URL or path where the attachment can be accessed or downloaded.
-   */
-  url: string;
-
-  /**
-   * The display name of the attachment, typically the original file name.
-   */
-  name: string;
-
-  /**
-   * The size of the attachment in bytes.
-   * Optional field that may be used for display or upload validation.
-   */
-  size?: number;
-
-  /**
-   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
-   */
-  thumbnail?: string;
-}
-```
-
-### IgcMessageReaction
-```typescript
-/**
- * Represents a reaction applied to a chat message, such as an emoji response.
- */
-export interface IgcMessageReaction {
-  /**
-   * A unique identifier for the emoji.
-   */
-  id: string;
-
-  /**
-   * The emoji used as the reaction (e.g., "👍", "❤️", "😂").
-   */
-  emoji: string;
-
-  /**
-   * The total number of users who have added this reaction.
-   */
-  count: number;
-
-  /**
-   * An array of user IDs who reacted with this emoji.
-   */
-  users: string[];
-}
-```
-
-### IgcMessageStatusType
-```ts
-/**
- * Defines the status of a chat message in its delivery lifecycle.
- *
- * - `'sent'`: The message has been sent by the client.
- * - `'delivered'`: The message was successfully delivered to the recipient.
- * - `'read'`: The recipient has seen or opened the message.
- */
-export type IgcMessageStatusType = 'sent' | 'delivered' | 'read';
-```
-### IgcMessageAttachmentType 
-```ts
-/**
- * Defines the type of a message attachment.
- *
- * - `'image'`: A visual attachment such as a photo or screenshot.
- * - `'file'`: A general file attachment (e.g., PDF, DOCX, ZIP).
- */
-export type IgcMessageAttachmentType = 'image' | 'file';
-```
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
