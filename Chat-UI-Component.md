@@ -339,17 +339,7 @@ export interface IgcMessageReaction {
   /**
    * A unique identifier for the emoji.
    */
-  id: string;
-
-  /**
-   * The emoji used as the reaction (e.g., "👍", "❤️", "😂").
-   */
-  emoji: string;
-
-  /**
-   * The total number of users who have added this reaction.
-   */
-  count: number;
+  emojiId: string;
 
   /**
    * An array of user IDs who reacted with this emoji.
