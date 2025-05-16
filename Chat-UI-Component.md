@@ -226,7 +226,101 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 3.5. API
 
-## Model
+## AI Chat Model
+
+### IgcMessage
+
+```ts
+/**
+ * Represents a chat message in the system.
+ */
+export interface IgcMessage {
+  /**
+   * A unique identifier for the message.
+   */
+  id: string;
+
+  /**
+   * The raw text content of the message.
+   */
+  text: string;
+
+  /**
+   * Indicates whether the message is a response (e.g., from the assistant or system).
+   * If false, the message is assumed to be from the user.
+   */
+  isResponse: boolean;
+
+  /**
+   * The date and time when the message was created or sent.
+   */
+  timestamp: Date;
+
+  /**
+   * Optional list of attachments included with the message.
+   * Attachments may include files, images, or other supported data types.
+   */
+  attachments?: IgcMessageAttachment[];
+}
+```
+### IgcMessageAttachment
+```ts
+/**
+ * Represents a file or media attachment associated with a chat message.
+ */
+export interface IgcMessageAttachment {
+  /**
+   * A unique identifier for the attachment.
+   */
+  id: string;
+
+  /**
+   * The type of the attachment (e.g., image, video, file).
+   */
+  type: any;
+
+  /**
+   * The URL or path where the attachment can be accessed or downloaded.
+   */
+  url: string;
+
+  /**
+   * The display name of the attachment, typically the original file name.
+   */
+  name: string;
+
+  /**
+   * The size of the attachment in bytes.
+   * Optional field that may be used for display or upload validation.
+   */
+  size?: number;
+
+  /**
+   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
+   */
+  thumbnail?: string;
+}
+```
+
+### IgcMessageReaction
+```typescript
+/**
+ * Represents a reaction applied to a chat message, such as an emoji response.
+ */
+export interface IgcMessageReaction {
+  /**
+   * A unique identifier for the emoji.
+   */
+  emojiId: string;
+
+  /**
+   * An array of user IDs who reacted with this emoji.
+   */
+  users: string[];
+}
+```
+
+## Generic chat model
 
 ### IgcUser
 ```ts
