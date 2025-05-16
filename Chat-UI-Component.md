@@ -319,6 +319,53 @@ export interface IgcMessageReaction {
   users: string[];
 }
 ```
+### IgcChatComponent
+
+```ts
+/**
+   * The list of chat messages currently displayed.
+   * 
+   * This includes both user and response messages.
+   */
+  @property({ reflect: true, attribute: false })
+  public messages: IgcMessage[] = [];
+
+  /**
+   * Indicates whether the AI or system is currently generating a response.
+   */
+  @property({ reflect: true, attribute: false })
+  public isAiResponding = false;
+
+  /**
+   * Controls whether the user's avatar is hidden in the chat UI.
+   */
+  @property({ type: Boolean, attribute: 'hide-avatar' })
+  public hideAvatar = false;
+
+  /**
+   * Controls whether the user's name is hidden in the chat UI.
+   */
+  @property({ type: Boolean, attribute: 'hide-user-name' })
+  public hideUserName = false;
+
+  /**
+   * Disables automatic scrolling to the bottom when new messages are added.
+   */
+  @property({ type: Boolean, attribute: 'disable-auto-scroll' })
+  public disableAutoScroll = false;
+
+  /**
+   * Disables attachment support in the chat input.
+   */
+  @property({ type: Boolean, attribute: 'disable-attachments' })
+  public disableAttachments = false;
+
+  /**
+   * Optional text displayed in the chat header.
+   */
+  @property({ type: String, attribute: 'header-text', reflect: true })
+  public headerText = '';
+```
 
 ## Generic chat model
 
