@@ -109,14 +109,20 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a developer, I want to detect and parse pasted URLs and generate preview cards (title, description, image) using a metadata fetch API.
 - As a developer, I want to display file thumbnails or icons for supported types in a visually consistent way.
 - As a developer, I want to ensure that URLs open in a new, secure tab using rel="noopener noreferrer".
-6. Answer Suggestions
+6. Message rendering
+- As a developer, I want to define a common Renderer interface (or base class) for message rendering, so that new rendering formats can be added easily in the future.
+- As a developer, I want to implement a PlainTextRenderer that outputs unformatted text, so that it can be used as the default fallback.
+- As a developer, I want to implement a MarkdownRenderer that parses and renders Markdown syntax, so that users can send formatted messages using Markdown.
+- As a developer, I want to implement a mechanism that selects the appropriate renderer based on user settings or message metadata, so that messages are rendered consistently according to user preferences.
+- As a developer, I want to sanitize Markdown-rendered output to prevent XSS or unsafe HTML injection, so that the chat remains secure for all users.
+7. Answer Suggestions
 - As a developer, I want to support quick-reply suggestions passed as props or received via events.
 - As a developer, I want to send a message immediately when a quick reply is selected, using the same message-send logic.
-7. Search
+8. Search
 - As a developer, I want to implement a search function over message content using keyword indexing or text filtering.
 - As a developer, I want to highlight matched keywords in the message list for better visibility.
 - As a developer, I want to implement navigation (next/previous) through search results and scroll to the relevant message.
-8. Contextual Actions
+9. Contextual Actions
 - As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy and Reply.
 - As a developer, I want each contextual action to emit corresponding events or trigger internal handlers.
 
@@ -160,16 +166,20 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a user, I want a preview card to show up when I paste a URL so I can get a quick sense of the content.
 - As a user, I want uploaded images and files to be shown as thumbnails or previews so I can see what was shared at a glance.
 - As a user, I want links in messages to open in a new tab so I don’t lose my chat session.
-6. Answer Suggestions
+6. Message formatting
+- As a user, I want messages to be rendered as plain text by default, so that my basic communication is reliably displayed without formatting issues.
+- As a user, I want to be able to use Markdown syntax (like **bold**, *italic*, # headings) in my messages, so that I can express myself with simple text formatting.
+- As a user, I want to have the option to disable Markdown rendering, so that special characters are shown as-is instead of being formatted.
+7. Answer Suggestions
 - As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
 - As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
-7. Search
+8. Search
 - As a user, I want to search chat history using keywords to quickly find relevant messages.
 - As a user, I want matching search results to be highlighted to help me scan quickly.
 - As a user, I want to navigate through results using "next" and "previous" buttons so I can find the exact message.
-8. Contextual Actions
+9. Contextual Actions
 - As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy and Reply so I can take quick actions on individual messages.
-9. Time breaks
+10. Time breaks
 - As a user, I want to see time breaks in the chat (e.g., “Yesterday”, “2 hours later”), so that I can easily understand the flow and timing of the conversation.
 
 ## <a name='functionality'>3. Functionality</a>
