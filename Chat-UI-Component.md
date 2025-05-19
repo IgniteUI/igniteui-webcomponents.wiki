@@ -469,6 +469,11 @@ export interface IgcMessageAttachment {
   name: string;
 
   /**
+   * The actual file.
+   */
+  file?: File;
+
+  /**
    * The size of the attachment in bytes.
    * Optional field that may be used for display or upload validation.
    */
