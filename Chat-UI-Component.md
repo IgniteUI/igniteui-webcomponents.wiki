@@ -535,11 +535,11 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | user| - | No | IgcUser | undefined | Specifies the current chat user (messages displayed on the right side). |
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
-| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          
+| disableAutoScroll | disable-auto-scroll | Yes | Boolean| false | Whether to automatically scroll to the bottom when new messages arrive. |                          
 | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 | disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
 | disableEmojis | - | disable-emojis | Boolean | - | Hides the emoji picker from the input area. |
-| headerText | header-text | Yes | String | - | Text to display in the header section of the chat UI. |
+| headerText? (slot should be enough) | header-text | Yes | String | - | Text to display in the header section of the chat UI. |
 
 #### Methods
 
@@ -551,13 +551,16 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| igcMessageSend | Emitted when a message is sent. |  false | `{ detail: IgcMessage }` |
+| igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage }` |
 | igcTypingStart | Emitted when the user starts typing a message. | false | `{ userId: string }` |
 | igcTypingEnd | Emmited when the user ends typing a message.  | false | `{ userId: string }` |
 | igcAttachmentChange | Emmited when file input checked state changes. | false | `{ detail: string }` |
+| igcAttachmentClick | Emmited on clicking a message attachment. | false | `{ detail: IgcMessage }` |
 | igcReactionChange | Emmited when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
-| igcInputFocus | Emmited when the input is focused. | false |  |
-| igcClipboardChange | Emmited when a message is copied. | false |  |
+| igcInputFocus | Fired when the input element gains focus. | false |  |
+| igcInputBlur | Fired when the input element loses focus. | false |  |
+| igcInputChange | Fired when the input value changes. | false |  |
+| igcMessageCopied | Emmited when a message is copied. | false | `{ detail: IgcMessage }` |
 
 #### Slots
 
