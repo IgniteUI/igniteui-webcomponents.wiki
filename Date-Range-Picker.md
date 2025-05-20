@@ -127,6 +127,8 @@ interface CustomDateRange {
 }
 ````
 
+The predefined ranges chips are ported in a separate internal component named `IgcPredefinedRangesAreaComponent`.
+
 #### Default initialization
 
 ```html
@@ -191,6 +193,11 @@ For reference of the supported formats - the [Date Time Input spec](https://gith
 - In dropdown mode when selecting a chip value, the dropdown gets closed.
 - In dialog mode when selecting a chip value, the dialog remains opened.
 
+#### 8. Readonly state
+- Keyboard navigation is disabled.
+- Toggling of the calendar picker is disabled.
+- Clearing through the clear icon is disabled.
+- The calendar and clear icons appear visually disabled.
 
 3.3. Globalization/Localization 
 The following strings should be exposed for localization:
@@ -201,7 +208,8 @@ The following strings should be exposed for localization:
 
 i.e.
 ```ts
-export interface IgcDateRangePickerResourceStrings {
+export interface IgcDateRangePickerResourceStrings
+  extends IgcCalendarResourceStrings {
   separator: string;
   done: string;
   cancel: string;
@@ -359,6 +367,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 - should set the active date of the calendar to the start of the range when value is initially set
 - should keep the picker open when **keepOpenOnOutsideClick** is enabled and a click if fired outside of the component
 - should keep the picker open when **keepOpenOnSelect** is enabled and a selection is made in the calendar picker
+- should not toggle the picker when readonly is set
+- should not clear the value through the clear icon, if readonly is set
 - should not allow to modify the value through selection or typing when `readOnly` is true
 - should modify value only through calendar selection and not input when `nonEditable` is true
 - should set properties of the calendar correctly
