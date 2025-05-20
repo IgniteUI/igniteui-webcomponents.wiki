@@ -68,6 +68,7 @@
 |     1.1 | Radoslav Karaivanov | 2024-04-22 | Added **min**, **max** constraint behavior                   |
 |     1.2 | Radoslav Karaivanov | 2024-06-06 | Aligned dialog mode and focus behaviors with Angular version |
 |     1.3 | Radoslav Karaivanov | 2024-09-25 | Added header-date slot                                       |
+|     1.4 | Bozhidara Pachilova | 2025-05-20 | Add new readonly behavior description                        |
 
 ## Overview
 
@@ -153,7 +154,8 @@ As a developer I expect to be able to:
    Selection is still available through the calendar picker.
 
 3. When the `readonly` attribute is set, the input part of the component is transformed into a read-only field.
-   The picker part allows navigation but no selection.
+   Keyboard navigation and toggling of the calendar picker are disabled, as well as clearing the value, if such is set.
+   Additionlly, the calendar and clear icons appear visually disabled.
 
 4. When there are `disabledDates` set and the component input is editable, typing in a disabled date must invalidate
    the component.
@@ -376,6 +378,8 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 1. should show/hide the picker based on the value of the **open** attribute
 2. should keep the picker open when **keepOpenOnOutsideClick** is enabled and a click if fired outside of the component
 3. should keep the picker open when **keepOpenOnSelect** is enabled and a selection is made in the calendar picker
+4. should not toggle the picker when readonly is set
+5. should not clear the value through the clear icon, if readonly is set
 
 > [!NOTE]
 > The rest of the properties/attributes should already be covered by the respective unit tests of the components
