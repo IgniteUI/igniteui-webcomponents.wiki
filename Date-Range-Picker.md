@@ -19,13 +19,11 @@ Bozhidara Pachilova, Ivan Kitanov
 **Designer Name**
 Yordanka Petkova-Radoeva
 
-### Requires approval from
-- [ ] Radoslav Karaivanov | Date: 
-- [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 2025-04-16
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Karaivanov | Date: 
+- [ ] Svilen Dimchevski | Date: 
 
 ## Revision History
 
