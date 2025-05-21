@@ -71,7 +71,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a developer, I want to implement a multi-line text input field that grows with content so users can compose comfortably.
 - As a developer, I want to create a customizable slot or config for action buttons so features like attachments can be plugged in.
 - As a developer, I want to conditionally render context chips near the input area based on passed props or application state.
-- As a developer, I want to handle both keyboard (Enter) and button-based sends, emitting a message-send event with the message payload.
+- As a developer, I want to handle both keyboard (Enter) and button-based sends, emitting a message-created event with the message payload.
 - As a developer, I want to optimistically render the message in the list upon send to ensure snappy user experience.
 2. Message List Rendering
 - As a developer, I want to render messages in a scrollable container in chronological order with appropriate metadata (sender, avatar, timestamp).
@@ -80,12 +80,12 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a developer, I want to support custom content render areas for context chips or attachments beneath message bubbles.
 3. Typing Indicator
 - As a developer, I want to show a typing indicator based on backend events or input debounce, and hide it after a timeout or message send.
-- As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system.
+- As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system. /Application scenario/
 4. Basic Styling Customization
 - As a developer, I want to expose CSS variables or use ::part selectors for theming support.
 - As a developer, I want to allow passing a theme config object or inherit from global styles for flexible design integration.
 5. Lifecycle & Events
-- As a developer, I want to emit structured lifecycle events (message-send, message-received, user-typing) with full metadata for external service integration.
+- As a developer, I want to emit structured lifecycle events (message-created, user-typing) with full metadata for external service integration.
 - As a developer, I want to validate and sanitize all emitted event payloads to ensure consistency and reliability.
 6. Accessibility
 - As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
@@ -100,7 +100,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a developer, I want to expose an API to update message statuses dynamically based on backend responses.
 3. Avatars
 - As a developer, I want to allow passing avatar URLs for each user.
-- As a developer, I want to render avatars alongside sender names within each message item using a component or slot.
+- As a developer, I want to render avatars alongside sender names within each message item.
 4. Emojis
 - As a developer, I want to integrate an emoji picker component that inserts emojis into the input field.
 - As a developer, I want emojis to render inline within message content using Unicode or image fallback.
@@ -117,7 +117,7 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 - As a developer, I want to sanitize Markdown-rendered output to prevent XSS or unsafe HTML injection, so that the chat remains secure for all users.
 7. Answer Suggestions
 - As a developer, I want to support quick-reply suggestions passed as props or received via events.
-- As a developer, I want to send a message immediately when a quick reply is selected, using the same message-send logic.
+- As a developer, I want to send a message immediately when a quick reply is selected, using the same message-created logic.
 8. Search
 - As a developer, I want to implement a search function over message content using keyword indexing or text filtering.
 - As a developer, I want to highlight matched keywords in the message list for better visibility.
