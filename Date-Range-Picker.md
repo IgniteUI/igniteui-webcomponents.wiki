@@ -37,7 +37,7 @@ Yordanka Petkova-Radoeva, Silvia Ivanova
 ## <a name='overview'>1. Overview</a>
 The `igc-date-range-picker` lets users select start and end dates by either by selecting a date range through a dropdown/dialog popup calendar view or by  typing in its input fields - one for start and one for end. It can be customized to match app requirements with features like range restrictions, formats, data range selection, grouping the start and end values together and many more.
 
-The picker has two modes for displaying the date values - single and with two inputs. In single, the input is readonly and the date range cannot be edited by typing. The two inputs mode, on the other hand, allows typing to edit the start and end dates in separate `igc-date-time-input`s.
+The picker has two modes for displaying the date values - single and with two inputs. In single, the input is non-editable and the date range cannot be edited by typing. The two inputs mode, on the other hand, allows typing to edit the start and end dates in separate `igc-date-time-input`s.
 (Note: typing in single input mode might be implemented in the future after adding the ability to edit a date range for the `igc-date-time-input`.
 
 
