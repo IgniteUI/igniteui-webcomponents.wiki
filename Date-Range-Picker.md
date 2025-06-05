@@ -333,10 +333,19 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 
 ### CSS Shadow Parts
 
-| Part                 | Description                                                        |
-| -------------------- | ------------------------------------------------------------------ |
-| `label`              | The label wrapper that renders content above the target input.     |
-// TODO
+| Part                 | Description                                                       |
+| -------------------- | ------------------------------------------------------------------|
+| `separator`          | The separator element between the two inputs.                     |
+| `ranges`             | The wrapper that renders the custom and predefined ranges.        |
+| `label`              | The label wrapper that renders content above the target input.    |
+| `calendar-icon`      | The calendar icon wrapper for closed state.                       |
+| `calendar-icon-open` | The calendar icon wrapper for opened state.                       |
+| `actions`            | The wrapper for the custom actions area.                          |
+| `clear-icon`         | The clear icon wrapper.                                           |
+| `input`              | The native input element.                                         |
+| `prefix`             | The prefix wrapper.                                               |
+| `suffix`             | The suffix wrapper.                                               |
+| `helper-text`        | The helper-text wrapper that renders content below the target input.|
 
 > [!NOTE]
 > All [CSS Parts](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Calendar-Specification#css-parts) of the Calendar component can also be used to style the `igc-date-range-picker` calendar. Keep in mind that the `content` and the `label` parts of the calendar component are renamed respectively to `calendar-content` and `calendar-label` in the `igc-date-range-picker` scope.
