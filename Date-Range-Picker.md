@@ -338,10 +338,16 @@ described in [this section](https://github.com/IgniteUI/igniteui-webcomponents/w
 | `separator`          | The separator element between the two inputs.                     |
 | `ranges`             | The wrapper that renders the custom and predefined ranges.        |
 | `label`              | The label wrapper that renders content above the target input.    |
-| `calendar-icon`      | The calendar icon wrapper for closed state.                       |
+| `calendar-icon`      | The calendar icon wrapper for closed state. (single input)        |
+| `calendar-icon-start`| The calendar icon wrapper for closed state for the start input (two inputs).|
+| `calendar-icon-end`  | The calendar icon wrapper for closed state for the end input (two inputs).|
 | `calendar-icon-open` | The calendar icon wrapper for opened state.                       |
+| `calendar-icon-open-start` | The calendar icon wrapper for opened state for the start input (two inputs).|
+| `calendar-icon-open-end` | The calendar icon wrapper for opened state for the end input (two inputs).|
 | `actions`            | The wrapper for the custom actions area.                          |
-| `clear-icon`         | The clear icon wrapper.                                           |
+| `clear-icon`         | The clear icon wrapper. (single input)                            |
+| `clear-icon-start`   | The clear icon wrapper for the start input (two inputs).          |
+| `clear-icon-end`     | The clear icon wrapper for the end input (two inputs).            |
 | `input`              | The native input element.                                         |
 | `prefix`             | The prefix wrapper.                                               |
 | `suffix`             | The suffix wrapper.                                               |
