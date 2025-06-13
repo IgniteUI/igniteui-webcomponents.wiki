@@ -60,14 +60,15 @@
 
 ## Revision history
 
-| Version | Author              | Date       | Notes                                             |
-| ------: | ------------------- | ---------- | ------------------------------------------------- |
-|       1 | Riva Ivanova        | 2025-03-17 | Initial draft - user stories, API, test scenarios |
-|     1.1 | Riva Ivanova        | 2025-03-20 | Updated draft specification                       |
-|     1.2 | Riva Ivanova        | 2025-04-02 | Finalized specification                           |
-|     1.3 | Riva Ivanova        | 2025-04-07 | Updated API, ARIA and test scenarios              |
-|     1.4 | Arkan Ahmedov       | 2025-04-14 | Updated API and ARIA                              |
-|     1.5 | Radoslav Karaivanov | 2025-04-23 | Signed-off specification                          |
+| Version | Author              | Date       | Notes                                                                     |
+| ------: | ------------------- | ---------- | ------------------------------------------------------------------------- |
+|       1 | Riva Ivanova        | 2025-03-17 | Initial draft - user stories, API, test scenarios                         |
+|     1.1 | Riva Ivanova        | 2025-03-20 | Updated draft specification                                               |
+|     1.2 | Riva Ivanova        | 2025-04-02 | Finalized specification                                                   |
+|     1.3 | Riva Ivanova        | 2025-04-07 | Updated API, ARIA and test scenarios                                      |
+|     1.4 | Arkan Ahmedov       | 2025-04-14 | Updated API and ARIA                                                      |
+|     1.5 | Radoslav Karaivanov | 2025-04-23 | Signed-off specification                                                  |
+|     1.6 | Radoslav Karaivanov | 2025-06-13 | Added `withArrow` property, changed default placement and event arguments |
 
 ## Overview
 
@@ -217,13 +218,13 @@ No specific implementation is required.
 | Property       | Attribute       | Reflected | Type                          | Default                | Description                                                                                                                           |
 | -------------- | --------------- | --------- | ----------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `anchor`       | `anchor`        | No        | `string \| Element reference` | -                      | A DOM element instance reference or an IDREF string to use as the anchor for the tooltip.                                             |
-| `disableArrow` | `disable-arrow` | Yes       | `boolean`                     | `false`                | Whether to disable the rendering of the arrow indicator of the component.                                                             |
+| `withArrow`    | `with-arrow`    | Yes       | `boolean`                     | `false`                | Whether to enable the rendering of the arrow indicator of the component.                                                              |
 | `hideDelay`    | `hide-delay`    | No        | `number`                      | `300`                  | The number of millisecond before the component will start hiding after an user interaction.                                           |
 | `hideTriggers` | `hide-triggers` | No        | `string`                      | `'pointerleave,click'` | Which `anchor` event(s) will trigger the component to hide.                                                                           |
 | `message`      | `message`       | No        | `string`                      | `''`                   | Specifies a plain text as tooltip content. Ignored if there is slotted content inside the tooltip default slot.                       |
 | `offset`       | `offset`        | No        | `number`                      | `6`                    | The offset of the tooltip from its anchor in pixels.                                                                                  |
 | `open`         | `open`          | Yes       | `boolean`                     | `false`                | Whether the component is shown.                                                                                                       |
-| `placement`    | `placement`     | No        | `PopoverPlacement`            | `'top'`                | Where to place the tooltip relative to its anchor.                                                                                    |
+| `placement`    | `placement`     | No        | `PopoverPlacement`            | `'bottom'`             | Where to place the tooltip relative to its anchor.                                                                                    |
 | `showDelay`    | `show-delay`    | No        | `number`                      | `200`                  | The number of millisecond before the component will start showing after an user interaction.                                          |
 | `showTriggers` | `show-triggers` | No        | `string`                      | `'pointerenter'`       | Which `anchor` event(s) will trigger the component to show.                                                                           |
 | `sticky`       | `sticky`        | Yes       | `boolean`                     | `false`                | Whether the tooltip should remain in open state until the user closes it via the close "button" or by pressing <kbd>Escape</kbd> key. |
@@ -238,12 +239,12 @@ No specific implementation is required.
 
 ### Events
 
-| Name         | Cancellable | Description                           | Parameters        |
-| ------------ | ----------- | ------------------------------------- | ----------------- |
-| `igcOpening` | Yes         | Emitted before the tooltip is shown.  | `target: Element` |
-| `igcOpened`  | No          | Emitted after the tooltip is shown.   | `target: Element` |
-| `igcClosing` | Yes         | Emitted before the tooltip is hidden. | `target: Element` |
-| `igcClosed`  | No          | Emitted after the tooltip is hidden.  | `target: Element` |
+| Name         | Cancellable | Description                           | Parameters |
+| ------------ | ----------- | ------------------------------------- | ---------- |
+| `igcOpening` | Yes         | Emitted before the tooltip is shown.  | None       |
+| `igcOpened`  | No          | Emitted after the tooltip is shown.   | None       |
+| `igcClosing` | Yes         | Emitted before the tooltip is hidden. | None       |
+| `igcClosed`  | No          | Emitted after the tooltip is hidden.  | None       |
 
 ### Slots
 
