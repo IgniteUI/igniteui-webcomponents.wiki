@@ -246,10 +246,9 @@ export interface IgcMessage {
   text: string;
 
   /**
-   * Indicates whether the message is a response (e.g., from the assistant or system).
-   * If false, the message is assumed to be from the user.
+   * The id of the user who sent the message
    */
-  isResponse: boolean;
+  sender: string
 
   /**
    * The date and time when the message was created or sent.
@@ -275,25 +274,24 @@ export interface IgcMessageAttachment {
   id: string;
 
   /**
-   * The type of the attachment (e.g., image, video, file).
-   */
-  type: any;
-
-  /**
-   * The URL or path where the attachment can be accessed or downloaded.
-   */
-  url: string;
-
-  /**
    * The display name of the attachment, typically the original file name.
    */
   name: string;
 
   /**
-   * The size of the attachment in bytes.
-   * Optional field that may be used for display or upload validation.
+   * The type of the attachment (e.g., image, video, file).
    */
-  size?: number;
+  type?: any;
+
+  /**
+   * The URL where the attachment can be accessed or downloaded.
+   */
+  url?: string;
+
+  /**
+   * The file object that can be accessed or downloaded.
+   */
+  file?: File;
 
   /**
    * An optional thumbnail image URL used for previewing media (e.g., images or videos).
@@ -331,12 +329,6 @@ export interface IgcMessageReaction {
   public messages: IgcMessage[] = [];
 
   /**
-   * Indicates whether the AI or system is currently generating a response.
-   */
-  @property({ reflect: true, attribute: false })
-  public isAiResponding = false;
-
-  /**
    * Controls whether the user's avatar is hidden in the chat UI.
    */
   @property({ type: Boolean, attribute: 'hide-avatar' })
@@ -359,6 +351,13 @@ export interface IgcMessageReaction {
    */
   @property({ type: Boolean, attribute: 'disable-attachments' })
   public disableAttachments = false;
+
+  /**
+   * The accepted files that could be attached.
+   * Defines the file types as a list of comma-separated values that the file input should accept.
+   */
+  @property({ type: String })
+  public acceptedFiles= '';
 
   /**
    * Optional text displayed in the chat header.
@@ -411,9 +410,9 @@ export interface IgcMessage {
   id: string;
 
   /**
-   * The user who sent the message.
+   * The id of the user who sent the message.
    */
-  sender: IgcUser;
+  sender: string;
 
   /**
    * The text content of the message.
@@ -453,31 +452,24 @@ export interface IgcMessageAttachment {
   id: string;
 
   /**
-   * The type of the attachment (e.g., image, video, file).
-   * Must be a valid `IgcMessageAttachmentType` enum value.
-   */
-  type: IgcMessageAttachmentType;
-
-  /**
-   * The URL or path where the attachment can be accessed or downloaded.
-   */
-  url: string;
-
-  /**
    * The display name of the attachment, typically the original file name.
    */
   name: string;
 
   /**
+   * The type of the attachment (e.g., image, video, file).
+   */
+  type?: string;
+
+  /**
+   * The URL or path where the attachment can be accessed or downloaded.
+   */
+  url?: string;
+
+  /**
    * The actual file.
    */
   file?: File;
-
-  /**
-   * The size of the attachment in bytes.
-   * Optional field that may be used for display or upload validation.
-   */
-  size?: number;
 
   /**
    * An optional thumbnail image URL used for previewing media (e.g., images or videos).
@@ -539,6 +531,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
 | disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
 | disableEmojis | - | disable-emojis | Boolean | - | Hides the emoji picker from the input area. |
+| acceptedFiles | - | No | String | - | Defines the file types as a list of comma-separated values that the file input should accept. |
 | headerText? (slot should be enough) | header-text | Yes | String | - | Text to display in the header section of the chat UI. |
 
 #### Methods
@@ -552,9 +545,8 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage }` |
-| igcTypingStart | Emitted when the user starts typing a message. | false | `{ userId: string }` |
-| igcTypingEnd | Emmited when the user ends typing a message.  | false | `{ userId: string }` |
-| igcAttachmentChange | Emmited when file input checked state changes. | false | `{ detail: string }` |
+| igcTypingChange | Emitted when the user starts/stops typing a message. | false | `{ typing: boolean}` |
+| igcAttachmentChange | Emmited when file input checked state changes. | false | `{ detail: IgcMessageAttachment }` |
 | igcAttachmentClick | Emmited on clicking a message attachment. | false | `{ detail: IgcMessage }` |
 | igcReactionChange | Emmited when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
 | igcInputFocus | Fired when the input element gains focus. | false |  |
@@ -566,7 +558,9 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Name      | Description                                                                                                 |
 | --------- | ----------------------------------------------------------------------------------------------------------- |
-| | |
+| prefix | The prefix area of the chat header. |
+| title | The title area of the chat header. |
+| action | The action buttons area of the chat header. |
 
 #### CSS parts
 
@@ -673,6 +667,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
+| acceptedFiles | - | No | String | - | Defines the file types as a list of comma-separated values that the file input should accept. |
 | disableAttachments | disable-attachments | Yes | Boolean | | Enables or disables the ability to attach files to a message. |                         
 | disableEmojis | disable-emojis | Yes | Boolean | false | Enables or disables the emoji picker in the chat input. |
 
@@ -705,46 +700,6 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | Name             | Description                                                                                              |
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | | |
-
-## IgcChatHeaderComponent
- * A component that displays a header section for a chat interface.
- * Common use cases include showing the chat title, participant name, or custom labels.
-#### Properties
-
-| Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
-| -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| text | text | Yes | string | | The text displayed in the header. This can be used to show chat titles, conversation subjects, or participant names. |
-
-#### Methods
-
-| Name       | Type signature       | Description                                                                                        |
-| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
-| | | |
-
-#### Events
-
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Slots
-
-| Name      | Description                                                                                                 |
-| --------- | ----------------------------------------------------------------------------------------------------------- |
-| | |
-
-#### CSS parts
-
-| Name | Description                                  |
-| ---- | -------------------------------------------- |
-| | |
-
-#### CSS variables
-
-| Name             | Description                                                                                              |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| | |
-
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
