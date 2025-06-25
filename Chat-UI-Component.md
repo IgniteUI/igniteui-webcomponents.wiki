@@ -32,6 +32,7 @@
 | 1       | Galina Edinakova  | April 11, 2025 | Initial User and Developer Stories |
 | 2       | Galina Edinakova  | May 2, 2025    | Updated user stories |
 | 3       | Galina Edinakova | May 5, 2025 | Adding API & automation scenarios |
+| 3.1       | George Abraham | Jun 26, 2025 | User experience when using AI chat|
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -43,7 +44,11 @@ The chat component is a reusable web component that provides a chat interface fo
 - Allow customization of styles and behavior via attributes and slots.
 - Emit events for external interaction (e.g., sending messages).
 
-> **End-to-end user experience [prototype](www.example.com)**
+> **End-to-end user experience **
+
+Figma specification: 
+1. [Material light](https://www.figma.com/design/yXNLb6Yfxzu4S3ruqkcvg7/AI-Chat-Component---Material-Theme?node-id=1-10336&m=dev)
+2. [Indigo theme](https://www.figma.com/design/oyCqNZd4VJlNjnxvMC7dAW/AI-Chat-Component---Indigo-Theme?node-id=1-10336&m=dev)
 
 PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
