@@ -47,6 +47,7 @@ The chat component is a reusable web component that provides a chat interface fo
 > **End-to-end user experience **
 
 Figma specification: 
+
 1. [Material light](https://www.figma.com/design/yXNLb6Yfxzu4S3ruqkcvg7/AI-Chat-Component---Material-Theme?node-id=1-10336&m=dev)
 2. [Indigo theme](https://www.figma.com/design/oyCqNZd4VJlNjnxvMC7dAW/AI-Chat-Component---Indigo-Theme?node-id=1-10336&m=dev)
 
