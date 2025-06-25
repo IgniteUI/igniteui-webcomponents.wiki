@@ -46,11 +46,6 @@ The chat component is a reusable web component that provides a chat interface fo
 
 > **End-to-end user experience **
 
-Figma specification: 
-
-1. [Material light](https://www.figma.com/design/yXNLb6Yfxzu4S3ruqkcvg7/AI-Chat-Component---Material-Theme?node-id=1-10336&m=dev)
-2. [Indigo theme](https://www.figma.com/design/oyCqNZd4VJlNjnxvMC7dAW/AI-Chat-Component---Indigo-Theme?node-id=1-10336&m=dev)
-
 PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 ### Acceptance criteria 
@@ -194,6 +189,12 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 
 
 3.1. End-User Experience 
+
+Figma specification: 
+
+1. [Material light](https://www.figma.com/design/yXNLb6Yfxzu4S3ruqkcvg7/AI-Chat-Component---Material-Theme?node-id=1-10336&m=dev)
+2. [Indigo theme](https://www.figma.com/design/oyCqNZd4VJlNjnxvMC7dAW/AI-Chat-Component---Indigo-Theme?node-id=1-10336&m=dev)
+
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
