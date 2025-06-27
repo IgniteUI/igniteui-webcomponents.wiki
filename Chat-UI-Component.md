@@ -214,9 +214,9 @@ Figma specification:
 ##### Component declaration
 ```html
 <igc-chat
-    .user=${currentUser}
+    .currentUserId=${currentUserId}
     .messages=${initialMessages}
-    header-text="Chat Component"
+    .options=${initialOptions}
 >
 </igc-chat>
 ```
@@ -235,95 +235,6 @@ Figma specification:
 
 ## AI Chat Model
 
-### IgcMessage
-
-```ts
-/**
- * Represents a chat message in the system.
- */
-export interface IgcMessage {
-  /**
-   * A unique identifier for the message.
-   */
-  id: string;
-
-  /**
-   * The raw text content of the message.
-   */
-  text: string;
-
-  /**
-   * The id of the user who sent the message
-   */
-  sender: string
-
-  /**
-   * The date and time when the message was created or sent.
-   */
-  timestamp: Date;
-
-  /**
-   * Optional list of attachments included with the message.
-   * Attachments may include files, images, or other supported data types.
-   */
-  attachments?: IgcMessageAttachment[];
-}
-```
-### IgcMessageAttachment
-```ts
-/**
- * Represents a file or media attachment associated with a chat message.
- */
-export interface IgcMessageAttachment {
-  /**
-   * A unique identifier for the attachment.
-   */
-  id: string;
-
-  /**
-   * The display name of the attachment, typically the original file name.
-   */
-  name: string;
-
-  /**
-   * The type of the attachment (e.g., image, video, file).
-   */
-  type?: any;
-
-  /**
-   * The URL where the attachment can be accessed or downloaded.
-   */
-  url?: string;
-
-  /**
-   * The file object that can be accessed or downloaded.
-   */
-  file?: File;
-
-  /**
-   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
-   */
-  thumbnail?: string;
-}
-```
-
-### IgcMessageReaction
-```typescript
-/**
- * Represents a reaction applied to a chat message, such as an emoji response.
- */
-export interface IgcMessageReaction {
-  /**
-   * A unique identifier for the emoji.
-   */
-  emojiId: string;
-
-  /**
-   * An array of user IDs who reacted with this emoji.
-   */
-  users: string[];
-}
-```
 ### IgcChatComponent
 
 ```ts
@@ -336,41 +247,10 @@ export interface IgcMessageReaction {
   public messages: IgcMessage[] = [];
 
   /**
-   * Controls whether the user's avatar is hidden in the chat UI.
+   * Controls the chat configuration and how it will be displayed.
    */
-  @property({ type: Boolean, attribute: 'hide-avatar' })
-  public hideAvatar = false;
-
-  /**
-   * Controls whether the user's name is hidden in the chat UI.
-   */
-  @property({ type: Boolean, attribute: 'hide-user-name' })
-  public hideUserName = false;
-
-  /**
-   * Disables automatic scrolling to the bottom when new messages are added.
-   */
-  @property({ type: Boolean, attribute: 'disable-auto-scroll' })
-  public disableAutoScroll = false;
-
-  /**
-   * Disables attachment support in the chat input.
-   */
-  @property({ type: Boolean, attribute: 'disable-attachments' })
-  public disableAttachments = false;
-
-  /**
-   * The accepted files that could be attached.
-   * Defines the file types as a list of comma-separated values that the file input should accept.
-   */
-  @property({ type: String })
-  public acceptedFiles= '';
-
-  /**
-   * Optional text displayed in the chat header.
-   */
-  @property({ type: String, attribute: 'header-text', reflect: true })
-  public headerText = '';
+   @property({ attribute: false })
+   public options?: IgcChatOptions;
 ```
 
 ## Generic chat model
@@ -503,6 +383,86 @@ export interface IgcMessageReaction {
 }
 ```
 
+### IgcChatOptions
+```ts
+
+export type IgcChatOptions = {
+  /**
+   * Controls whether the user's avatar is hidden in the chat UI.
+   */
+  hideAvatar?: boolean;
+  /**
+   * Controls whether the message's timestamp is hidden in the chat UI.
+   */
+  hideTimestamp?: boolean;
+  /**
+   * Controls whether the user's name is hidden in the chat UI.
+   */
+  hideUserName?: boolean;
+  /**
+   * Disables automatic scrolling to the bottom when new messages are added.
+   */
+  disableAutoScroll?: boolean;
+  /**
+   * Disables attachment support in the chat input.
+   */
+  disableAttachments?: boolean;
+  /**
+   * Defines whether the message composing indicator would be displayed.
+   */
+  isComposing?: boolean;
+  /**
+   * The accepted files that could be attached.
+   * Defines the file types as a list of comma-separated values that the file input should accept.
+   */
+  acceptedFiles?: string;
+  /**
+   * Defines the text displayed in the chat header.
+   */
+  headerText?: string;
+  /**
+   * Defines the answer suggestions.
+   */
+  suggestions?: string[];
+  /**
+   * Defines the custom templates that would be rendered in the chat UI.
+   */
+  templates?: IgcChatTemplates;
+};
+```
+
+### IgcChatTemplates 
+```ts
+
+export type IgcChatTemplates = {
+  /*
+   * The custom template, which should be used when rendering the attachments in the chat message list.
+   */
+  attachmentTemplate?: AttachmentTemplate;
+  /*
+   * The custom template, which should be used when rendering the attachments' header in the chat message list.
+   */
+  attachmentHeaderTemplate?: AttachmentTemplate;
+  /*
+   * The custom template, which should be used when rendering the attachments' actions area in the chat message list.
+   */
+  attachmentActionsTemplate?: AttachmentTemplate;
+  /*
+   * The custom template, which should be used when rendering the attachments' content area in the chat message list.
+   */
+  attachmentContentTemplate?: AttachmentTemplate;
+  /*
+   * The custom template, which should be used when rendering the message's footer action area.
+   */
+  messageActionsTemplate?: MessageActionsTemplate;
+  /*
+   * The custom template, which should be used when rendering the message composing indicator.
+   */
+  composingIndicatorTemplate?: TemplateResult;
+};
+```
+
+
 ### IgcMessageStatusType
 ```ts
 /**
@@ -531,15 +491,9 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| user| - | No | IgcUser | undefined | Specifies the current chat user (messages displayed on the right side). |
+| currentUserId| - | No | string | undefined | Specifies the id of the current chat user (messages displayed on the right side). |
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
-| typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
-| disableAutoScroll | disable-auto-scroll | Yes | Boolean| false | Whether to automatically scroll to the bottom when new messages arrive. |                          
-| disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
-| disableAttachments | disable-attachments | Yes | Boolean | false | Disables the ability to attach files or images to messages. |
-| disableEmojis | - | disable-emojis | Boolean | - | Hides the emoji picker from the input area. |
-| acceptedFiles | - | No | String | - | Defines the file types as a list of comma-separated values that the file input should accept. |
-| headerText? (slot should be enough) | header-text | Yes | String | - | Text to display in the header section of the chat UI. |
+| options | - | No | IgcChatOptions | - | An object that defines the chat configuration and appearance. |
 
 #### Methods
 
@@ -553,13 +507,13 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 |--|--|--|--|
 | igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage }` |
 | igcTypingChange | Emitted when the user starts/stops typing a message. | false | `{ typing: boolean}` |
-| igcAttachmentChange | Emmited when file input checked state changes. | false | `{ detail: IgcMessageAttachment }` |
-| igcAttachmentClick | Emmited on clicking a message attachment. | false | `{ detail: IgcMessage }` |
-| igcReactionChange | Emmited when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
+| igcAttachmentChange | Emitted when the file input checked state changes. | false | `{ detail: IgcMessageAttachment }` |
+| igcAttachmentClick | Emitted on clicking a message attachment. | false | `{ detail: IgcMessage }` |
+| igcReactionChange | Emitted when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
 | igcInputFocus | Fired when the input element gains focus. | false |  |
 | igcInputBlur | Fired when the input element loses focus. | false |  |
 | igcInputChange | Fired when the input value changes. | false |  |
-| igcMessageCopied | Emmited when a message is copied. | false | `{ detail: IgcMessage }` |
+| igcMessageCopied | Emitted when a message is copied. | false | `{ detail: IgcMessage }` |
 
 #### Slots
 
@@ -587,12 +541,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
-| user | - | No | IgcUser \| undefined | | Represents the current user of the chat. Used to determine message ownership, alignment, and typing status. |
-| typingUsers | - | No | IgcUser[] | [] | A list of users who are currently typing. |
-| scrollBottom | scroll-bottom | Yes | Boolean| true | Whether to automatically scroll to the bottom when new messages arrive. |                          
-| disableReactions | disable-reactions | Yes | Boolean | false | Disables the support for reactions (e.g. emoji, likes) on messages. |
-
+| | | | | | |
 
 #### Methods
 
@@ -633,8 +582,6 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
 | message | - | No | IgcMessage \| undefined | - | The message object to render within the chat message component. Contains content, sender, and optional metadata like timestamp or attachments. |
-| user | - | No | IgcUser \| undefined | - | The current user viewing the chat. Used to determine message alignment or styling based on ownership. |
-|disableReactions | disable-reactions | Yes | Boolean | false | Disables reactions (e.g. emoji, likes) for this message. |
 
 #### Methods
 
@@ -674,9 +621,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| acceptedFiles | - | No | String | - | Defines the file types as a list of comma-separated values that the file input should accept. |
-| disableAttachments | disable-attachments | Yes | Boolean | | Enables or disables the ability to attach files to a message. |                         
-| disableEmojis | disable-emojis | Yes | Boolean | false | Enables or disables the emoji picker in the chat input. |
+| | | | | | |
 
 #### Methods
 
@@ -714,31 +659,34 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 ##### Rendering & Initialization
 - Verify that the component renders without errors.
-- Verify that the header displays the correct headerText.
-- Verify that an empty message list shows appropriate empty state or nothing.
+- Verify that the chat is displayed correctly and behaves as expected depending on the defined options.
+- Verify that an empty message list shows the appropriate empty state or nothing.
 
 ##### User identity
-- Verify sent messages are displayed as current user messages.
+- Verify that sent messages are displayed as the current user's messages.
 - Verify the user can be changed at runtime & reflected correctly in the UI.
 - Verify the component handles gracefully setting the `user` to undefined.
 
 ##### Message handling
 
-- Load component with a list of messages and verify they render correctly.
-- Verify messages align based on the sender (left for other user, right for current one).
-- Verify message-send event is emitted with correct payload on clicking the send button.
-- Verify message-send event is emitted with correct payload on pressing "Enter" key.
+- Load the component with a list of messages and verify they render correctly.
+- Verify messages align based on the sender (left for other users, right for the current one).
+- Verify message-created event is emitted with correct payload on clicking the send button.
+- Verify message-created event is emitted with correct payload on pressing the "Enter" key.
 - Append a new message and verify the component auto-scrolls if scrollBottom is true.
 
 ##### Message display
-- Verify own messages appear on the right.
+- Verify that one's own messages appear on the right.
 - Verify incoming messages appear on the left.
 - Verify messages with special characters and emojis render correctly.
 - Verify long messages wrap & scroll correctly.
 
-##### Typing indicator
-- Verify that typingUsers are rendered correctly (e.g., "Alice is typing...").
-- Verify that multiple typing users are handled correctly in display.
+##### Suggestions
+- Verify the suggestions are rendered correctly.
+- Verify message-created event is emitted on clicking a suggestion.
+
+##### Composing indicator
+- Verify that the composing indicator is rendered correctly (e.g., "Alice is typing...").
 
 ##### Emoji and reactions
 - Enable emoji picker and verify that it's visible and functional.
@@ -753,9 +701,9 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 ##### States
 - Set disabled=true and verify input and send button are disabled.
 - Verify send button is disabled while the message input is empty.
-- Rapidly send multiple messages and verify throttling/debouncing works properly.
+- Rapidly send multiple messages and verify that throttling/debouncing works properly.
 
-##### Accessiblity
+##### Accessibility
 - Verify all interactive elements have accessible labels (e.g., aria-label).
 - Navigate using keyboard and ensure focus moves correctly.
 - Screen reader reads the latest message when added.
