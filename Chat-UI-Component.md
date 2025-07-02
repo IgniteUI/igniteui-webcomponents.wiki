@@ -33,6 +33,7 @@
 | 2       | Galina Edinakova  | May 2, 2025    | Updated user stories |
 | 3       | Galina Edinakova | May 5, 2025 | Adding API & automation scenarios |
 | 3.1       | George Abraham | Jun 26, 2025 | User experience when using AI chat|
+| 3.2       | Teodosia Hristodorova | Jul 2, 2025 | Update API |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -388,6 +389,10 @@ export interface IgcMessageReaction {
 
 export type IgcChatOptions = {
   /**
+   * The unique identifier of the chat's current user.
+   */
+  currentUserId?: string;
+  /**
    * Controls whether the user's avatar is hidden in the chat UI.
    */
   hideAvatar?: boolean;
@@ -491,7 +496,6 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 | Property       | Attribute        | Reflected | Property Type                      | Default | Description     |
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
-| currentUserId| - | No | string | undefined | Specifies the id of the current chat user (messages displayed on the right side). |
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | options | - | No | IgcChatOptions | - | An object that defines the chat configuration and appearance. |
 
@@ -505,9 +509,11 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage }` |
+| igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage, cancelable: true }` |
 | igcTypingChange | Emitted when the user starts/stops typing a message. | false | `{ typing: boolean}` |
-| igcAttachmentChange | Emitted when the file input checked state changes. | false | `{ detail: IgcMessageAttachment }` |
+| igcAttachmentChange | Emitted when the file input checked state changes, it is removed or dropped. | false | `{ detail: IgcMessageAttachment, cancelable: true }` |
+| igcAttachmentDrag | Fired when files are dragged over the chat input area. | false |  |
+| igcAttachmentDrop | Fired when files are dropped in the chat input area. | false |  |
 | igcAttachmentClick | Emitted on clicking a message attachment. | false | `{ detail: IgcMessage }` |
 | igcReactionChange | Emitted when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
 | igcInputFocus | Fired when the input element gains focus. | false |  |
