@@ -457,9 +457,14 @@ export type IgcChatTemplates = {
    */
   attachmentContentTemplate?: AttachmentTemplate;
   /*
+   * The custom template, which should be used when rendering the message.
+   */
+  messageTemplate?: MessageTemplate;
+  /*
+  /*
    * The custom template, which should be used when rendering the message's footer action area.
    */
-  messageActionsTemplate?: MessageActionsTemplate;
+  messageActionsTemplate?: MessageTemplate;
   /*
    * The custom template, which should be used when rendering the message composing indicator.
    */
