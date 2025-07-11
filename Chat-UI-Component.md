@@ -469,6 +469,22 @@ export type IgcChatTemplates = {
    * The custom template, which should be used when rendering the message composing indicator.
    */
   composingIndicatorTemplate?: TemplateResult;
+  /*
+   * The custom template, which should be used when rendering the input text area.
+   */
+  textInputTemplate?: (text: string) => TemplateResult;
+  /*
+   * The custom template, which should be used when rendering the file upload button container.
+   */
+  fileUploadTemplate?: TemplateResult;
+  /*
+   * The custom template, which should be used when rendering the send message button container.
+   */
+  textAreaActionsTemplate?: TemplateResult;
+  /*
+   * The custom template, which should be used when rendering the attachments below the text input.
+   */
+  textAreaAttachmentsTemplate?: AttachmentTemplate;
 };
 ```
 
@@ -503,6 +519,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | options | - | No | IgcChatOptions | - | An object that defines the chat configuration and appearance. |
+| draftMessage | - | { text: string, attachments: IgcMessageAttachment[] } | - | An object that defines the draft message that is still not sent. |
 
 #### Methods
 
@@ -691,6 +708,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 - Verify incoming messages appear on the left.
 - Verify messages with special characters and emojis render correctly.
 - Verify long messages wrap & scroll correctly.
+- Verify that the draft message is displayed correctly in the input area.
 
 ##### Suggestions
 - Verify the suggestions are rendered correctly.
