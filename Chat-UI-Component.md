@@ -34,6 +34,7 @@
 | 3       | Galina Edinakova | May 5, 2025 | Adding API & automation scenarios |
 | 3.1       | George Abraham | Jun 26, 2025 | User experience when using AI chat|
 | 3.2       | Teodosia Hristodorova | Jul 2, 2025 | Update API |
+| 3.3       | Teodosia Hristodorova | Jul 17, 2025 | Add initial keyboard navigation |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -230,7 +231,17 @@ Figma specification:
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+| Tab / Shift+Tab | Moves the focus between the tabbable elements in the header (if there are such), message list, file upload button, textarea, send button, attachments chips |
+| Enter | On suggestion chip, when the textarea is focused or when the send button is focused, would create new message and add it to the list |
+
+
+When the message list is focused, the recent message in the list is marked as active and the following key combinations are applicable:
+|Keys|Description|
+|----|-----------|
+| Arrow Down | Activates the message below |
+| Arrow Up | Activates the message above |
+| Home | Activates the first message in the chat |
+| End | Activates the last message in the chat |
 
 3.5. API
 
