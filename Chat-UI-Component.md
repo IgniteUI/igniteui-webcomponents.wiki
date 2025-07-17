@@ -35,6 +35,7 @@
 | 3.1       | George Abraham | Jun 26, 2025 | User experience when using AI chat|
 | 3.2       | Teodosia Hristodorova | Jul 2, 2025 | Update API |
 | 3.3       | Teodosia Hristodorova | Jul 17, 2025 | Add initial keyboard navigation |
+| 3.4       | Dimitar Dimitrov | Jul 17, 2025 | Add info about sanitizing and formatting message |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -444,6 +445,10 @@ export type IgcChatOptions = {
    * Defines the custom templates that would be rendered in the chat UI.
    */
   templates?: IgcChatTemplates;
+  /**
+   * Defines the custom renderer that will be used for formatting messages.
+   */
+  markdownRenderer?: MarkdownRenderer;
 };
 ```
 
@@ -615,6 +620,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 ## IgcChatMessageComponent
  * Represents a single chat message component for use within a chat interface.
  * This component displays a message, supports user-based styling, and optionally allows reactions.
+ * Message's text is sanitized with `DOMPurify` and formatting is processed with `marked`. If a custom `markdownRenderer` is provided in `IgcChatOptions`, message's text will be formatted accordingly.
 
 #### Properties
 
