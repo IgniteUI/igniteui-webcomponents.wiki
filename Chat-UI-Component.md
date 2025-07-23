@@ -557,7 +557,6 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | igcInputFocus | Fired when the input element gains focus. | false |  |
 | igcInputBlur | Fired when the input element loses focus. | false |  |
 | igcInputChange | Fired when the input value changes. | false |  |
-| igcMessageCopied | Emitted when a message is copied. | false | `{ detail: IgcMessage }` |
 
 #### Slots
 
@@ -566,6 +565,9 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | prefix | The prefix area of the chat header. |
 | title | The title area of the chat header. |
 | action | The action buttons area of the chat header. |
+| empty-state | The message list when there are no messages. |
+| suggestions | The suggestions area of the chat. |
+| suggestion | Each suggestion in the suggestions area. |
 
 #### CSS parts
 
