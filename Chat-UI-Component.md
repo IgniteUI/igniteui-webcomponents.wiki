@@ -32,10 +32,11 @@
 | 1       | Galina Edinakova  | April 11, 2025 | Initial User and Developer Stories |
 | 2       | Galina Edinakova  | May 2, 2025    | Updated user stories |
 | 3       | Galina Edinakova | May 5, 2025 | Adding API & automation scenarios |
-| 3.1       | George Abraham | Jun 26, 2025 | User experience when using AI chat|
-| 3.2       | Teodosia Hristodorova | Jul 2, 2025 | Update API |
-| 3.3       | Teodosia Hristodorova | Jul 17, 2025 | Add initial keyboard navigation |
-| 3.4       | Dimitar Dimitrov | Jul 17, 2025 | Add info about sanitizing and formatting message |
+| 3.1     | George Abraham | Jun 26, 2025 | User experience when using AI chat|
+| 3.2     | Teodosia Hristodorova | Jul 2, 2025 | Update API |
+| 3.3     | Teodosia Hristodorova | Jul 17, 2025 | Add initial keyboard navigation |
+| 3.4     | Dimitar Dimitrov | Jul 17, 2025 | Add info about sanitizing and formatting message |
+| 3.5     | Dimitar Dimitrov | Jul 29, 2025 | Extract planned features in different sections |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -85,48 +86,49 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 3. Typing Indicator
 - As a developer, I want to show a typing indicator based on backend events or input debounce, and hide it after a timeout or message send.
 - As a developer, I want the typing state to be synchronized across clients using a publish-subscribe or socket event system. /Application scenario/
-4. Basic Styling Customization
-- As a developer, I want to expose CSS variables or use ::part selectors for theming support.
-- As a developer, I want to allow passing a theme config object or inherit from global styles for flexible design integration.
-5. Lifecycle & Events
-- As a developer, I want to emit structured lifecycle events (message-created, user-typing) with full metadata for external service integration.
-- As a developer, I want to validate and sanitize all emitted event payloads to ensure consistency and reliability.
-6. Accessibility
-- As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
-- As a developer, I want to use proper ARIA roles and labels (e.g., role="log") for screen reader support.
-
-#### Enhanced Chatting Experience
-1. File Attachment Support
+4. File Attachment Support
 - As a developer, I want to implement file input and drag-drop support that allows file selection and previews before sending.
 - As a developer, I want to emit a file-upload event with file metadata to allow upload handling externally.
-2. Message Status (Pending, Sent, Delivered, Read)
-- As a developer, I want to support message states via status flags and update message rendering accordingly.
-- As a developer, I want to expose an API to update message statuses dynamically based on backend responses.
-3. Avatars
-- As a developer, I want to allow passing avatar URLs for each user.
-- As a developer, I want to render avatars alongside sender names within each message item.
-4. Emojis
-- As a developer, I want to integrate an emoji picker component that inserts emojis into the input field.
-- As a developer, I want emojis to render inline within message content using Unicode or image fallback.
-- As a developer, I want to support emoji reactions through a contextual reaction menu per message.
-5. URL & File Preview
-- As a developer, I want to detect and parse pasted URLs and generate preview cards (title, description, image) using a metadata fetch API.
-- As a developer, I want to display file thumbnails or icons for supported types in a visually consistent way.
-- As a developer, I want to ensure that URLs open in a new, secure tab using rel="noopener noreferrer".
+5. Answer Suggestions
+- As a developer, I want to support quick-reply suggestions passed as props or received via events.
+- As a developer, I want to send a message immediately when a quick reply is selected, using the same message-created logic.
 6. Message rendering
 - As a developer, I want to define a common Renderer interface (or base class) for message rendering, so that new rendering formats can be added easily in the future.
 - As a developer, I want to implement a PlainTextRenderer that outputs unformatted text, so that it can be used as the default fallback.
 - As a developer, I want to implement a MarkdownRenderer that parses and renders Markdown syntax, so that users can send formatted messages using Markdown.
 - As a developer, I want to implement a mechanism that selects the appropriate renderer based on user settings or message metadata, so that messages are rendered consistently according to user preferences.
 - As a developer, I want to sanitize Markdown-rendered output to prevent XSS or unsafe HTML injection, so that the chat remains secure for all users.
-7. Answer Suggestions
-- As a developer, I want to support quick-reply suggestions passed as props or received via events.
-- As a developer, I want to send a message immediately when a quick reply is selected, using the same message-created logic.
-8. Search
+7. Basic Styling Customization
+- As a developer, I want to expose CSS variables or use ::part selectors for theming support.
+- As a developer, I want to allow passing a theme config object or inherit from global styles for flexible design integration.
+8. Lifecycle & Events
+- As a developer, I want to emit structured lifecycle events (message-created, user-typing) with full metadata for external service integration.
+- As a developer, I want to validate and sanitize all emitted event payloads to ensure consistency and reliability.
+9. Accessibility
+- As a developer, I want to support keyboard shortcuts and tab navigation for all interactive elements.
+- As a developer, I want to use proper ARIA roles and labels (e.g., role="log") for screen reader support.
+
+#### Chatting experience - Planned features
+
+1. Message Status (Pending, Sent, Delivered, Read)
+- As a developer, I want to support message states via status flags and update message rendering accordingly.
+- As a developer, I want to expose an API to update message statuses dynamically based on backend responses.
+2. Avatars
+- As a developer, I want to allow passing avatar URLs for each user.
+- As a developer, I want to render avatars alongside sender names within each message item.
+3. Emojis
+- As a developer, I want to integrate an emoji picker component that inserts emojis into the input field.
+- As a developer, I want emojis to render inline within message content using Unicode or image fallback.
+- As a developer, I want to support emoji reactions through a contextual reaction menu per message.
+4. URL & File Preview
+- As a developer, I want to detect and parse pasted URLs and generate preview cards (title, description, image) using a metadata fetch API.
+- As a developer, I want to display file thumbnails or icons for supported types in a visually consistent way.
+- As a developer, I want to ensure that URLs open in a new, secure tab using rel="noopener noreferrer".
+5. Search
 - As a developer, I want to implement a search function over message content using keyword indexing or text filtering.
 - As a developer, I want to highlight matched keywords in the message list for better visibility.
 - As a developer, I want to implement navigation (next/previous) through search results and scroll to the relevant message.
-9. Contextual Actions
+6. Contextual Actions
 - As a developer, I want to implement a contextual menu on right-click or long-press with actions like Copy and Reply.
 - As a developer, I want each contextual action to emit corresponding events or trigger internal handlers.
 
@@ -150,40 +152,41 @@ PoC: https://github.com/IgniteUI/igniteui-webcomponents/pull/1674
 3. Typing Indicator
 - As a user, I want to see a typing indicator when another person is typing so I know a response is on the way.
 - As a user, I want the typing indicator to disappear when the person stops typing or sends a message to avoid confusion.
-4. Accessibility
-- As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
-- As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
-
-#### Enhanced Chatting Experience
-1. File Attachment Support
+4. File Attachment Support
 - As a user, I want to attach files like images or documents to my message so I can share more than just text.
 - As a user, I want to see a preview of my attached file before sending so I know I picked the right one.
-2. Message Status (Pending, Sent, Delivered, Read)
-- As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
-3. Avatars
-- As a user, I want to see avatars next to usernames to better identify participants.
-4. Emojis
-- As a user, I want to open an emoji picker and insert emojis into my message to express myself.
-- As a user, I want emojis to render properly within the message bubble to keep messages visually engaging.
-- As a user, I want to react to messages using emojis for lightweight feedback.
-5. URL & File Preview
-- As a user, I want a preview card to show up when I paste a URL so I can get a quick sense of the content.
-- As a user, I want uploaded images and files to be shown as thumbnails or previews so I can see what was shared at a glance.
-- As a user, I want links in messages to open in a new tab so I don’t lose my chat session.
-6. Message formatting
+5. Answer Suggestions
+- As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
+- As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
+6. Message rendering
 - As a user, I want messages to be rendered as plain text by default, so that my basic communication is reliably displayed without formatting issues.
 - As a user, I want to be able to use Markdown syntax (like **bold**, *italic*, # headings) in my messages, so that I can express myself with simple text formatting.
 - As a user, I want to have the option to disable Markdown rendering, so that special characters are shown as-is instead of being formatted.
-7. Answer Suggestions
-- As a user, I want to see quick-reply buttons based on suggestions so I can respond faster.
-- As a user, I want clicking a suggestion to immediately send it as a message for smooth interaction.
-8. Search
+7. Accessibility
+- As a user, I want to navigate the chat component using just a keyboard so I can use it without a mouse.
+- As a user, I want screen readers to describe the chat correctly using ARIA roles (e.g., role="log") so I can stay informed while navigating.
+
+#### Chatting experience - Planned features
+
+1. Message Status (Pending, Sent, Delivered, Read)
+- As a user, I want to see visual indicators showing the status of my messages (e.g., sent, delivered, read) so I know their progress.
+2. Avatars
+- As a user, I want to see avatars next to usernames to better identify participants.
+3. Emojis
+- As a user, I want to open an emoji picker and insert emojis into my message to express myself.
+- As a user, I want emojis to render properly within the message bubble to keep messages visually engaging.
+- As a user, I want to react to messages using emojis for lightweight feedback.
+4. URL & File Preview
+- As a user, I want a preview card to show up when I paste a URL so I can get a quick sense of the content.
+- As a user, I want uploaded images and files to be shown as thumbnails or previews so I can see what was shared at a glance.
+- As a user, I want links in messages to open in a new tab so I don’t lose my chat session.
+5. Search
 - As a user, I want to search chat history using keywords to quickly find relevant messages.
 - As a user, I want matching search results to be highlighted to help me scan quickly.
 - As a user, I want to navigate through results using "next" and "previous" buttons so I can find the exact message.
-9. Contextual Actions
+6. Contextual Actions
 - As a user, I want to right-click (or tap and hold) on a message to bring up options like Copy and Reply so I can take quick actions on individual messages.
-10. Time breaks
+7. Time breaks
 - As a user, I want to see time breaks in the chat (e.g., “Yesterday”, “2 hours later”), so that I can easily understand the flow and timing of the conversation.
 
 ## <a name='functionality'>3. Functionality</a>
@@ -246,11 +249,11 @@ When the message list is focused, the recent message in the list is marked as ac
 
 3.5. API
 
-## AI Chat Model
+## Generic chat model
 
 ### IgcChatComponent
 
-```ts
+```typescript
 /**
    * The list of chat messages currently displayed.
    * 
@@ -264,42 +267,18 @@ When the message list is focused, the recent message in the list is marked as ac
    */
    @property({ attribute: false })
    public options?: IgcChatOptions;
-```
-
-## Generic chat model
-
-### IgcUser
-```ts
-/**
- * Represents a user in the chat application.
-*/
-export interface IgcUser {
-  /**
-   * Unique identifier for the user.
-   */
-  id: string;
 
   /**
-   * Display name of the user.
+   * The chat message currently being composed but not yet sent.
+   * Includes the draft text and any attachments.
    */
-  name: string;
-
-  /**
-   * Optional URL or path to the user's avatar image.
-   */
-  avatarUrl?: string;
-
-  /**
-   * Optional status of the user i.e., 'online', 'offline', 'away', etc.
-   */
-  status?: any;
-}
-
+  @property({ reflect: true, attribute: false })
+  public draftMessage?: { text: string; attachments: IgcMessageAttachment[]; };
 ```
 
 ### IgcMessage
 
-```ts
+```typescript
 /**
  * Represents a message in the chat.
  */
@@ -340,8 +319,9 @@ export interface IgcMessage {
   status?: IgcMessageStatusType;
 }
 ```
+
 ### IgcMessageAttachment
-```ts
+```typescript
 /**
  * Represents a file or media attachment associated with a chat message.
  */
@@ -378,36 +358,13 @@ export interface IgcMessageAttachment {
 }
 ```
 
-### IgcMessageReaction
-```typescript
-/**
- * Represents a reaction applied to a chat message, such as an emoji response.
- */
-export interface IgcMessageReaction {
-  /**
-   * A unique identifier for the emoji.
-   */
-  emojiId: string;
-
-  /**
-   * An array of user IDs who reacted with this emoji.
-   */
-  users: string[];
-}
-```
-
 ### IgcChatOptions
-```ts
-
+```typescript
 export type IgcChatOptions = {
   /**
    * The unique identifier of the chat's current user.
    */
   currentUserId?: string;
-  /**
-   * Controls whether the user's avatar is hidden in the chat UI.
-   */
-  hideAvatar?: boolean;
   /**
    * Controls whether the message's timestamp is hidden in the chat UI.
    */
@@ -453,8 +410,7 @@ export type IgcChatOptions = {
 ```
 
 ### IgcChatTemplates 
-```ts
-
+```typescript
 export type IgcChatTemplates = {
   /*
    * The custom template, which should be used when rendering the attachments in the chat message list.
@@ -504,9 +460,38 @@ export type IgcChatTemplates = {
 };
 ```
 
+## Chat model - Planned features
+
+### IgcUser
+```typescript
+/**
+ * Represents a user in the chat application.
+*/
+export interface IgcUser {
+  /**
+   * Unique identifier for the user.
+   */
+  id: string;
+
+  /**
+   * Display name of the user.
+   */
+  name: string;
+
+  /**
+   * Optional URL or path to the user's avatar image.
+   */
+  avatarUrl?: string;
+
+  /**
+   * Optional status of the user i.e., 'online', 'offline', 'away', etc.
+   */
+  status?: any;
+}
+```
 
 ### IgcMessageStatusType
-```ts
+```typescript
 /**
  * Defines the status of a chat message in its delivery lifecycle.
  *
@@ -516,8 +501,9 @@ export type IgcChatTemplates = {
  */
 export type IgcMessageStatusType = 'sent' | 'delivered' | 'read';
 ```
+
 ### IgcMessageAttachmentType 
-```ts
+```typescript
 /**
  * Defines the type of a message attachment.
  *
@@ -711,11 +697,9 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 ##### User identity
 - Verify that sent messages are displayed as the current user's messages.
-- Verify the user can be changed at runtime & reflected correctly in the UI.
 - Verify the component handles gracefully setting the `user` to undefined.
 
 ##### Message handling
-
 - Load the component with a list of messages and verify they render correctly.
 - Verify messages align based on the sender (left for other users, right for the current one).
 - Verify message-created event is emitted with correct payload on clicking the send button.
@@ -736,11 +720,6 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 ##### Composing indicator
 - Verify that the composing indicator is rendered correctly (e.g., "Alice is typing...").
 
-##### Emoji and reactions
-- Enable emoji picker and verify that it's visible and functional.
-- Enable reactions and verify that clicking a message displays reaction options.
-- Verify that selecting a reaction emits a reaction-add event.
-
 ##### Attachments
 - Enable attachments and verify that an attachment button is visible.
 - Simulate clicking the attachment button and check file selection dialog appears.
@@ -755,6 +734,16 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 - Verify all interactive elements have accessible labels (e.g., aria-label).
 - Navigate using keyboard and ensure focus moves correctly.
 - Screen reader reads the latest message when added.
+
+**Automation - Planned features**
+
+##### User identity
+- Verify the user can be changed at runtime & reflected correctly in the UI.
+
+##### Emoji and reactions
+- Enable emoji picker and verify that it's visible and functional.
+- Enable reactions and verify that clicking a message displays reaction options.
+- Verify that selecting a reaction emits a reaction-add event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
