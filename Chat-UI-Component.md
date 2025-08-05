@@ -415,19 +415,15 @@ export type IgcChatTemplates = {
   /*
    * The custom template, which should be used when rendering the attachments in the chat message list.
    */
-  attachmentTemplate?: AttachmentTemplate;
+  attachmentTemplate?: MessageTemplate;
   /*
    * The custom template, which should be used when rendering the attachments' header in the chat message list.
    */
-  attachmentHeaderTemplate?: AttachmentTemplate;
-  /*
-   * The custom template, which should be used when rendering the attachments' actions area in the chat message list.
-   */
-  attachmentActionsTemplate?: AttachmentTemplate;
+  attachmentHeaderTemplate?: MessageTemplate;
   /*
    * The custom template, which should be used when rendering the attachments' content area in the chat message list.
    */
-  attachmentContentTemplate?: AttachmentTemplate;
+  attachmentContentTemplate?: MessageTemplate;
   /*
    * The custom template, which should be used when rendering the message.
    */
@@ -446,11 +442,7 @@ export type IgcChatTemplates = {
    */
   textInputTemplate?: (text: string) => TemplateResult;
   /*
-   * The custom template, which should be used when rendering the file upload button container.
-   */
-  fileUploadTemplate?: TemplateResult;
-  /*
-   * The custom template, which should be used when rendering the send message button container.
+   * The custom template, which should be used when rendering the file upload & send message button containers.
    */
   textAreaActionsTemplate?: TemplateResult;
   /*
