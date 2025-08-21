@@ -200,6 +200,8 @@ Figma specification:
 
 1. [Material light](https://www.figma.com/design/yXNLb6Yfxzu4S3ruqkcvg7/AI-Chat-Component---Material-Theme?node-id=1-10336&m=dev)
 2. [Indigo theme](https://www.figma.com/design/oyCqNZd4VJlNjnxvMC7dAW/AI-Chat-Component---Indigo-Theme?node-id=1-10336&m=dev)
+3. [Bootstrap](https://www.figma.com/design/bulROSTu5FiC8ui4yd9zzv/AI-Chat-Component---Bootstrap-Theme?node-id=1-10336&m=dev)
+4. [Fluent](https://www.figma.com/design/4qeEuCoAefRvfIHMv17BuA/AI-Chat-Component---Fluent-Theme?node-id=1-10336&m=dev)
 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
