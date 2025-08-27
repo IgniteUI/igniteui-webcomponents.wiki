@@ -37,6 +37,7 @@
 | 3.3     | Teodosia Hristodorova | Jul 17, 2025 | Add initial keyboard navigation |
 | 3.4     | Dimitar Dimitrov | Jul 17, 2025 | Add info about sanitizing and formatting message |
 | 3.5     | Dimitar Dimitrov | Jul 29, 2025 | Extract planned features in different sections |
+| 3.6     | Dimitar Dimitrov | Aug 28, 2025 | Updated properties, events, methods and descriptions |
 
 ## <a name='overview'>1. Overview</a>
 The chat component is a reusable web component that provides a chat interface for user input and message display. It is designed to be flexible, themeable, and easy to integrate into various web applications.
@@ -276,6 +277,16 @@ When the message list is focused, the recent message in the list is marked as ac
    */
   @property({ reflect: true, attribute: false })
   public draftMessage?: { text: string; attachments: IgcMessageAttachment[]; };
+
+  /** The resource strings of the chat. */
+  @property({ attribute: false })
+  public resourceStrings = IgcChatResourceStringEN;
+
+  /**
+   * Scrolls the view to a specific message by id.
+   * @param messageId - The id of the message to scroll to.
+   */
+  public scrollToMessage(messageId: string);
 ```
 
 ### IgcMessage
@@ -286,39 +297,30 @@ When the message list is focused, the recent message in the list is marked as ac
  */
 export interface IgcMessage {
   /**
-   * Unique identifier for the message.
+   * A unique identifier for the message.
    */
   id: string;
 
   /**
-   * The id of the user who sent the message.
-   */
-  sender: string;
-
-  /**
-   * The text content of the message.
+   * The textual content of the message.
    */
   text: string;
 
   /**
-   * The timestamp of the message.
+   * The identifier or name of the sender of the message.
+   */
+  sender: string;
+
+  /**
+   * The timestamp indicating when the message was sent.
    */
   timestamp: Date;
 
   /**
-   * Optional array of emoji reactions.
-   */
-  reactions?: IgcMessageReaction[];
-
-  /**
-   * Optional list of file attachments or URLs.
+   * Optional list of attachments associated with the message,
+   * such as images, files, or links.
    */
   attachments?: IgcMessageAttachment[];
-
-  /**
-   * The status of the message.
-   */
-  status?: IgcMessageStatusType;
 }
 ```
 
@@ -334,27 +336,28 @@ export interface IgcMessageAttachment {
   id: string;
 
   /**
-   * The display name of the attachment, typically the original file name.
+   * The display name of the attachment (e.g. file name).
    */
   name: string;
 
   /**
-   * The type of the attachment (e.g., image, video, file).
-   */
-  type?: string;
-
-  /**
-   * The URL or path where the attachment can be accessed or downloaded.
+   * The URL from which the attachment can be downloaded or viewed.
+   * Typically used for attachments stored on a server or CDN.
    */
   url?: string;
 
   /**
-   * The actual file.
+   * The actual File object, if the attachment was provided locally (e.g. via upload).
    */
   file?: File;
 
   /**
-   * An optional thumbnail image URL used for previewing media (e.g., images or videos).
+   * The MIME type or a custom type identifier for the attachment (e.g. "image/png", "pdf", "audio").
+   */
+  type?: string;
+
+  /**
+   * Optional URL to a thumbnail preview of the attachment (e.g. for images or videos).
    */
   thumbnail?: string;
 }
@@ -364,93 +367,142 @@ export interface IgcMessageAttachment {
 ```typescript
 export type IgcChatOptions = {
   /**
-   * The unique identifier of the chat's current user.
+   * The ID of the current user. Used to differentiate between incoming and outgoing messages.
    */
   currentUserId?: string;
   /**
-   * Controls whether the message's timestamp is hidden in the chat UI.
-   */
-  hideTimestamp?: boolean;
-  /**
-   * Controls whether the user's name is hidden in the chat UI.
-   */
-  hideUserName?: boolean;
-  /**
-   * Disables automatic scrolling to the bottom when new messages are added.
+   * If `true`, prevents the chat from automatically scrolling to the latest message.
    */
   disableAutoScroll?: boolean;
   /**
-   * Disables attachment support in the chat input.
+   * If `true`, disables the ability to upload and send attachments.
+   * Defaults to `false`.
    */
-  disableAttachments?: boolean;
+  disableInputAttachments?: boolean;
   /**
-   * Defines whether the message composing indicator would be displayed.
+   * Indicates whether the other user is currently typing a message.
    */
-  isComposing?: boolean;
+  isTyping?: boolean;
   /**
    * The accepted files that could be attached.
-   * Defines the file types as a list of comma-separated values that the file input should accept.
+   * Defines the file types as a list of comma-separated values (e.g. "image/*,.pdf") that the file input should accept.
    */
   acceptedFiles?: string;
   /**
-   * Defines the text displayed in the chat header.
+   * Optional header text to display at the top of the chat component.
    */
   headerText?: string;
   /**
-   * Defines the answer suggestions.
+   * Optional placeholder text for the chat input area.
+   * Provides a hint to the user about what they can type (e.g. "Type a message...").
+   */
+  inputPlaceholder?: string;
+  /**
+   * Suggested text snippets or quick replies that can be shown as user-selectable options.
    */
   suggestions?: string[];
   /**
-   * Defines the custom templates that would be rendered in the chat UI.
+   * Controls the position of the chat suggestions within the component layout.
+   *
+   * - `"below-input"`: Renders suggestions below the chat input area.
+   * - `"below-messages"`: Renders suggestions below the chat messages area.
+   *
+   * Default is `"below-messages"`.
    */
-  templates?: IgcChatTemplates;
+  suggestionsPosition?: 'below-input' | 'below-messages';
   /**
-   * Defines the custom renderer that will be used for formatting messages.
+   * Time in milliseconds to wait before dispatching a stop typing event.
+   * Default is `3000`.
    */
-  markdownRenderer?: MarkdownRenderer;
+  stopTypingDelay?: number;
+  /**
+   * A set of template override functions used to customize rendering of messages, attachments, etc.
+   */
+  templates?: Partial<IgcChatTemplates>;
+
+  messageRenderer?: ChatMessageRenderer;
 };
 ```
 
 ### IgcChatTemplates 
 ```typescript
 export type IgcChatTemplates = {
-  /*
-   * The custom template, which should be used when rendering the attachments in the chat message list.
+  /**
+   * Template for rendering the attachments of a message.
    */
-  attachmentTemplate?: MessageTemplate;
-  /*
-   * The custom template, which should be used when rendering the attachments' header in the chat message list.
+  attachmentsTemplate?: (
+    message: IgcMessage,
+    ctx: { templates: Partial<IgcChatTemplates> }
+  ) => unknown;
+
+  /**
+   * Template for rendering an attachment in a message.
+   * This allows customization of how each attachment is displayed.
    */
-  attachmentHeaderTemplate?: MessageTemplate;
-  /*
-   * The custom template, which should be used when rendering the attachments' content area in the chat message list.
+  attachmentTemplate?: (
+    attachment: IgcMessageAttachment,
+    message: IgcMessage
+  ) => unknown;
+
+  /**
+   * Template for rendering a custom header above the attachment in a message.
    */
-  attachmentContentTemplate?: MessageTemplate;
-  /*
-   * The custom template, which should be used when rendering the message.
+  attachmentHeaderTemplate?: (
+    attachment: IgcMessageAttachment,
+    message: IgcMessage
+  ) => unknown;
+
+  /**
+   * Template for rendering the main content of an attachment, such as a thumbnail or file preview.
+   */
+  attachmentContentTemplate?: (attachment: IgcMessageAttachment) => unknown;
+
+  /**
+   * Template for rendering an information in the header of a single chat message.
+   * Use this to display data about the author of the message.
+   */
+  messageHeaderTemplate?: (message: IgcMessage) => unknown;
+
+  /**
+   * Template for rendering a single chat message.
+   * Use this to customize message layout, formatting, or metadata.
    */
   messageTemplate?: MessageTemplate;
-  /*
-  /*
-   * The custom template, which should be used when rendering the message's footer action area.
+
+  /**
+   * Template for rendering the actions available for a message (e.g. copy, like, dislike, regenerate).
+   * This allows customization of the buttons or controls shown for each message.
    */
-  messageActionsTemplate?: MessageTemplate;
-  /*
-   * The custom template, which should be used when rendering the message composing indicator.
+  messageActionsTemplate?: (message: IgcMessage) => unknown;
+
+  /**
+   * Template used to show an indicator when the other user is typing (e.g. “User is typing...”).
    */
-  composingIndicatorTemplate?: TemplateResult;
-  /*
-   * The custom template, which should be used when rendering the input text area.
+  typingIndicatorTemplate?: unknown;
+
+  /**
+   * Template for customizing the text input element (usually a `<textarea>` or `<input>`).
+   *
+   * @param text - The current value of the text input.
+   * @returns {unknown} A custom rendered representation of the text input.
    */
-  textInputTemplate?: (text: string) => TemplateResult;
-  /*
-   * The custom template, which should be used when rendering the file upload & send message button containers.
+  textInputTemplate?: (text: string) => unknown;
+
+  /**
+   * Template for rendering additional controls in the message input area,
+   * such as send buttons, emoji pickers, or voice recorders.
    */
-  textAreaActionsTemplate?: TemplateResult;
-  /*
-   * The custom template, which should be used when rendering the attachments below the text input.
+  textAreaActionsTemplate?: () => unknown;
+
+  /**
+   * Template for rendering attachments that are currently queued for sending (in the input area).
    */
   textAreaAttachmentsTemplate?: AttachmentTemplate;
+
+  /**
+   * Template for rendering the suggestion prefix.
+   */
+  suggestionPrefixTemplate?: unknown;
 };
 ```
 
@@ -515,25 +567,27 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | -------------- | ---------------- | --------- | ---------------------------------- | ------- | -------------------------------------------------------|
 | messages | - | No | IgcMessage[] | [] | An array of messages to display in the chat window. Each message must conform to the IgcMessage interface. |
 | options | - | No | IgcChatOptions | - | An object that defines the chat configuration and appearance. |
-| draftMessage | - | { text: string, attachments: IgcMessageAttachment[] } | - | An object that defines the draft message that is still not sent. |
+| draftMessage | - | No | { text: string, attachments: IgcMessageAttachment[] } | - | An object that defines the draft message that is still not sent. |
+| resourceStrings | - | No | IgcChatResourceStrings | - | An object that defines the resource strings for the chat. |
+
 
 #### Methods
 
-| Name       | Type signature       | Description                                                                                        |
-| ---------- | -------------------- | -------------------------------------------------------------------------------------------------- |
-| | | |
+| Name | Description | Return Type | Parameters |
+| ---------- | ---------- | ---------- | ---------- |
+| `scrollToMessage` | Scrolls the view to a specific message by id | `void` | `messageId` - The id of the message to scroll to |
 
 #### Events
 
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | igcMessageCreated | Emitted when a message is created. |  true | `{ detail: IgcMessage, cancelable: true }` |
+| igcMessageReact | Emitted when a message is reacted to. |  false | `{ detail: IgcMessage, reaction: string }` |
 | igcTypingChange | Emitted when the user starts/stops typing a message. | false | `{ typing: boolean}` |
 | igcAttachmentChange | Emitted when the file input checked state changes, it is removed or dropped. | false | `{ detail: IgcMessageAttachment, cancelable: true }` |
 | igcAttachmentDrag | Fired when files are dragged over the chat input area. | false |  |
 | igcAttachmentDrop | Fired when files are dropped in the chat input area. | false |  |
 | igcAttachmentClick | Emitted on clicking a message attachment. | false | `{ detail: IgcMessage }` |
-| igcReactionChange | Emitted when a message reaction is changed. | false | `{ messageId: string, action: 'add'\|'change'\|'remove', reactionId: string }` |
 | igcInputFocus | Fired when the input element gains focus. | false |  |
 | igcInputBlur | Fired when the input element loses focus. | false |  |
 | igcInputChange | Fired when the input value changes. | false |  |
@@ -547,6 +601,8 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 | action | The action buttons area of the chat header. |
 | empty-state | The message list when there are no messages. |
 | suggestions | The suggestions area of the chat. |
+| suggestions-header | The header of the suggestions area. |
+| suggestions-actions | The actions area in the suggestions area. |
 | suggestion | Each suggestion in the suggestions area. |
 
 #### CSS parts
@@ -642,7 +698,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 
 ## IgcChatInputComponent
  * A chat input component for composing and sending messages in a chat interface.
- * Includes support for emoji selection and file attachments.
+ * Includes support for file attachments.
 
 #### Properties
 
@@ -703,7 +759,7 @@ export type IgcMessageAttachmentType = 'image' | 'file';
 ##### Message display
 - Verify that one's own messages appear on the right.
 - Verify incoming messages appear on the left.
-- Verify messages with special characters and emojis render correctly.
+- Verify messages with special characters render correctly.
 - Verify long messages wrap & scroll correctly.
 - Verify that the draft message is displayed correctly in the input area.
 
