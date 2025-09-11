@@ -212,8 +212,8 @@ render(app);
 | `Enter`             | Selects the active item in single selection mode and closes the list of options in all modes.                      |
 | `Home`              | Activates the first item from the list of options.                                                                 |
 | `End`               | Activates the last item from the list of options.                                                                  |
-| `Esc`               | Closes the list of options.                                                                                        |
-| `Tab / Shift + Tab` | Closes the list of options.                                                                                        |
+| `Esc`               | Closes the list of options. The Combo is still focused. If the popup is closed - clears the value(s).                                                                                       |
+| `Tab / Shift + Tab` | Closes the list of options. Focuses the next focusable element.                                                                                        |
 
 #### Keyboard navigation when the `Add Item` button is on focus:
 
