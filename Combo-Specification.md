@@ -301,9 +301,7 @@ Scheduled for implementation:
 ### Events
 
 | Name         | Description                                    | Cancelable | Parameters                                                                              |
-| ------------ | ---------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |
-| `igcFocus`   | Emitted when the component gains focus.        | `false`    |                                                                                         |
-| `igcBlur`    | Emitted when the component loses focus.        | `false`    |                                                                                         |
+| ------------ | ---------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |                                                                                                                                                                               
 | `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                         |
 | `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                         |
 | `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                         |
