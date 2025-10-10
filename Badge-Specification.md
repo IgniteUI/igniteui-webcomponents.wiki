@@ -15,7 +15,7 @@
 
 **Developer Name**: Simeon Simeonov (@simeonoff) 
 
-**Designer Name**: Stefan Ivanov
+**Designer Name**: Stefan Ivanov / Svilen Dimchevski
 
 ### Requires approval from
 - [ ] Dyan Dimitrov | Date: 
@@ -30,6 +30,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | 5 Jul 2021        | Update spec format                        |
 | 2       | Simeon Simeonoff                   | 12 Jul 2021       | Update spec                               |
+| 3       | Svilen Dimchevski                  | 10 Oct 2025       | Badge enhancements update                 |
 
 ## <a name='overview'>1. Overview</a>
 The badge is a small-shaped component indicating a status on a related item (such as avatar, navigation menu, list item, or anywhere else in an app where some active indication is required).
@@ -37,15 +38,22 @@ The badge is a small-shaped component indicating a status on a related item (suc
 ### Objectives
 The badge component should be associated with other parent components in order to indicate status change. It should be customizable, allowing changes to its `variant` and displayed `value`.
 
+The badge supports multiple sizes (Small, Medium, Large).
+
+Here's the design handoff in Figma
+> [Design Handoff](https://www.figma.com/design/MXNCaAaRgt3XbXNG8vpbA8/Badge-Enhancements?node-id=300-17382&p=f&t=tVtRyjmvozsTyFzr-0)
+
 ### Acceptance criteria 
 
 1. Have a badge that shows a value
 2. Have a badge that shows an icon
-3. The badge should adapt its size to fit the content
-4. The badge should have a variant indicating its importance e.g. info, warning, or danger
-5. The badge should have an optional outline
-6. The badge should provide a quick way to set its shape
-7. The badge should be positionable in relation to another element (e.g. in the top-right corner of an avatar)
+3. Have a badge that renders as a dot when no value, text, or icon is provided.
+4. The badge should adapt its size to fit the content
+5. The badge should have a variant indicating its importance: primary, info, success, warning, or danger
+6. The badge should support an Outline option which is drawn outside of the badge so that it does not affect its content
+7. The badge should provide a quick way to set its shape
+8. The badge should be positionable in relation to another element (e.g. in the top-right corner of an avatar)
+9. The badge should be available in multiple sizes: Small, Medium, Large
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -53,8 +61,8 @@ The badge component should be associated with other parent components in order t
 
 - Story 1: As a developer, I want to use the badge with other components like avatars, navigation menus, list items etc.
 - Story 2: As a developer, I want to manipulate the position of the badge.
-- Story 3: As a developer, I want to use different visual variants like success, warning, error, or info.
-- Story 4: As a developer, I want to set different values like text, number, or icon.
+- Story 3: As a developer, I want to use different visual variants like primary, info, success, warning, or error.
+- Story 4: As a developer, I want to set different values like text, number, or icon, or use a Dot badge with no content. Dot badges can be any type (primary, info, success, warning, error).
 
 ```html
 <igc-avatar initials="ZK">
@@ -68,7 +76,14 @@ The badge component should be associated with other parent components in order t
 </igc-avatar>
 ```
 
-- Story 5: As a developer, I want to set the badge background, text, and outline colors.
+```html
+<igc-avatar src="https://unsplash.it/60/60?image=56">
+    <igc-badge variant="success"></igc-badge>
+</igc-avatar>
+```
+
+- Story 5: As a developer, I want to set the badge fill and outline color, with the outline drawn outside of the badge content.
+- Story 6: As a developer, I want to choose from Small, Medium, and Large badge sizes.
 
 **End-user stories:**
 
@@ -77,10 +92,12 @@ The badge component should be associated with other parent components in order t
 ## <a name='functionality'>3. Functionality</a>
 
 3.1 End-User Experience 
-The badge component should always display a small-shaped element with optional text/number/icon content and different colors based on its variant. The end-user interface consists of:
+The badge component should always display a small-shaped element with text, number, or icon content, or as a minimal Dot badge with no content. Colors are determined by the badge variant (primary, info, success, warning, error). The end-user interface consists of:
 * Different colors based on badge variant.
 * Different edge-rounding based ot badge shape.
 * Different values as content.
+* Different sizes: Small, Medium, Large
+* Dot type for minimal notification indication
 
 3.2 Developer Experience
 
@@ -89,6 +106,8 @@ The badge component should always display a small-shaped element with optional t
 `outlined`: Adds an outline border around the badge.
 
 `shape`: Determines if the badge is square or rounded.
+
+`size`: Sets the badge size. Possible values: small, medium, large.
 
 ### Properties
 
@@ -99,6 +118,7 @@ You should be able to configure the `igc-badge` by setting properties on it.
 | `shape` | Set the shape of the badge | square, rounded | rounded | `true` |
 | `variant` | Set the variant of the badge | primary, info, success, warning, danger | primary | `true` |
 | `outlined` | Specify if the badge should be outlined or not | Boolean | false | `true` |
+| `size` | Sets the size of the badge | string | | small, medium, large |
 
 ### Slots
 |Name|Description|
