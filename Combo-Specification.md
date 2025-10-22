@@ -35,15 +35,16 @@ Web Development Team
 
 ## Revision History
 
-| Version | Users                           | Date       | Notes                                                     |
+| Version |                           Users |       Date |                                                     Notes |
 | ------: | ------------------------------: | ---------: | --------------------------------------------------------: |
-| 1       | Simeon Simeonoff, Vasil Tashkov | 05/12/2022 | Initial spec                                              |
-| 2       | Simeon Simeonoff                | 18/01/2023 | Minor updates                                             |
-| 3       | Radoslav Karaivanov             | 08/06/2023 | Updated filter options                                    |
-| 4       | Simeon Simeonoff                | 20/06/2023 | Updated event details                                     |
-| 5       | Radoslav Karaivanov             | 09/01/2024 | Added grouping section                                    |
-| 6       | Radoslav Karaivanov             | 10/01/2024 | Dropped items sort when grouping                          |
-| 7       | Simeon Simeonoff                | 25/06/2024 | Updated keyboard navigation related to Enter key behavior |
+|       1 | Simeon Simeonoff, Vasil Tashkov | 05/12/2022 |                                              Initial spec |
+|       2 |                Simeon Simeonoff | 18/01/2023 |                                             Minor updates |
+|       3 |             Radoslav Karaivanov | 08/06/2023 |                                    Updated filter options |
+|       4 |                Simeon Simeonoff | 20/06/2023 |                                     Updated event details |
+|       5 |             Radoslav Karaivanov | 09/01/2024 |                                    Added grouping section |
+|       6 |             Radoslav Karaivanov | 10/01/2024 |                          Dropped items sort when grouping |
+|       7 |                Simeon Simeonoff | 25/06/2024 | Updated keyboard navigation related to Enter key behavior |
+|       8 |             Radoslav Karaivanov | 22/10/2025 |                               Added disableClear property |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -198,23 +199,23 @@ render(app);
 
 #### Keyboard navigation when the list of options is not visible:
 
-| Keys                | Description                |
-| ------------------- | -------------------------- |
-| `Down / Alt + Down` | Opens the list of options. |
+| Keys                | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `Down / Alt + Down` | Opens the list of options.                       |
 | `Esc`               | Clears the value(s). The Combo is still focused. |
 
 #### Keyboard navigation when the list of options is visible:
 
 | Keys                | Description                                                                                                        |
-| ------------------- | -----------------------------------------------------------------------------------------------------------------  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `Down`              | Activates the next item from the list of options.                                                                  |
 | `Up`                | Activates the previous item from the list of options. If the first item is already active it will focus the input. |
 | `Space`             | Selects the active item.                                                                                           |
 | `Enter`             | Selects the active item in single selection mode and closes the list of options in all modes.                      |
 | `Home`              | Activates the first item from the list of options.                                                                 |
 | `End`               | Activates the last item from the list of options.                                                                  |
-| `Esc`               | Closes the list of options. The Combo is still focused.                                                                                        |
-| `Tab / Shift + Tab` | Closes the list of options. Focuses the next focusable element.                                                                                        |
+| `Esc`               | Closes the list of options. The Combo is still focused.                                                            |
+| `Tab / Shift + Tab` | Closes the list of options. Focuses the next focusable element.                                                    |
 
 #### Keyboard navigation when the `Add Item` button is on focus:
 
@@ -252,7 +253,7 @@ Typing while the component is in focus will filter the list of items for those t
 | `display-key`         | Determines which column in the data source is used as the display value.                                              | `Keys<T>`             | `-`           | `false`   |
 | `value-key`           | Determines which column in the data source is used as the value.                                                      | `Keys<T>`             | `-`           | `false`   |
 | `group-key`           | The item property by which items should be grouped inside the items list. Not usable if data is not of type Object[]. | `Keys<T>`             | `-`           | `false`   |
-| `group-sorting`       | Sets the sorting direction for the groups.                                                                | `asc \| desc \| none` | `asc`         | `false`   |
+| `group-sorting`       | Sets the sorting direction for the groups.                                                                            | `asc \| desc \| none` | `asc`         | `false`   |
 | `single-select`       | Disables multi-item selection and moves filtering prompt to the main input.                                           | `Boolean`             | `false`       | `true`    |
 | `filtering-options`   | Allows passing configuration of `filterKey`, `caseSensitivity`.                                                       | `FilteringOptions`    | `-`           | `false`   |
 | `disable-filtering`   | Disables the filtering of the list of options. Has no effect when `single-select` is set.                             | `Boolean`             | `false`       | `false`   |
@@ -268,6 +269,7 @@ Typing while the component is in focus will filter the list of items for those t
 | `disabled`            | Sets the disabled state of the component.                                                                             | `Boolean`             | `false`       | `true`    |
 | `required`            | Sets the required state of the component.                                                                             | `Boolean`             | `false`       | `true`    |
 | `invalid`             | Sets the validity of the component.                                                                                   | `Boolean`             | `false`       | `true`    |
+| `disableClear`        | When set hides the clear button of the main combo input.                                                              | `Boolean`             | `false`       | `false`   |
 
 Scheduled for implementation:
 
@@ -301,7 +303,7 @@ Scheduled for implementation:
 ### Events
 
 | Name         | Description                                    | Cancelable | Parameters                                                                              |
-| ------------ | ---------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |                                                                                                                                                                               
+| ------------ | ---------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |
 | `igcOpening` | Emitted before the list of options is opening. | `true`     |                                                                                         |
 | `igcOpened`  | Emitted after the list of options is opened.   | `false`    |                                                                                         |
 | `igcClosing` | Emitted before the dropdown is closing.        | `true`     |                                                                                         |
