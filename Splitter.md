@@ -92,7 +92,7 @@ As a developer, I expect to be able to:
 
 ### End-user experience
 
-> [Design Handoff]
+> [Design Handoff] (https://www.figma.com/design/m26ZFquPMB9hDpR4qExBFm/Splitter-Handoff?node-id=167-5564&t=6sHcRmQ1FmjEdovX-1)
 
 ### Developer experience
 
