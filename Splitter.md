@@ -71,6 +71,7 @@
 | ------: | ------------------- | ---------- | ------------------------ |
 |       1 | Radoslav Karaivanov | 2026-01-12 | Initial draft            |
 |       2 | Radoslav Karaivanov | 2026-02-06 | Updated to release draft |
+|       3 | Bozhidara Pachilova | 2026-02-19 | Updates slots            |
 
 ## Overview
 
@@ -90,7 +91,7 @@ The component supports both horizontal (side-by-side) and vertical (stacked) ori
 - **Interactive resize**: Drag the splitter bar or use keyboard navigation to adjust panel proportions
 - **Collapse/expand**: Optionally allow users to completely collapse panels to maximize space for the other panel
 - **Nested layouts**: Compose complex multi-panel layouts by nesting splitters within panels
-- **Full customization**: Control visibility of UI elements (drag handle, collapse buttons) and customize icons via slots
+- **Customization**: Control visibility of UI elements (drag handle, collapse buttons)
 - **Accessibility-first**: Full keyboard navigation and screen reader support following WAI-ARIA guidelines
 - **Themeable**: Integrates seamlessly with the library's theming system using CSS custom properties and shadow parts
 
@@ -236,16 +237,6 @@ By default, this creates a horizontal splitter with equal-sized panels.
   <div slot="start">Collapse via Ctrl+Arrow only</div>
   <div slot="end">No visible buttons</div>
 </igc-splitter>
-
-<!-- Custom icons via slots -->
-<igc-splitter>
-  <div slot="start">Panel 1</div>
-  <div slot="end">Panel 2</div>
-  <igc-icon slot="drag-handle" name="drag_indicator"></igc-icon>
-  <igc-icon slot="start-collapse" name="chevron_left"></igc-icon>
-  <igc-icon slot="start-expand" name="chevron_right"></igc-icon>
-</igc-splitter>
-```
 
 #### Programmatic control
 
@@ -393,11 +384,6 @@ interface IgcSplitterResizeEventDetail {
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | start          | The start panel ot the the splitter. In horizontal layout this is the leftmost panel and in vertical layout it is the topmost. |
 | end            | The end panel of the splitter. In horizontal layout this is the rightmost panel and in vertical layout it is the bottom one.   |
-| drag-handle    | Optional slot to customize the drag handle icon/content on the splitter bar.                                                   |
-| start-expand   | Optional slot to customize the icon for expanding the start panel.                                                             |
-| start-collapse | Optional slot to customize the icon for collapsing the start panel.                                                            |
-| end-expand     | Optional slot to customize the icon for expanding the end panel.                                                               |
-| end-collapse   | Optional slot to customize the icon for collapsing the end panel.                                                              |
 
 ### CSS Shadow parts
 
@@ -529,12 +515,6 @@ interface IgcSplitterResizeEventDetail {
     - Content slotted into `end` renders in end panel
     - Content updates when slot content changes
     - Complex content (forms, tables, etc.) renders correctly
-
-18. **Custom icons**
-    - Custom drag handle via `drag-handle` slot
-    - Custom expand icons via `start-expand` and `end-expand` slots
-    - Custom collapse icons via `start-collapse` and `end-collapse` slots
-    - Default icons used when slots are empty
 
 ### Size Constraints
 
