@@ -17,6 +17,7 @@
 * [Dropdown](./DropDown-Specification)
 * [Expansion Panel](./Expansion-Panel)
 * [Form Associated Custom Elements validation slots](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Form-associated-elements-validation-slots)
+* [Highlight container](https://github.com/IgniteUI/igniteui-webcomponents/wiki/Highlight-container)
 * [Icon](./Icon-Specification)
 * [Input](./Input-Specification)
 * [File Input](./File-Input-Specification)
