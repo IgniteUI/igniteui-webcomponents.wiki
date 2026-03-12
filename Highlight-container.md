@@ -105,7 +105,7 @@ The `size` and `current` read-only properties expose the total number of matches
 
 When slotted content is dynamically changed, calling `search()` re-executes the highlight logic against the updated DOM.
 
-Styling is applied through four CSS custom properties on the host: `--resting-color`, `--resting-background`, `--active-color`, and `--active-background`.
+Styling is applied through four CSS custom properties on the host: `--background`, `--foreground`, `--background-active`, and `--foreground-active`.
 
 ### Localization
 
