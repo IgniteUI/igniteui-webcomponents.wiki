@@ -72,35 +72,36 @@
 |       1 | Radoslav Karaivanov | 2026-01-12 | Initial draft            |
 |       2 | Radoslav Karaivanov | 2026-02-06 | Updated to release draft |
 |       3 | Bozhidara Pachilova | 2026-02-19 | Updates slots            |
+|       4 | Bozhidara Pachilova | 2026-03-11 | Renames panel to pane    |
 
 ## Overview
 
-The `igc-splitter` component is a layout container that displays two adjacent panels (panes) separated by a resizable divider bar. It enables users to dynamically adjust the relative sizes of the panels by dragging the divider, and optionally collapse or expand individual panels to maximize workspace efficiency.
+The `igc-splitter` component is a layout container that displays two adjacent panes separated by a resizable divider bar. It enables users to dynamically adjust the relative sizes of the panes by dragging the divider, and optionally collapse or expand individual panes to maximize workspace efficiency.
 
 The component supports both horizontal (side-by-side) and vertical (stacked) orientations, making it suitable for a variety of layout scenarios such as:
 
-- **Code editors**: Source code panel alongside preview or console output
+- **Code editors**: Source code pane alongside preview or console output
 - **File browsers**: Directory tree navigation with file content view
 - **Email clients**: Inbox list with message preview
 - **Admin dashboards**: Navigation sidebar with main content area
-- **Data analysis tools**: Dataset view with visualization or properties panel
+- **Data analysis tools**: Dataset view with visualization or properties pane
 
 ### Key Features
 
-- **Flexible sizing**: Configure initial, minimum, and maximum sizes for each panel using any valid CSS length unit
-- **Interactive resize**: Drag the splitter bar or use keyboard navigation to adjust panel proportions
-- **Collapse/expand**: Optionally allow users to completely collapse panels to maximize space for the other panel
-- **Nested layouts**: Compose complex multi-panel layouts by nesting splitters within panels
+- **Flexible sizing**: Configure initial, minimum, and maximum sizes for each pane using any valid CSS length unit
+- **Interactive resize**: Drag the splitter bar or use keyboard navigation to adjust pane proportions
+- **Collapse/expand**: Optionally allow users to completely collapse panes to maximize space for the other pane
+- **Nested layouts**: Compose complex multi-pane layouts by nesting splitters within panes
 - **Customization**: Control visibility of UI elements (drag handle, collapse buttons)
 - **Accessibility-first**: Full keyboard navigation and screen reader support following WAI-ARIA guidelines
 - **Themeable**: Integrates seamlessly with the library's theming system using CSS custom properties and shadow parts
 
 ### Acceptance criteria
 
-- The component must render two distinct panels with slotted content support.
+- The component must render two distinct panes with slotted content support.
 - The splitter bar must be interactive, allowing resize operations via mouse/touch drag and keyboard navigation.
 - Both horizontal and vertical orientations must be fully supported and dynamically switchable.
-- Panel sizes must respect configured constraints (min/max) during all resize operations.
+- pane sizes must respect configured constraints (min/max) during all resize operations.
 - Collapse/expand functionality must work via UI buttons, keyboard shortcuts, and programmatic API.
 - All resize operations must emit appropriate events with accurate size and delta information.
 - The component must be fully keyboard accessible with proper focus management and ARIA attributes.
@@ -116,22 +117,22 @@ The component supports both horizontal (side-by-side) and vertical (stacked) ori
 
 As and end-user, I expect to be able to:
 
-- see two panels of content, side by side, with a divider bar between them.
-- resize the panels by dragging the divider bar.
-- focus the divider bar and use the keyboard to resize the panels.
-- collapse and expand the panels.
+- see two panes of content, side by side, with a divider bar between them.
+- resize the panes by dragging the divider bar.
+- focus the divider bar and use the keyboard to resize the panes.
+- collapse and expand the panes.
 
 ### Developer stories
 
 As a developer, I expect to be able to:
 
-- slot arbitrary content inside the panels of the element.
-- slot another splitter inside one of the panels, allowing for more advanced layouts.
-- control the display layout of the panels - either horizontal or vertical.
-- set wether the panels can be resized by the end-user interaction.
-- set wether a panel can be collapsed.
-- set a default size for each panel.
-- set a min and max sizes for a panel.
+- slot arbitrary content inside the panes of the element.
+- slot another splitter inside one of the panes, allowing for more advanced layouts.
+- control the display layout of the panes - either horizontal or vertical.
+- set wether the panes can be resized by the end-user interaction.
+- set wether a pane can be collapsed.
+- set a default size for each pane.
+- set a min and max sizes for a pane.
 
 ## Functionality
 
@@ -139,32 +140,32 @@ As a developer, I expect to be able to:
 
 [Design Hand-off](https://www.figma.com/design/m26ZFquPMB9hDpR4qExBFm/Splitter-Handoff?node-id=0-1&t=6sHcRmQ1FmjEdovX-1)
 
-The splitter component presents users with a clear, intuitive interface for managing multi-panel layouts:
+The splitter component presents users with a clear, intuitive interface for managing multi-pane layouts:
 
 **Visual Structure**
 
-- Two distinct content panels positioned according to the orientation (side-by-side for horizontal, stacked for vertical)
-- A visible divider bar between panels that serves as the resize handle
+- Two distinct content panes positioned according to the orientation (side-by-side for horizontal, stacked for vertical)
+- A visible divider bar between panes that serves as the resize handle
 - Optional drag handle icon on the divider bar indicating interactivity
 - Optional collapse/expand buttons on each side of the divider bar when collapse functionality is enabled
 
 **Resize Interaction**
 
-- **Mouse/Touch**: Users can click or tap on the splitter bar and drag to resize panels. The cursor changes to indicate the resize direction (↔ for horizontal, ↕ for vertical).
-- **Keyboard**: When the splitter bar has focus, arrow keys resize panels in 10px increments. The panel sizes update in real-time as the user navigates.
+- **Mouse/Touch**: Users can click or tap on the splitter bar and drag to resize panes. The cursor changes to indicate the resize direction (↔ for horizontal, ↕ for vertical).
+- **Keyboard**: When the splitter bar has focus, arrow keys resize panes in 10px increments. The pane sizes update in real-time as the user navigates.
 - **Constraints**: Resize operations are visually constrained - users cannot drag beyond configured minimum or maximum sizes, providing clear boundaries.
-- **Feedback**: During resize, both panels update smoothly, giving immediate visual feedback of the size changes.
+- **Feedback**: During resize, both panes update smoothly, giving immediate visual feedback of the size changes.
 
 **Collapse/Expand Interaction**
 
-- **UI Buttons**: Clicking a collapse button completely hides the associated panel, maximizing space for the other panel. An expand button appears to restore the panel to its previous size.
-- **Keyboard Shortcuts**: Users can press Ctrl + Arrow keys to quickly collapse or expand panels without leaving keyboard navigation.
-- **Single Panel Constraint**: Only one panel can be collapsed at a time, ensuring content is always visible.
+- **UI Buttons**: Clicking a collapse button completely hides the associated pane, maximizing space for the other pane. An expand button appears to restore the pane to its previous size.
+- **Keyboard Shortcuts**: Users can press Ctrl + Arrow keys to quickly collapse or expand panes without leaving keyboard navigation.
+- **Single pane Constraint**: Only one pane can be collapsed at a time, ensuring content is always visible.
 
 **Accessibility Experience**
 
 - **Focus Indicators**: The splitter bar displays a clear focus ring when navigated to via keyboard.
-- **Screen Reader Announcements**: Screen readers announce the splitter's current state, including panel sizes and collapse/expand actions.
+- **Screen Reader Announcements**: Screen readers announce the splitter's current state, including pane sizes and collapse/expand actions.
 - **Predictable Navigation**: Tab order flows naturally, and keyboard shortcuts follow standard conventions.
 
 ### Developer experience
@@ -173,23 +174,23 @@ The `igc-splitter` component is designed for ease of integration with a declarat
 
 #### Basic initialization
 
-The simplest splitter requires only slotted content for the two panels:
+The simplest splitter requires only slotted content for the two panes:
 
 ```html
 <igc-splitter>
-  <div slot="start">Start panel content</div>
-  <div slot="end">End panel content</div>
+  <div slot="start">Start pane content</div>
+  <div slot="end">End pane content</div>
 </igc-splitter>
 ```
 
-By default, this creates a horizontal splitter with equal-sized panels.
+By default, this creates a horizontal splitter with equal-sized panes.
 
 #### Configuring orientation and sizes
 
 ```html
 <igc-splitter orientation="vertical" start-size="300px">
-  <div slot="start">Top panel (300px)</div>
-  <div slot="end">Bottom panel (fills remaining space)</div>
+  <div slot="start">Top pane (300px)</div>
+  <div slot="end">Bottom pane (fills remaining space)</div>
 </igc-splitter>
 ```
 
@@ -212,8 +213,8 @@ By default, this creates a horizontal splitter with equal-sized panels.
 ```html
 <!-- Disable resizing but allow collapsing -->
 <igc-splitter disable-resize>
-  <div slot="start">Fixed-size panel</div>
-  <div slot="end">Other panel</div>
+  <div slot="start">Fixed-size pane</div>
+  <div slot="end">Other pane</div>
 </igc-splitter>
 
 <!-- Disable both resize and collapse -->
@@ -243,9 +244,9 @@ By default, this creates a horizontal splitter with equal-sized panels.
 ```typescript
 const splitter = document.querySelector('igc-splitter');
 
-// Toggle panel collapse state
-splitter.toggle('start'); // Collapse or expand start panel
-splitter.toggle('end'); // Collapse or expand end panel
+// Toggle pane collapse state
+splitter.toggle('start'); // Collapse or expand start pane
+splitter.toggle('end'); // Collapse or expand end pane
 
 // Listen to resize events
 splitter.addEventListener('igcResizing', (event) => {
@@ -256,7 +257,7 @@ splitter.addEventListener('igcResizing', (event) => {
 });
 
 splitter.addEventListener('igcResizeEnd', (event) => {
-  // Save final panel sizes to localStorage
+  // Save final pane sizes to localStorage
   localStorage.setItem('panelSizes', JSON.stringify(event.detail));
 });
 ```
@@ -279,7 +280,7 @@ splitter.addEventListener('igcResizeEnd', (event) => {
       <p>Primary workspace...</p>
     </main>
 
-    <!-- Bottom panel -->
+    <!-- Bottom pane -->
     <div slot="end">
       <h3>Console Output</h3>
       <pre>Log messages...</pre>
@@ -288,7 +289,7 @@ splitter.addEventListener('igcResizeEnd', (event) => {
 </igc-splitter>
 ```
 
-This creates a three-panel layout: a fixed sidebar on the left, main content on top-right, and a console panel on bottom-right.
+This creates a three-pane layout: a fixed sidebar on the left, main content on top-right, and a console pane on bottom-right.
 
 #### Responsive design patterns
 
@@ -317,16 +318,16 @@ The splitter component does not contain any text content that requires localizat
 
 | Key combination                          | Result                                                                                   |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
-| <kbd>Arrow Up</kbd>                      | In vertical orientation, decreases the start panel size by 10px (increases end panel).   |
-| <kbd>Arrow Down</kbd>                    | In vertical orientation, increases the start panel size by 10px (decreases end panel).   |
-| <kbd>Arrow Left</kbd>                    | In horizontal orientation, decreases the start panel size by 10px (increases end panel). |
-| <kbd>Arrow Right</kbd>                   | In horizontal orientation, increases the start panel size by 10px (decreases end panel). |
-| <kbd>Ctrl</kbd> + <kbd>Arrow Up</kbd>    | In vertical orientation, collapses/expands the start panel (if collapse is enabled).     |
-| <kbd>Ctrl</kbd> + <kbd>Arrow Down</kbd>  | In vertical orientation, collapses/expands the end panel (if collapse is enabled).       |
-| <kbd>Ctrl</kbd> + <kbd>Arrow Left</kbd>  | In horizontal orientation, collapses/expands the start panel (if collapse is enabled).   |
-| <kbd>Ctrl</kbd> + <kbd>Arrow Right</kbd> | In horizontal orientation, collapses/expands the end panel (if collapse is enabled).     |
-| <kbd>Home</kbd>                          | Resizes to the minimum size of the start panel.                                          |
-| <kbd>End</kbd>                           | Resizes to the maximum size of the start panel.                                          |
+| <kbd>Arrow Up</kbd>                      | In vertical orientation, decreases the start pane size by 10px (increases end pane).   |
+| <kbd>Arrow Down</kbd>                    | In vertical orientation, increases the start pane size by 10px (decreases end pane).   |
+| <kbd>Arrow Left</kbd>                    | In horizontal orientation, decreases the start pane size by 10px (increases end pane). |
+| <kbd>Arrow Right</kbd>                   | In horizontal orientation, increases the start pane size by 10px (decreases end pane). |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Up</kbd>    | In vertical orientation, collapses/expands the start pane (if collapse is enabled).     |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Down</kbd>  | In vertical orientation, collapses/expands the end pane (if collapse is enabled).       |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Left</kbd>  | In horizontal orientation, collapses/expands the start pane (if collapse is enabled).   |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Right</kbd> | In horizontal orientation, collapses/expands the end pane (if collapse is enabled).     |
+| <kbd>Home</kbd>                          | Resizes to the minimum size of the start pane.                                          |
+| <kbd>End</kbd>                           | Resizes to the maximum size of the start pane.                                          |
 
 ## API
 
@@ -334,23 +335,23 @@ The splitter component does not contain any text content that requires localizat
 
 | Property            | Attribute             | Reflected | Type                     | Default    | Description                                                                 |
 | ------------------- | --------------------- | --------- | ------------------------ | ---------- | --------------------------------------------------------------------------- |
-| orientation         | orientation           | Yes       | `horizontal \| vertical` | horizontal | Orientation layout for the splitter panels.                                 |
-| disableCollapse     | disable-collapse      | Yes       | boolean                  | false      | Wether the user can collapse the panels of the splitter.                    |
-| disableResize       | disable-resize        | Yes       | boolean                  | false      | Wether the user can resize the panels by interacting with the splitter bar. |
+| orientation         | orientation           | Yes       | `horizontal \| vertical` | horizontal | Orientation layout for the splitter panes.                                 |
+| disableCollapse     | disable-collapse      | Yes       | boolean                  | false      | Wether the user can collapse the panes of the splitter.                    |
+| disableResize       | disable-resize        | Yes       | boolean                  | false      | Wether the user can resize the panes by interacting with the splitter bar. |
 | hideDragHandle      | hide-drag-handle      | Yes       | boolean                  | false      | Controls the visibility of the drag handle on the splitter bar.             |
 | hideCollapseButtons | hide-collapse-buttons | Yes       | boolean                  | false      | Controls the visibility of the expand/collapse buttons on the splitter bar. |
-| startSize           | start-size            | No        | `string \| undefined`    | -          | The initial display size of the start panel.                                |
-| endSize             | end-size              | No        | `string \| undefined`    | -          | The initial display size of the end panel.                                  |
-| startMinSize        | start-min-size        | No        | `string \| undefined`    | -          | The minimum display size for the start panel.                               |
-| startMaxSize        | start-max-size        | No        | `string \| undefined`    | -          | The maximum display size for the start panel.                               |
-| endMinSize          | end-min-size          | No        | `string \| undefined`    | -          | The minimum display size for the end panel.                                 |
-| endMaxSize          | end-max-size          | No        | `string \| undefined`    | -          | The maximum display size for the end panel.                                 |
+| startSize           | start-size            | No        | `string \| undefined`    | -          | The initial display size of the start pane.                                |
+| endSize             | end-size              | No        | `string \| undefined`    | -          | The initial display size of the end pane.                                  |
+| startMinSize        | start-min-size        | No        | `string \| undefined`    | -          | The minimum display size for the start pane.                               |
+| startMaxSize        | start-max-size        | No        | `string \| undefined`    | -          | The maximum display size for the start pane.                               |
+| endMinSize          | end-min-size          | No        | `string \| undefined`    | -          | The minimum display size for the end pane.                                 |
+| endMaxSize          | end-max-size          | No        | `string \| undefined`    | -          | The maximum display size for the end pane.                                 |
 
 ### Methods
 
 | Name   | Type signature                    | Description                                     |
 | ------ | --------------------------------- | ----------------------------------------------- |
-| toggle | `(panel: 'start' \| 'end'): void` | Toggles the collapsed state of the given panel. |
+| toggle | `(pane: 'start' \| 'end'): void` | Toggles the collapsed state of the given pane. |
 
 ### Events
 
@@ -369,9 +370,9 @@ All resize events emit the following detail object:
 
 ```typescript
 interface IgcSplitterResizeEventDetail {
-  /** The current size of the start panel in pixels */
+  /** The current size of the start pane in pixels */
   startPanelSize: number;
-  /** The current size of the end panel in pixels */
+  /** The current size of the end pane in pixels */
   endPanelSize: number;
   /** The change in size since the resize operation started (only for igcResizing and igcResizeEnd) */
   delta?: number;
@@ -382,8 +383,8 @@ interface IgcSplitterResizeEventDetail {
 
 | Name           | Description                                                                                                                    |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| start          | The start panel ot the the splitter. In horizontal layout this is the leftmost panel and in vertical layout it is the topmost. |
-| end            | The end panel of the splitter. In horizontal layout this is the rightmost panel and in vertical layout it is the bottom one.   |
+| start          | The start pane ot the the splitter. In horizontal layout this is the leftmost pane and in vertical layout it is the topmost. |
+| end            | The end pane of the splitter. In horizontal layout this is the rightmost pane and in vertical layout it is the bottom one.   |
 
 ### CSS Shadow parts
 
@@ -392,14 +393,14 @@ interface IgcSplitterResizeEventDetail {
 
 | Part               | Description                                          |
 | ------------------ | ---------------------------------------------------- |
-| splitter-bar       | The resizable bar element between the two panels.    |
+| splitter-bar       | The resizable bar element between the two panes.    |
 | drag-handle        | The drag handle icon/element on the splitter bar.    |
-| start-panel        | The container for the start panel content.           |
-| end-panel          | The container for the end panel content.             |
-| start-collapse-btn | The button to collapse the start panel.              |
-| end-collapse-btn   | The button to collapse the end panel.                |
-| start-expand-btn   | The button to expand the start panel when collapsed. |
-| end-expand-btn     | The button to expand the end panel when collapsed.   |
+| start-pane        | The container for the start pane content.           |
+| end-pane          | The container for the end pane content.             |
+| start-collapse-btn | The button to collapse the start pane.              |
+| end-collapse-btn   | The button to collapse the end pane.                |
+| start-expand-btn   | The button to expand the start pane when collapsed. |
+| end-expand-btn     | The button to expand the end pane when collapsed.   |
 
 ## Test scenarios
 
@@ -407,27 +408,27 @@ interface IgcSplitterResizeEventDetail {
 
 1. **Default rendering**
    - Component renders with default horizontal orientation
-   - Both panels are visible with equal sizes (if no explicit sizes set)
-   - Splitter bar is rendered between panels
+   - Both panes are visible with equal sizes (if no explicit sizes set)
+   - Splitter bar is rendered between panes
    - Drag handle is visible on the splitter bar
    - Collapse buttons are visible (if collapse is not disabled)
 
 2. **Orientation**
-   - Setting `orientation="horizontal"` renders panels side by side
-   - Setting `orientation="vertical"` renders panels stacked vertically
+   - Setting `orientation="horizontal"` renders panes side by side
+   - Setting `orientation="vertical"` renders panes stacked vertically
    - Changing orientation dynamically updates the layout
 
 3. **Initial sizing**
-   - Setting `startSize` initializes the start panel to the specified size
-   - Setting `endSize` initializes the end panel to the specified size
+   - Setting `startSize` initializes the start pane to the specified size
+   - Setting `endSize` initializes the end pane to the specified size
    - Sizes accept valid CSS length values (px, %, em, etc.)
    - When both sizes are set, they should be respected (within container constraints)
-   - When only one size is set, the other panel fills remaining space
+   - When only one size is set, the other pane fills remaining space
 
 ### Resize Functionality
 
 4. **Mouse/pointer resize**
-   - Dragging the splitter bar resizes both panels
+   - Dragging the splitter bar resizes both panes
    - Resize is constrained by `startMinSize` and `startMaxSize`
    - Resize is constrained by `endMinSize` and `endMaxSize`
    - Cursor changes appropriately on hover (e.g., col-resize, row-resize)
@@ -449,15 +450,15 @@ interface IgcSplitterResizeEventDetail {
 ### Collapse/Expand Functionality
 
 7. **Collapse/expand via UI**
-   - Clicking collapse button on start panel collapses it
-   - Clicking collapse button on end panel collapses it
-   - Expand button appears when panel is collapsed
-   - Clicking expand button restores the panel to previous size
-   - Only one panel can be collapsed at a time
+   - Clicking collapse button on start pane collapses it
+   - Clicking collapse button on end pane collapses it
+   - Expand button appears when pane is collapsed
+   - Clicking expand button restores the pane to previous size
+   - Only one pane can be collapsed at a time
 
 8. **Collapse/expand via API**
-   - `toggle('start')` toggles the collapsed state of start panel
-   - `toggle('end')` toggles the collapsed state of end panel
+   - `toggle('start')` toggles the collapsed state of start pane
+   - `toggle('end')` toggles the collapsed state of end pane
    - Method works correctly when called programmatically
 
 9. **Disable collapse**
@@ -485,25 +486,25 @@ interface IgcSplitterResizeEventDetail {
     - Focus is not lost during resize or collapse operations
 
 13. **Arrow key resize**
-    - Arrow keys resize panels by 10px increments
+    - Arrow keys resize panes by 10px increments
     - Correct arrow keys work based on orientation
     - Resize respects min/max constraints
     - Resize triggers appropriate events
 
 14. **Keyboard collapse/expand**
-    - `Ctrl + Arrow` combinations collapse/expand panels
+    - `Ctrl + Arrow` combinations collapse/expand panes
     - Correct combinations work based on orientation
     - Works only when collapse is enabled
 
 15. **Home/End keys**
-    - `Home` key resizes to start panel minimum size
-    - `End` key resizes to start panel maximum size
+    - `Home` key resizes to start pane minimum size
+    - `End` key resizes to start pane maximum size
     - Keys work correctly in both orientations
 
 ### Nested Splitters
 
 16. **Nesting behavior**
-    - Splitter can be nested inside another splitter's panel
+    - Splitter can be nested inside another splitter's pane
     - Nested splitters maintain independent state
     - Resize operations don't interfere with parent/child splitters
     - Focus management works correctly with nested splitters
@@ -511,25 +512,25 @@ interface IgcSplitterResizeEventDetail {
 ### Slotted Content
 
 17. **Content slots**
-    - Content slotted into `start` renders in start panel
-    - Content slotted into `end` renders in end panel
+    - Content slotted into `start` renders in start pane
+    - Content slotted into `end` renders in end pane
     - Content updates when slot content changes
     - Complex content (forms, tables, etc.) renders correctly
 
 ### Size Constraints
 
 19. **Min/max constraints**
-    - Panels respect `startMinSize` during resize
-    - Panels respect `startMaxSize` during resize
-    - Panels respect `endMinSize` during resize
-    - Panels respect `endMaxSize` during resize
+    - panes respect `startMinSize` during resize
+    - panes respect `startMaxSize` during resize
+    - panes respect `endMinSize` during resize
+    - panes respect `endMaxSize` during resize
     - Invalid constraint values are handled gracefully
     - Constraints work with different CSS units
 
 20. **Constraint conflicts**
     - Component handles conflicting constraints gracefully
     - When min sizes exceed container, behavior is predictable
-    - When both panels have max sizes smaller than container, behavior is predictable
+    - When both panes have max sizes smaller than container, behavior is predictable
 
 ### Accessibility
 
@@ -538,7 +539,6 @@ interface IgcSplitterResizeEventDetail {
     - `aria-orientation` matches component orientation
     - `tabindex="0"` when interactive, `-1` when not
     - `aria-valuenow`, `aria-valuemin`, `aria-valuemax` are set appropriately
-    - Collapse buttons have appropriate `aria-label`
 
 22. **Screen reader support**
     - Screen readers announce splitter bar correctly
