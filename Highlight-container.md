@@ -25,7 +25,7 @@
   - [Test scenarios](#test-scenarios)
     - [Automation](#automation)
   - [Accessibility](#accessibility)
-      - [References](#references)
+    - [References](#references)
     - [RTL](#rtl)
   - [Assumptions and limitations](#assumptions-and-limitations)
 
@@ -49,9 +49,10 @@
 
 ### Revision history
 
-| Version | Author              | Date       | Notes         |
-| ------: | ------------------- | ---------- | ------------- |
-|       1 | Radoslav Karaivanov | 2026-03-11 | Initial draft |
+| Version | Author              | Date       | Notes                 |
+| ------: | ------------------- | ---------- | --------------------- |
+|       1 | Radoslav Karaivanov | 2026-03-11 | Initial draft         |
+|     1.1 | Radoslav Karaivanov | 2026-03-12 | Renamed CSS variables |
 
 ## Overview
 
@@ -127,17 +128,17 @@ None applicable since by default the component is non-focusable.
 
 ### Methods
 
-| Name      | Type signature                                              | Description                                                                                                    |
-| --------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| next      | `(options?: HighlightNavigation): void`                     | Moves the active state to the next match. Wraps around to the first match when at the end.                     |
-| previous  | `(options?: HighlightNavigation): void`                     | Moves the active state to the previous match. Wraps around to the last match when at the beginning.            |
-| setActive | `(index: number, options?: HighlightNavigation): void`      | Moves the active state to the match at the given index.                                                        |
-| search    | `(): void`                                                  | Re-executes the highlight logic based on the current `searchText` and `caseSensitive` values. Useful when the slotted content is dynamic. |
+| Name      | Type signature                                         | Description                                                                                                                               |
+| --------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| next      | `(options?: HighlightNavigation): void`                | Moves the active state to the next match. Wraps around to the first match when at the end.                                                |
+| previous  | `(options?: HighlightNavigation): void`                | Moves the active state to the previous match. Wraps around to the last match when at the beginning.                                       |
+| setActive | `(index: number, options?: HighlightNavigation): void` | Moves the active state to the match at the given index.                                                                                   |
+| search    | `(): void`                                             | Re-executes the highlight logic based on the current `searchText` and `caseSensitive` values. Useful when the slotted content is dynamic. |
 
 `HighlightNavigation` options:
 
-| Option        | Type    | Default | Description                                                                  |
-| ------------- | ------- | ------- | ---------------------------------------------------------------------------- |
+| Option        | Type    | Default | Description                                                                      |
+| ------------- | ------- | ------- | -------------------------------------------------------------------------------- |
 | preventScroll | boolean | false   | If `true`, prevents the component from scrolling the new active match into view. |
 
 ### Events
@@ -156,12 +157,12 @@ None applicable.
 
 ### CSS Variables
 
-| Name                 | Description                                         |
-| -------------------- | --------------------------------------------------- |
-| --resting-color      | The text color for a highlighted text node.         |
-| --resting-background | The background color for a highlighted text node.   |
-| --active-color       | The text color for the active highlighted text node. |
-| --active-background  | The background color for the active highlighted text node. |
+| Name                | Description                                                |
+| ------------------- | ---------------------------------------------------------- |
+| --foreground        | The text color for a highlighted text node.                |
+| --background        | The background color for a highlighted text node.          |
+| --foreground-active | The text color for the active highlighted text node.       |
+| --background-active | The background color for the active highlighted text node. |
 
 ## Test scenarios
 
