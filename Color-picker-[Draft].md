@@ -112,7 +112,7 @@ As a developer I expect to be able to:
 
 ### End-user experience
 
-> [Design Handoff]
+> [Design Handoff](https://www.figma.com/design/RdH7Ndoku2zbujY2FN9bAt/Color-Picker-Component?m=auto&node-id=2134-2900&t=xPPuzZAPKarxiVyp-1)
 
 ### Developer experience
 
