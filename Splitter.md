@@ -19,6 +19,7 @@
       - [Setting size constraints](#setting-size-constraints)
       - [Disabling user interactions](#disabling-user-interactions)
       - [Customizing visual elements](#customizing-visual-elements)
+      - [Programmatic control](#programmatic-control)
       - [Nested splitters for complex layouts](#nested-splitters-for-complex-layouts)
       - [Responsive design patterns](#responsive-design-patterns)
     - [Localization](#localization)
@@ -230,7 +231,7 @@ By default, this creates a horizontal splitter with equal-sized panes.
 
 #### Customizing visual elements
 
-````html
+```html
 <!-- Hide drag handle -->
 <igc-splitter hide-drag-handle>
   <div slot="start">Clean look</div>
@@ -242,27 +243,52 @@ By default, this creates a horizontal splitter with equal-sized panes.
   <div slot="start">Collapse via Ctrl+Arrow only</div>
   <div slot="end">No visible buttons</div>
 </igc-splitter>
+```
 
-#### Programmatic control ```typescript const splitter =
-document.querySelector('igc-splitter'); // Toggle pane collapse state
+#### Programmatic control
+
+```typescript
+const splitter = document.querySelector('igc-splitter');
+
+// Toggle pane collapse state
 splitter.toggle('start'); // Collapse or expand start pane
-splitter.toggle('end'); // Collapse or expand end pane // Read the current
-collapsed state of a pane if (!splitter.startCollapsed) { // do nothing, the
-pane is already expanded } // Set the collapsed state directly, e.g. to restore
-a persisted layout splitter.startCollapsed = false; splitter.endCollapsed =
-true; // Listen to resize events splitter.addEventListener('igcResizing',
-(event) => { const { startPanelSize, endPanelSize, delta } = event.detail;
-console.log( `Start: ${startPanelSize}px, End: ${endPanelSize}px, Delta:
-${delta}px` ); }); splitter.addEventListener('igcResizeEnd', (event) => { //
-Save final pane sizes to localStorage localStorage.setItem('panelSizes',
-JSON.stringify(event.detail)); }); // Persist the user's preferred
-collapsed/expanded layout and restore it on load
-splitter.addEventListener('igcExpansionChanged', (event) => { const { pane,
-expanded } = event.detail; localStorage.setItem( 'splitterLayout',
-JSON.stringify({ startCollapsed: splitter.startCollapsed, endCollapsed:
-splitter.endCollapsed, }) ); console.log(`${pane} pane is now ${expanded ?
-'expanded' : 'collapsed'}`); });
-````
+splitter.toggle('end'); // Collapse or expand end pane
+
+// Read the current collapsed state of a pane
+if (!splitter.startCollapsed) {
+  // do nothing, the pane is already expanded
+}
+
+// Set the collapsed state directly, e.g. to restore a persisted layout
+splitter.startCollapsed = false;
+splitter.endCollapsed = true;
+
+// Listen to resize events
+splitter.addEventListener('igcResizing', (event) => {
+  const { startPanelSize, endPanelSize, delta } = event.detail;
+  console.log(
+    `Start: ${startPanelSize}px, End: ${endPanelSize}px, Delta: ${delta}px`
+  );
+});
+
+splitter.addEventListener('igcResizeEnd', (event) => {
+  // Save final pane sizes to localStorage
+  localStorage.setItem('panelSizes', JSON.stringify(event.detail));
+});
+
+// Persist the user's preferred collapsed/expanded layout and restore it on load
+splitter.addEventListener('igcExpansionChanged', (event) => {
+  const { pane, expanded } = event.detail;
+  localStorage.setItem(
+    'splitterLayout',
+    JSON.stringify({
+      startCollapsed: splitter.startCollapsed,
+      endCollapsed: splitter.endCollapsed,
+    })
+  );
+  console.log(`${pane} pane is now ${expanded ? 'expanded' : 'collapsed'}`);
+});
+```
 
 #### Nested splitters for complex layouts
 
