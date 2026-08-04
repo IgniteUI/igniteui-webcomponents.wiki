@@ -74,6 +74,7 @@
 |       3 | Bozhidara Pachilova | 2026-02-19 | Updates slots                                                |
 |       4 | Bozhidara Pachilova | 2026-03-11 | Renames panel to pane                                        |
 |       5 | Radoslav Karaivanov | 2026-07-27 | Added startCollapsed/endCollapsed properties and a new event |
+|       6 | Radoslav Karaivanov | 2026-08-04 | Replaced igcExpansionChanged with unified igcLayoutChanged event |
 
 ## Overview
 
@@ -276,17 +277,13 @@ splitter.addEventListener('igcResizeEnd', (event) => {
   localStorage.setItem('panelSizes', JSON.stringify(event.detail));
 });
 
-// Persist the user's preferred collapsed/expanded layout and restore it on load
-splitter.addEventListener('igcExpansionChanged', (event) => {
-  const { pane, expanded } = event.detail;
+// Persist the user's preferred layout (size and collapsed state) and restore it on load
+splitter.addEventListener('igcLayoutChanged', (event) => {
+  const { startSize, endSize, startCollapsed, endCollapsed } = event.detail;
   localStorage.setItem(
     'splitterLayout',
-    JSON.stringify({
-      startCollapsed: splitter.startCollapsed,
-      endCollapsed: splitter.endCollapsed,
-    })
+    JSON.stringify({ startSize, endSize, startCollapsed, endCollapsed })
   );
-  console.log(`${pane} pane is now ${expanded ? 'expanded' : 'collapsed'}`);
 });
 ```
 
@@ -385,12 +382,12 @@ The splitter component does not contain any text content that requires localizat
 
 ### Events
 
-| Name                | Cancellable | Description                                                                                                                                                                     |
-| ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| igcResizeStart      | false       | Fired when a user start resizing with the splitter bar.                                                                                                                         |
-| igcResizing         | false       | Fired during user resizing.                                                                                                                                                     |
-| igcResizeEnd        | false       | Fired when the user stops resizing.                                                                                                                                             |
-| igcExpansionChanged | false       | Fired when a pane's collapsed state changes due to user interaction (collapse/expand button or Ctrl+Arrow shortcut). Not fired for programmatic `toggle()` or property changes. |
+| Name           | Cancellable | Description                                                                                                                                                    |
+| -------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| igcResizeStart | false       | Fired when a user start resizing with the splitter bar.                                                                                                        |
+| igcResizing    | false       | Fired during user resizing.                                                                                                                                    |
+| igcResizeEnd   | false       | Fired when the user stops resizing.                                                                                                                            |
+| igcLayoutChanged | false     | Fired after a user-driven resize or collapse/expand change, with a full snapshot of the current layout. Not fired for programmatic `toggle()` or property changes. |
 
 **Event Details:**
 
@@ -407,14 +404,18 @@ interface IgcSplitterResizeEventDetail {
 }
 ```
 
-The `igcExpansionChanged` event emits the following detail object:
+The `igcLayoutChanged` event emits the following detail object:
 
 ```typescript
-interface IgcSplitterExpansionChangedEventArgs {
-  /** The pane whose collapsed state changed */
-  pane: 'start' | 'end';
-  /** Whether the pane is now expanded (true) or collapsed (false) */
-  expanded: boolean;
+interface IgcSplitterLayoutChangedEventArgs {
+  /** The current size of the start pane */
+  startSize: string;
+  /** The current size of the end pane */
+  endSize: string;
+  /** Whether the start pane is currently collapsed */
+  startCollapsed: boolean;
+  /** Whether the end pane is currently collapsed */
+  endCollapsed: boolean;
 }
 ```
 
@@ -504,9 +505,9 @@ interface IgcSplitterExpansionChangedEventArgs {
    - Setting a property to its current value is a no-op
    - `startCollapsed`/`endCollapsed` are reflected as attributes
 
-10. **igcExpansionChanged event**
-    - Fires when a pane is collapsed/expanded via the collapse/expand buttons, with the correct `pane` and `expanded` detail
-    - Fires when a pane is collapsed/expanded via `Ctrl + Arrow` keyboard shortcuts, with the correct detail
+10. **igcLayoutChanged event**
+    - Fires with a full layout snapshot (`startSize`, `endSize`, `startCollapsed`, `endCollapsed`) after a user-driven resize (drag or keyboard) completes
+    - Fires with the correct snapshot when a pane is collapsed/expanded via the collapse/expand buttons or `Ctrl + Arrow` keyboard shortcuts
     - Does **not** fire when `toggle()` is called programmatically
     - Does **not** fire when `startCollapsed`/`endCollapsed` are set programmatically
 
