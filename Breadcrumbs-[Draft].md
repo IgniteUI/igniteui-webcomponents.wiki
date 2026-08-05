@@ -137,7 +137,7 @@ As a developer, I expect to be able to:
 
 ### End-user experience
 
-[Design Hand-off](<>)
+[Design Hand-off](<https://www.figma.com/design/B6BpAtRGepZS0t3bCExofc/Breadcrumbs-Handoff?m=auto&node-id=2002-2&t=EjR41j72y7bO86x9-1>)
 
 The breadcrumb trail presents a clear, horizontal (wrapping) row of items:
 
